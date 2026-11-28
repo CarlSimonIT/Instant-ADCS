@@ -12,9 +12,9 @@
   ${usb1 UniqueId Raw} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb1 UniqueId Raw.clixml"
 #>
 
-$FolderFQN = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\FolderFQN.clixml"
+$ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\ProjectTitle.clixml"
 
-. "$PSScriptRoot\..\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\External Storage Media Drive Letters.ps1"
+. "$PSScriptRoot\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Storage Media Drive Letters.ps1"
 
 ${External Media Eligible for OS Deployment Here-String} = @"
   Read all subsequent steps BEFORE pressing Enter to continue: 
