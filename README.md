@@ -197,8 +197,8 @@ Drivers specific to your hardware is not something this project can automate. Yo
   ${Intermediary Partial Path} = 'InterM3d\mc3'
   $CloningRepoFolder = Get-Item -Path "$env:UserProfile\GitHub\${Intermediary Partial Path}\CarlSimonIT"
   Set-Location -Path "$CloningRepoFolder"
-  $FolderFQN = Import-CliXml -Path ".\.CommonItems\FolderFQN.clixml"
-  & ".\$FolderFQN\Drivers.ps1"
+  $ProjectTitle = Import-CliXml -Path ".\.CommonItems\ProjectTitle.clixml"
+  & ".\$ProjectTitle\Drivers.ps1"
   ```
 
   Dot-source the unique identifers for removable external bootable media. Mount the boot.wim inside the WinPE volume. 
