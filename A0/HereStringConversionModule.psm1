@@ -156,7 +156,7 @@ function ConvertTo-HereStringCompatible {
   ## that must be resolved prior to compiling the here-string.
   ${Escaped text sequences} = @(
     '`$__DirectoryForDscConfigs'
-    '`$FolderFQN'
+    '`$ProjectTitle'
     '`$([System.Char]96)'
     '`${usb0 FriendlyName}'
     '`${usb0 UniqueId}'
