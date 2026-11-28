@@ -97,7 +97,7 @@ param (
   )]
   [Alias('Folder Fully Qualified Name')]
   [System.String]
-  $FolderFQN = 'Instant-ADCS'
+  $ProjectTitle = 'Instant-ADCS'
 )
 
 <#
@@ -132,12 +132,12 @@ $InputHT = @{
   'SHA256 of Windows ADK 2026-09 EXE File' = ${SHA256 of Windows ADK 2026-09 EXE File}
   'Bitwarden Account Email Address'        = ${Bitwarden Account Email Address}
   BadPassword                              = $BadPassword
-  FolderFQN                                = $FolderFQN
+  ProjectTitle                                = $ProjectTitle
   __DirectoryForDscConfigs                 = $__DirectoryForDscConfigs
 }
 & "$PSScriptRoot\Start\Export non-senstive strings to .clixml for later import by other applications.ps1" @InputHT
 [System.Environment]::SetEnvironmentVariable('.CommonItems',"$CloningRepoPath\.CommonItems")
-$FolderFQN = Import-CliXml -Path "$PSScriptRoot\..\.CommonItems\FolderFQN.clixml"
+$ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\.CommonItems\ProjectTitle.clixml"
 #endregion
 #region | Define new folder structures. Same code is re-executed later in Start.ps1 when applicable |
 $InputHT = @{
@@ -167,8 +167,8 @@ ${Apps for OS Image Prep Folder} = $OutputHT['Apps for OS Image Prep Folder']
 #region | Write sensitive strings providing access to online Bitwarden Vault into local Windows Credential Manager |
 $PSModuleInfo = Import-Module 'CredentialManager' -Force -PassThru
 ${1 or more sensitive strings providing access to online Bitwarden Vault need to be written into local Windows Credential Manager} = (
-  ((Get-StoredCredential -Target "!BW_CLIENTID $FolderFQN")                 -eq $null) -or `
-  ((Get-StoredCredential -Target "!BW_CLIENTSECRET $FolderFQN")             -eq $null) -or `
+  ((Get-StoredCredential -Target "!BW_CLIENTID $ProjectTitle")                 -eq $null) -or `
+  ((Get-StoredCredential -Target "!BW_CLIENTSECRET $ProjectTitle")             -eq $null) -or `
   ((Get-StoredCredential -Target "!Bitwarden Account Password-DELETE THIS") -eq $null)
 )
 if (${1 or more sensitive strings providing access to online Bitwarden Vault need to be written into local Windows Credential Manager}) {
@@ -181,12 +181,12 @@ if (${1 or more sensitive strings providing access to online Bitwarden Vault nee
 #region | Calculate Patch Tuesday date for this month |
 ${SHA256 of Get-XDayOfMonth.ps1 File} = '3601BA876957FBCF3B6E0A9A448B5177A952954F951D1441AF8F5720F9D6A820'
 $InputHT = @{
-  'Target Get-XDayOfMonth.ps1 File Path' = "$PSScriptRoot\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Get-XDayOfMonth.ps1"
+  'Target Get-XDayOfMonth.ps1 File Path' = "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Get-XDayOfMonth.ps1"
   'SHA256 of Get-XDayOfMonth.ps1 File'   = ${SHA256 of Get-XDayOfMonth.ps1 File}
 }
 $OutputHT = & "$PSScriptRoot\Start\Calculate Patch Tuesday date for this month.ps1" @InputHT
 
-# ${Target Get-XDayOfMonth.ps1 File} = [System.IO.FileInfo]"$PSScriptRoot\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Get-XDayOfMonth.ps1"
+# ${Target Get-XDayOfMonth.ps1 File} = [System.IO.FileInfo]"$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Get-XDayOfMonth.ps1"
 # #
 # $hash = ${SHA256 of Get-XDayOfMonth.ps1 File}
 # ${Local Get-XDayOfMonth.ps1 File} = Get-ChildItem -Path "$PSScriptRoot\output" -Recurse -File `
@@ -256,9 +256,9 @@ $HT = @{
 & "$PSScriptRoot\Start\Construct profile.ps1 for Windows PowerShell.ps1" @HT
 
 # Import '.\Lightweight Functions.ps1' for later use
-. "$PSScriptRoot\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Lightweight Functions.ps1"
+. "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Lightweight Functions.ps1"
 # Import '.\Regular Expression Patterns.ps1' for later use
-. "$PSScriptRoot\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Regular Expression Patterns.ps1"
+. "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Regular Expression Patterns.ps1"
 #endregion
 #region | Install machine-scope PowerShell 7 and register Event Logging Manifest |
 <#
@@ -738,7 +738,7 @@ ${Apps for OS Image Prep Folder} = $OutputHT['Apps for OS Image Prep Folder']
 #$path = "$InstallsPath\ADK + WinPE (2026-09)"
 #$AppFolder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 
-. "$PSScriptRoot\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Variables of Importance.ps1"
+. "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Variables of Importance.ps1"
 #endregion
 #region | Main logic for offline install of ADK + WinPE |
 $AppName = 'Windows ADK 2026-09'
@@ -907,7 +907,7 @@ if (${Dell WinPE Driver Pack A11 File} -eq $null) {
 }
 #endregion
 #region | External Removable Bootable Media > Clear Disk > EFS (EFI System Partition) |
-. "$PSScriptRoot\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\External Bootable Media Drive Letters.ps1"
+. "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
 #endregion
 
 <#
@@ -1351,7 +1351,7 @@ if ($null -ne "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso
     #region | Patching Mounted Server 2025 .iso File-Part 3 |
     #region | Define the 'Windows Server Image Index Set' variable |
     # Import custom class to enumerate the Windows Server Image Index collection
-    . "$PSScriptRoot\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Class Definitions\Windows Server Image Index.ps1"
+    . "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Class Definitions\Windows Server Image Index.ps1"
     # Comment/Un-comment your desired images. 
     # VMs use both the Desktop Experience and Server Core versions of Windows Server Standard. 
     # Bare-metal deployments implement Windows Server Datacenter with Desktop Experience
@@ -1472,7 +1472,7 @@ if ($IsPresent) { # If the .swm is present, then format the other 80% of the $OS
 
 #region | Download Tasks |
 #region | Download, but do not install, DSC Resource modules |
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$FolderFQN\cfg\DSC Resources\PowerShell Gallery"
+$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\DSC Resources\PowerShell Gallery"
 #            $path = 'C:\Users\lowpr\GitHub\CarlSimonIT\.CommonItems\usb0\Instant-ADCS\cfg\DSC Resources\PowerShell Gallery'
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 ${DSC Resource module Save Path} = "$folder"
@@ -1521,11 +1521,11 @@ if ($DetectionSet -gt 0) {
   . powershell.exe -NoProfile -File "$PSScriptRoot\Start\Download Jobs\DSC Resource Module Downloads from PSGallery.ps1"
 }
 
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$FolderFQN\cfg\DSC Resources\Authored for $FolderFQN"
+$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\DSC Resources\Authored for $ProjectTitle"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 #endregion
 #region | Download, but do not install, Windows PowerShell Modules |
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$FolderFQN\cfg\installs\Modules\5.1"
+$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\Modules\5.1"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 ${Windows PowerShell module Save Path} = "$folder"
 Export-CliXml -Path "$PSScriptRoot\..\.CommonItems\Windows PowerShell module Save Path.clixml" -InputObject (${Windows PowerShell module Save Path})
@@ -1572,7 +1572,7 @@ if ($DetectionSet -gt 0) {
 $Minor = 4
 $Patch = 22
 
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$FolderFQN\cfg\installs\PowerShell 7\7.$Minor"
+$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.$Minor"
 $WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.msi"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $FilePath = "$folder\PowerShell-7.$Minor.$Patch-win-x64.msi"
@@ -1607,7 +1607,7 @@ if (-not $IsPresent) {
 $Minor = 5
 $Patch = 13
 
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$FolderFQN\cfg\installs\PowerShell 7\7.$Minor"
+$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.$Minor"
 $WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.msi"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $FilePath = "$folder\PowerShell-7.$Minor.$Patch-win-x64.msi"
@@ -1642,7 +1642,7 @@ if (-not $IsPresent) {
 $Minor = 6
 $Patch = 10
 
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$FolderFQN\cfg\installs\PowerShell 7\7.$Minor"
+$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.$Minor"
 $WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.msi"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $FilePath = "$folder\PowerShell-7.$Minor.$Patch-win-x64.msi"
@@ -1682,7 +1682,7 @@ if (-not $IsPresent) {
 $Minor = 7
 $Patch = 0
 
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$FolderFQN\cfg\installs\PowerShell 7\7.$Minor"
+$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.$Minor"
 $WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.zip"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $FilePath = "$folder\PowerShell-7.$Minor.$Patch-win-x64.zip"
@@ -1715,7 +1715,7 @@ if (-not $IsPresent) {
 #endregion
 #endregion
 #region | Download, but do not install, PowerShell 7 modules |
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$FolderFQN\cfg\installs\Modules\7"
+$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\Modules\7"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 ${PowerShell 7 module Save Path} = "$folder"
 Export-CliXml -Path "$PSScriptRoot\..\.CommonItems\PowerShell 7 module Save Path.clixml" -InputObject (${PowerShell 7 module Save Path})
@@ -1763,7 +1763,7 @@ if ($DetectionSet -gt 0) {
 #>
 #endregion
 #region | Download latest version of Visual Studio Code | Download OneDriveSetup.exe |
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$FolderFQN\cfg\installs\Visual Studio Code\##"
+$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\Visual Studio Code\##"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 <# Download Latest Version of Visual Studio Code |
   start msedge.exe 'https://code.visualstudio.com/sha/download?build=stable&os=win32-x64'
@@ -1789,7 +1789,7 @@ if ($FilesInFolder -eq $null) {
 }
 
 
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$FolderFQN\cfg\installs\OneDrive\##"
+$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\OneDrive\##"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 <# Download Latest Version of OneDrive |
   start msedge.exe 'https://go.microsoft.com/fwlink/p/?LinkID=2182910&clcid=0x409&culture=en-us&country=us'
@@ -1816,7 +1816,7 @@ if ($FilesInFolder -eq $null) {
 #endregion
 #region | Download latest version of the Windows Sysinternals Suite |
 $ZipFileBaseName = 'SysinternalsSuite'
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$FolderFQN\cfg\installs\$ZipFileBaseName"
+$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $IsPresent = Test-Path -Path "$folder\$ZipFileBaseName.zip"
 if (-not $IsPresent) {
@@ -1847,7 +1847,7 @@ if (-not $IsPresent) {
 
 
 $ZipFileBaseName = 'SysinternalsSuite-Nano'
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$FolderFQN\cfg\installs\$ZipFileBaseName"
+$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $IsPresent = Test-Path -Path "$folder\$ZipFileBaseName.zip"
 if (-not $IsPresent) {
@@ -1913,7 +1913,7 @@ $InputHT = @{
 & "$PSScriptRoot\Start\AdHocInstantAdcsDsc\build.ps1" @InputHT
 #endregion
 #region |  |
-. "$PSScriptRoot\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\External Bootable Media Drive Letters.ps1"
+. "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
 ${OSDeploy Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
   $_.FriendlyName -eq    ${OSDeploy FriendlyName}                                             -and `
   $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${OSDeploy UniqueId}) -and `
@@ -1970,7 +1970,7 @@ if (${Is Extracted ISO ready for copy to UFD}) {
 #endregion
 #region | Copy clixml files into usb1 directory |
 Write-Host -Object "Copy clixml files into usb1 directory-START" -ForegroundColor $(rFc)
-$path = "$PSScriptRoot\output\$FolderFQN\usb1\$FolderFQN\clixmls"; 
+$path = "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\clixmls"; 
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 Get-ChildItem -Path "$PSScriptRoot\..\.CommonItems" -Filter '*.clixml' | ForEach-Object -Process {
   Copy-Item -Path $_.FullName -Destination "$folder"
@@ -1978,7 +1978,7 @@ Get-ChildItem -Path "$PSScriptRoot\..\.CommonItems" -Filter '*.clixml' | ForEach
 Write-Host -Object "Copy clixml files into usb1 directory-FINISH" -ForegroundColor $(rFc)
 #endregion
 #region | Copy DSC files into usb1 directory |
-$path = "$PSScriptRoot\output\$FolderFQN\usb1\$FolderFQN"; 
+$path = "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle"; 
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 
 Get-ChildItem -Path "$PSScriptRoot\DSC\Dot-Sourced Structural Data" -recurse
@@ -1988,7 +1988,7 @@ Get-ChildItem -Path "$PSScriptRoot\DSC" -Filter '*.ps1' | ForEach-Object -Proces
   Copy-Item -Path $_.FullName -Destination "$folder"
 }
 
-$path = "$PSScriptRoot\output\$FolderFQN\usb1\$FolderFQN\A0"; 
+$path = "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\A0"; 
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 Get-ChildItem -Path "$PSScriptRoot\A0" -Filter ('*.ps1') | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder"}
 Get-ChildItem -Path "$PSScriptRoot\A0" -Filter ('*.psm1') | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder"}
@@ -1996,13 +1996,13 @@ Get-ChildItem -Path "$PSScriptRoot\A0" -Filter ('*.psm1') | ForEach-Object -Proc
 #endregion
 #region | Copy usb1 directory into $usb1 |
 #Write-Host -Object "Copy usb1 directory into `$usb1-START" -ForegroundColor $(rFc)
-. "$PSScriptRoot\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\External Storage Media Drive Letters.ps1"
+. "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Storage Media Drive Letters.ps1"
 if ($null -ne $usb1) {
-  $IsPresent = Test-Path -Path "$usb1\$FolderFQN"
+  $IsPresent = Test-Path -Path "$usb1\$ProjectTitle"
   if (-not $IsPresent) {
-    Copy-Item -Path "$PSScriptRoot\output\$FolderFQN\usb1\$FolderFQN" -Destination "$usb1" -Recurse
+    Copy-Item -Path "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle" -Destination "$usb1" -Recurse
   } else {
-    Get-Item -Path "$usb1\$FolderFQN" | Rename-Item -NewName "$FolderFQN-$(Call-DateVAr)"
+    Get-Item -Path "$usb1\$ProjectTitle" | Rename-Item -NewName "$ProjectTitle-$(Call-DateVAr)"
     $JobName = "Copy usb1 directory into `$usb1"
     $RunningJob = Get-Job | Where-Object -FilterScript {
       $_.Name  -eq $JobName  -and `
@@ -2010,7 +2010,7 @@ if ($null -ne $usb1) {
     }
     if ($RunningJob -eq $null) {
       $ArgumentList = @(
-        "$PSScriptRoot\output\$FolderFQN\usb1\$FolderFQN"
+        "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle"
         "$usb1"
       )
       Start-Job -Name $JobName -ArgumentList $ArgumentList -ScriptBlock {
@@ -2029,7 +2029,7 @@ if ($null -ne $usb0) {
   #region | Original ISO File |
   ${Is Original ISO File Present on Fixed Disk} = Test-Path -Path "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso"
   if (${Is Original ISO File Present on Fixed Disk}) {
-    $path = "$usb0\$FolderFQN\Microsoft\OS\Server 25\Original"; 
+    $path = "$usb0\$ProjectTitle\Microsoft\OS\Server 25\Original"; 
     $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
     ${Is Original ISO File Present on External Media} = Test-Path -Path "$folder\Windows Server 2025.iso"
     if (-not ${Is Original ISO File Present on External Media}) {
@@ -2051,7 +2051,7 @@ if ($null -ne $usb0) {
   #region | Patched ISO File |
   ${Is Patched ISO File Present on Fixed Disk} = Test-Path -Path "${Offline WU-Patched Server 2025 Folder}\Windows Server 2025.iso"
   if (${Is Patched ISO File Present on Fixed Disk}) {
-    $path = "$usb0\$FolderFQN\Microsoft\OS\Server 25\Patched"; 
+    $path = "$usb0\$ProjectTitle\Microsoft\OS\Server 25\Patched"; 
     $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
     ${Is Patched ISO File Present on External Media} = Test-Path -Path "$folder\Windows Server 2025.iso"
     if (-not ${Is Patched ISO File Present on External Media}) {
@@ -2079,7 +2079,7 @@ if ($null -ne $usb0) {
     $_.State -eq 'Running'
   }
   if (${Running-Job} -eq $null) {
-    $path = "$usb0\$FolderFQN\cfg\installs\$ZipFileBaseName"
+    $path = "$usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName"
     $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
     ${Windows ADK 2026-09 Extracted Folder Parent Path} = Resolve-Path -Path "${Windows ADK 2026-09 Extracted Folder Path}\.." | Select-Object -ExpandProperty 'Path'
 
@@ -2131,7 +2131,7 @@ if ($null -ne $usb0) {
     $_.State -eq 'Running'
   }
   if (${Job\Name} -eq $null) {
-    $path = "$usb0\$FolderFQN\cfg\installs\$ZipFileBaseName"
+    $path = "$usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName"
     $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
     ${WinPE 2026-09 Extracted Folder Parent Path} = Resolve-Path -Path "${WinPE 2026-09 Extracted Folder Path}\.." | Select-Object -ExpandProperty 'Path'
     $IsPresent = Test-Path -Path "$folder\$ZipFileBaseName.zip"
