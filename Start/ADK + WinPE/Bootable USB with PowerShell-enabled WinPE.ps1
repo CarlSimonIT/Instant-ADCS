@@ -9,7 +9,7 @@ Set-StrictMode -Version 'Latest'
 
 #region | Multi-script common variables |
 ${explorer.exe Owner} = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\explorer.exe Owner.clixml"
-$FolderFQN = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\FolderFQN.clixml"
+$ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\ProjectTitle.clixml"
 ${WinPE Image Creation Parent Path} = "$PSScriptRoot\..\..\..\.CommonItems\WinPE"
 ${WinPE Image Creation Parent Folder} = try {
   Get-Item -Path ${WinPE Image Creation Parent Path} -ErrorAction 'Stop'
@@ -26,7 +26,7 @@ ${WinPE Image Creation Parent Folder} = try {
 ${Cultures Defined} = Import-CliXml -Path "${env:.CommonItems}\Cultures Defined.clixml"
 
 # Import into memory the unique identifiers for the disk holding the external removable bootable media: 
-. "$PSScriptRoot\..\..\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\External Bootable Media Drive Letters.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
 
 $__DirectoryForDscConfigs = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\__DirectoryForDscConfigs.clixml"
 #endregion
@@ -595,7 +595,7 @@ ${16-DismLoad-ApplyImage Command Here-String Precursor} = $(
   "  `${EFI System Partition Volume Letter} = [System.String]`${FAT32 Volume on EFI System Partition OS Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
   "`n"
   "  `$__DirectoryForDscConfigs = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\__DirectoryForDscConfigs.clixml$([System.Char]34)`n"
-  "  `$FolderFQN = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\FolderFQN.clixml$([System.Char]34)`n"
+  "  `$ProjectTitle = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\ProjectTitle.clixml$([System.Char]34)`n"
   "  `${non-USB disks} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34)`n"
   "  #endregion`n"
   "  #region | Activate New Version of DISM |`n"
@@ -695,7 +695,7 @@ ${16-DismLoad-ApplyImage Command Here-String Precursor} = $(
       ${EFI System Partition Volume Letter} = [System.String]${FAT32 Volume on EFI System Partition OS Disk CIM Instance}.DriveLetter + ':'
 
       $__DirectoryForDscConfigs = Import-CliXml -Path "X:\Scriptoids\__DirectoryForDscConfigs.clixml"
-      $FolderFQN = Import-CliXml -Path "X:\Scriptoids\FolderFQN.clixml"
+      $ProjectTitle = Import-CliXml -Path "X:\Scriptoids\ProjectTitle.clixml"
       ${non-USB disks} = Import-CliXml -Path "X:\Scriptoids\non-USB disks.clixml"
       #endregion
       #region | Activate New Version of DISM |
@@ -823,7 +823,7 @@ ${20-MultiDrive-Prep Command Here-String Precursor} = $(
   "  #`${non-USB disks} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34)`n"
   "  #endregion`n"
   "  `$__DirectoryForDscConfigs = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\__DirectoryForDscConfigs.clixml$([System.Char]34)`n"
-  "  `$FolderFQN = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\FolderFQN.clixml$([System.Char]34)`n"
+  "  `$ProjectTitle = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\ProjectTitle.clixml$([System.Char]34)`n"
   "  #endregion`n"
   "  #region | switch keyword |`n"
   "  switch (`${non-USB disks}.Count) {`n"
@@ -992,7 +992,7 @@ ${20-MultiDrive-Prep Command Here-String Precursor} = $(
       #${non-USB disks} = Import-CliXml -Path "X:\Scriptoids\non-USB disks.clixml"
       #endregion
       $__DirectoryForDscConfigs = Import-CliXml -Path "X:\Scriptoids\__DirectoryForDscConfigs.clixml"
-      $FolderFQN = Import-CliXml -Path "X:\Scriptoids\FolderFQN.clixml"
+      $ProjectTitle = Import-CliXml -Path "X:\Scriptoids\ProjectTitle.clixml"
       #endregion
       #region | switch keyword |
       switch (${non-USB disks}.Count) {
@@ -1160,11 +1160,11 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "  `${non-USB disks} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34)`n"
   "  #endregion`n"
   "  `$__DirectoryForDscConfigs = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\__DirectoryForDscConfigs.clixml$([System.Char]34)`n"
-  "  `$FolderFQN = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\FolderFQN.clixml$([System.Char]34)`n"
+  "  `$ProjectTitle = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\ProjectTitle.clixml$([System.Char]34)`n"
   "  #endregion`n"
   "  #region | Copy Operations |`n"
   "  #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local OS volume. |`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$FolderFQN\Base\5.1$([System.Char]34) -File | ForEach-Object -Process {`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -File | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
   "      Destination = $([System.Char]34)`${LocalOS Volume Letter}\Windows\System32\WindowsPowerShell\v1.0$([System.Char]34)`n"
@@ -1174,7 +1174,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "    Copy-Item @HT`n"
   "  }`n"
   "`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$FolderFQN\Base\5.1$([System.Char]34) -Directory | ForEach-Object -Process {`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -Directory | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
   "      Destination = $([System.Char]34)`${LocalOS Volume Letter}\Windows\System32\WindowsPowerShell\v1.0$([System.Char]34)`n"
@@ -1192,7 +1192,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | $([System.Char]39).\ProfileAlt.ps1$([System.Char]39) experiment |`n"
   "  `$path = $([System.Char]34)`${LocalOS Volume Letter}\Windows\System32\WindowsPowerShell\v1.0\ProfileAlt$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$FolderFQN\Base\5.1$([System.Char]34) -File | ForEach-Object -Process {`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -File | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
   "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
@@ -1202,7 +1202,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "    Copy-Item @HT`n"
   "  }`n"
   "`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$FolderFQN\Base\5.1$([System.Char]34) -Directory | ForEach-Object -Process {`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -Directory | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
   "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
@@ -1236,7 +1236,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | Copy modules to local DSC volume |`n"
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\DSC Resource Modules$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb0\`$FolderFQN\cfg\DSC Resources$([System.Char]34) -Filter $([System.Char]39)*.zip$([System.Char]39) -Recurse $([System.Char]96)`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb0\`$ProjectTitle\cfg\DSC Resources$([System.Char]34) -Filter $([System.Char]39)*.zip$([System.Char]39) -Recurse $([System.Char]96)`n"
   "  | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
@@ -1249,7 +1249,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "`n"
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\Installs\Modules\5.1$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb0\`$FolderFQN\cfg\installs\Modules\5.1$([System.Char]34) -Filter $([System.Char]39)*.zip$([System.Char]39) -Recurse $([System.Char]96)`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\Modules\5.1$([System.Char]34) -Filter $([System.Char]39)*.zip$([System.Char]39) -Recurse $([System.Char]96)`n"
   "  | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
@@ -1283,7 +1283,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | Visual Studio Code |`n"
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\Installs\Visual Studio Code\##$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb0\`$FolderFQN\cfg\installs\Visual Studio Code\##$([System.Char]34) -Recurse -File $([System.Char]96)`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\Visual Studio Code\##$([System.Char]34) -Recurse -File $([System.Char]96)`n"
   "  | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
@@ -1297,7 +1297,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | OneDrive |`n"
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\Installs\OneDrive\##$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb0\`$FolderFQN\cfg\installs\OneDrive\##$([System.Char]34) -Recurse -File $([System.Char]96)`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\OneDrive\##$([System.Char]34) -Recurse -File $([System.Char]96)`n"
   "  | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
@@ -1311,7 +1311,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | PowerShell 7 |`n"
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\Installs\PowerShell 7$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb0\`$FolderFQN\cfg\installs\PowerShell 7$([System.Char]34) -Directory $([System.Char]96)`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\PowerShell 7$([System.Char]34) -Directory $([System.Char]96)`n"
   "  | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
@@ -1329,7 +1329,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$ZipFileBaseName$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "  `$HT = @{`n"
-  "    Path            = $([System.Char]34)`$usb0\`$FolderFQN\cfg\installs\`$ZipFileBaseName\`$ZipFileBaseName.zip$([System.Char]34)`n"
+  "    Path            = $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\`$ZipFileBaseName\`$ZipFileBaseName.zip$([System.Char]34)`n"
   "    DestinationPath = $([System.Char]34)`${DSC Volume Letter}\`$ZipFileBaseName$([System.Char]34)`n"
   "  }`n"
   "  Expand-Archive @HT`n"
@@ -1340,7 +1340,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "    `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\Installs\`$ZipFileBaseName$([System.Char]34); `n"
   "    `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "    `$HT = @{`n"
-  "      Path        = $([System.Char]34)`$usb0\`$FolderFQN\cfg\installs\`$ZipFileBaseName\`$ZipFileBaseName.zip$([System.Char]34)`n"
+  "      Path        = $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\`$ZipFileBaseName\`$ZipFileBaseName.zip$([System.Char]34)`n"
   "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
   "    }`n"
   "    Copy-Item @HT`n"
@@ -1355,13 +1355,13 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "    `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\Installs\`$ZipFileBaseName$([System.Char]34)`n"
   "    `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "    `$HT = @{`n"
-  "      Path            = $([System.Char]34)`$usb0\`$FolderFQN\cfg\installs\`$ZipFileBaseName\`$ZipFileBaseName.zip$([System.Char]34)`n"
+  "      Path            = $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\`$ZipFileBaseName\`$ZipFileBaseName.zip$([System.Char]34)`n"
   "      DestinationPath = $([System.Char]34)`$folder$([System.Char]34)`n"
   "    }`n"
   "    Expand-Archive @HT`n"
   "    `n"
   "    `$HT = @{`n"
-  "      Path        = $([System.Char]34)`$usb0\`$FolderFQN\cfg\installs\`$ZipFileBaseName\`$ZipFileBaseName.zip$([System.Char]34)`n"
+  "      Path        = $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\`$ZipFileBaseName\`$ZipFileBaseName.zip$([System.Char]34)`n"
   "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
   "    }`n"
   "    Copy-Item @HT`n"
@@ -1377,7 +1377,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "    `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\Hyper-V Prep\Images$([System.Char]34); `n"
   "    `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "    `$HT = @{`n"
-  "      Path        = $([System.Char]34)`$usb0\`$FolderFQN\Microsoft\OS\Server 25\`$ParentDirectoryName$([System.Char]34)`n"
+  "      Path        = $([System.Char]34)`$usb0\`$ProjectTitle\Microsoft\OS\Server 25\`$ParentDirectoryName$([System.Char]34)`n"
   "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
   "      Recurse     = `$true`n"
   "      Verbose     = `$true`n"
@@ -1391,7 +1391,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | Copy .clixml Files into local DSC volume |`n"
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\CliXmls$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$FolderFQN\clixmls$([System.Char]34) -Filter $([System.Char]34)*.clixml$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\clixmls$([System.Char]34) -Filter $([System.Char]34)*.clixml$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
   "`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
@@ -1399,24 +1399,24 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
   "  #endregion`n"
   "  #region | Copy the A0 tools into local DSC volume |`n"
-  "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\`$FolderFQN$([System.Char]34); `n"
+  "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\`$ProjectTitle$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Copy-Item -Path $([System.Char]34)`$usb1\`$FolderFQN\A0$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\A0$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
   "  #endregion`n"
   "  #region | Copy Instant-ADSC environmental data & structural data |`n"
-  "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\`$FolderFQN$([System.Char]34); `n"
+  "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\`$ProjectTitle$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$FolderFQN$([System.Char]34) -Filter $([System.Char]34)*.ps1$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
-  "  Copy-Item -Path $([System.Char]34)`$usb1\`$FolderFQN\Dot-Sourced Structural Data$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true -Recurse`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle$([System.Char]34) -Filter $([System.Char]34)*.ps1$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
+  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\Dot-Sourced Structural Data$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true -Recurse`n"
   "  #endregion`n"
   "  #region | Credential Manager backup file |`n"
-  "  #`$path = $([System.Char]34)`${LocalOS Volume Letter}\`$__DirectoryForDscConfigs\`$FolderFQN\sec$([System.Char]34); `n"
+  "  #`$path = $([System.Char]34)`${LocalOS Volume Letter}\`$__DirectoryForDscConfigs\`$ProjectTitle\sec$([System.Char]34); `n"
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\sec$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  `$IsPresent = Test-Path -Path $([System.Char]34)`$usb0\`$FolderFQN\sec\`$FolderFQN.crd$([System.Char]34)`n"
+  "  `$IsPresent = Test-Path -Path $([System.Char]34)`$usb0\`$ProjectTitle\sec\`$ProjectTitle.crd$([System.Char]34)`n"
   "  if (`$IsPresent) {`n"
-  "    Get-Item -Path $([System.Char]34)`$usb0\`$FolderFQN\sec\`$FolderFQN.crd$([System.Char]34) | ForEach-Object -Process {`n"
+  "    Get-Item -Path $([System.Char]34)`$usb0\`$ProjectTitle\sec\`$ProjectTitle.crd$([System.Char]34) | ForEach-Object -Process {`n"
   "      `$HT = @{`n"
   "        Path        = `$_.FullName`n"
   "        Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
@@ -1431,7 +1431,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local DSC volume. |`n"
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Copy-Item -Path $([System.Char]34)`$usb1\`$FolderFQN\Base$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Recurse -Verbose`n"
+  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Recurse -Verbose`n"
   "  #endregion`n"
   "  #endregion`n"
   "  #region | Copy into root of local OS volume the .clixml files that help resolve `$env:DSC_CFG_ROOT and `${env:VM Folder Path} & `${env:VHD Folder Path} |`n"
@@ -1534,11 +1534,11 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
       ${non-USB disks} = Import-CliXml -Path "X:\Scriptoids\non-USB disks.clixml"
       #endregion
       $__DirectoryForDscConfigs = Import-CliXml -Path "X:\Scriptoids\__DirectoryForDscConfigs.clixml"
-      $FolderFQN = Import-CliXml -Path "X:\Scriptoids\FolderFQN.clixml"
+      $ProjectTitle = Import-CliXml -Path "X:\Scriptoids\ProjectTitle.clixml"
       #endregion
       #region | Copy Operations |
       #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local OS volume. |
-      Get-ChildItem -Path "$usb1\$FolderFQN\Base\5.1" -File | ForEach-Object -Process {
+      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -File | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
           Destination = "${LocalOS Volume Letter}\Windows\System32\WindowsPowerShell\v1.0"
@@ -1548,7 +1548,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
         Copy-Item @HT
       }
 
-      Get-ChildItem -Path "$usb1\$FolderFQN\Base\5.1" -Directory | ForEach-Object -Process {
+      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -Directory | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
           Destination = "${LocalOS Volume Letter}\Windows\System32\WindowsPowerShell\v1.0"
@@ -1566,7 +1566,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
       #region | '.\ProfileAlt.ps1' experiment |
       $path = "${LocalOS Volume Letter}\Windows\System32\WindowsPowerShell\v1.0\ProfileAlt"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Get-ChildItem -Path "$usb1\$FolderFQN\Base\5.1" -File | ForEach-Object -Process {
+      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -File | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
           Destination = "$folder"
@@ -1576,7 +1576,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
         Copy-Item @HT
       }
 
-      Get-ChildItem -Path "$usb1\$FolderFQN\Base\5.1" -Directory | ForEach-Object -Process {
+      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -Directory | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
           Destination = "$folder"
@@ -1610,7 +1610,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
       #region | Copy modules to local DSC volume |
       $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\DSC Resource Modules"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Get-ChildItem -Path "$usb0\$FolderFQN\cfg\DSC Resources" -Filter '*.zip' -Recurse `
+      Get-ChildItem -Path "$usb0\$ProjectTitle\cfg\DSC Resources" -Filter '*.zip' -Recurse `
       | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
@@ -1623,7 +1623,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
 
       $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\Installs\Modules\5.1"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Get-ChildItem -Path "$usb0\$FolderFQN\cfg\installs\Modules\5.1" -Filter '*.zip' -Recurse `
+      Get-ChildItem -Path "$usb0\$ProjectTitle\cfg\installs\Modules\5.1" -Filter '*.zip' -Recurse `
       | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
@@ -1657,7 +1657,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
       #region | Visual Studio Code |
       $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\Installs\Visual Studio Code\##"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Get-ChildItem -Path "$usb0\$FolderFQN\cfg\installs\Visual Studio Code\##" -Recurse -File `
+      Get-ChildItem -Path "$usb0\$ProjectTitle\cfg\installs\Visual Studio Code\##" -Recurse -File `
       | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
@@ -1671,7 +1671,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
       #region | OneDrive |
       $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\Installs\OneDrive\##"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Get-ChildItem -Path "$usb0\$FolderFQN\cfg\installs\OneDrive\##" -Recurse -File `
+      Get-ChildItem -Path "$usb0\$ProjectTitle\cfg\installs\OneDrive\##" -Recurse -File `
       | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
@@ -1685,7 +1685,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
       #region | PowerShell 7 |
       $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\Installs\PowerShell 7"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Get-ChildItem -Path "$usb0\$FolderFQN\cfg\installs\PowerShell 7" -Directory `
+      Get-ChildItem -Path "$usb0\$ProjectTitle\cfg\installs\PowerShell 7" -Directory `
       | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
@@ -1703,7 +1703,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
       $path = "${DSC Volume Letter}\$ZipFileBaseName"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
       $HT = @{
-        Path            = "$usb0\$FolderFQN\cfg\installs\$ZipFileBaseName\$ZipFileBaseName.zip"
+        Path            = "$usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName\$ZipFileBaseName.zip"
         DestinationPath = "${DSC Volume Letter}\$ZipFileBaseName"
       }
       Expand-Archive @HT
@@ -1714,7 +1714,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
         $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\Installs\$ZipFileBaseName"; 
         $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
         $HT = @{
-          Path        = "$usb0\$FolderFQN\cfg\installs\$ZipFileBaseName\$ZipFileBaseName.zip"
+          Path        = "$usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName\$ZipFileBaseName.zip"
           Destination = "$folder"
         }
         Copy-Item @HT
@@ -1729,13 +1729,13 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
         $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\Installs\$ZipFileBaseName"
         $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
         $HT = @{
-          Path            = "$usb0\$FolderFQN\cfg\installs\$ZipFileBaseName\$ZipFileBaseName.zip"
+          Path            = "$usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName\$ZipFileBaseName.zip"
           DestinationPath = "$folder"
         }
         Expand-Archive @HT
         
         $HT = @{
-          Path        = "$usb0\$FolderFQN\cfg\installs\$ZipFileBaseName\$ZipFileBaseName.zip"
+          Path        = "$usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName\$ZipFileBaseName.zip"
           Destination = "$folder"
         }
         Copy-Item @HT
@@ -1751,7 +1751,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
         $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\Hyper-V Prep\Images"; 
         $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
         $HT = @{
-          Path        = "$usb0\$FolderFQN\Microsoft\OS\Server 25\$ParentDirectoryName"
+          Path        = "$usb0\$ProjectTitle\Microsoft\OS\Server 25\$ParentDirectoryName"
           Destination = "$folder"
           Recurse     = $true
           Verbose     = $true
@@ -1765,7 +1765,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
       #region | Copy .clixml Files into local DSC volume |
       $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\CliXmls"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Get-ChildItem -Path "$usb1\$FolderFQN\clixmls" -Filter "*.clixml" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
+      Get-ChildItem -Path "$usb1\$ProjectTitle\clixmls" -Filter "*.clixml" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
 
       Copy-Item -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
       Copy-Item -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
@@ -1773,24 +1773,24 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
       Copy-Item -Path "X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
       #endregion
       #region | Copy the A0 tools into local DSC volume |
-      $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\$FolderFQN"; 
+      $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\$ProjectTitle"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Copy-Item -Path "$usb1\$FolderFQN\A0" -Destination "$folder" -Verbose:$true
+      Copy-Item -Path "$usb1\$ProjectTitle\A0" -Destination "$folder" -Verbose:$true
       #endregion
       #region | Copy Instant-ADSC environmental data & structural data |
-      $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\$FolderFQN"; 
+      $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\$ProjectTitle"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 
-      Get-ChildItem -Path "$usb1\$FolderFQN" -Filter "*.ps1" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
-      Copy-Item -Path "$usb1\$FolderFQN\Dot-Sourced Structural Data" -Destination "$folder" -Verbose:$true -Recurse
+      Get-ChildItem -Path "$usb1\$ProjectTitle" -Filter "*.ps1" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
+      Copy-Item -Path "$usb1\$ProjectTitle\Dot-Sourced Structural Data" -Destination "$folder" -Verbose:$true -Recurse
       #endregion
       #region | Credential Manager backup file |
-      #$path = "${LocalOS Volume Letter}\$__DirectoryForDscConfigs\$FolderFQN\sec"; 
+      #$path = "${LocalOS Volume Letter}\$__DirectoryForDscConfigs\$ProjectTitle\sec"; 
       $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\sec"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      $IsPresent = Test-Path -Path "$usb0\$FolderFQN\sec\$FolderFQN.crd"
+      $IsPresent = Test-Path -Path "$usb0\$ProjectTitle\sec\$ProjectTitle.crd"
       if ($IsPresent) {
-        Get-Item -Path "$usb0\$FolderFQN\sec\$FolderFQN.crd" | ForEach-Object -Process {
+        Get-Item -Path "$usb0\$ProjectTitle\sec\$ProjectTitle.crd" | ForEach-Object -Process {
           $HT = @{
             Path        = $_.FullName
             Destination = "$folder"
@@ -1805,7 +1805,7 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
       #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local DSC volume. |
       $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Copy-Item -Path "$usb1\$FolderFQN\Base" -Destination "$folder" -Recurse -Verbose
+      Copy-Item -Path "$usb1\$ProjectTitle\Base" -Destination "$folder" -Recurse -Verbose
       #endregion
       #endregion
       #region | Copy into root of local OS volume the .clixml files that help resolve $env:DSC_CFG_ROOT and ${env:VM Folder Path} & ${env:VHD Folder Path} |
@@ -1892,13 +1892,13 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "`${WinPE Workspace Folder Name}      = $([System.Char]39)%_WinPE Workspace Folder Name_%$([System.Char]39)`n"
   "`${explorer.exe Owner}               = $([System.Char]39)%_explorer_owner_%$([System.Char]39)`n"
   "`${WinPE Image Creation Parent Path} = $([System.Char]39)%_WinPE Image Creation Parent Path_%$([System.Char]39)`n"
-  "`$FolderFQN                          = $([System.Char]39)%_FolderFQN_%$([System.Char]39)`n"
+  "`$ProjectTitle                          = $([System.Char]39)%_ProjectTitle_%$([System.Char]39)`n"
   "`$__DirectoryForDscConfigs           = $([System.Char]39)%___DirectoryForDscConfigs_%$([System.Char]39)`n"
   "`${.CommonItems}                     = $([System.Char]39)%_.CommonItems_%$([System.Char]39)`n"
   "`n"
   "Set-ExecutionPolicy -ExecutionPolicy $([System.Char]39)RemoteSigned$([System.Char]39) -Scope $([System.Char]39)Process$([System.Char]39) -Force`n"
-  ". $([System.Char]34)`${.CommonItems}\..\`$FolderFQN\output\`$FolderFQN\usb1\`$FolderFQN\Base\5.1\Computer Info Lite.ps1$([System.Char]34)`n"
-  ". $([System.Char]34)`${.CommonItems}\..\`$FolderFQN\output\`$FolderFQN\usb1\`$FolderFQN\Base\5.1\Location - Culture - Geography.ps1$([System.Char]34)`n"
+  ". $([System.Char]34)`${.CommonItems}\..\`$ProjectTitle\output\`$ProjectTitle\usb1\`$ProjectTitle\Base\5.1\Computer Info Lite.ps1$([System.Char]34)`n"
+  ". $([System.Char]34)`${.CommonItems}\..\`$ProjectTitle\output\`$ProjectTitle\usb1\`$ProjectTitle\Base\5.1\Location - Culture - Geography.ps1$([System.Char]34)`n"
   "`${Cultures Defined} = Import-CliXml -Path $([System.Char]34)`${.CommonItems}\Cultures Defined.clixml$([System.Char]34)`n"
   "`${Cultures Excluded} = `${Cultures Defined}.Where({`$_ -ne `${UserLocale}})`n"
   "#endregion`n"
@@ -2125,7 +2125,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "    `$path = $([System.Char]34)`${Mount Directory Path}\Scriptoids\5.1$([System.Char]34)`n"
   "    `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "    `$InputHT = @{`n"
-  "      Path        = $([System.Char]34)`${WinPE Image Creation Parent Folder}\..\..\`$FolderFQN\output\`$FolderFQN\usb1\`$FolderFQN\Base\5.1\profile.ps1$([System.Char]34)`n"
+  "      Path        = $([System.Char]34)`${WinPE Image Creation Parent Folder}\..\..\`$ProjectTitle\output\`$ProjectTitle\usb1\`$ProjectTitle\Base\5.1\profile.ps1$([System.Char]34)`n"
   "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
   "      Force       = `$false`n"
   "    }`n"
@@ -2134,7 +2134,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "    `$path = $([System.Char]34)`${Mount Directory Path}\Scriptoids$([System.Char]34)`n"
   "    `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "    `$InputHT = @{`n"
-  "      Path        = $([System.Char]34)`${WinPE Image Creation Parent Folder}\..\..\`$FolderFQN\output\`$FolderFQN\usb1\autounattend.xml$([System.Char]34)`n"
+  "      Path        = $([System.Char]34)`${WinPE Image Creation Parent Folder}\..\..\`$ProjectTitle\output\`$ProjectTitle\usb1\autounattend.xml$([System.Char]34)`n"
   "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
   "      Force       = `$false`n"
   "    }`n"
@@ -2208,13 +2208,13 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
     ${WinPE Workspace Folder Name}      = '%_WinPE Workspace Folder Name_%'
     ${explorer.exe Owner}               = '%_explorer_owner_%'
     ${WinPE Image Creation Parent Path} = '%_WinPE Image Creation Parent Path_%'
-    $FolderFQN                          = '%_FolderFQN_%'
+    $ProjectTitle                          = '%_ProjectTitle_%'
     $__DirectoryForDscConfigs           = '%___DirectoryForDscConfigs_%'
     ${.CommonItems}                     = '%_.CommonItems_%'
 
     Set-ExecutionPolicy -ExecutionPolicy 'RemoteSigned' -Scope 'Process' -Force
-    . "${.CommonItems}\..\$FolderFQN\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Computer Info Lite.ps1"
-    . "${.CommonItems}\..\$FolderFQN\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Location - Culture - Geography.ps1"
+    . "${.CommonItems}\..\$ProjectTitle\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Computer Info Lite.ps1"
+    . "${.CommonItems}\..\$ProjectTitle\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Location - Culture - Geography.ps1"
     ${Cultures Defined} = Import-CliXml -Path "${.CommonItems}\Cultures Defined.clixml"
     ${Cultures Excluded} = ${Cultures Defined}.Where({$_ -ne ${UserLocale}})
     #endregion
@@ -2441,7 +2441,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
         $path = "${Mount Directory Path}\Scriptoids\5.1"
         $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
         $InputHT = @{
-          Path        = "${WinPE Image Creation Parent Folder}\..\..\$FolderFQN\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\profile.ps1"
+          Path        = "${WinPE Image Creation Parent Folder}\..\..\$ProjectTitle\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\profile.ps1"
           Destination = "$folder"
           Force       = $false
         }
@@ -2450,7 +2450,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
         $path = "${Mount Directory Path}\Scriptoids"
         $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
         $InputHT = @{
-          Path        = "${WinPE Image Creation Parent Folder}\..\..\$FolderFQN\output\$FolderFQN\usb1\autounattend.xml"
+          Path        = "${WinPE Image Creation Parent Folder}\..\..\$ProjectTitle\output\$ProjectTitle\usb1\autounattend.xml"
           Destination = "$folder"
           Force       = $false
         }
@@ -2519,7 +2519,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String} = ${Bootable U
   -replace '%_WinPE Workspace Folder Name_%',${WinPE Workspace Folder Name} `
   -replace '%_explorer_owner_%',${explorer.exe Owner} `
   -replace '%_WinPE Image Creation Parent Path_%',${WinPE Image Creation Parent Path} `
-  -replace '%_FolderFQN_%',$FolderFQN `
+  -replace '%_ProjectTitle_%',$ProjectTitle `
   -replace '%___DirectoryForDscConfigs_%',$__DirectoryForDscConfigs `
   -replace '%_\.CommonItems_%',${env:.CommonItems}
 ${Bootable USB with PowerShell-enabled WinPE Command} = [ScriptBlock]::Create(${Bootable USB with PowerShell-enabled WinPE Command Here-String})
