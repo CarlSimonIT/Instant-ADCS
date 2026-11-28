@@ -2,20 +2,20 @@
 #Requires -PSEdition Core
 
 Unlock-BwCLI -Verbose
-$FolderFQN = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\FolderFQN.clixml"
+$ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\ProjectTitle.clixml"
 Write-Verbose -Message "Attempting to execute bw.exe sync"
 bw.exe sync
 Write-Verbose -Message "Executed bw.exe sync"
 
-Write-Verbose -Message "Attempting to execute '`$FolderId = New-BitwardenVaultFolder -Verbose:`$true -Name `$FolderFQN -Check'"
-$FolderId = New-BitwardenVaultFolder -Verbose:$true -Name $FolderFQN -Check
-Write-Verbose -Message "Execution of '`$FolderId = New-BitwardenVaultFolder -Verbose:`$true -Name `$FolderFQN -Check' complete"
+Write-Verbose -Message "Attempting to execute '`$FolderId = New-BitwardenVaultFolder -Verbose:`$true -Name `$ProjectTitle -Check'"
+$FolderId = New-BitwardenVaultFolder -Verbose:$true -Name $ProjectTitle -Check
+Write-Verbose -Message "Execution of '`$FolderId = New-BitwardenVaultFolder -Verbose:`$true -Name `$ProjectTitle -Check' complete"
 Write-Verbose -Message "`$FolderId = $FolderId"
 Export-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\FolderId.clixml" -InputObject ($FolderId)
 
 #region | Confirm that current value of FolderId.clixml is indeed a GUID |
 # Import regular expression patterns
-. "$PSScriptRoot\..\..\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Regular Expression Patterns.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Regular Expression Patterns.ps1"
 
 $FolderIdImportedFromFile = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\FolderId.clixml"
 ${Is FolderId a GUID} = $FolderIdImportedFromFile -match ${regex literal GUID}
