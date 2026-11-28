@@ -34,16 +34,16 @@
   # Speed up slow Invoke-WebRequest: 
   ## Google Search:       Invoke-WebRequest slow download speed -noai
   start msedge.exe 'https://rostacik.net/2022/07/28/how-to-speed-up-powershell-invoke-webrequest/'
-  $FolderFQN = 'Instant-ADCS'
-  $path = "$env:UserProfile\GitHub\CarlSimonIT\.CommonItems\usb0\$FolderFQN\cfg\installs\Windows ADK 2026-09"
+  $ProjectTitle = 'Instant-ADCS'
+  $path = "$env:UserProfile\GitHub\CarlSimonIT\.CommonItems\usb0\$ProjectTitle\cfg\installs\Windows ADK 2026-09"
   $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
   $WebPath = ''
   $FilePath = "$folder\adksetup.exe"
   Invoke-WebRequest -Uri $WebPath -OutFile $FilePath
 
-  $FolderFQN = 'Instant-ADCS'
-  #   $FolderFQN = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\FolderFQN.clixml"
-  $path = "$env:UserProfile\GitHub\CarlSimonIT\.CommonItems\usb0\$FolderFQN\Microsoft\OS\Server 25\Original"
+  $ProjectTitle = 'Instant-ADCS'
+  #   $ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\ProjectTitle.clixml"
+  $path = "$env:UserProfile\GitHub\CarlSimonIT\.CommonItems\usb0\$ProjectTitle\Microsoft\OS\Server 25\Original"
   $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
   ${Latest Server 2025} = '26100.32230.260111-0550.lt_release_svc_refresh_SERVER_EVAL_x64FRE_en-us'
   $WebPath = 'https://go.microsoft.com/fwlink/?linkid=2293312&clcid=0x409&culture=en-us&country=us'
@@ -52,9 +52,9 @@
 
 #>
 
-$FolderFQN = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\FolderFQN.clixml"
+$ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\ProjectTitle.clixml"
 ${SHA256 of Windows Server 2025 ISO File} = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\SHA256 of Windows Server 2025 ISO File.clixml"
-$path = "$PSScriptRoot\..\..\..\.CommonItems\usb0\$FolderFQN\Microsoft\OS\Server 25\Original"
+$path = "$PSScriptRoot\..\..\..\.CommonItems\usb0\$ProjectTitle\Microsoft\OS\Server 25\Original"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 ${Windows Server 2025 ISO File} = Get-ChildItem -Path "$folder" -File | Where-Object -PipelineVariable 'file' -FilterScript {$_.Extension -eq '.iso'} | ForEach-Object -Process {Get-FileHash -Path $file.FullName -Algorithm 'SHA256' | Where-Object -PipelineVariable 'AlgoHashPath' -FilterScript {$_.Hash -eq ${SHA256 of Windows Server 2025 ISO File}} | ForEach-Object -Process {Get-Item -Path $AlgoHashPath.Path}} | Sort-Object -Property 'LastWriteTime' -Descending | Select-Object -First 1
 
