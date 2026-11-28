@@ -159,11 +159,10 @@ ${04-DiskPartClean Command Here-String Precursor} = $(
   "      $([System.Char]39)/s$([System.Char]39)`n"
   "      `$ContentPath`n"
   "    )`n"
-  "    Start-Process diskpart.exe -ArgumentList `$ArgumentList -NoNewWindow`n"
-  "    Write-Host -Object $([System.Char]39)Pausing for 5 seconds...$([System.Char]39)`n"
+  "    Start-Process diskpart.exe -ArgumentList `$ArgumentList # -NoNewWindow`n"
+  "    Write-Host -Object $([System.Char]39)diskpart.exe completed. Pausing for 5 seconds...$([System.Char]39)`n"
   "    Start-Sleep 5`n"
   "  }`n"
-  "  Remove-Variable -Name $([System.Char]39)non-USB disks$([System.Char]39)`n"
   "  Remove-Item -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34)`n"
   "}`n"
   "`t`t"
@@ -186,8 +185,8 @@ ${04-DiskPartClean Command Here-String Precursor} = $(
           '/s'
           $ContentPath
         )
-        Start-Process diskpart.exe -ArgumentList $ArgumentList -NoNewWindow
-        Write-Host -Object 'Pausing for 5 seconds...'
+        Start-Process diskpart.exe -ArgumentList $ArgumentList # -NoNewWindow
+        Write-Host -Object 'diskpart.exe completed. Pausing for 5 seconds...'
         Start-Sleep 5
       }
       Remove-Item -Path "X:\Scriptoids\non-USB disks.clixml"
