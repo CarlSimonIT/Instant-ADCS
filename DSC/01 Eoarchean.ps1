@@ -3,8 +3,8 @@
 #Requires -RunAsAdministrator
 
 #region | Classes/Functions/Variables defined before launching a chronological unit |
-$ProjectName = Import-Clixml -Path "$env:DSC_CFG_ROOT\CliXmls\FolderFQN.clixml";
-${.s} = "$env:DSC_CFG_ROOT\$ProjectName\Dot-Sourced Structural Data"
+$ProjectTitle = Import-Clixml -Path "$env:DSC_CFG_ROOT\CliXmls\ProjectTitle.clixml";
+${.s} = "$env:DSC_CFG_ROOT\$ProjectTitle\Dot-Sourced Structural Data"
 
 . "$PSHOME\Lightweight Functions.ps1"
 . "$PSHOME\Variables of Importance.ps1"
