@@ -3,6 +3,7 @@
 *.code-workspace
 .vscode\*
 .\output*
+.\Ideas-Aspirations-Notes-Reference.ps1
 # Compiled source #
 ###################
 *.com
