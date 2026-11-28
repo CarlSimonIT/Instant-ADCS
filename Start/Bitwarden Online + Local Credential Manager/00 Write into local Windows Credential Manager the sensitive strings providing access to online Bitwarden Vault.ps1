@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 #Requires -PSEdition Desktop
 
-$FolderFQN = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\FolderFQN.clixml"
+$ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\ProjectTitle.clixml"
 
 ""
 ${API Key for Bitwarden CLI Here-String} = @'
@@ -30,7 +30,7 @@ pause
 
 #region | Securely write into local Windows Credential Manager: (1) Bitwarden Client ID |
 # Title of Bitwarden Client ID
-${Bitwarden Client ID Title} = "!BW_CLIENTID $FolderFQN"
+${Bitwarden Client ID Title} = "!BW_CLIENTID $ProjectTitle"
 
 # Verify whether the Bitwarden Client ID is already present in the local Windows Credential Manager
 $StoredCred = Get-StoredCredential -Target ${Bitwarden Client ID Title}
@@ -58,7 +58,7 @@ if ($StoredCred -eq $null) {
 
 #region | Securely write into local Windows Credential Manager: (2) Bitwarden Client Secret |
 # Title of Bitwarden Client ID
-${Bitwarden Client Secret Title} = "!BW_CLIENTSECRET $FolderFQN"
+${Bitwarden Client Secret Title} = "!BW_CLIENTSECRET $ProjectTitle"
 
 # Verify whether the Bitwarden Client Secret is already present in the local Windows Credential Manager
 $StoredCred = Get-StoredCredential -Target ${Bitwarden Client Secret Title}
