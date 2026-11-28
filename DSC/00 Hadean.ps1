@@ -20,7 +20,7 @@ $Host.PrivateData.VerboseForegroundColor = $(rFc)
 
 $InstanceIndex = '00'; $InstanceChrono = 'Hadean'; $InstanceDesc = "Pre-Document Encryption"
 $InstanceName = 'x_' + $InstanceIndex + '_' + $InstanceChrono + '__' + $($InstanceDesc -replace '[^\w\.-]','_')
-$InstanceFolderName = $InstanceIndex + ' ' + $InstanceChrono + ' ' + $InstanceDesc
+$InstanceFolderName = $InstanceIndex + ' ' + $InstanceChrono # + ' ' + $InstanceDesc
 $LCM_InstanceName = 'LCM_' + $InstanceIndex + '_' + $InstanceChrono + '__' + $($InstanceDesc -replace '[^\w\.-]','_')
 
 $path = "$MOFs\$InstanceFolderName"; 
