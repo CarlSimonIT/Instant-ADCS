@@ -4,8 +4,8 @@
 
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
 #region | Classes/Functions/Variables defined before launching a chronological unit |
-$ProjectName = Import-Clixml -Path "$env:DSC_CFG_ROOT\CliXmls\FolderFQN.clixml";
-${.s} = "$env:DSC_CFG_ROOT\$ProjectName\Dot-Sourced Structural Data"
+$ProjectTitle = Import-Clixml -Path "$env:DSC_CFG_ROOT\CliXmls\ProjectTitle.clixml";
+${.s} = "$env:DSC_CFG_ROOT\$ProjectTitle\Dot-Sourced Structural Data"
 $__DirectoryForDscConfigs = Import-CliXml -Path "$env:DSC_CFG_ROOT\CliXmls\__DirectoryForDscConfigs.clixml"
 
 . "$PSHOME\Lightweight Functions.ps1"
@@ -81,9 +81,9 @@ Write-Host -Object "  Time to define `$ConfigurationData ---> $($ts.TotalSeconds
 Clear-Host
 #endregion
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
-# powershell.exe -NoProfile -WindowStyle "Maximized" -Command "Set-Location -Path $env:DSC_CFG_ROOT\$ProjectName; Get-Content -Raw -Path '.\02 Paleoarchean.ps1' | Invoke-Expression"
-# code "$env:DSC_CFG_ROOT\$ProjectName\Use-Abuse-Lose XML Answer File Writer.ps1"
-# Import-Module "$env:DSC_CFG_ROOT\$ProjectName\A0\HereStringConversionModule.psm1"
+# powershell.exe -NoProfile -WindowStyle "Maximized" -Command "Set-Location -Path $env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path '.\02 Paleoarchean.ps1' | Invoke-Expression"
+# code "$env:DSC_CFG_ROOT\$ProjectTitle\Use-Abuse-Lose XML Answer File Writer.ps1"
+# Import-Module "$env:DSC_CFG_ROOT\$ProjectTitle\A0\HereStringConversionModule.psm1"
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
 ${Node Configuration Hashtables} = $ConfigurationData.AllNodes.Where({$_.SubEmpire -eq 'Windows Server'})
 ${Node Configuration Hashtable} = ${Node Configuration Hashtables}[0]
@@ -580,7 +580,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
                     "-Command "
                     $([System.Char]34)
-                    "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
+                    "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
                     $([System.Char]34)
                   )
                 ))
@@ -597,7 +597,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
                     "-Command "
                     $([System.Char]34)
-                    "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
+                    "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
                     $([System.Char]34)
                   )
                 ))
@@ -614,7 +614,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
                     "-Command "
                     $([System.Char]34)
-                    "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
+                    "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
                     $([System.Char]34)
                   )
                 ))
@@ -631,7 +631,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
                     "-Command "
                     $([System.Char]34)
-                    "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
+                    "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
                     $([System.Char]34)
                   )
                 ))
@@ -648,7 +648,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
                     "-Command "
                     $([System.Char]34)
-                    "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
+                    "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
                     $([System.Char]34)
                   )
                 ))
@@ -665,7 +665,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
                     "-Command "
                     $([System.Char]34)
-                    "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
+                    "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
                     $([System.Char]34)
                   )
                 ))
@@ -699,7 +699,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
                     "-Command "
                     $([System.Char]34)
-                    "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                    "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
                     $([System.Char]34)
                   )
                 ))
@@ -716,7 +716,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
                     "-Command "
                     $([System.Char]34)
-                    "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                    "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
                     $([System.Char]34)
                   )
                 ))
@@ -733,7 +733,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
                     "-Command "
                     $([System.Char]34)
-                    "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                    "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
                     $([System.Char]34)
                   )
                 ))
@@ -750,7 +750,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
                     "-Command "
                     $([System.Char]34)
-                    "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                    "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
                     $([System.Char]34)
                   )
                 ))
@@ -767,7 +767,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
                     "-Command "
                     $([System.Char]34)
-                    "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                    "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
                     $([System.Char]34)
                   )
                 ))
@@ -784,7 +784,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
                     "-Command "
                     $([System.Char]34)
-                    "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                    "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
                     $([System.Char]34)
                   )
                 ))
@@ -818,7 +818,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
                     "-Command "
                     $([System.Char]34)
-                    "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\02 Paleoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                    "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\02 Paleoarchean.ps1$([System.Char]39) | Invoke-Expression"
                     $([System.Char]34)
                   )
                 ))
@@ -1832,7 +1832,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
       #endregion
     #endregion
 
-    #region | Extensions | Import-Module "$env:DSC_CFG_ROOT\$ProjectName\A0\HereStringConversionModule.psm1"
+    #region | Extensions | Import-Module "$env:DSC_CFG_ROOT\$ProjectTitle\A0\HereStringConversionModule.psm1"
     $XmlWriter.WriteStartElement('Extensions','https://schneegans.de/windows/unattend-generator/')
       #region | ExtractScript here-string for PowerShell scriptblock |
       ${ExtractScript Here-String} = $( 
