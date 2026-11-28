@@ -2,18 +2,18 @@
 #Requires -PSEdition Core
 
 Unlock-BwCli -Verbose
-$FolderFQN = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\FolderFQN.clixml"
+$ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\ProjectTitle.clixml"
 
-. "$PSScriptRoot\..\..\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Node Mgmt NetIPInterface CNAMEs.ps1"
-. "$PSScriptRoot\..\..\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Type Accelerator Instance.ps1"
-. "$PSScriptRoot\..\..\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Class Definitions\Quick Management Cname Conversions.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Node Mgmt NetIPInterface CNAMEs.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Type Accelerator Instance.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Class Definitions\Quick Management Cname Conversions.ps1"
 
 ${Bitwarden Vault Item-Login.Username In Clear-Text} = [QuickMgmtCnameConversion]::Un(${DSC Authoring Station Mgmt Cname})
 ${Bitwarden Vault Item-Login.Password In Clear-Text} = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\BadPassword.clixml"
 Write-Verbose -Message "`${Bitwarden Vault Item-Login.Username In Clear-Text} = ${Bitwarden Vault Item-Login.Username In Clear-Text}"
 Write-Verbose -Message "`${Bitwarden Vault Item-Login.Password In Clear-Text} = ${Bitwarden Vault Item-Login.Password In Clear-Text}"
 
-$QltFile = Get-ChildItem -Path "$PSScriptRoot\..\..\..\.CommonItems\Quick Lookup Table for $FolderFQN *.csv" `
+$QltFile = Get-ChildItem -Path "$PSScriptRoot\..\..\..\.CommonItems\Quick Lookup Table for $ProjectTitle *.csv" `
 | Sort-Object `
 | Select-Object -Last 1
 
