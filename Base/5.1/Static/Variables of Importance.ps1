@@ -31,10 +31,10 @@ ${WinPE 2026-09 ProductId}       = 'f567a246-97ac-4217-a1ba-020ced2a8187'
 #endregion
 #region | PowerShell 7 |
 #region | 7.4 |
-${PowerShell 7.4.22 ProductId} = ''
+${PowerShell 7.4.22 ProductId} = '16D13295-B1C3-4845-A8C0-9226164A8273'
 #endregion
 #region | 7.5 |
-${PowerShell 7.5.13 ProductId} = ''
+${PowerShell 7.5.13 ProductId} = '61ADCE17-7A56-42C6-8761-D3A09CC8EFA7'
 #endregion
 #region | 7.6 |
 ${PowerShell 7.6.10 ProductId} = '2E334F2C-291A-46DA-9D05-1697F697E04D'
