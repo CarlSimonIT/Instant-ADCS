@@ -105,7 +105,7 @@ param (
   Set-ExecutionPolicy -ExecutionPolicy 'RemoteSigned' -Scope 'Process' -Force; 
   ipmo "$env:UserProfile\GitHub\CarlSimonIT\Instant-ADCS\A0\HereStringConversionModule.psm1"; 
   $HT = @{'Bitwarden Account Email Address' = 'pwdsec3@gmail.com'; 'Folder Fully Qualified Name' = 'Instant-ADCS'; BadPassword = 'BadPassword!'; 'NetBIOS Name of Root Domain in AD Forest' = 'NET-W0RK'; 'Substring from DNS Namespace of Root Domain in AD Forest' = -join ((0..24) | %{ '-.'}) + '-'}; & '.\Instant-ADCS\Start.ps1' @HT; Set-Location -Path 'C:\'; (Get-Job).Where({$_.State -ne 'Running'}) | Remove-Job; Get-Job | Format-Table -AutoSize; 
-  Set-ExecutionPolicy -ExecutionPolicy 'RemoteSigned' -Scope 'Process' -Force; $CloningRepoPath = "$env:UserProfile\GitHub\CarlSimonIT"; $CloningRepoFolder = try {Get-Item -Path $CloningRepoPath -ErrorAction 'Stop'} catch {New-Item -Path $CloningRepoPath -ItemType 'Directory' -Force}; Set-Location -Path "$CloningRepoFolder"; $HT = @{'Bitwarden Account Email Address' = 'pwdsec3@gmail.com'; 'Folder Fully Qualified Name' = 'Instant-ADCS'; BadPassword = 'BadPassword!'; 'NetBIOS Name of Root Domain in AD Forest' = 'NET-W0RK'; 'Substring from DNS Namespace of Root Domain in AD Forest' = -join ((0..24) | %{ '-.'}) + '-'}; & '.\Instant-ADCS\Start.ps1' @HT; Set-Location -Path 'C:\'; (Get-Job).Where({$_.State -ne 'Running'}) | Remove-Job; Get-Job | Format-Table -AutoSize; 
+  Set-ExecutionPolicy -ExecutionPolicy 'RemoteSigned' -Scope 'Process' -Force; $CloningRepoPath = "$env:UserProfile\GitHub\CarlSimonIT"; $CloningRepoFolder = try {Get-Item -Path $CloningRepoPath -ErrorAction 'Stop'} catch {New-Item -Path $CloningRepoPath -ItemType 'Directory' -Force}; Set-Location -Path "$CloningRepoFolder"; $HT = @{'Bitwarden Account Email Address' = 'pwdsec3@gmail.com'; 'Folder Fully Qualified Name' = 'Instant-ADCS'; BadPassword = 'BadPassword!'; 'NetBIOS Name of Root Domain in AD Forest' = 'NET-W0RK'; 'Substring from DNS Namespace of Root Domain in AD Forest'=-join((0..24)|%{'-.'})+'-'}; & '.\Instant-ADCS\Start.ps1' @HT; Set-Location -Path 'C:\'; (Get-Job).Where({$_.State -ne 'Running'}) | Remove-Job; Get-Job | Format-Table -AutoSize; 
   (Get-Job).Where({$_.State -ne 'Running'}) | Remove-Job; Get-Job | Format-Table -AutoSize; 
   Clear-Host
   # see 'https://www.hurryupandwait.io/blog/certificate-password-less-based-authentication-in-winrm'
@@ -219,7 +219,6 @@ $OutputHT = & "$PSScriptRoot\Start\Calculate Patch Tuesday date for this month.p
 # ${Patch Tuesday Of This Month} = Get-XDayOfMonth @HT
 ${Patch Tuesday Of This Month} = $OutputHT['Patch Tuesday Of This Month']
 #endregion
-
 #region | Unique Identifiers of Removable (both Storage & Bootable) External Media |
 # If all of the .clixml files containing unique identifiers of external removable 
 # media have been defined, then don't display the instructions to 
@@ -277,13 +276,13 @@ ${Win32_Product Name} = Get-ChildItem -Path 'HKLM:\SOFTWARE\Microsoft\Windows\Cu
 if (${Win32_Product Name} -eq $null) {
   . powershell.exe -NoProfile -File "$PSScriptRoot\Start\Install machine-scope PowerShell 7 and register Event Logging Manifest.ps1"
 }
+
 # Enumerate the list of Cultures defined on this machine with PowerShell 7. Windows PowerShell does not support the -ListAvailable parameter of Get-Culture
 $IsPresent = Test-Path -Path "$PSScriptRoot\..\.CommonItems\Cultures Defined.clixml"
 if (-not $IsPresent) {
   . "$env:ProgramFiles\PowerShell\7\pwsh.exe" -NoProfile -File "$PSScriptRoot\Start\Cultures Defined.ps1"
 }
 #endregion
-
 #region | Install Bitwarden CLI, log into Bitwarden CLI, and Build SAT module |
 #   'https://stackoverflow.com/questions/29103238/accessing-windows-credential-manager-from-powershell';
 # 'https://github.com/echalone/PowerShell_Credential_Manager'
@@ -300,7 +299,6 @@ if ($RunningJob -eq $null) {
 #region | Variable Setup in Windows PowerShell and Export to CliXml |
 . powershell.exe -NoProfile -File "$PSScriptRoot\Start\Variable Setup in Windows PowerShell and Export to CliXml.ps1"
 #endregion
-
 #region | Generate secure strings in online Bitwarden Vault and synchronize down to local Windows Credential Manager |
 $JobName = 'Generate secure strings in online Bitwarden Vault'
 $RunningJob = Get-Job | Where-Object -FilterScript {
@@ -332,10 +330,10 @@ if ($RunningJob -eq $null) {
 }
 #endregion
 
+#region | Download Windows Server .ISO file | Download Windows 11 Enterprise .ISO file |
 # You can re-do this by warning the user that Microsoft Edge will launch and download...
 # but then again some people might not be using Edge...? 
 
-#region | Download Windows Server .ISO file | Download Windows 11 Enterprise .ISO file |
 ${explorer.exe Owner} = Import-CliXml -Path "$PSScriptRoot\..\.CommonItems\explorer.exe Owner.clixml"
 #region | Ensure the 'Original' and 'Patched' Folders have been created |
 $path = "$PSScriptRoot\..\.CommonItems\Offline WU\Server 25\Original"
@@ -404,7 +402,6 @@ if (-not ${Is ISO Already Relocated and Renamed}) {
   }
 } else {${Windows Server 2025 ISO Original File} = [System.IO.FileInfo]"${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso"}
 #endregion
-
 #region | Download, but do not install, the setup file for the Windows ADK and the Windows PE Add-on |
 #region | Download the Windows ADK installer EXE File |
 $path = "$PSScriptRoot\..\.CommonItems\WinPE\ADK + WinPE (2026-09)\Windows ADK 2026-09 Installer"
@@ -485,7 +482,6 @@ if (${WinPE 2026-09 EXE File} -eq $null) {
 }
 #endregion
 #endregion
-
 #region | Download-Install-Compress ADK + WinPE |
 #region | Wait for job 'Download Windows ADK 2026-09 EXE File' to complete if already running |
 ## Windows ADK Patches
@@ -858,7 +854,6 @@ switch ($true) {
 }
 #endregion
 #endregion
-
 #region | Download WinPE Driver Pack from Dell or HP |
 $path = "$PSScriptRoot\..\.CommonItems\WinPE\ADK + WinPE (2026-09)\WinPE Driver Packs"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
@@ -911,7 +906,6 @@ if (${Dell WinPE Driver Pack A11 File} -eq $null) {
   }
 }
 #endregion
-
 #region | External Removable Bootable Media > Clear Disk > EFS (EFI System Partition) |
 . "$PSScriptRoot\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\External Bootable Media Drive Letters.ps1"
 #endregion
@@ -1018,12 +1012,58 @@ if (${Dell WinPE Driver Pack A11 File} -eq $null) {
   start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-setup-technical-reference?view=windows-11'
 #>
 
+<#
+  Set-Location -Path "C:\Users\lowpr\GitHub\CarlSimonIT\.CommonItems\usb0\Instant-ADCS\cfg\installs\PowerShell 7\7.4"
+  $msiParams = @(
+    '/package'
+    'PowerShell-7.4.22-win-x64.msi'
+    '/quiet'
+    'ADD_EXPLORER_CONTEXT_MENU_OPENPOWERSHELL=0'
+    'ADD_FILE_CONTEXT_MENU_RUNPOWERSHELL=0'
+    'ENABLE_PSREMOTING=1'
+    'REGISTER_MANIFEST=1'
+    'USE_MU=0'
+    'ENABLE_MU=0'
+    'ADD_PATH=0'
+  )
+  msiexec.exe @msiParams
+
+  Set-Location -Path "C:\Users\lowpr\GitHub\CarlSimonIT\.CommonItems\usb0\Instant-ADCS\cfg\installs\PowerShell 7\7.5"
+  $msiParams = @(
+    '/package'
+    'PowerShell-7.5.13-win-x64.msi'
+    '/quiet'
+    'ADD_EXPLORER_CONTEXT_MENU_OPENPOWERSHELL=0'
+    'ADD_FILE_CONTEXT_MENU_RUNPOWERSHELL=0'
+    'ENABLE_PSREMOTING=1'
+    'REGISTER_MANIFEST=1'
+    'USE_MU=0'
+    'ENABLE_MU=0'
+    'ADD_PATH=0'
+  )
+  msiexec.exe @msiParams
+
+  Set-Location -Path "C:\Users\lowpr\GitHub\CarlSimonIT\.CommonItems\usb0\Instant-ADCS\cfg\installs\PowerShell 7\7.6"
+  $msiParams = @(
+    '/package'
+    'PowerShell-7.6.10-win-x64.msi'
+    '/quiet'
+    'ADD_EXPLORER_CONTEXT_MENU_OPENPOWERSHELL=0'
+    'ADD_FILE_CONTEXT_MENU_RUNPOWERSHELL=0'
+    'ENABLE_PSREMOTING=1'
+    'REGISTER_MANIFEST=1'
+    'USE_MU=0'
+    'ENABLE_MU=0'
+    'ADD_PATH=0'
+  )
+  msiexec.exe @msiParams
+#>
+
 #region | XML Files |
 $path = "$PSScriptRoot\..\.CommonItems\usb0"
 $usb0folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 & "$PSScriptRoot\Start\ADK + WinPE\XML Answer File Writer.ps1"
 #endregion
-
 #region | PowerShell-enabled Removable External Bootable Media for WinPE Deployment |
 if ($null -ne ${OSDeploy Disk CIM Instance}) { # If the USB isn't detected/connected, then don't attempt work on that USB!
   ${WinPE Workspace Folder Name} = 'PowerShell-Infused'
@@ -1060,7 +1100,6 @@ if ($null -ne ${OSDeploy Disk CIM Instance}) { # If the USB isn't detected/conne
   }
 }
 #endregion
-
 #region | Patch offline Windows Server 2025 .iso file |
 #region | Re-confirm that 'Windows Server 2025.iso' has downloaded to the 'Original' directory |
 #region | Ensure the 'Original' and 'Patched' Folders have been created |
@@ -1368,7 +1407,6 @@ if ($null -ne "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso
 }
 #endregion
 #endregion
-
 #region | Write install.swm files to OSDeploy |
 $path = "$PSScriptRoot\..\.CommonItems\Offline WU\Server 25\Split"
 ${Offline WU-Split Wim Server 2025 Folder} = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
@@ -1432,7 +1470,7 @@ if ($IsPresent) { # If the .swm is present, then format the other 80% of the $OS
 }
 #endregion
 
-#region | Download tasks |
+#region | Download Tasks |
 #region | Download, but do not install, DSC Resource modules |
 $path = "$PSScriptRoot\..\.CommonItems\usb0\$FolderFQN\cfg\DSC Resources\PowerShell Gallery"
 #            $path = 'C:\Users\lowpr\GitHub\CarlSimonIT\.CommonItems\usb0\Instant-ADCS\cfg\DSC Resources\PowerShell Gallery'
@@ -1515,7 +1553,7 @@ if ($DetectionSet -gt 0) {
   . powershell.exe -NoProfile -File "$PSScriptRoot\Start\Download Jobs\Windows PowerShell Module (non-DSC) Downloads from PSGallery.ps1"
 }
 #endregion
-#region | Download, but do not install, PowerShell 7 .msi files |
+#region | Download, but do not install, PowerShell 7.4/5/6 .msi files + PowerShell 7.7 .zip file |
 #region | End-of-Support announcements | Versioning Explained |
 #     End-of-Support latest announcements:
 #     start msedge.exe 'https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle'
@@ -1635,14 +1673,19 @@ if (-not $IsPresent) {
   }
 }
 #endregion
-#region | PowerShell 7.7 |
+#region | PowerShell 7.7 | NOTE: Beginning with the PowerShell 7.7.0 release, there is no MSI package available |
+# source: 
+#     start msedge.exe 'https://github.com/MicrosoftDocs/PowerShell-Docs/blob/main/reference/docs-conceptual/install/install-powershell-on-windows.md'
+# Validate with this:
+#     start msedge.exe 'https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/hashes.sha256'
+
 $Minor = 7
 $Patch = 0
 
 $path = "$PSScriptRoot\..\.CommonItems\usb0\$FolderFQN\cfg\installs\PowerShell 7\7.$Minor"
-$WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.msi"
+$WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.zip"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-$FilePath = "$folder\PowerShell-7.$Minor.$Patch-win-x64.msi"
+$FilePath = "$folder\PowerShell-7.$Minor.$Patch-win-x64.zip"
 $IsPresent = Test-Path -Path $FilePath
 if (-not $IsPresent) {
   $JobName = "Download PowerShell 7.$Minor.$Patch 64-bit .msi"
@@ -1878,9 +1921,9 @@ ${OSDeploy Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
 }
 ${Server25 Volume} = ${OSDeploy Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
 
-${Is Volume holding Server25 defined}    = $null -ne ${Server25 Volume}
+${Is Volume holding Server25 defined} = $null -ne ${Server25 Volume}
 ${Is setup.exe present in Extracted ISO} = Test-Path -Path "${Extracted ISO Folder Path}\setup.exe"
-${Is mounted_wim folder deleted}         = -not (Test-Path -Path ${mounted_wim Folder Path})
+${Is mounted_wim folder deleted} = -not (Test-Path -Path ${mounted_wim Folder Path})
 
 ${Is Extracted ISO ready for copy to UFD} = (
   ${Is Volume holding Server25 defined}    -eq $true -and `
