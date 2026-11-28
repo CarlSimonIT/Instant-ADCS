@@ -330,7 +330,7 @@ if ($null -ne ${System VHDX Cascades}) {
               )
 
               ${VHDX 2-Unique__Copy Operation} = ${Prepare 1-Special VHDX}.'VHDX 2-Unique__Copy Operation'
-              #%_Delete_To_Allow_VHDX_2_Unique%#${Is Source File2 Present at Time of MOF Compilation} = Test-Path -Path ${VHDX 2-Unique__Copy Operation}.SourcePath
+              ${Is Source File2 Present at Time of MOF Compilation} = Test-Path -Path ${VHDX 2-Unique__Copy Operation}.SourcePath
               #%_Delete_To_Block_VHDX_2_Unique%#${Is Source File2 Present at Time of MOF Compilation} = $false
               if (${Is Source File2 Present at Time of MOF Compilation}) {
                 File ${VHDX 2-Unique__Copy Operation}.Resource_Title {
@@ -351,177 +351,30 @@ if ($null -ne ${System VHDX Cascades}) {
                 ${Is Destination File2 Present at Time of MOF Compilation} = Test-Path -Path ${VHDX 2-Unique__Copy Operation}.DestinationPath
                 #Write-Host -Object "`${Is Destination File2 Present at Time of MOF Compilation} = ${Is Destination File2 Present at Time of MOF Compilation}; `$ConfigTargetCname.GetType() = $($ConfigTargetCname.GetType()); `$ConfigTargetCname = $ConfigTargetCname"
                 if (${Is Destination File2 Present at Time of MOF Compilation}) {
-                  ${Prepare 2-Unique VHDX} = ${VHDX 2-Unique__Copy Operation}.'Prepare VHDX 2-Unique'
-                  if ( ## How can you place environmental data for FileDirectory along with all the other environmental data?
-                    #$null -ne ${Prepare 2-Unique VHDX}.FileDirectory -and `
-                    $null -ne ${Prepare 2-Unique VHDX}.VhdPath
-                  ) {
-                    VhdFile ${Prepare 2-Unique VHDX}.Resource_Title {
-                      VhdPath                   =     ${Prepare 2-Unique VHDX}.VhdPath
-                      FileDirectory             =     $(
-                        @(
-                          #region | Environment Data Filtering Structure Reference |
-                          if ( # Server Core |
-                            ! (-not (${Windows Server Image Index-VM} % 2))
-                          ) {}
-                          if ( # Desktop Experience |
-                            -not (${Windows Server Image Index-VM} % 2)
-                          ) {}
-                          if ( # VM that creates the Active Directory Forest |
-                            $VmConfigTargetNode.Life          -eq $true              -and `
-                            $VmConfigTargetNode.SuperEmpire   -eq 'Microsoft'        -and `
-                            $VmConfigTargetNode.Empire        -eq 'VM'               -and `
-                            $VmConfigTargetNode.SubEmpire     -eq 'Windows Server'   -and `
-                            $VmConfigTargetNode.SuperDominion -match '^Yes'          -and `
-                            $VmConfigTargetNode.Dominion      -eq 'Active Directory' -and `
-                            $VmConfigTargetNode.Kingdom       -eq 'New AD Forest'
-                          ) {}
-                          #endregion
-                          #region | Files specific to the MetaConfig.mof/Pending.mof |
-                          DSC_FileDirectory { # "$env:WinDir\System32\Configuration\MetaConfig.mof" |
-                            DestinationPath = [System.String]".\Windows\System32\Configuration\MetaConfig.mof"
-                            SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\localhost.meta.mof"
-                            Type            = [System.String]'File'
-                            Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          DSC_FileDirectory { # "$env:WinDir\System32\Configuration\Pending.mof" |
-                            DestinationPath = [System.String]".\Windows\System32\Configuration\Pending.mof"
-                            SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\localhost.mof"
-                            Type            = [System.String]'File'
-                            Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          DSC_FileDirectory { # "$env:SystemDrive\MetaConfig-sdelete.mof" |
-                            DestinationPath = [System.String]".\MetaConfig-sdelete.mof"
-                            SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\localhost.meta.mof"
-                            Type            = [System.String]'File'
-                            Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          DSC_FileDirectory { # "$env:SystemDrive\Pending-sdelete.mof" |
-                            DestinationPath = [System.String]".\Pending-sdelete.mof"
-                            SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\localhost.mof"
-                            Type            = [System.String]'File'
-                            Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          #endregion
-                          #region | Windows PowerShell AUAH profile.ps1 file |
-                          DSC_FileDirectory { # Use the same Windows PowerShell profile file that's currently present on the Hyper-V host |
-                            DestinationPath = [System.String]".\Windows\System32\WindowsPowerShell\v1.0\profile.ps1"
-                            SourcePath      = [System.String]"$env:WinDir\System32\WindowsPowerShell\v1.0\profile.ps1"
-                            Type            = [System.String]'File'
-                            #~#Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          #endregion
-                          #region | unattend.xml file |
-                          DSC_FileDirectory { # "$env:SystemDrive\unattend.xml" file |
-                            DestinationPath = [System.String]".\unattend.xml"
-                            SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\unattend.xml"
-                            Type            = [System.String]'File'
-                            #~#Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          DSC_FileDirectory { # "$env:WinDir\Panther\unattend.xml" file |
-                            DestinationPath = [System.String]".\Windows\Panther\unattend.xml"
-                            SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\unattend.xml"
-                            Type            = [System.String]'File'
-                            #~#Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          #endregion
-                          #region | PSPKI File-System Objects | Installed here because required for the enactment of pending.mof to succeed. |
-                          DSC_FileDirectory {
-                            DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
-                            SourcePath      = [System.String]"$env:ProgramModules\PSPKI"
-                            Type            = [System.String]'Directory'
-                            #~#Force           = [System.Boolean]$true
-                            Recurse         = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          #endregion
-                          #region | xDscDiagnostics File-System Objects | Installed here because required for the enactment of pending.mof to succeed. |
-                          DSC_FileDirectory {
-                            DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
-                            SourcePath      = [System.String]"$env:ProgramModules\xDscDiagnostics"
-                            Type            = [System.String]'Directory'
-                            #~#Force           = [System.Boolean]$true
-                            Recurse         = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          #endregion
-                          #region | AdHocDsc File-System Objects | Necessary because Pending.mof calls resources defined within the AdHoc DSC Resource modules |
-                          <#
-                            DSC_FileDirectory {
-                              DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
-                              SourcePath      = [System.String]"$env:ProgramModules\AdHocDsc"
-                              Type            = [System.String]'Directory'
-                              #~#Force           = [System.Boolean]$true
-                              Recurse         = [System.Boolean]$true
-                              Ensure          = [System.String]'Present'
-                            }
-
-                            # Copy FSOs that comprise the custom authored DSC resource modules |
-                            DSC_FileDirectory {
-                              DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
-                              SourcePath      = [System.String]"$env:ProgramModules\AdHocCertsDsc"
-                              Type            = [System.String]'Directory'
-                              #~#Force           = [System.Boolean]$true
-                              Recurse         = [System.Boolean]$true
-                              Ensure          = [System.String]'Present'
-                            }
-
-                            DSC_FileDirectory {
-                              DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
-                              SourcePath      = [System.String]"$env:ProgramModules\AdHocNetsDsc"
-                              Type            = [System.String]'Directory'
-                              #~#Force           = [System.Boolean]$true
-                              Recurse         = [System.Boolean]$true
-                              Ensure          = [System.String]'Present'
-                            }
-
-                            DSC_FileDirectory {
-                              DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
-                              SourcePath      = [System.String]"$env:ProgramModules\AdHocPkiDsc"
-                              Type            = [System.String]'Directory'
-                              #~#Force           = [System.Boolean]$true
-                              Recurse         = [System.Boolean]$true
-                              Ensure          = [System.String]'Present'
-                            }
-
-                            DSC_FileDirectory {
-                              DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
-                              SourcePath      = [System.String]"$env:ProgramModules\AdHocUtilsDsc"
-                              Type            = [System.String]'Directory'
-                              #~#Force           = [System.Boolean]$true
-                              Recurse         = [System.Boolean]$true
-                              Ensure          = [System.String]'Present'
-                            }
-                          #>
-                          #endregion
-                          #region | Populate ResMod with Authored DSC Resource Modules |
-                          (Get-ChildItem -Path "$env:DSC_CFG_ROOT\DSC Resource Modules").Where({ # Populate the zipped authored resource modules into the ResMod |
-                            $($env:AuthoredDscResourceModules -split ' ') -contains $_.BaseName -and `
-                            $_.PSIsContainer                              -eq       $false
-                          }).ForEach({
-                            DSC_FileDirectory {
-                              DestinationPath = [System.String]$(
-                                $ResModFileFullName = $_.FullName
-                                $ResModFileFullName.Replace(([System.IO.DirectoryInfo]$ResModFileFullName).Root.Name,'.\')
-                              )
-                              SourcePath      = [System.String]$_.FullName
-                              Type            = [System.String]'File'
-                              #~#Force           = [System.Boolean]$true
-                              Recurse         = [System.Boolean]$true
-                              Ensure          = [System.String]'Present'
-                            }
-                          })
-                          #endregion
-
-                          #region | Copy 'GPO ZIPs' and 'AD-Dependent Modules' Directories to the mounted VHDX of the VM that creates the AD Forest |
-                          <#
+                  ${Is Paleoarchean Phase for this Configuration Target Complete at Time of MOF Compilation} = (
+                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\OS-level non-system disks.clixml") -and `
+                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\unattend.xml")                     -and `
+                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\Virtual Disk Structure.clixml")    -and `
+                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\localhost.meta.mof")               -and `
+                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\localhost.mof")
+                  )
+                  if (${Is Paleoarchean Phase for this Configuration Target Complete at Time of MOF Compilation}) {
+                    ${Prepare 2-Unique VHDX} = ${VHDX 2-Unique__Copy Operation}.'Prepare VHDX 2-Unique'
+                    if ( ## How can you place environmental data for FileDirectory along with all the other environmental data?
+                      #$null -ne ${Prepare 2-Unique VHDX}.FileDirectory -and `
+                      $null -ne ${Prepare 2-Unique VHDX}.VhdPath
+                    ) {
+                      VhdFile ${Prepare 2-Unique VHDX}.Resource_Title {
+                        VhdPath                   =     ${Prepare 2-Unique VHDX}.VhdPath
+                        FileDirectory             =     $(
+                          @(
+                            #region | Environment Data Filtering Structure Reference |
+                            if ( # Server Core |
+                              ! (-not (${Windows Server Image Index-VM} % 2))
+                            ) {}
+                            if ( # Desktop Experience |
+                              -not (${Windows Server Image Index-VM} % 2)
+                            ) {}
                             if ( # VM that creates the Active Directory Forest |
                               $VmConfigTargetNode.Life          -eq $true              -and `
                               $VmConfigTargetNode.SuperEmpire   -eq 'Microsoft'        -and `
@@ -530,188 +383,402 @@ if ($null -ne ${System VHDX Cascades}) {
                               $VmConfigTargetNode.SuperDominion -match '^Yes'          -and `
                               $VmConfigTargetNode.Dominion      -eq 'Active Directory' -and `
                               $VmConfigTargetNode.Kingdom       -eq 'New AD Forest'
-                            ) {
+                            ) {}
+                            #endregion
+                            #region | Files specific to the MetaConfig.mof/Pending.mof |
+                            DSC_FileDirectory { # "$env:WinDir\System32\Configuration\MetaConfig.mof" |
+                              DestinationPath = [System.String]".\Windows\System32\Configuration\MetaConfig.mof"
+                              SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\localhost.meta.mof"
+                              Type            = [System.String]'File'
+                              Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            DSC_FileDirectory { # "$env:WinDir\System32\Configuration\Pending.mof" |
+                              DestinationPath = [System.String]".\Windows\System32\Configuration\Pending.mof"
+                              SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\localhost.mof"
+                              Type            = [System.String]'File'
+                              Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            DSC_FileDirectory { # "$env:SystemDrive\MetaConfig-sdelete.mof" |
+                              DestinationPath = [System.String]".\MetaConfig-sdelete.mof"
+                              SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\localhost.meta.mof"
+                              Type            = [System.String]'File'
+                              Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            DSC_FileDirectory { # "$env:SystemDrive\Pending-sdelete.mof" |
+                              DestinationPath = [System.String]".\Pending-sdelete.mof"
+                              SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\localhost.mof"
+                              Type            = [System.String]'File'
+                              Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            #endregion
+                            #region | Windows PowerShell AUAH profile.ps1 file |
+                            DSC_FileDirectory { # Use the same Windows PowerShell profile file that's currently present on the Hyper-V host |
+                              DestinationPath = [System.String]".\Windows\System32\WindowsPowerShell\v1.0\profile.ps1"
+                              SourcePath      = [System.String]"$env:WinDir\System32\WindowsPowerShell\v1.0\profile.ps1"
+                              Type            = [System.String]'File'
+                              #~#Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            #endregion
+                            #region | unattend.xml file |
+                            DSC_FileDirectory { # "$env:SystemDrive\unattend.xml" file |
+                              DestinationPath = [System.String]".\unattend.xml"
+                              SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\unattend.xml"
+                              Type            = [System.String]'File'
+                              #~#Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            DSC_FileDirectory { # "$env:WinDir\Panther\unattend.xml" file |
+                              DestinationPath = [System.String]".\Windows\Panther\unattend.xml"
+                              SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\unattend.xml"
+                              Type            = [System.String]'File'
+                              #~#Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            #endregion
+                            #region | PSPKI File-System Objects | Installed here because required for the enactment of pending.mof to succeed. |
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
+                              SourcePath      = [System.String]"$env:ProgramModules\PSPKI"
+                              Type            = [System.String]'Directory'
+                              #~#Force           = [System.Boolean]$true
+                              Recurse         = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            #endregion
+                            #region | xDscDiagnostics File-System Objects | Installed here because required for the enactment of pending.mof to succeed. |
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
+                              SourcePath      = [System.String]"$env:ProgramModules\xDscDiagnostics"
+                              Type            = [System.String]'Directory'
+                              #~#Force           = [System.Boolean]$true
+                              Recurse         = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            #endregion
+                            #region | AdHocDsc File-System Objects | Necessary because Pending.mof calls resources defined within the AdHoc DSC Resource modules |
+                            <#
                               DSC_FileDirectory {
-                                DestinationPath = [System.String]$(
-                                  $ContainerPath = "$env:DSC_CFG_ROOT\Installs\GPO ZIPs"
-                                  $ContainerPath.Replace(([System.IO.DirectoryInfo]$ContainerPath).Root.Name,'.\')
-                                )
-                                SourcePath      = [System.String]$ContainerPath
+                                DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
+                                SourcePath      = [System.String]"$env:ProgramModules\AdHocDsc"
                                 Type            = [System.String]'Directory'
                                 #~#Force           = [System.Boolean]$true
                                 Recurse         = [System.Boolean]$true
                                 Ensure          = [System.String]'Present'
                               }
+
+                              # Copy FSOs that comprise the custom authored DSC resource modules |
                               DSC_FileDirectory {
-                                DestinationPath = [System.String]$(
-                                  $ContainerPath = "$env:DSC_CFG_ROOT\Installs\AD-Dependent Modules"
-                                  $ContainerPath.Replace(([System.IO.DirectoryInfo]$ContainerPath).Root.Name,'.\')
-                                )
-                                SourcePath      = [System.String]$ContainerPath
+                                DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
+                                SourcePath      = [System.String]"$env:ProgramModules\AdHocCertsDsc"
                                 Type            = [System.String]'Directory'
                                 #~#Force           = [System.Boolean]$true
                                 Recurse         = [System.Boolean]$true
                                 Ensure          = [System.String]'Present'
+                              }
+
+                              DSC_FileDirectory {
+                                DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
+                                SourcePath      = [System.String]"$env:ProgramModules\AdHocNetsDsc"
+                                Type            = [System.String]'Directory'
+                                #~#Force           = [System.Boolean]$true
+                                Recurse         = [System.Boolean]$true
+                                Ensure          = [System.String]'Present'
+                              }
+
+                              DSC_FileDirectory {
+                                DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
+                                SourcePath      = [System.String]"$env:ProgramModules\AdHocPkiDsc"
+                                Type            = [System.String]'Directory'
+                                #~#Force           = [System.Boolean]$true
+                                Recurse         = [System.Boolean]$true
+                                Ensure          = [System.String]'Present'
+                              }
+
+                              DSC_FileDirectory {
+                                DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
+                                SourcePath      = [System.String]"$env:ProgramModules\AdHocUtilsDsc"
+                                Type            = [System.String]'Directory'
+                                #~#Force           = [System.Boolean]$true
+                                Recurse         = [System.Boolean]$true
+                                Ensure          = [System.String]'Present'
+                              }
+                            #>
+                            #endregion
+                            #region | Populate ResMod with Authored DSC Resource Modules |
+                            (Get-ChildItem -Path "$env:DSC_CFG_ROOT\DSC Resource Modules").Where({ # Populate the zipped authored resource modules into the ResMod |
+                              $($env:AuthoredDscResourceModules -split ' ') -contains $_.BaseName -and `
+                              $_.PSIsContainer                              -eq       $false
+                            }).ForEach({
+                              DSC_FileDirectory {
+                                DestinationPath = [System.String]$(
+                                  $ResModFileFullName = $_.FullName
+                                  $ResModFileFullName.Replace(([System.IO.DirectoryInfo]$ResModFileFullName).Root.Name,'.\')
+                                )
+                                SourcePath      = [System.String]$_.FullName
+                                Type            = [System.String]'File'
+                                #~#Force           = [System.Boolean]$true
+                                Recurse         = [System.Boolean]$true
+                                Ensure          = [System.String]'Present'
+                              }
+                            })
+                            #endregion
+
+                            #region | Copy 'GPO ZIPs' and 'AD-Dependent Modules' Directories to the mounted VHDX of the VM that creates the AD Forest |
+                            <#
+                              if ( # VM that creates the Active Directory Forest |
+                                $VmConfigTargetNode.Life          -eq $true              -and `
+                                $VmConfigTargetNode.SuperEmpire   -eq 'Microsoft'        -and `
+                                $VmConfigTargetNode.Empire        -eq 'VM'               -and `
+                                $VmConfigTargetNode.SubEmpire     -eq 'Windows Server'   -and `
+                                $VmConfigTargetNode.SuperDominion -match '^Yes'          -and `
+                                $VmConfigTargetNode.Dominion      -eq 'Active Directory' -and `
+                                $VmConfigTargetNode.Kingdom       -eq 'New AD Forest'
+                              ) {
+                                DSC_FileDirectory {
+                                  DestinationPath = [System.String]$(
+                                    $ContainerPath = "$env:DSC_CFG_ROOT\Installs\GPO ZIPs"
+                                    $ContainerPath.Replace(([System.IO.DirectoryInfo]$ContainerPath).Root.Name,'.\')
+                                  )
+                                  SourcePath      = [System.String]$ContainerPath
+                                  Type            = [System.String]'Directory'
+                                  #~#Force           = [System.Boolean]$true
+                                  Recurse         = [System.Boolean]$true
+                                  Ensure          = [System.String]'Present'
+                                }
+                                DSC_FileDirectory {
+                                  DestinationPath = [System.String]$(
+                                    $ContainerPath = "$env:DSC_CFG_ROOT\Installs\AD-Dependent Modules"
+                                    $ContainerPath.Replace(([System.IO.DirectoryInfo]$ContainerPath).Root.Name,'.\')
+                                  )
+                                  SourcePath      = [System.String]$ContainerPath
+                                  Type            = [System.String]'Directory'
+                                  #~#Force           = [System.Boolean]$true
+                                  Recurse         = [System.Boolean]$true
+                                  Ensure          = [System.String]'Present'
+                                }
+                              }
+                            #>
+                            #endregion
+
+
+                            #region | Pre-PKI Global Certificate Signer .txt & .cer |
+                            <#
+                              $ConfigTargetCname = $DomainCtrl00Cname
+                              $VmConfigTargetNode = $ConfigurationData.AllNodes.Where({$_.NodeMgmtCname -eq $ConfigTargetCname})
+                              ${Copy Pre-PKI Global Certificate Signer File into Mounted .VHDX} = $VmConfigTargetNode.'Import Pre-PKI Global Certificate Signer'
+                              ${Copy Pre-PKI Global Certificate Signer File into Mounted .VHDX}
+                              ${Copy Pre-PKI Global Certificate Signer File into Mounted .VHDX} = $VmConfigTargetNode.'Import Pre-PKI Global Certificate Signer'
+                            #>
+                            
+                            ${Copy Pre-PKI Global Certificate Signer File into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
+                              $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
+                            }).'Import Pre-PKI Global Certificate Signer'
+
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]$(
+                                $file = [System.IO.FileInfo]${Copy Pre-PKI Global Certificate Signer File into Mounted .VHDX}.Path
+                                $path = $file.FullName
+                                $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
+                              )              
+                              SourcePath      = [System.String]$file.FullName
+                              Type            = [System.String]'File'
+                              #~#Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]$(
+                                $file = [System.IO.FileInfo](${Copy Pre-PKI Global Certificate Signer File into Mounted .VHDX}.Path -replace '\.cer$','.txt')
+                                $path = $file.FullName
+                                $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
+                              )              
+                              SourcePath      = [System.String]$file.FullName
+                              Type            = [System.String]'File'
+                              #~#Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            #endregion
+                            #region | Pre-PKI Global Code Signer .txt & .cer |
+                            ${Copy Pre-PKI Global Code Signer File into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
+                              $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
+                            }).'Import Pre-PKI Global Code Signer'
+
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]$(
+                                $file = [System.IO.FileInfo]${Copy Pre-PKI Global Code Signer File into Mounted .VHDX}.Path
+                                $path = $file.FullName
+                                $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
+                              )              
+                              SourcePath      = [System.String]$file.FullName
+                              Type            = [System.String]'File'
+                              #~#Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]$(
+                                $file = [System.IO.FileInfo](${Copy Pre-PKI Global Code Signer File into Mounted .VHDX}.Path -replace '\.cer$','.txt')
+                                $path = $file.FullName
+                                $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
+                              )              
+                              SourcePath      = [System.String]$file.FullName
+                              Type            = [System.String]'File'
+                              #~#Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            #endregion
+
+                            #region | Pre-PKI .txt, .cer, and .pfx files for MOF Password Protection on this this particular config target node |
+                            ${Copy Pre-PKI Document Encryption cert for MOF Password Protection PFX File into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
+                              $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
+                            }).'PFX File of Document Encryption cert for MOF Password Protection'
+
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]$(
+                                $file = [System.IO.FileInfo](${Copy Pre-PKI Document Encryption cert for MOF Password Protection PFX File into Mounted .VHDX}.Path -replace '\.pfx$','.txt')
+                                $path = $file.FullName
+                                $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
+                              )              
+                              SourcePath      = [System.String]$file.FullName
+                              Type            = [System.String]'File'
+                              #~#Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]$(
+                                $file = [System.IO.FileInfo](${Copy Pre-PKI Document Encryption cert for MOF Password Protection PFX File into Mounted .VHDX}.Path -replace '\.pfx$','.cer')
+                                $path = $file.FullName
+                                $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
+                              )              
+                              SourcePath      = [System.String]$file.FullName
+                              Type            = [System.String]'File'
+                              #~#Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]$(
+                                $file = [System.IO.FileInfo]${Copy Pre-PKI Document Encryption cert for MOF Password Protection PFX File into Mounted .VHDX}.Path
+                                $path = $file.FullName
+                                $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
+                              )              
+                              SourcePath      = [System.String]$file.FullName
+                              Type            = [System.String]'File'
+                              #~#Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            #endregion
+                            #region | Pre-PKI .txt, .cer, and .pfx files for Event Log Privacy on this this particular config target node |
+                            ${Copy Pre-PKI Document Encryption cert for Event Log Privacy PFX File into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
+                              $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
+                            }).'PFX File of Document Encryption cert for Event Log Privacy'
+
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]$(
+                                $file = [System.IO.FileInfo](${Copy Pre-PKI Document Encryption cert for Event Log Privacy PFX File into Mounted .VHDX}.Path -replace '\.pfx$','.txt')
+                                $path = $file.FullName
+                                $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
+                              )              
+                              SourcePath      = [System.String]$file.FullName
+                              Type            = [System.String]'File'
+                              #~#Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]$(
+                                $file = [System.IO.FileInfo](${Copy Pre-PKI Document Encryption cert for Event Log Privacy PFX File into Mounted .VHDX}.Path -replace '\.pfx$','.cer')
+                                $path = $file.FullName
+                                $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
+                              )              
+                              SourcePath      = [System.String]$file.FullName
+                              Type            = [System.String]'File'
+                              #~#Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]$(
+                                $file = [System.IO.FileInfo]${Copy Pre-PKI Document Encryption cert for Event Log Privacy PFX File into Mounted .VHDX}.Path
+                                $path = $file.FullName
+                                $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
+                              )              
+                              SourcePath      = [System.String]$file.FullName
+                              Type            = [System.String]'File'
+                              #~#Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            #endregion
+
+                            #region | Server Authentication .txt for all machines |
+                            ${Copy Operations on PFX File Set of pre-PKI Server Authentication certs into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
+                              $null -ne $PSItem.NodeMgmtCname
+                            }).'PFX File of Server Authentication cert for Mutual Authentication'
+
+                            if ($null -ne ${Copy Operations on PFX File Set of pre-PKI Server Authentication certs into Mounted .VHDX}) {
+                              foreach (${Copy Operation on PFX File of pre-PKI Server Authentication cert Into Mounted VHDX} in ${Copy Operations on PFX File Set of pre-PKI Server Authentication certs into Mounted .VHDX}) {
+                                DSC_FileDirectory {
+                                  DestinationPath = [System.String]$(
+                                    $file = [System.IO.FileInfo](${Copy Operation on PFX File of pre-PKI Server Authentication cert Into Mounted VHDX}.Path -replace '\.pfx$','.txt')
+                                    $path = $file.FullName
+                                    $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
+                                  )              
+                                  SourcePath      = [System.String]$file.FullName
+                                  Type            = [System.String]'File'
+                                  #~#Force           = [System.Boolean]$true
+                                  Ensure          = [System.String]'Present'
+                                }
                               }
                             }
-                          #>
-                          #endregion
+                            #endregion
 
 
-                          #region | Pre-PKI Global Certificate Signer .txt & .cer |
-                          <#
-                            $ConfigTargetCname = $DomainCtrl00Cname
-                            $VmConfigTargetNode = $ConfigurationData.AllNodes.Where({$_.NodeMgmtCname -eq $ConfigTargetCname})
-                            ${Copy Pre-PKI Global Certificate Signer File into Mounted .VHDX} = $VmConfigTargetNode.'Import Pre-PKI Global Certificate Signer'
-                            ${Copy Pre-PKI Global Certificate Signer File into Mounted .VHDX}
-                            ${Copy Pre-PKI Global Certificate Signer File into Mounted .VHDX} = $VmConfigTargetNode.'Import Pre-PKI Global Certificate Signer'
-                          #>
-                          
-                          ${Copy Pre-PKI Global Certificate Signer File into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
-                            $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
-                          }).'Import Pre-PKI Global Certificate Signer'
+                            #region | Server Authentication .cer for all machines except $ConfigTargetCname |
+                            ${Copy Operations on CER File Set of pre-PKI Server Authentication certs into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
+                              $_.NodeMgmtCname -ne ${CNAME of Mgmt Interface on Node Config Target}
+                            }).'Import Pre-PKI Server Authentication CER Files'
 
-                          DSC_FileDirectory {
-                            DestinationPath = [System.String]$(
-                              $file = [System.IO.FileInfo]${Copy Pre-PKI Global Certificate Signer File into Mounted .VHDX}.Path
-                              $path = $file.FullName
-                              $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
-                            )              
-                            SourcePath      = [System.String]$file.FullName
-                            Type            = [System.String]'File'
-                            #~#Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          DSC_FileDirectory {
-                            DestinationPath = [System.String]$(
-                              $file = [System.IO.FileInfo](${Copy Pre-PKI Global Certificate Signer File into Mounted .VHDX}.Path -replace '\.cer$','.txt')
-                              $path = $file.FullName
-                              $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
-                            )              
-                            SourcePath      = [System.String]$file.FullName
-                            Type            = [System.String]'File'
-                            #~#Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          #endregion
-                          #region | Pre-PKI Global Code Signer .txt & .cer |
-                          ${Copy Pre-PKI Global Code Signer File into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
-                            $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
-                          }).'Import Pre-PKI Global Code Signer'
-
-                          DSC_FileDirectory {
-                            DestinationPath = [System.String]$(
-                              $file = [System.IO.FileInfo]${Copy Pre-PKI Global Code Signer File into Mounted .VHDX}.Path
-                              $path = $file.FullName
-                              $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
-                            )              
-                            SourcePath      = [System.String]$file.FullName
-                            Type            = [System.String]'File'
-                            #~#Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          DSC_FileDirectory {
-                            DestinationPath = [System.String]$(
-                              $file = [System.IO.FileInfo](${Copy Pre-PKI Global Code Signer File into Mounted .VHDX}.Path -replace '\.cer$','.txt')
-                              $path = $file.FullName
-                              $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
-                            )              
-                            SourcePath      = [System.String]$file.FullName
-                            Type            = [System.String]'File'
-                            #~#Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          #endregion
-
-                          #region | Pre-PKI .txt, .cer, and .pfx files for MOF Password Protection on this this particular config target node |
-                          ${Copy Pre-PKI Document Encryption cert for MOF Password Protection PFX File into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
-                            $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
-                          }).'PFX File of Document Encryption cert for MOF Password Protection'
-
-                          DSC_FileDirectory {
-                            DestinationPath = [System.String]$(
-                              $file = [System.IO.FileInfo](${Copy Pre-PKI Document Encryption cert for MOF Password Protection PFX File into Mounted .VHDX}.Path -replace '\.pfx$','.txt')
-                              $path = $file.FullName
-                              $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
-                            )              
-                            SourcePath      = [System.String]$file.FullName
-                            Type            = [System.String]'File'
-                            #~#Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          DSC_FileDirectory {
-                            DestinationPath = [System.String]$(
-                              $file = [System.IO.FileInfo](${Copy Pre-PKI Document Encryption cert for MOF Password Protection PFX File into Mounted .VHDX}.Path -replace '\.pfx$','.cer')
-                              $path = $file.FullName
-                              $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
-                            )              
-                            SourcePath      = [System.String]$file.FullName
-                            Type            = [System.String]'File'
-                            #~#Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          DSC_FileDirectory {
-                            DestinationPath = [System.String]$(
-                              $file = [System.IO.FileInfo]${Copy Pre-PKI Document Encryption cert for MOF Password Protection PFX File into Mounted .VHDX}.Path
-                              $path = $file.FullName
-                              $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
-                            )              
-                            SourcePath      = [System.String]$file.FullName
-                            Type            = [System.String]'File'
-                            #~#Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          #endregion
-                          #region | Pre-PKI .txt, .cer, and .pfx files for Event Log Privacy on this this particular config target node |
-                          ${Copy Pre-PKI Document Encryption cert for Event Log Privacy PFX File into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
-                            $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
-                          }).'PFX File of Document Encryption cert for Event Log Privacy'
-
-                          DSC_FileDirectory {
-                            DestinationPath = [System.String]$(
-                              $file = [System.IO.FileInfo](${Copy Pre-PKI Document Encryption cert for Event Log Privacy PFX File into Mounted .VHDX}.Path -replace '\.pfx$','.txt')
-                              $path = $file.FullName
-                              $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
-                            )              
-                            SourcePath      = [System.String]$file.FullName
-                            Type            = [System.String]'File'
-                            #~#Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          DSC_FileDirectory {
-                            DestinationPath = [System.String]$(
-                              $file = [System.IO.FileInfo](${Copy Pre-PKI Document Encryption cert for Event Log Privacy PFX File into Mounted .VHDX}.Path -replace '\.pfx$','.cer')
-                              $path = $file.FullName
-                              $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
-                            )              
-                            SourcePath      = [System.String]$file.FullName
-                            Type            = [System.String]'File'
-                            #~#Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          DSC_FileDirectory {
-                            DestinationPath = [System.String]$(
-                              $file = [System.IO.FileInfo]${Copy Pre-PKI Document Encryption cert for Event Log Privacy PFX File into Mounted .VHDX}.Path
-                              $path = $file.FullName
-                              $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
-                            )              
-                            SourcePath      = [System.String]$file.FullName
-                            Type            = [System.String]'File'
-                            #~#Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          #endregion
-
-                          #region | Server Authentication .txt for all machines |
-                          ${Copy Operations on PFX File Set of pre-PKI Server Authentication certs into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
-                            $null -ne $PSItem.NodeMgmtCname
-                          }).'PFX File of Server Authentication cert for Mutual Authentication'
-
-                          if ($null -ne ${Copy Operations on PFX File Set of pre-PKI Server Authentication certs into Mounted .VHDX}) {
-                            foreach (${Copy Operation on PFX File of pre-PKI Server Authentication cert Into Mounted VHDX} in ${Copy Operations on PFX File Set of pre-PKI Server Authentication certs into Mounted .VHDX}) {
+                            foreach (${Copy Operation on CER File of pre-PKI Server Authentication cert Into Mounted VHDX} in ${Copy Operations on CER File Set of pre-PKI Server Authentication certs into Mounted .VHDX}) {
                               DSC_FileDirectory {
                                 DestinationPath = [System.String]$(
-                                  $file = [System.IO.FileInfo](${Copy Operation on PFX File of pre-PKI Server Authentication cert Into Mounted VHDX}.Path -replace '\.pfx$','.txt')
+                                  $File = [System.IO.FileInfo]${Copy Operation on CER File of pre-PKI Server Authentication cert Into Mounted VHDX}.Path
+                                  $Path = $File.FullName
+                                  $Path.Replace(([System.IO.DirectoryInfo]$File.Directory).Root.Name,'.\')
+                                )
+                                SourcePath      = [System.String]$file.FullName
+                                Type            = [System.String]'File'
+                                #~#Force           = [System.Boolean]$true
+                                Ensure          = [System.String]'Present'
+                              }            
+                            }
+                            #endregion
+                            #region | Server Authentication .pfx for $ConfigTargetCname |
+                            ${Copy Operation on PFX File of pre-PKI Server Authentication cert into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
+                              $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
+                            }).'PFX File of Server Authentication cert for Mutual Authentication'
+
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]$(
+                                $file = [System.IO.FileInfo]${Copy Operation on PFX File of pre-PKI Server Authentication cert into Mounted .VHDX}.Path
+                                $path = $file.FullName
+                                $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
+                              )
+                              SourcePath      = [System.String]$file.FullName
+                              Type            = [System.String]'File'
+                              #~#Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+                            #endregion
+
+                            #region | Client Authentication .txt for all machines |
+                            ${PFX Files of Client Authentication certs} = $ConfigurationData.AllNodes.Where({
+                              $null -ne $PSItem.NodeMgmtCname
+                            }).'PFX File Collection of Client Authentication certs'
+
+                            foreach (${PFX File of Client Authentication cert} in ${PFX Files of Client Authentication certs}) {
+                              DSC_FileDirectory {
+                                DestinationPath = [System.String]$(
+                                  $file = [System.IO.FileInfo](${PFX File of Client Authentication cert}.Path -replace '\.pfx$','.txt')
                                   $path = $file.FullName
                                   $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
                                 )              
@@ -721,135 +788,77 @@ if ($null -ne ${System VHDX Cascades}) {
                                 Ensure          = [System.String]'Present'
                               }
                             }
-                          }
-                          #endregion
+                            #endregion
 
+                            #region | Client Authentication .cer files for $ConfigTargetCname |
+                            ${PFX File Collection of Client Authentication certs} = $ConfigurationData.AllNodes.Where({
+                              $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
+                            }).'PFX File Collection of Client Authentication certs'
 
-                          #region | Server Authentication .cer for all machines except $ConfigTargetCname |
-                          ${Copy Operations on CER File Set of pre-PKI Server Authentication certs into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
-                            $_.NodeMgmtCname -ne ${CNAME of Mgmt Interface on Node Config Target}
-                          }).'Import Pre-PKI Server Authentication CER Files'
-
-                          foreach (${Copy Operation on CER File of pre-PKI Server Authentication cert Into Mounted VHDX} in ${Copy Operations on CER File Set of pre-PKI Server Authentication certs into Mounted .VHDX}) {
-                            DSC_FileDirectory {
-                              DestinationPath = [System.String]$(
-                                $File = [System.IO.FileInfo]${Copy Operation on CER File of pre-PKI Server Authentication cert Into Mounted VHDX}.Path
-                                $Path = $File.FullName
-                                $Path.Replace(([System.IO.DirectoryInfo]$File.Directory).Root.Name,'.\')
-                              )
-                              SourcePath      = [System.String]$file.FullName
-                              Type            = [System.String]'File'
-                              #~#Force           = [System.Boolean]$true
-                              Ensure          = [System.String]'Present'
-                            }            
-                          }
-                          #endregion
-                          #region | Server Authentication .pfx for $ConfigTargetCname |
-                          ${Copy Operation on PFX File of pre-PKI Server Authentication cert into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
-                            $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
-                          }).'PFX File of Server Authentication cert for Mutual Authentication'
-
-                          DSC_FileDirectory {
-                            DestinationPath = [System.String]$(
-                              $file = [System.IO.FileInfo]${Copy Operation on PFX File of pre-PKI Server Authentication cert into Mounted .VHDX}.Path
-                              $path = $file.FullName
-                              $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
-                            )
-                            SourcePath      = [System.String]$file.FullName
-                            Type            = [System.String]'File'
-                            #~#Force           = [System.Boolean]$true
-                            Ensure          = [System.String]'Present'
-                          }
-                          #endregion
-
-                          #region | Client Authentication .txt for all machines |
-                          ${PFX Files of Client Authentication certs} = $ConfigurationData.AllNodes.Where({
-                            $null -ne $PSItem.NodeMgmtCname
-                          }).'PFX File Collection of Client Authentication certs'
-
-                          foreach (${PFX File of Client Authentication cert} in ${PFX Files of Client Authentication certs}) {
-                            DSC_FileDirectory {
-                              DestinationPath = [System.String]$(
-                                $file = [System.IO.FileInfo](${PFX File of Client Authentication cert}.Path -replace '\.pfx$','.txt')
-                                $path = $file.FullName
-                                $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
-                              )              
-                              SourcePath      = [System.String]$file.FullName
-                              Type            = [System.String]'File'
-                              #~#Force           = [System.Boolean]$true
-                              Ensure          = [System.String]'Present'
+                            foreach (${PFX File of Client Authentication cert} in ${PFX File Collection of Client Authentication certs}) {
+                              DSC_FileDirectory {
+                                DestinationPath = [System.String]$(
+                                  $file = [System.IO.FileInfo](${PFX File of Client Authentication cert}.Path -replace '\.pfx$','.cer')
+                                  $path = $file.FullName
+                                  $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
+                                )
+                                SourcePath      = [System.String]$file.FullName
+                                Type            = [System.String]'File'
+                                #~#Force           = [System.Boolean]$true
+                                Ensure          = [System.String]'Present'
+                              }
                             }
-                          }
-                          #endregion
+                            #endregion
 
-                          #region | Client Authentication .cer files for $ConfigTargetCname |
-                          ${PFX File Collection of Client Authentication certs} = $ConfigurationData.AllNodes.Where({
-                            $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
-                          }).'PFX File Collection of Client Authentication certs'
+                            #region | Client Authentication .pfx for all machines except $ConfigTargetCname |
+                            ${PFX File Collection of Client Authentication certs} = $ConfigurationData.AllNodes.Where({
+                              $_.NodeMgmtCname -ne ${CNAME of Mgmt Interface on Node Config Target}
+                            }).'PFX File Collection of Client Authentication certs'
 
-                          foreach (${PFX File of Client Authentication cert} in ${PFX File Collection of Client Authentication certs}) {
-                            DSC_FileDirectory {
-                              DestinationPath = [System.String]$(
-                                $file = [System.IO.FileInfo](${PFX File of Client Authentication cert}.Path -replace '\.pfx$','.cer')
-                                $path = $file.FullName
-                                $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
-                              )
-                              SourcePath      = [System.String]$file.FullName
-                              Type            = [System.String]'File'
-                              #~#Force           = [System.Boolean]$true
-                              Ensure          = [System.String]'Present'
+                            foreach (${PFX File of Client Authentication cert} in ${PFX File Collection of Client Authentication certs}) {
+                              DSC_FileDirectory {
+                                DestinationPath = [System.String]$(
+                                  $file = [System.IO.FileInfo]${PFX File of Client Authentication cert}.Path
+                                  $path = $file.FullName
+                                  $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
+                                )
+                                SourcePath      = [System.String]$file.FullName
+                                Type            = [System.String]'File'
+                                #~#Force           = [System.Boolean]$true
+                                Ensure          = [System.String]'Present'
+                              }
                             }
-                          }
-                          #endregion
-
-                          #region | Client Authentication .pfx for all machines except $ConfigTargetCname |
-                          ${PFX File Collection of Client Authentication certs} = $ConfigurationData.AllNodes.Where({
-                            $_.NodeMgmtCname -ne ${CNAME of Mgmt Interface on Node Config Target}
-                          }).'PFX File Collection of Client Authentication certs'
-
-                          foreach (${PFX File of Client Authentication cert} in ${PFX File Collection of Client Authentication certs}) {
-                            DSC_FileDirectory {
-                              DestinationPath = [System.String]$(
-                                $file = [System.IO.FileInfo]${PFX File of Client Authentication cert}.Path
-                                $path = $file.FullName
-                                $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
-                              )
-                              SourcePath      = [System.String]$file.FullName
-                              Type            = [System.String]'File'
-                              #~#Force           = [System.Boolean]$true
-                              Ensure          = [System.String]'Present'
-                            }
-                          }
-                          #endregion
+                            #endregion
+                          )
                         )
-                      )
-                      CheckSum                  =     [System.String]${Prepare 2-Unique VHDX}.CheckSum
-                      #PsDscRunAsCredential     =     [PSCredential]${Prepare 2-Unique VHDX}.PsDscRunAsCredential
-                      #DependsOn                =     ${Dependencys Event Log Channel Status}
-                      DependsOn                 =     ${Dependency Create UNPREPARED VHDX 2-Unique by copying PREPARED VHDX 1-Special}
-                    }
-
-                    ${Dependency Prepare 2-Unique VHDX} = [System.String[]]@(
-                      "[VhdFile]$(${Prepare 2-Unique VHDX}.Resource_Title)"
-                    )
-
-                    ${VHDX Virtual Hard Disks directory__Copy Operation} = ${Prepare 2-Unique VHDX}.'VHDX Virtual Hard Disks directory__Copy Operation'
-                    ${Is Destination File2 Present at Time of MOF Compilation} = Test-Path -Path ${VHDX Virtual Hard Disks directory__Copy Operation}.SourcePath
-                    if (${Is Destination File2 Present at Time of MOF Compilation}) {
-                      File ${VHDX Virtual Hard Disks directory__Copy Operation}.Resource_Title {
-                        DestinationPath           =      [System.String]${VHDX Virtual Hard Disks directory__Copy Operation}.DestinationPath
-                        SourcePath                =      [System.String]${VHDX Virtual Hard Disks directory__Copy Operation}.SourcePath
-                        Force                     =      [System.Boolean]${VHDX Virtual Hard Disks directory__Copy Operation}.Force
-                        Type                      =      [System.String]${VHDX Virtual Hard Disks directory__Copy Operation}.Type
-                        #Credential               =      [PSCredential]${VHDX Virtual Hard Disks directory__Copy Operation}.Credential
-                        Ensure                    =      [System.String]${VHDX Virtual Hard Disks directory__Copy Operation}.Ensure
-                        #PsDscRunAsCredential     =      [PSCredential]${VHDX Virtual Hard Disks directory__Copy Operation}.PsDscRunAsCredential
-                        DependsOn                 =      ${Dependency Prepare 2-Unique VHDX}
+                        CheckSum                  =     [System.String]${Prepare 2-Unique VHDX}.CheckSum
+                        #PsDscRunAsCredential     =     [PSCredential]${Prepare 2-Unique VHDX}.PsDscRunAsCredential
+                        #DependsOn                =     ${Dependencys Event Log Channel Status}
+                        DependsOn                 =     ${Dependency Create UNPREPARED VHDX 2-Unique by copying PREPARED VHDX 1-Special}
                       }
 
-                      ${Dependency VHDX Virtual Hard Disks directory__Copy Operation} = [System.String[]]@(
-                        "[File]$(${VHDX Virtual Hard Disks directory__Copy Operation}.Resource_Title)"
+                      ${Dependency Prepare 2-Unique VHDX} = [System.String[]]@(
+                        "[VhdFile]$(${Prepare 2-Unique VHDX}.Resource_Title)"
                       )
+
+                      ${VHDX Virtual Hard Disks directory__Copy Operation} = ${Prepare 2-Unique VHDX}.'VHDX Virtual Hard Disks directory__Copy Operation'
+                      ${Is Destination File2 Present at Time of MOF Compilation} = Test-Path -Path ${VHDX Virtual Hard Disks directory__Copy Operation}.SourcePath
+                      if (${Is Destination File2 Present at Time of MOF Compilation}) {
+                        File ${VHDX Virtual Hard Disks directory__Copy Operation}.Resource_Title {
+                          DestinationPath           =      [System.String]${VHDX Virtual Hard Disks directory__Copy Operation}.DestinationPath
+                          SourcePath                =      [System.String]${VHDX Virtual Hard Disks directory__Copy Operation}.SourcePath
+                          Force                     =      [System.Boolean]${VHDX Virtual Hard Disks directory__Copy Operation}.Force
+                          Type                      =      [System.String]${VHDX Virtual Hard Disks directory__Copy Operation}.Type
+                          #Credential               =      [PSCredential]${VHDX Virtual Hard Disks directory__Copy Operation}.Credential
+                          Ensure                    =      [System.String]${VHDX Virtual Hard Disks directory__Copy Operation}.Ensure
+                          #PsDscRunAsCredential     =      [PSCredential]${VHDX Virtual Hard Disks directory__Copy Operation}.PsDscRunAsCredential
+                          DependsOn                 =      ${Dependency Prepare 2-Unique VHDX}
+                        }
+
+                        ${Dependency VHDX Virtual Hard Disks directory__Copy Operation} = [System.String[]]@(
+                          "[File]$(${VHDX Virtual Hard Disks directory__Copy Operation}.Resource_Title)"
+                        )
+                      }
                     }
                   }
                 }
