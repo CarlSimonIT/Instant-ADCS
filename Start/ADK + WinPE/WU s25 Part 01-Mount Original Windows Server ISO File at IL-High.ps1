@@ -18,7 +18,7 @@ param (
 Set-StrictMode -Version 'Latest'
 [System.Environment]::SetEnvironmentVariable('.CommonItems',"$PSScriptRoot\..\..\..\.CommonItems")
 
-$FolderFQN = Import-CliXml -Path "${env:.CommonItems}\FolderFQN.clixml"
+$ProjectTitle = Import-CliXml -Path "${env:.CommonItems}\ProjectTitle.clixml"
 ${WU Server25 Scripts Parent Folder Path} = "${env:.CommonItems}\Offline WU\Server 25" 
 ${Extracted ISO Folder Path} = "${env:.CommonItems}\Offline WU\Server 25\Extracted ISO"
 #${mounted_wim Folder Path} = "${env:.CommonItems}\Offline WU\Server 25\mounted_wim"
