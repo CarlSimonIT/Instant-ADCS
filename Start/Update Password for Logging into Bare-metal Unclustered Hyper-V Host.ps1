@@ -36,7 +36,7 @@ ${Bitwarden Vault Item-Login.Password In Clear-Text} = Import-CliXml -Path "$PSS
 Write-Verbose -Message "`${Bitwarden Vault Item-Login.Password In Clear-Text} = ${Bitwarden Vault Item-Login.Password In Clear-Text}"
 Write-Verbose -Message "`${Bitwarden Vault Item-Login.Username In Clear-Text} = ${Bitwarden Vault Item-Login.Username In Clear-Text}"
 
-$CliXmlFile = Get-ChildItem -Path "$PSScriptRoot\..\..\.CommonItems\FolderId and FolderFQN *.clixml" `
+$CliXmlFile = Get-ChildItem -Path "$PSScriptRoot\..\..\.CommonItems\FolderId and ProjectTitle *.clixml" `
 | Sort-Object `
 | Select-Object -Last 1
 $CliXmlHT = Import-CliXml -Path $CliXmlFile.FullName
@@ -46,7 +46,7 @@ foreach ($Ea in ($CliXmlHT.GetEnumerator() | Write-Output)) {
   Set-Variable -Name $_Var_Name -Value ($Ea.Value)
 }
 
-$QltFile = Get-ChildItem -Path "$PSScriptRoot\..\..\.CommonItems\Quick Lookup Table for $FolderFQN *.csv" `
+$QltFile = Get-ChildItem -Path "$PSScriptRoot\..\..\.CommonItems\Quick Lookup Table for $ProjectTitle *.csv" `
 | Sort-Object `
 | Select-Object -Last 1
 
