@@ -12,7 +12,7 @@ param (
 Set-StrictMode -Version 'Latest'
 ${.CommonItems} = Resolve-Path -Path "$PSScriptRoot\..\..\..\.CommonItems" | Select-Object -ExpandProperty 'Path'
 [System.Environment]::SetEnvironmentVariable('.CommonItems',${.CommonItems})
-$FolderFQN = Import-CliXml -Path "${env:.CommonItems}\FolderFQN.clixml"
+$ProjectTitle = Import-CliXml -Path "${env:.CommonItems}\ProjectTitle.clixml"
 ${WU Server25 Scripts Parent Folder Path} = "${env:.CommonItems}\Offline WU\Server 25" 
 
 <#
