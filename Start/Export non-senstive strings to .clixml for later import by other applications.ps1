@@ -42,7 +42,7 @@ param (
     Mandatory = $true
   )]
   [System.String]
-  $FolderFQN,
+  $ProjectTitle,
 
   [Parameter(
     Mandatory = $true
@@ -59,10 +59,10 @@ Export-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\EmailAddressOfBitwardenAcc
 <# Note |
   Fully Qualified Name (FQN) of the Folder object in the Bitwarden 
   Vault that contains the secure strings for this project follows 
-  the NAME of the project: $FolderFQN
+  the NAME of the project: $ProjectTitle
 #>
 Export-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\BadPassword.clixml" -InputObject ($BadPassword)
-Export-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\FolderFQN.clixml" -InputObject ($FolderFQN)
+Export-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\ProjectTitle.clixml" -InputObject ($ProjectTitle)
 
 ${Full Computer Name} = Get-ItemPropertyValue -Path "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" -Name 'HostName'
 Export-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\Full Computer Name.clixml" -InputObject (${Full Computer Name})
