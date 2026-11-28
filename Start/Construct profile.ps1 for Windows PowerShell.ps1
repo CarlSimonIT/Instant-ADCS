@@ -27,14 +27,14 @@ param (
 )
 
 #region | Define the 'New Windows PowerShell Base Folder PARTIAL Path' variable |
-$FolderFQN = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\FolderFQN.clixml"
+$ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\ProjectTitle.clixml"
 
 $ParentPath = Resolve-Path -Path "$PSScriptRoot\.." | Select-Object -ExpandProperty 'Path'
-$NewPath = Join-Path -Path $ParentPath -ChildPath "output\$FolderFQN"
+$NewPath = Join-Path -Path $ParentPath -ChildPath "output\$ProjectTitle"
 $NewFolderPath = [System.IO.DirectoryInfo]$NewPath
 
-${New Windows PowerShell Base Folder Path} = Join-Path -Path "$NewFolderPath" -ChildPath "usb1\$FolderFQN\Base\5.1"
-${New Windows PowerShell Base Folder PARTIAL Path} = Join-Path -Path "output\$FolderFQN" -ChildPath "usb1\$FolderFQN\Base\5.1"
+${New Windows PowerShell Base Folder Path} = Join-Path -Path "$NewFolderPath" -ChildPath "usb1\$ProjectTitle\Base\5.1"
+${New Windows PowerShell Base Folder PARTIAL Path} = Join-Path -Path "output\$ProjectTitle" -ChildPath "usb1\$ProjectTitle\Base\5.1"
 #endregion
 
 #region | Set variable values and construct profile.ps1 for Windows PowerShell |
