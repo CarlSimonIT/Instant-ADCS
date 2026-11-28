@@ -1,7 +1,7 @@
 #Requires -Version 7.4
 #Requires -PSEdition Core
 
-$FolderFQN = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\FolderFQN.clixml"
+$ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\ProjectTitle.clixml"
 $EmailAddressOfBitwardenAccount = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\EmailAddressOfBitwardenAccount.clixml"
 
 #region | Install Modules for Credential Generation and Retrevial |
@@ -35,7 +35,7 @@ ${SAT Was Already Built} = Test-Path -Path ".\output\builtModule\$ModuleName"
 if (${SAT Was Already Built}) {
   Write-Verbose -Message "Import functions defined in $([System.Char]34)Lightweight Functions.ps1$([System.Char]34) to use 'Call-ISO8601TimeDate'"
   $ParentPath = Resolve-Path -Path "$((Get-Location).Path)\.." | Select-Object -ExpandProperty 'Path'
-  ${Lightweight Functions Path} = Join-Path -Path $ParentPath -ChildPath "$FolderFQN\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Lightweight Functions.ps1"
+  ${Lightweight Functions Path} = Join-Path -Path $ParentPath -ChildPath "$ProjectTitle\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Lightweight Functions.ps1"
   . ${Lightweight Functions Path}
   $TimeDate = Call-ISO8601TimeDate
 
@@ -84,15 +84,15 @@ Set-PrerequisiteConditions @HT
 #endregion
 
 #region | Authenticate into the Bitwarden CLI and register the local Secrets Vault |
-Write-Verbose -Message "Generating the '!BW_CLIENTID $FolderFQN' user-scope environment variable"
-${Bitwarden Client ID Title} = "!BW_CLIENTID $FolderFQN"
+Write-Verbose -Message "Generating the '!BW_CLIENTID $ProjectTitle' user-scope environment variable"
+${Bitwarden Client ID Title} = "!BW_CLIENTID $ProjectTitle"
 $key1 = 'BW_CLIENTID'
 $scope1 = 'User'
 ${BW_CLIENTID Secret} = Get-StoredCredential -Target ${Bitwarden Client ID Title} -AsCredentialObject | Select-Object -ExpandProperty 'Password'
 [System.Environment]::SetEnvironmentVariable($key1,${BW_CLIENTID Secret},$scope1)
 
-Write-Verbose -Message "Generating the '!BW_CLIENTSECRET $FolderFQN' user-scope environment variable"
-${Bitwarden Client Secret Title} = "!BW_CLIENTSECRET $FolderFQN"
+Write-Verbose -Message "Generating the '!BW_CLIENTSECRET $ProjectTitle' user-scope environment variable"
+${Bitwarden Client Secret Title} = "!BW_CLIENTSECRET $ProjectTitle"
 $key2 = 'BW_CLIENTSECRET'
 $scope2 = 'User'
 ${BW_CLIENTSECRET Secret} = Get-StoredCredential -Target ${Bitwarden Client Secret Title} -AsCredentialObject | Select-Object -ExpandProperty 'Password'
@@ -102,10 +102,10 @@ Unlock-BwCli -EmailAddressOfBitwardenAccount $EmailAddressOfBitwardenAccount -Ve
 
 $ModuleName = 'SecretManagement.Warden'
 try {
-  $SecretVaultInfo = Get-SecretVault -Name $FolderFQN -ErrorAction 'Stop'
+  $SecretVaultInfo = Get-SecretVault -Name $ProjectTitle -ErrorAction 'Stop'
 } catch {
   $HT = @{
-    Name            = $FolderFQN
+    Name            = $ProjectTitle
     ModuleName      = $ModuleName
     VaultParameters = @{
       ExportObjectsToSecureNotesAs = 'CliXml'
@@ -119,8 +119,8 @@ try {
 ${Bitwarden Account Password Title} = "!Bitwarden Account Password-DELETE THIS"
 $EncryptedObject = Get-StoredCredential -Target ${Bitwarden Account Password Title}
 $EncryptedPassword = $EncryptedObject.Password
-Unlock-SecretVault -Name $FolderFQN -Password $EncryptedPassword
+Unlock-SecretVault -Name $ProjectTitle -Password $EncryptedPassword
 
-$IsSecretVaultUnlocked = Test-SecretVault -Name $FolderFQN
+$IsSecretVaultUnlocked = Test-SecretVault -Name $ProjectTitle
 Write-Verbose -Message "`$IsSecretVaultUnlocked = $IsSecretVaultUnlocked"
 #endregion
