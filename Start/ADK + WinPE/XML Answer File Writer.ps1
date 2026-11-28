@@ -14,13 +14,13 @@
 #region |  |
 $error.Clear()
 
-$FolderFQN = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\FolderFQN.clixml"
-. "$PSScriptRoot\..\..\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\External Bootable Media Drive Letters.ps1"
-. "$PSScriptRoot\..\..\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\External Storage Media Drive Letters.ps1"
-. "$PSScriptRoot\..\..\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Computer Info Lite.ps1"
-. "$PSScriptRoot\..\..\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Location - Culture - Geography.ps1"
-. "$PSScriptRoot\..\..\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Class Definitions\Windows Server Image Index.ps1"
-. "$PSScriptRoot\..\..\output\$FolderFQN\usb1\$FolderFQN\Base\5.1\Constants for Organization Naming that are not directly related to IT operations.ps1"
+$ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\ProjectTitle.clixml"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Storage Media Drive Letters.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Computer Info Lite.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Location - Culture - Geography.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Class Definitions\Windows Server Image Index.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Constants for Organization Naming that are not directly related to IT operations.ps1"
 $__DirectoryForDscConfigs = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\__DirectoryForDscConfigs.clixml"
 #endregion
 
@@ -353,7 +353,7 @@ $XmlWriter.WriteStartDocument()
                 "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
                 "-Command "
                 $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
+                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
                 $([System.Char]34)
               )
             ))
@@ -370,7 +370,7 @@ $XmlWriter.WriteStartDocument()
                 "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
                 "-Command "
                 $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
+                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
                 $([System.Char]34)
               )
             ))
@@ -387,7 +387,7 @@ $XmlWriter.WriteStartDocument()
                 "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
                 "-Command "
                 $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
+                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
                 $([System.Char]34)
               )
             ))
@@ -404,7 +404,7 @@ $XmlWriter.WriteStartDocument()
                 "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
                 "-Command "
                 $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
+                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
                 $([System.Char]34)
               )
             ))
@@ -421,7 +421,7 @@ $XmlWriter.WriteStartDocument()
                 "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
                 "-Command "
                 $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
+                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
                 $([System.Char]34)
               )
             ))
@@ -438,7 +438,7 @@ $XmlWriter.WriteStartDocument()
                 "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
                 "-Command "
                 $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
+                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
                 $([System.Char]34)
               )
             ))
@@ -455,7 +455,7 @@ $XmlWriter.WriteStartDocument()
                 "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
                 "-Command "
                 $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
+                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
                 $([System.Char]34)
               )
             ))
@@ -472,7 +472,7 @@ $XmlWriter.WriteStartDocument()
                 "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
                 "-Command "
                 $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
+                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
                 $([System.Char]34)
               )
             ))
@@ -491,7 +491,7 @@ $XmlWriter.WriteStartDocument()
                 "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
                 "-Command "
                 $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
                 $([System.Char]34)
               )
             ))
@@ -508,7 +508,7 @@ $XmlWriter.WriteStartDocument()
                 "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
                 "-Command "
                 $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
                 $([System.Char]34)
               )
             ))
@@ -525,7 +525,7 @@ $XmlWriter.WriteStartDocument()
                 "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
                 "-Command "
                 $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
                 $([System.Char]34)
               )
             ))
@@ -543,7 +543,7 @@ $XmlWriter.WriteStartDocument()
                   "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
                   "-Command "
                   $([System.Char]34)
-                  "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                  "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
                   $([System.Char]34)
                 )
               ))
@@ -560,7 +560,7 @@ $XmlWriter.WriteStartDocument()
                   "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
                   "-Command "
                   $([System.Char]34)
-                  "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                  "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
                   $([System.Char]34)
                 )
               ))
@@ -581,7 +581,7 @@ $XmlWriter.WriteStartDocument()
                   "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
                   "-Command "
                   $([System.Char]34)
-                  "Set-Location -Path `$env:DSC_CFG_ROOT\$FolderFQN; Get-Content -Raw -Path $([System.Char]39).\02 Paleoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                  "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\02 Paleoarchean.ps1$([System.Char]39) | Invoke-Expression"
                   $([System.Char]34)
                 )
               ))
@@ -4985,9 +4985,9 @@ $XmlWriter.WriteStartDocument()
       #region |  |
       "`n"
       "`t`t`t# Restore Credential Manager data |`n"
-      "`t`t`t#$([System.Char]34)`$usb0\$FolderFQN\sec\$FolderFQN.crd$([System.Char]34) | Set-Clipboard`n"
-      "`t`t`t#$([System.Char]34)`$env:DSC_CFG_ROOT\$FolderFQN\sec\$FolderFQN.crd$([System.Char]34) | Set-Clipboard`n"
-      "`t`t`t$([System.Char]34)`$env:DSC_CFG_ROOT\sec\$FolderFQN.crd$([System.Char]34) | Set-Clipboard`n"
+      "`t`t`t#$([System.Char]34)`$usb0\$ProjectTitle\sec\$ProjectTitle.crd$([System.Char]34) | Set-Clipboard`n"
+      "`t`t`t#$([System.Char]34)`$env:DSC_CFG_ROOT\$ProjectTitle\sec\$ProjectTitle.crd$([System.Char]34) | Set-Clipboard`n"
+      "`t`t`t$([System.Char]34)`$env:DSC_CFG_ROOT\sec\$ProjectTitle.crd$([System.Char]34) | Set-Clipboard`n"
       "`t`t`tcontrol.exe /Name Microsoft.CredentialManager`n"
       "`t`t`tpause`n"
       "`t`t`tStart-Sleep 20`n"
@@ -4995,9 +4995,9 @@ $XmlWriter.WriteStartDocument()
       #endregion
       { # ConvertTo-HereStringCompatible |
         # Restore Credential Manager data |
-        #"$usb0\$FolderFQN\sec\$FolderFQN.crd" | Set-Clipboard
-        #"$env:DSC_CFG_ROOT\$FolderFQN\sec\$FolderFQN.crd" | Set-Clipboard
-        "$env:DSC_CFG_ROOT\sec\$FolderFQN.crd" | Set-Clipboard
+        #"$usb0\$ProjectTitle\sec\$ProjectTitle.crd" | Set-Clipboard
+        #"$env:DSC_CFG_ROOT\$ProjectTitle\sec\$ProjectTitle.crd" | Set-Clipboard
+        "$env:DSC_CFG_ROOT\sec\$ProjectTitle.crd" | Set-Clipboard
         control.exe /Name Microsoft.CredentialManager
         pause
         Start-Sleep 20
@@ -5117,7 +5117,7 @@ $XmlWriter.WriteStartDocument()
       #region |  |
       "`n"
       "`t`t`t#region | Classes/Functions/Variables defined before launching a chronological unit |`n"
-      "`t`t`t`$ProjectName = $([System.Char]34)$FolderFQN$([System.Char]34)`n"
+      "`t`t`t`$ProjectName = $([System.Char]34)$ProjectTitle$([System.Char]34)`n"
       "`t`t`t# $([System.Char]34).s$([System.Char]34) stands for $([System.Char]34)dot-sourced$([System.Char]34)`n"
       "`t`t`t`${.s} = $([System.Char]34)`$env:DSC_CFG_ROOT\`$ProjectName\Dot-Sourced Structural Data$([System.Char]34)`n"
       "`t`t`t`n"
@@ -5554,7 +5554,7 @@ $XmlWriter.WriteStartDocument()
 
       { # ConvertTo-HereStringCompatible |
         #region | Classes/Functions/Variables defined before launching a chronological unit |
-        $ProjectName = "$FolderFQN"
+        $ProjectName = "$ProjectTitle"
         # ".s" stands for "dot-sourced"
         ${.s} = "$env:DSC_CFG_ROOT\$ProjectName\Dot-Sourced Structural Data"
 
@@ -6119,7 +6119,7 @@ $XmlDocument.ChildNodes[0].Encoding = $null
 
 <#
 #>
-# autounattend.xml belongs on $OSDeploy but will put in 'output\$FolderFQN\usb1' for the moment
+# autounattend.xml belongs on $OSDeploy but will put in 'output\$ProjectTitle\usb1' for the moment
 # Rename current autounattend.xml, if present |
 if (Test-Path -Path "$usb1\autounattend.xml") {
   Rename-Item -Path "$usb1\autounattend.xml" -NewName "autounattend-$(Call-DateVar).xml"
@@ -6128,7 +6128,7 @@ if (Test-Path -Path "$usb1\autounattend.xml") {
 # #$XmlDocument.Save("$OSDeploy\autounattend.xml")
 if ($null -ne $usb1) {
   $XmlDocument.Save("$usb1\autounattend.xml")
-  $XmlDocument.Save("$PSScriptRoot\..\..\output\$FolderFQN\usb1\autounattend.xml")
+  $XmlDocument.Save("$PSScriptRoot\..\..\output\$ProjectTitle\usb1\autounattend.xml")
 }
 if ($null -ne $usb0) {
   if (Test-Path -Path "$usb0\autounattend.xml") {Rename-Item -Path "$usb0\autounattend.xml" -NewName "autounattend-$(Call-DateVar).xml"}
