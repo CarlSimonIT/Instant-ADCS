@@ -3,8 +3,8 @@
 
 #region | Synchronize contents of project folder in online Bitwarden Vault down to local Secrets Vault |
 Unlock-BwCli -Verbose
-$FolderFQN = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\FolderFQN.clixml"
-Write-Host -Object "  Synchronize contents of '$FolderFQN' folder in online Bitwarden Vault down to local Secrets Vault.`n  Synchronization to local Windows Credential Manager will take place shortly." -ForegroundColor ([System.ConsoleColor]::DarkCyan)
+$ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\ProjectTitle.clixml"
+Write-Host -Object "  Synchronize contents of '$ProjectTitle' folder in online Bitwarden Vault down to local Secrets Vault.`n  Synchronization to local Windows Credential Manager will take place shortly." -ForegroundColor ([System.ConsoleColor]::DarkCyan)
 bw.exe sync
 Write-Host -Object ""
 #endregion
@@ -15,9 +15,9 @@ $FolderId = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\FolderId.cl
 ${Quick Lookup Table Note Here-String} = @"
 
   Saving the 'username', 'id', 'name', and 'notes' attributes of each 
-  Bitwarden object of type 'Item' located within the '$FolderFQN' 
+  Bitwarden object of type 'Item' located within the '$ProjectTitle' 
   folder of the online Bitwarden Vault into the 
-  'Quick Lookup Table for $FolderFQN.csv' file-system object...
+  'Quick Lookup Table for $ProjectTitle.csv' file-system object...
 
 "@
 Write-Host -Object ${Quick Lookup Table Note Here-String} -ForegroundColor ([System.ConsoleColor]::Cyan)
@@ -40,7 +40,7 @@ $HT3 = @{
 }
 
 $TimeDate = (Call-ISO8601TimeDateUTC).Replace(':','-')
-$QltFile = [System.IO.FileInfo]"$PSScriptRoot\..\..\..\.CommonItems\Quick Lookup Table for $FolderFQN $TimeDate.csv"
+$QltFile = [System.IO.FileInfo]"$PSScriptRoot\..\..\..\.CommonItems\Quick Lookup Table for $ProjectTitle $TimeDate.csv"
 
 bw.exe list items --folderid $FolderId `
 | ConvertFrom-Json `
