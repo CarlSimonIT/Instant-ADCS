@@ -13,7 +13,7 @@ Write-Host -Object ""
 
 
 #region | Quick Lookup Table |
-$CliXmlFile = Get-ChildItem -Path "$PSScriptRoot\..\..\.CommonItems\FolderId and FolderFQN *.clixml" `
+$CliXmlFile = Get-ChildItem -Path "$PSScriptRoot\..\..\.CommonItems\FolderId and ProjectTitle *.clixml" `
 | Sort-Object `
 | Select-Object -Last 1
 $CliXmlHT = Import-CliXml -Path $CliXmlFile.FullName
@@ -26,9 +26,9 @@ foreach ($Ea in ($CliXmlHT.GetEnumerator() | Write-Output)) {
 ${Quick Lookup Table Note Here-String} = @"
 
   Saving the 'username', 'id', 'name', and 'notes' attributes of each 
-  Bitwarden object of type 'Item' located within the '$FolderFQN' 
+  Bitwarden object of type 'Item' located within the '$ProjectTitle' 
   folder of the online Bitwarden Vault into the 
-  'Quick Lookup Table for $FolderFQN.csv' file-system object...
+  'Quick Lookup Table for $ProjectTitle.csv' file-system object...
 
 "@
 Write-Host -Object ${Quick Lookup Table Note Here-String} -ForegroundColor ([System.ConsoleColor]::Cyan)
@@ -39,8 +39,8 @@ $HT2 = @{Name = "name"; Expression = {$_.name}}
 $HT3 = @{Name = "notes"; Expression = {$_.notes}}
 
 $TimeDate = (Call-ISO8601TimeDateUTC).Replace(':','-')
-#$QltFile = [System.IO.FileInfo]"$PSScriptRoot\..\..\.CommonItems\Quick Lookup Table for $FolderFQN.csv"
-$QltFile = [System.IO.FileInfo]"$PSScriptRoot\..\..\.CommonItems\Quick Lookup Table for $FolderFQN $TimeDate.csv"
+#$QltFile = [System.IO.FileInfo]"$PSScriptRoot\..\..\.CommonItems\Quick Lookup Table for $ProjectTitle.csv"
+$QltFile = [System.IO.FileInfo]"$PSScriptRoot\..\..\.CommonItems\Quick Lookup Table for $ProjectTitle $TimeDate.csv"
 
 bw.exe list items --folderid $FolderID `
 | ConvertFrom-Json `
