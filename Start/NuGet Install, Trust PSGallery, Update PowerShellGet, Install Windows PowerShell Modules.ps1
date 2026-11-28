@@ -156,6 +156,7 @@ $InstallModuleHT = @{
 }
 $ModuleNames = @(
   'CredentialManager'
+  'Indented.Net.IP'
 )
 foreach ($ModuleName in $ModuleNames) {
   try {
