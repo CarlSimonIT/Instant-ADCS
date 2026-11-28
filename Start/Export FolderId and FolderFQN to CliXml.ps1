@@ -7,16 +7,16 @@ Write-Verbose -Message "Collect GUID value of `$FolderId for the 'Instant-ADCS' 
 
 Unlock-BwCLI -Verbose
 
-#$FolderFQN = 'Instant-ADCS'
-$FolderFQN = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\FolderFQN.clixml"
+#$ProjectTitle = 'Instant-ADCS'
+$ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\ProjectTitle.clixml"
 
-$FolderId = New-BitwardenVaultFolder -Verbose:$true -Name $FolderFQN -Check
+$FolderId = New-BitwardenVaultFolder -Verbose:$true -Name $ProjectTitle -Check
 
 
 $TimeDate = (Call-ISO8601TimeDateUTC).Replace(':','-')
 $CliXmlHT = [System.Collections.Hashtable]::New()
-$CliXmlHT.Add('FolderFQN',$FolderFQN)
+$CliXmlHT.Add('ProjectTitle',$ProjectTitle)
 $CliXmlHT.Add('FolderId',$FolderId)
-$path = "$PSScriptRoot\..\..\.CommonItems\FolderId and FolderFQN $TimeDate.clixml"
+$path = "$PSScriptRoot\..\..\.CommonItems\FolderId and ProjectTitle $TimeDate.clixml"
 $CliXmlFile = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'File' -Force}      
 Export-CliXml -Path $CliXmlFile -InputObject ($CliXmlHT)
