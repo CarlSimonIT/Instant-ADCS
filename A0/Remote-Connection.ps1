@@ -79,11 +79,11 @@ $_Var_Name = 'Redirected Error'
 try {Clear-Variable -Name $_Var_Name -ErrorAction 'Stop'} catch {New-Variable -Name $_Var_Name -Value $null}
 
 ${Redirected Error} = $(
-  Get-VM -VMName ([qcc]::VM($ConfigTargetCname)) | Out-Null
+  Get-VM -VMName ([QuickMgmtCnameConversion]::VM($ConfigTargetCname)) | Out-Null
 ) 2>&1
 <#
   trap [Microsoft.HyperV.PowerShell.VirtualizationException] {
-    Write-Host -Object "`tVM with `$VMName = $([qcc]::VM($ConfigTargetCname)) is not defined..."
+    Write-Host -Object "`tVM with `$VMName = $([QuickMgmtCnameConversion]::VM($ConfigTargetCname)) is not defined..."
     continue
   }
 #>
@@ -148,10 +148,10 @@ if (${Redirected Error} -eq $null) {
               whose UserNames follow the pattern "DomainNetBiosName \d\d\d" while other OS instances will 
               contain non-domain accounts whose UserNames follow the pattern "ComputerName \d\d\d". 
 
-              Take advantage of the fact that [qcc]::CN(${d0ma!n}) produces a length-0 string. 
+              Take advantage of the fact that [QuickMgmtCnameConversion]::CN(${d0ma!n}) produces a length-0 string. 
 
               Also take advantage of the fact that a Credential Manager entry exists for "${d0ma!n} \d{3}" but
-              not for "$([qcc]::CN($cname)) \d{3}"? 
+              not for "$([QuickMgmtCnameConversion]::CN($cname)) \d{3}"? 
             #>
 
             if ( # [QuickCnameConversions]::CN($Matches['LHS']) is a length-0 string, and therefore $Matches['LHS'] = ${d0ma!n} |
@@ -317,7 +317,7 @@ if (${Redirected Error} -eq $null) {
 
   return Get-PSSession -Name $SessionName
 } else {
-  Write-Host -Object "VM with `$VMName $([System.Char]39)$([qcc]::VM($ConfigTargetCname))$([System.Char]39) d.n.e."
+  Write-Host -Object "VM with `$VMName $([System.Char]39)$([QuickMgmtCnameConversion]::VM($ConfigTargetCname))$([System.Char]39) d.n.e."
 }
 $Host.PrivateData.VerboseForegroundColor = [System.ConsoleColor]::Yellow
 $Host.PrivateData.VerboseBackgroundColor = [System.ConsoleColor]::Black
