@@ -45,6 +45,26 @@ if ($null -ne ${VLAN .txt Files}) {
         #PsDscRunAsCredential       =         [PSCredential]${VLAN .txt File}.PsDscRunAsCredential
         DependsOn                   =         ${Dependencys Event Log Channel Status}
       }
+    } else {
+      ${Title Of Virtual LAN} = ([System.IO.FileInfo]${VLAN .txt File}.DestinationPath).BaseName
+      $VLAN_ID_Binary = Get-Content -Path ${VLAN .txt File}.DestinationPath
+      $VLAN_ID_Base10 = [System.Convert]::ToInt32($VLAN_ID_Binary,2)
+      $VLAN_ID_With_Padding_Base10 = $VLAN_ID_Base10.ToString('0000')
+      ${DHCPv4 Exclusion-Inclusion File} = [System.IO.FileInfo]"$env:Statics\MaxIP\IPv4\${Title Of Virtual LAN} $VLAN_ID_With_Padding_Base10\DHCPv4 Exclusion-Inclusion HT.clixml"
+
+      DHCPv4ExclusionInclusion ${VLAN .txt File}.Resource_Title {
+        FilePath                   =      [System.String]${DHCPv4 Exclusion-Inclusion File}.FullName
+        VLAN_ID_Binary             =      [System.String]$VLAN_ID_Binary
+        Ensure                     =      [System.String]'Present'
+        #PsDscRunAsCredential      =      [PSCredential]${VLAN .txt File}.PsDscRunAsCredential
+        DependsOn                  =      ${Dependencys Event Log Channel Status}
+      }
+
+      ${Is Exc-Inc Defined at Time of MOF Compilation?} = Test-Path -Path ${DHCPv4 Exclusion-Inclusion File}.FullName
+      if (${Is Exc-Inc Defined at Time of MOF Compilation?}) {
+        
+
+      }
     }
   }
 }
