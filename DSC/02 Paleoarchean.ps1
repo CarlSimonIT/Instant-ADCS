@@ -4,6 +4,7 @@
 
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
 #region | Classes/Functions/Variables defined before launching a chronological unit |
+Set-Location -Path \
 $ProjectTitle = Import-Clixml -Path "$env:DSC_CFG_ROOT\CliXmls\ProjectTitle.clixml";
 ${.s} = "$env:DSC_CFG_ROOT\$ProjectTitle\Dot-Sourced Structural Data"
 $__DirectoryForDscConfigs = Import-CliXml -Path "$env:DSC_CFG_ROOT\CliXmls\__DirectoryForDscConfigs.clixml"
@@ -818,7 +819,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
                     "-Command "
                     $([System.Char]34)
-                    "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\02 Paleoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                    "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\02 Paleoarchean.ps1$([System.Char]39) | Invoke-Expression -Verbose"
                     $([System.Char]34)
                   )
                 ))
@@ -827,387 +828,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             }
             #endregion
 
-            if ( # DSC Authoring Station / Primordial UnClustered Hyper-V Host |
-              ${Config Target Mgmt Cname} -in $ConfigurationData.AllNodes.Where({
-                $_.Life          -eq $true            -and `
-                $_.SuperEmpire   -eq 'Microsoft'      -and `
-                $_.Empire        -eq 'PM'             -and `
-                $_.SubEmpire     -eq 'Windows Server' -and `
-                $_.SuperDominion -match '^Yes '       -and `
-                $_.Dominion      -eq 'Hyper-V'        -and `
-                $_.Kingdom       -eq 'Non-HA'         -and `
-                $_.Species       -eq 'Primordial Hyper-V Host'
-              }).NodeMgmtCname
-            ) {
-              #region | HvH with VMs Epoch |
-              <#
-                $XmlWriter.WriteStartElement('SynchronousCommand')
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"Pre-Credential Epoch Cleanup")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-Command "
-                      $([System.Char]34)
-                      "& ([ScriptBlock]::Create(`${Pre-Credential Epoch Cleanup Here-String}))"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-              #>
-              #endregion
-
-              #region | Identity Definition Epoch |
-              <#
-                $XmlWriter.WriteStartElement('SynchronousCommand') # Execute the scriptblock titled 'IdDef_Wave_00'. Run 00.
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"Execute the scriptblock titled 'IdDef_Wave_00'. Run 00.")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-Command "
-                      $([System.Char]34)
-                      "& ([ScriptBlock]::Create(`${IdDef_Wave_00 Here-String}))"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-
-                $XmlWriter.WriteStartElement('SynchronousCommand') # Wait 11 Seconds
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"Just wait, okay?!")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-NoProfile "
-                      "-Command "
-                      $([System.Char]34)
-                      "Start-Sleep 11"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-
-                $XmlWriter.WriteStartElement('SynchronousCommand') # Execute the scriptblock titled 'IdDef_Wave_00'. Run 01.
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"Execute the scriptblock titled 'IdDef_Wave_00'. Run 01.")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-Command "
-                      $([System.Char]34)
-                      "& ([ScriptBlock]::Create(`${IdDef_Wave_00 Here-String}))"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-
-                $XmlWriter.WriteStartElement('SynchronousCommand') # Wait 11 Seconds
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"Just wait, okay?!")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-NoProfile "
-                      "-Command "
-                      $([System.Char]34)
-                      "Start-Sleep 11"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-
-                $XmlWriter.WriteStartElement('SynchronousCommand') # Execute the scriptblock titled 'IdDef_Wave_00'. Run 02.
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"Execute the scriptblock titled 'IdDef_Wave_00'. Run 02.")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-Command "
-                      $([System.Char]34)
-                      "& ([ScriptBlock]::Create(`${IdDef_Wave_00 Here-String}))"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-
-                $XmlWriter.WriteStartElement('SynchronousCommand') # Wait 11 Seconds
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"Just wait, okay?!")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-NoProfile "
-                      "-Command "
-                      $([System.Char]34)
-                      "Start-Sleep 11"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-
-              #>
-
-              <#
-                $XmlWriter.WriteStartElement('SynchronousCommand') # Execute the scriptblock titled 'IdDef_Wave_00'. Run 03.
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"Execute the scriptblock titled 'IdDef_Wave_00'. Run 03.")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-Command "
-                      $([System.Char]34)
-                      "& ([ScriptBlock]::Create(`${IdDef_Wave_00 Here-String}))"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-
-                $XmlWriter.WriteStartElement('SynchronousCommand') # Wait 5 seconds
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"Just wait, okay?!")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-NoProfile "
-                      "-Command "
-                      $([System.Char]34)
-                      "Start-Sleep 5"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-              #>
-
-              <#
-                $XmlWriter.WriteStartElement('SynchronousCommand') # Execute the scriptblock titled 'IdDef_Wave_01'. Run 00.
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"Execute the scriptblock titled 'IdDef_Wave_01'. Run 00.")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-Command "
-                      $([System.Char]34)
-                      "& ([ScriptBlock]::Create(`${IdDef_Wave_01 Here-String}))"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-
-                $XmlWriter.WriteStartElement('SynchronousCommand') # Wait 6 Seconds
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"Just wait, okay?!")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-NoProfile "
-                      "-Command "
-                      $([System.Char]34)
-                      "Start-Sleep 6"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-              #>
-              #endregion
-              
-              #region | VHDX Epoch |
-              <#
-                $XmlWriter.WriteStartElement('SynchronousCommand') # Deploy XML files for VMs
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"Deploy XML files for VMs")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-Command "
-                      $([System.Char]34)
-                      "& ([ScriptBlock]::Create(`${Prepare_XML_Files Here-String}))"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-
-                $XmlWriter.WriteStartElement('SynchronousCommand') # Define MetaConfig.mof + Pending.mof files for VMs
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"Define MetaConfig.mof + Pending.mof files for VMs")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-Command "
-                      $([System.Char]34)
-                      "& ([ScriptBlock]::Create(`${Bootstrap_MOFs Here-String}))"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-
-              #>
-
-              <#
-                $XmlWriter.WriteStartElement('SynchronousCommand') # VHDX Epoch Wave 00: Spin-up VM but leave unstarted.
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"VHDX Epoch Wave 00: Spin-up VM but leave unstarted.")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-Command "
-                      $([System.Char]34)
-                      "& ([ScriptBlock]::Create(`${VhdxEpoch_Wave_00 Here-String}))"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-
-                $XmlWriter.WriteStartElement('SynchronousCommand') # Vhdx Epoch Cleanup
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"Vhdx Epoch Cleanup")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-Command "
-                      $([System.Char]34)
-                      "& ([ScriptBlock]::Create(`${Vhdx Epoch Cleanup Here-String}))"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-              #>
-              #endregion
-
-              #region | DSC Push Server Epoch |
-              $XmlWriter.WriteStartElement('SynchronousCommand'); $XmlWriter.WriteElementString('Description',"")
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "powershell.exe "
-                    "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                    "-Command "
-                    $([System.Char]34)
-                    "& ([ScriptBlock]::Create(`${Epoch_B__HvH_with_VMs__Wave_01 Here-String}))"
-                    $([System.Char]34)
-                  )
-                ))
-              $XmlWriter.WriteEndElement()
-
-
-              <#
-                $XmlWriter.WriteStartElement('SynchronousCommand') # DSC Push Server Epoch. Wave__00: Bind additional storage controllers to unstarted VM.
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"DSC Push Server Epoch. Wave__00: Bind additional storage controllers to unstarted VM.")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-Command "
-                      $([System.Char]34)
-                      "& ([ScriptBlock]::Create(`${Wave__00 Here-String}))"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-
-                $XmlWriter.WriteStartElement('SynchronousCommand') # DSC Push Server Epoch. Wave__01: VM start-up.
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"DSC Push Server Epoch. Wave__01: VM start-up.")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-Command "
-                      $([System.Char]34)
-                      "& ([ScriptBlock]::Create(`${Wave__01 Here-String}))"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-              #>
-
-              $XmlWriter.WriteStartElement('SynchronousCommand') # Wait for LCM to complete pending.mof.
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                $XmlWriter.WriteElementString('Description',"Wait for LCM to complete pending.mof.")
-                $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "powershell.exe "
-                    "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                    "-Command "
-                    $([System.Char]34)
-                    "& ([ScriptBlock]::Create(`${Wait4LCM + import private Key Here-String}))"
-                    $([System.Char]34)
-                  )
-                ))
-              $XmlWriter.WriteEndElement()
-
-              <#
-                $XmlWriter.WriteStartElement('SynchronousCommand') # DSC Push Server Epoch. Wave__02: Pre-AD PKI.
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"DSC Push Server Epoch. Wave__02: Pre-AD PKI.")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-Command "
-                      $([System.Char]34)
-                      "& ([ScriptBlock]::Create(`${Wave__02 Here-String}))"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()
-
-                $XmlWriter.WriteStartElement('SynchronousCommand') # DSC Push Server Epoch. Wave__03: New AD Forest.
-                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                  $XmlWriter.WriteElementString('Description',"DSC Push Server Epoch. Wave__03: New AD Forest.")
-                  $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                  $XmlWriter.WriteElementString('CommandLine',$(
-                    -join @(
-                      "powershell.exe "
-                      "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                      "-Command "
-                      $([System.Char]34)
-                      "& ([ScriptBlock]::Create(`${Wave__03 Here-String}))"
-                      $([System.Char]34)
-                    )
-                  ))
-                $XmlWriter.WriteEndElement()                
-              #>
-              #endregion
-            }
-
-            if ( # a VM instance of Windows Server running Desktop Experience |
+            if ( # a VIRTUAL MACHINE instance of WINDOWS SERVER running DESKTOP EXPERIENCE |
               (
                 ${Config Target Mgmt Cname} -in $ConfigurationData.AllNodes.Where({
                   $_.Life          -eq $true            -and `
@@ -1226,13 +847,13 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                 $XmlWriter.WriteElementString('CommandLine',$(
                   -join @(
                     "powershell.exe "
+                    "-NoProfile "
                     "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
                     "-Command "
                     $([System.Char]34)
                     "iex "
                     "-Verbose "
                     "-Command "
-                    #"`$(gc -Raw 'C:\Windows\Setup\Scripts\UserOnce.ps1') "
                     "$([System.Char]39)Get-Content -Raw -Path C:\Windows\Setup\Scripts\UserOnce.ps1$([System.Char]39) "
                     $([System.Char]34)
                   )
@@ -1240,38 +861,16 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
               $XmlWriter.WriteEndElement()
             }
 
-            if ( # any VM running Windows Server | Wait and Run FirstLogon.ps1 Script again |
+            if ( # any VM running Windows Server |
               ${Config Target Mgmt Cname} -in $ConfigurationData.AllNodes.Where({
                 $_.Life          -eq $true            -and `
                 $_.SuperEmpire   -eq 'Microsoft'      -and `
                 $_.Empire        -eq 'VM'             -and `
                 $_.SubEmpire     -eq 'Windows Server'
               }).NodeMgmtCname
-            ) {
-              $XmlWriter.WriteStartElement('SynchronousCommand')
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                $XmlWriter.WriteElementString('Description',"First logon commands inside FirstLogon.ps1 file. Run it again, fuck it.")
-                $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "powershell.exe "
-                    "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                    "-Command "
-                    $([System.Char]34)
-                    "Get-Content "
-                    "-Raw "
-                    "-Path "
-                    "$([System.Char]39)C:\Windows\Setup\Scripts\FirstLogon.ps1$([System.Char]39) "
-                    "| "
-                    "Invoke-Expression "
-                    "-Verbose"
-                    $([System.Char]34)
-                  )
-                ))
-              $XmlWriter.WriteEndElement()
-            }
+            ) {}
 
-            if ( # any VM running Windows Server | Bootstrap MOF-Run 0 | Bootstrap MOF-Run 1 | Bootstrap MOF-Run 2 |
+            if ( # any VM running Windows Server | Bootstrap MOF-Run 0 | StorageSpaces1.ps1 |
               ${Config Target Mgmt Cname} -in $ConfigurationData.AllNodes.Where({
                 $_.Life          -eq $true            -and `
                 $_.SuperEmpire   -eq 'Microsoft'      -and `
@@ -1294,69 +893,6 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                 ))
               $XmlWriter.WriteEndElement()
 
-              $XmlWriter.WriteStartElement('SynchronousCommand'); $XmlWriter.WriteElementString('Description',"Bootstrap MOF-Run 1")
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "powershell.exe "
-                    "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                    "-Command "
-                    $([System.Char]34)
-                    "Start-DscConfiguration -UseExisting -Force -Verbose -Wait"
-                    $([System.Char]34)
-                  )
-                ))
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); $XmlWriter.WriteElementString('Description',"Bootstrap MOF-Run 2")
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "powershell.exe "
-                    "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                    "-Command "
-                    $([System.Char]34)
-                    "Start-DscConfiguration -UseExisting -Force -Verbose -Wait"
-                    $([System.Char]34)
-                  )
-                ))
-              $XmlWriter.WriteEndElement()
-            }
-
-            if ($false) { # any VM running Windows Server | StorageSpaces0.ps1 |
-              $XmlWriter.WriteStartElement('SynchronousCommand')
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                $XmlWriter.WriteElementString('Description',"Execute StorageSpaces0.ps1 script.")
-                $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "powershell.exe "
-                    "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                    "-Command "
-                    $([System.Char]34)
-                    "Get-Content "
-                    "-Raw "
-                    "-Path "
-                    "$([System.Char]39)C:\Windows\Setup\Scripts\StorageSpaces0.ps1$([System.Char]39) "
-                    "| "
-                    "Invoke-Expression "
-                    "-Verbose"
-                    $([System.Char]34)
-                  )
-                ))
-              $XmlWriter.WriteEndElement()
-            }
-
-            if ( # any VM running Windows Server | StorageSpaces1.ps1 |
-              ${Config Target Mgmt Cname} -in $ConfigurationData.AllNodes.Where({
-                $_.Life          -eq $true            -and `
-                $_.SuperEmpire   -eq 'Microsoft'      -and `
-                $_.Empire        -eq 'VM'             -and `
-                $_.SubEmpire     -eq 'Windows Server'
-              }).NodeMgmtCname
-            ) {
               $XmlWriter.WriteStartElement('SynchronousCommand')
                 $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
                 $XmlWriter.WriteElementString('Description',"Execute StorageSpaces1.ps1 script.")
@@ -1377,381 +913,6 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     $([System.Char]34)
                   )
                 ))
-              $XmlWriter.WriteEndElement()
-            }
-
-            if ( # any VM running Windows Server | Bootstrap MOF-Run 3 | Bootstrap MOF-Run 4 | Some apps use volumes created by StorageSpaces0.ps1 | Bootstrap MOF-Run 5 |
-              ${Config Target Mgmt Cname} -in $ConfigurationData.AllNodes.Where({
-                $_.Life          -eq $true            -and `
-                $_.SuperEmpire   -eq 'Microsoft'      -and `
-                $_.Empire        -eq 'VM'             -and `
-                $_.SubEmpire     -eq 'Windows Server'
-              }).NodeMgmtCname
-            ) {
-              $XmlWriter.WriteStartElement('SynchronousCommand'); $XmlWriter.WriteElementString('Description',"Bootstrap MOF-Run 3")
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "powershell.exe "
-                    "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                    "-Command "
-                    $([System.Char]34)
-                    "Start-DscConfiguration -UseExisting -Force -Verbose -Wait"
-                    $([System.Char]34)
-                  )
-                ))
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); $XmlWriter.WriteElementString('Description',"Bootstrap MOF-Run 4")
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "powershell.exe "
-                    "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                    "-Command "
-                    $([System.Char]34)
-                    "Start-DscConfiguration -UseExisting -Force -Verbose -Wait"
-                    $([System.Char]34)
-                  )
-                ))
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); $XmlWriter.WriteElementString('Description',"Bootstrap MOF-Run 5")
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "powershell.exe "
-                    "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                    "-Command "
-                    $([System.Char]34)
-                    "Start-DscConfiguration -UseExisting -Force -Verbose -Wait"
-                    $([System.Char]34)
-                  )
-                ))
-              $XmlWriter.WriteEndElement()
-            }
-
-            if ( # DSC Authoring Station / Primordial UnClustered Hyper-V Host |
-              ${Config Target Mgmt Cname} -in $ConfigurationData.AllNodes.Where({
-                $_.Life          -eq $true            -and `
-                $_.SuperEmpire   -eq 'Microsoft'      -and `
-                $_.Empire        -eq 'PM'             -and `
-                $_.SubEmpire     -eq 'Windows Server' -and `
-                $_.SuperDominion -match '^Yes '       -and `
-                $_.Dominion      -eq 'Hyper-V'        -and `
-                $_.Kingdom       -eq 'Non-HA'         -and `
-                $_.Species       -eq 'Primordial Hyper-V Host'
-              }).NodeMgmtCname
-            ) { # pe.cmd investigation |
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:@echo off&echo:call :print ^$([System.Char]34)Setting keyboard layout for PE session^$([System.Char]34)&echo:wpeutil.exe SetKeyboardLayout 0409:00000409&echo:for ^%^%d in (C D E F G H I J K L M N O P Q T U V X Y Z^) do ()"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:if exist ^%^%d:\sources\install.wim set ^$([System.Char]34)IMAGE_FILE=^%^%d:\sources\install.wim^$([System.Char]34)&echo:if exist ^%^%d:\sources\install.esd set ^$([System.Char]34)IMAGE_FILE=^%^%d:\sources\install.esd^$([System.Char]34))"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:if exist ^%^%d:\sources\install.swm set ^$([System.Char]34)IMAGE_FILE=^%^%d:\sources\install.swm^$([System.Char]34) ^& set ^$([System.Char]34)SWM_PARAM=/SWMFile:^%^%d:\sources\install*.swm^$([System.Char]34)&echo:if exist ^%^%d:\autounattend.xml set ^$([System.Char]34)XML_FILE=^%^%d:\autounattend.xml^$([System.Char]34))"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:if exist ^%^%d:\`$OEM`$ set ^$([System.Char]34)OEM_FOLDER=^%^%d:\`$OEM`$^$([System.Char]34)&echo:if exist ^%^%d:\`$WinPEDriver`$ set ^$([System.Char]34)PEDRIVERS_FOLDER=^%^%d:\`$WinPEDriver`$^$([System.Char]34)&echo:^))"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:for /f ^$([System.Char]34)tokens=3^$([System.Char]34) ^%^%t in ($([System.Char]39)reg.exe query HKLM\System\Setup /v UnattendFile 2^^^>nul$([System.Char]39)^) do ( if exist ^%^%t set ^$([System.Char]34)XML_FILE=^%^%t^$([System.Char]34) ^))"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:if not defined IMAGE_FILE call :fail ^$([System.Char]34)Could not locate install.wim, install.esd or install.swm.^$([System.Char]34)&echo:if not defined XML_FILE call :fail ^$([System.Char]34)Could not locate autounattend.xml.^$([System.Char]34)&echo:set ^$([System.Char]34)OS_VERSION=11^$([System.Char]34))"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:for /f ^$([System.Char]34)tokens=3 delims=.^$([System.Char]34) ^%^%v in ($([System.Char]39)ver$([System.Char]39)^) do (&echo:if ^%^%v LSS 20000 set ^$([System.Char]34)OS_VERSION=10^$([System.Char]34)&echo:^)&echo:if defined PEDRIVERS_FOLDER (&echo:call :print ^$([System.Char]34)Loading drivers from `$WinPEDriver`$ folder^$([System.Char]34))"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:for /R ^%PEDRIVERS_FOLDER^% ^%^%f IN (*.inf^) do drvload.exe ^$([System.Char]34)^%^%f^$([System.Char]34)&echo:^)&echo:^>X:\assert.vbs (&echo:echo:Function Fail(message^^^)&echo:echo:WScript.Echo message&echo:echo:WScript.Quit 1&echo:echo:End Function)"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:echo:On Error Resume Next&echo:echo:Set wmi = GetObject(^^^$([System.Char]34)winmgmts:\\.\root\cimv2^^^$([System.Char]34)^^^)&echo:echo:Set drive = wmi.Get(^^^$([System.Char]34)Win32_DiskDrive.DeviceID=$([System.Char]39)\\.\PHYSICALDRIVE0$([System.Char]39)^^^$([System.Char]34)^^^)&echo:echo:If Err.Number ^^^<^^^> 0 Then)"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:echo:Fail ^^^$([System.Char]34)Could not locate disk 0 (^^^$([System.Char]34) ^^^& Err.Description ^^^& ^^^$([System.Char]34)^^^).^^^$([System.Char]34)&echo:echo:End If&echo:echo:actual = drive.InterfaceType&echo:echo:If actual ^^^<^^^> ^^^$([System.Char]34)IDE^^^$([System.Char]34) And actual ^^^<^^^> ^^^$([System.Char]34)SCSI^^^$([System.Char]34) Then)"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:echo:Fail ^^^$([System.Char]34)InterfaceType $([System.Char]39)^^^$([System.Char]34) ^^^& actual ^^^& ^^^$([System.Char]34)$([System.Char]39) of disk 0 is unexpected.^^^$([System.Char]34)&echo:echo:End If&echo:echo:actual = drive.MediaType&echo:echo:If actual ^^^<^^^> ^^^$([System.Char]34)Fixed hard disk media^^^$([System.Char]34) Then)"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:echo:Fail ^^^$([System.Char]34)MediaType $([System.Char]39)^^^$([System.Char]34) ^^^& actual ^^^& ^^^$([System.Char]34)$([System.Char]39) of disk 0 is unexpected.^^^$([System.Char]34)&echo:echo:End If&echo:echo:actual = CInt(drive.Size / 1024 / 1024 / 1024^^^)&echo:echo:expected = 100&echo:echo:If actual ^^^< expected Then)"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:echo:Fail ^^^$([System.Char]34)Size of disk 0 is expected to be at least ^^^$([System.Char]34) ^^^& expected ^^^& ^^^$([System.Char]34) GiB, but actually is ^^^$([System.Char]34) ^^^& actual ^^^& ^^^$([System.Char]34) GiB.^^^$([System.Char]34)&echo:echo:End If&echo:echo:actual = CInt(drive.Size / 1024 / 1024 / 1024^^^))"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:echo:expected = 4000&echo:echo:If actual ^^^> expected Then&echo:echo:Fail ^^^$([System.Char]34)Size of disk 0 is expected to be at most ^^^$([System.Char]34) ^^^& expected ^^^& ^^^$([System.Char]34) GiB, but actually is ^^^$([System.Char]34) ^^^& actual ^^^& ^^^$([System.Char]34) GiB.^^^$([System.Char]34)&echo:echo:End If)"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:echo:WScript.Echo ^^^$([System.Char]34)Disk assertions were satisfied.^^^$([System.Char]34)&echo:echo:WScript.Quit 0&echo:^)&echo:call :print ^$([System.Char]34)Running disk assertions^$([System.Char]34))"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:cscript.exe //E:vbscript ^$([System.Char]34)X:\assert.vbs^$([System.Char]34) //Nologo ^|^| call :fail ^$([System.Char]34)Disk assertion failed. Windows Setup will halt to avoid potential data loss.^$([System.Char]34)&echo:^>X:\diskpart.txt (&echo:echo:SELECT DISK=0&echo:echo:CLEAN)"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:echo:CONVERT GPT&echo:echo:CREATE PARTITION EFI SIZE=527&echo:echo:FORMAT QUICK FS=FAT32 LABEL=^^^$([System.Char]34)System^^^$([System.Char]34)&echo:echo:ASSIGN LETTER=S&echo:echo:CREATE PARTITION MSR SIZE=16&echo:echo:CREATE PARTITION PRIMARY)"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:echo:SHRINK MINIMUM=1238&echo:echo:FORMAT QUICK FS=NTFS LABEL=^^^$([System.Char]34)Windows^^^$([System.Char]34)&echo:echo:ASSIGN LETTER=W&echo:echo:CREATE PARTITION PRIMARY&echo:echo:FORMAT QUICK FS=NTFS LABEL=^^^$([System.Char]34)Recovery^^^$([System.Char]34)&echo:echo:ASSIGN LETTER=R)"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:echo:SET ID=^^^$([System.Char]34)de94bba4-06d1-4d40-a16a-bfd50179d6ac^^^$([System.Char]34)&echo:echo:GPT ATTRIBUTES=0x8000000000000001&echo:^)&echo:call :print ^$([System.Char]34)diskpart will now partition and format your disk^$([System.Char]34))"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:diskpart.exe /s X:\diskpart.txt ^|^| call :fail ^$([System.Char]34)diskpart.exe encountered an error.^$([System.Char]34)&echo:set ^$([System.Char]34)IMG_PARAM=/Index:4^$([System.Char]34)&echo:call :print ^$([System.Char]34)Applying Windows image to target disk^$([System.Char]34))"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:dism.exe /Apply-Image /ImageFile:^%IMAGE_FILE^% ^%SWM_PARAM^% ^%IMG_PARAM^% /ApplyDir:W:\ /CheckIntegrity /Verify ^|^| call :fail ^$([System.Char]34)dism.exe encountered an error.^$([System.Char]34)&echo:call :print ^$([System.Char]34)Making system partition bootable^$([System.Char]34))"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:bcdboot.exe W:\Windows /s S: ^|^| call :fail ^$([System.Char]34)bcdboot.exe encountered an error.^$([System.Char]34)&echo:bcdedit.exe /set {fwbootmgr} bootsequence {bootmgr}&echo:call :print ^$([System.Char]34)Copying answer file to target disk^$([System.Char]34)&echo:mkdir W:\Windows\Panther)"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:copy ^%XML_FILE^% W:\Windows\Panther\unattend.xml&echo:if defined PEDRIVERS_FOLDER (&echo:call :print ^$([System.Char]34)Adding drivers from `$WinPEDriver`$ folder to new installation^$([System.Char]34))"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:dism.exe /Add-Driver /Image:W:\ /Driver:^$([System.Char]34)^%PEDRIVERS_FOLDER^%^$([System.Char]34) /Recurse&echo:^)&echo:call :print ^$([System.Char]34)Setting time zone^$([System.Char]34)&echo:dism.exe /Image:W:\ /Set-TimeZone:^$([System.Char]34)Central Standard Time^$([System.Char]34))"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:call :print ^$([System.Char]34)Setting device setup region to United States (GeoID 244^)^$([System.Char]34)&echo:reg.exe LOAD HKLM\mount W:\Windows\System32\config\SOFTWARE)"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:reg.exe ADD ^$([System.Char]34)HKLM\mount\Microsoft\Windows\CurrentVersion\Control Panel\DeviceRegion^$([System.Char]34) /v DeviceRegion /t REG_DWORD /d 244 /f&echo:reg.exe UNLOAD HKLM\mount&echo:call :print ^$([System.Char]34)Computer will now reboot^$([System.Char]34))"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c >>C:\pe.cmd (echo:wpeutil.exe reboot&echo:goto :eof&echo::fail&echo:echo:&echo:echo:Fatal error: ^%~1&echo:echo:&echo:pause&echo:exit 1&echo::print&echo:echo:&echo:echo:*** ^%~1 ***&echo:echo:&echo:goto :eof)"
-                  )
-                )); 
-              $XmlWriter.WriteEndElement()
-
-              $XmlWriter.WriteStartElement('SynchronousCommand'); 
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%"); 
-                $XmlWriter.WriteElementString('Description',"pe.cmd investigation"); 
-                $XmlWriter.WriteElementString('RequiresUserInput',"false"); 
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "cmd.exe /c $([System.Char]34)C:\pe.cmd$([System.Char]34)"
-                  )
-                )); 
               $XmlWriter.WriteEndElement()
             }
 
@@ -2883,8 +2044,8 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`t  [System.Single] `$Increment = 100 / `$SpecializeScriptBlocks.Count`n"
         "`t`t`t  foreach (`$script in `$SpecializeScriptBlocks) {`n"
         "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in Specialize.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$Complete`n"
-        "`t`t`t    $([System.Char]34)*** Will now execute command Â«{0}Â»$([System.Char]34) -f `$(`n"
-        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1â€¦â€¦$([System.Char]39)`n"
+        "`t`t`t    $([System.Char]34)*** Will now execute command Ã‚Â«{0}Ã‚Â»$([System.Char]34) -f `$(`n"
+        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦$([System.Char]39)`n"
         "`t`t`t    )`n"
         "`t`t`t    `$start = [System.DateTime]::Now`n"
         "`t`t`t    & `$script`n"
@@ -2929,8 +2090,8 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             [System.Single] $Increment = 100 / $SpecializeScriptBlocks.Count
             foreach ($script in $SpecializeScriptBlocks) {
               Write-Progress -Activity 'Running scriptblocks in Specialize.ps1. Do not close this window.' -PercentComplete $Complete
-              "*** Will now execute command Â«{0}Â»" -f $(
-                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1â€¦â€¦'
+              "*** Will now execute command Ã‚Â«{0}Ã‚Â»" -f $(
+                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦'
               )
               $start = [System.DateTime]::Now
               & $script
@@ -5288,8 +4449,8 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`t  [System.Single] `$Increment = 100 / `$DefaultUserScriptBlocks.Count`n"
         "`t`t`t  foreach (`$script in `$DefaultUserScriptBlocks) {`n"
         "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in DefaultUser.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$Complete`n"
-        "`t`t`t    $([System.Char]34)*** Will now execute command Â«{0}Â»$([System.Char]34) -f `$(`n"
-        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1â€¦â€¦$([System.Char]39)`n"
+        "`t`t`t    $([System.Char]34)*** Will now execute command Ã‚Â«{0}Ã‚Â»$([System.Char]34) -f `$(`n"
+        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦$([System.Char]39)`n"
         "`t`t`t    )`n"
         "`t`t`t    `$start = [System.DateTime]::Now`n"
         "`t`t`t    & `$script`n"
@@ -5324,8 +4485,8 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             [System.Single] $Increment = 100 / $DefaultUserScriptBlocks.Count
             foreach ($script in $DefaultUserScriptBlocks) {
               Write-Progress -Activity 'Running scriptblocks in DefaultUser.ps1. Do not close this window.' -PercentComplete $Complete
-              "*** Will now execute command Â«{0}Â»" -f $(
-                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1â€¦â€¦'
+              "*** Will now execute command Ã‚Â«{0}Ã‚Â»" -f $(
+                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦'
               )
               $start = [System.DateTime]::Now
               & $script
@@ -6079,8 +5240,8 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`t  [System.Single] `$Increment = 100 / `$UserOnceScriptBlocks.Count`n"
         "`t`t`t  foreach (`$script in `$UserOnceScriptBlocks) {`n"
         "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in UserOnce.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$complete`n"
-        "`t`t`t    $([System.Char]34)*** Will now execute command Â«{0}Â»$([System.Char]34) -f `$(`n"
-        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1â€¦â€¦$([System.Char]39)`n"
+        "`t`t`t    $([System.Char]34)*** Will now execute command Ã‚Â«{0}Ã‚Â»$([System.Char]34) -f `$(`n"
+        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦$([System.Char]39)`n"
         "`t`t`t    )`n"
         "`t`t`t    `$start = [System.DateTime]::Now`n"
         "`t`t`t    & `$script`n"
@@ -6112,8 +5273,8 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             [System.Single] $Increment = 100 / $UserOnceScriptBlocks.Count
             foreach ($script in $UserOnceScriptBlocks) {
               Write-Progress -Activity 'Running scriptblocks in UserOnce.ps1. Do not close this window.' -PercentComplete $complete
-              "*** Will now execute command Â«{0}Â»" -f $(
-                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1â€¦â€¦'
+              "*** Will now execute command Ã‚Â«{0}Ã‚Â»" -f $(
+                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦'
               )
               $start = [System.DateTime]::Now
               & $script
@@ -6729,8 +5890,8 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`t  [System.Single] `$Increment = 100 / `$FirstLogonScriptBlocks.Count`n"
         "`t`t`t  foreach (`$script in `$FirstLogonScriptBlocks) {`n"
         "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in FirstLogon.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$Complete`n"
-        "`t`t`t    $([System.Char]34)*** Will now execute command Â«{0}Â»$([System.Char]34) -f `$(`n"
-        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1â€¦â€¦$([System.Char]39)`n"
+        "`t`t`t    $([System.Char]34)*** Will now execute command Ã‚Â«{0}Ã‚Â»$([System.Char]34) -f `$(`n"
+        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦$([System.Char]39)`n"
         "`t`t`t    )`n"
         "`t`t`t    `$start = [System.DateTime]::Now`n"
         "`t`t`t    & `$script`n"
@@ -6758,8 +5919,8 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             [System.Single] $Increment = 100 / $FirstLogonScriptBlocks.Count
             foreach ($script in $FirstLogonScriptBlocks) {
               Write-Progress -Activity 'Running scriptblocks in FirstLogon.ps1. Do not close this window.' -PercentComplete $Complete
-              "*** Will now execute command Â«{0}Â»" -f $(
-                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1â€¦â€¦'
+              "*** Will now execute command Ã‚Â«{0}Ã‚Â»" -f $(
+                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦'
               )
               $start = [System.DateTime]::Now
               & $script
@@ -6938,20 +6099,22 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
               ${Storage Pool} = New-StoragePool @InputHT
 
               ${Virtual Disk Structure} = Import-CliXml -Path 'C:\Windows\Setup\Scripts\Virtual Disk Structure.clixml'
-              $InputHT = @{
-                FriendlyName            = ${Virtual Disk}.FriendlyName
-                ResiliencySettingName   = ${Virtual Disk}.ResiliencySettingName
-                StoragePoolFriendlyName = ${Virtual Disk}.StoragePoolFriendlyName
-                ProvisioningType        = ${Virtual Disk}.ProvisioningType
-                Size                    = ${Virtual Disk}.Size
-                Verbose                 = $true
+              foreach (${Virtual Disk} in ${Virtual Disk Structure}) {
+                $InputHT = @{
+                  FriendlyName            = ${Virtual Disk}.FriendlyName
+                  ResiliencySettingName   = ${Virtual Disk}.ResiliencySettingName
+                  StoragePoolFriendlyName = ${Virtual Disk}.StoragePoolFriendlyName
+                  ProvisioningType        = ${Virtual Disk}.ProvisioningType
+                  Size                    = ${Virtual Disk}.Size
+                  Verbose                 = $true
+                }
+                ${New Virtual Disk} = New-VirtualDisk @InputHT
+                Get-Disk -VirtualDisk ${New Virtual Disk} | Set-Disk -IsOffline $false -Verbose
+                Get-Disk -VirtualDisk ${New Virtual Disk} | Initialize-Disk -PartitionStyle 'GPT' -Verbose
+                Get-Disk -VirtualDisk ${New Virtual Disk} | Set-Disk -IsReadOnly $false -Verbose
+                ${Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${New Virtual Disk} | New-Partition -UseMaximumSize -DriveLetter ${Virtual Disk}.'Volume Letter' -Verbose
+                ${Volume Virtual Disk CIM Instance} = ${Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem 'NTFS' -NewFileSystemLabel ${Virtual Disk}.'Volume Label' -Verbose
               }
-              ${New Virtual Disk} = New-VirtualDisk @InputHT
-              Get-Disk -VirtualDisk ${New Virtual Disk} | Set-Disk -IsOffline $false -Verbose
-              Get-Disk -VirtualDisk ${New Virtual Disk} | Initialize-Disk -PartitionStyle 'GPT' -Verbose
-              Get-Disk -VirtualDisk ${New Virtual Disk} | Set-Disk -IsReadOnly $false -Verbose
-              ${Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${New Virtual Disk} | New-Partition -UseMaximumSize -DriveLetter ${Virtual Disk}.'Volume Letter' -Verbose
-              ${Volume Virtual Disk CIM Instance} = ${Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem 'NTFS' -NewFileSystemLabel ${Virtual Disk}.'Volume Label' -Verbose
             } | Out-Null
           ) -join ''
         }
