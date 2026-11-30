@@ -40,12 +40,16 @@ ${startnet.cmd File Contents} = $(
   "wpeinit.exe`n"
   "powercfg.exe /s 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c`n"
   "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-ExecPol-FwCheck-PreDiskOps.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04-DiskPartClean.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08-OsDiskPart1.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\12-OsDiskPart2.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16-DismLoad-ApplyImage.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\20-MultiDrive-Prep.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24-x2cCopyOps.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v1-DiskPartClean.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\20v1-MultiDrive-Prep.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v1-x2cCopyOps.ps1$([System.Char]39)$([System.Char]34)`n"
+  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v2-DiskPartClean.ps1$([System.Char]39)$([System.Char]34)`n"
+  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v2-OsDisk.ps1$([System.Char]39)$([System.Char]34)`n"
+  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v2-DismLoad-ApplyImage.ps1$([System.Char]39)$([System.Char]34)`n"
+  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v2-x2cCopyOps.ps1$([System.Char]39)$([System.Char]34)`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\99-MachineRecon.ps1$([System.Char]39)$([System.Char]34)`n"
   "REM wpeutil.exe reboot`n"
   "powershell.exe`n"
@@ -58,12 +62,16 @@ ${startnet.cmd File Contents} = $(
     wpeinit.exe
     powercfg.exe /s 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
     powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-ExecPol-FwCheck-PreDiskOps.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04-DiskPartClean.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08-OsDiskPart1.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\12-OsDiskPart2.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16-DismLoad-ApplyImage.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\20-MultiDrive-Prep.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24-x2cCopyOps.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v1-DiskPartClean.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\20v1-MultiDrive-Prep.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v1-x2cCopyOps.ps1'"
+    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v2-DiskPartClean.ps1'"
+    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v2-OsDisk.ps1'"
+    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v2-DismLoad-ApplyImage.ps1'"
+    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v2-x2cCopyOps.ps1'"
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\99-MachineRecon.ps1'"
     REM wpeutil.exe reboot
     powershell.exe
@@ -90,20 +98,13 @@ ${00-ExecPol-FwCheck-PreDiskOps Command Here-String Precursor} = $(
   "  Write-Host -Object $([System.Char]34)Return Code $([System.Char]39)0x2$([System.Char]39) means the instance of Windows PE was booted via the UEFI$([System.Char]34)`n"
   "  Write-Host -Object $([System.Char]34)PEFirmwareType = `$PEFirmwareType$([System.Char]34)`n"
   "`n"
-  "  `${non-USB disks} = [System.Collections.ArrayList]::New()`n"
-  "  (Get-Disk).Where({`$_.BusType -match $([System.Char]39)NVMe|SATA$([System.Char]39)}) $([System.Char]96)`n"
-  "  | Sort-Object -Property $([System.Char]39)Size$([System.Char]39) $([System.Char]96)`n"
-  "  | ForEach-Object -Process {`n"
-  "    `${non-USB disks}.Add(`n"
-  "      `$_`n"
-  "    ) | Out-Null`n"
-  "  }`n"
-  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34) -InputObject (`${non-USB disks})`n"
+  "  `$PSModuleInfo = Import-Module $([System.Char]39)Storage$([System.Char]39) -PassThru -Force`n"
+  "  Get-VirtualDisk | Remove-VirtualDisk -Confirm:`$false -Verbose`n"
+  "  Get-StoragePool | Where-Object -FilterScript {`$_.IsPrimordial -eq `$false} | Remove-StoragePool -Confirm:`$false -Verbose`n"
+  "  Get-PhysicalDisk | Where-Object -FilterScript {`$_.BusType -match $([System.Char]39)SATA|NVMe$([System.Char]39)} | Reset-PhysicalDisk -Verbose`n"
   "}`n"
-  "`n"
   "`t`t"
   #endregion
-
 
 
   #########################################-BOUNDARY-#########################################
@@ -117,15 +118,10 @@ ${00-ExecPol-FwCheck-PreDiskOps Command Here-String Precursor} = $(
       Write-Host -Object "Return Code '0x2' means the instance of Windows PE was booted via the UEFI"
       Write-Host -Object "PEFirmwareType = $PEFirmwareType"
 
-      ${non-USB disks} = [System.Collections.ArrayList]::New()
-      (Get-Disk).Where({$_.BusType -match 'NVMe|SATA'}) `
-      | Sort-Object -Property 'Size' `
-      | ForEach-Object -Process {
-        ${non-USB disks}.Add(
-          $_
-        ) | Out-Null
-      }
-      Export-CliXml -Path "X:\Scriptoids\non-USB disks.clixml" -InputObject (${non-USB disks})
+      $PSModuleInfo = Import-Module 'Storage' -PassThru -Force
+      Get-VirtualDisk | Remove-VirtualDisk -Confirm:$false -Verbose
+      Get-StoragePool | Where-Object -FilterScript {$_.IsPrimordial -eq $false} | Remove-StoragePool -Confirm:$false -Verbose
+      Get-PhysicalDisk | Where-Object -FilterScript {$_.BusType -match 'SATA|NVMe'} | Reset-PhysicalDisk -Verbose
     }
   } | Out-Null
   #########################################-BOUNDARY-#########################################
@@ -138,16 +134,23 @@ ${00-ExecPol-FwCheck-PreDiskOps Script Path} = "${WinPE Image Creation Parent Fo
 Set-Content -Path ${00-ExecPol-FwCheck-PreDiskOps Script Path} -Value (${00-ExecPol-FwCheck-PreDiskOps Command Here-String})
 #endregion
 
-#region | Write "${env:.CommonItems}\WinPE\04-DiskPartClean.ps1" to the file system of the technician PC |
-${04-DiskPartClean Command Here-String Precursor} = $(
-
-
-
+#region | Write "${env:.CommonItems}\WinPE\04v1-DiskPartClean.ps1" to the file system of the technician PC |
+${04v1-DiskPartClean Command Here-String Precursor} = $(
 
   #region |  |
   "`n"
   "& {`n"
-  "  `${non-USB disks} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34)`n"
+  "  `$PSModuleInfo = Import-Module $([System.Char]39)Storage$([System.Char]39) -PassThru -Force`n"
+  "`n"
+  "  `${non-USB disks} = [System.Collections.ArrayList]::New()`n"
+  "  (Get-Disk).Where({`$_.BusType -match $([System.Char]39)NVMe|SATA$([System.Char]39)}) $([System.Char]96)`n"
+  "  | Sort-Object -Property $([System.Char]39)Size$([System.Char]39) $([System.Char]96)`n"
+  "  | ForEach-Object -Process {`n"
+  "    `${non-USB disks}.Add(`n"
+  "      `$_`n"
+  "    ) | Out-Null`n"
+  "  }`n"
+  "`n"
   "  foreach (`${non-USB disk} in `${non-USB disks}) {`n"
   "    `${DiskPartClean Here-String Precursor} = $([System.Char]34)select disk %_DISK_NUMBER_%$([System.Char]34)`n"
   "    `${DiskPartClean Here-String Precursor} += $([System.Char]34)`n$([System.Char]34)`n"
@@ -160,20 +163,28 @@ ${04-DiskPartClean Command Here-String Precursor} = $(
   "      `$ContentPath`n"
   "    )`n"
   "    Start-Process diskpart.exe -ArgumentList `$ArgumentList # -NoNewWindow`n"
-  "    Write-Host -Object $([System.Char]39)diskpart.exe completed. Pausing for 5 seconds...$([System.Char]39)`n"
-  "    Start-Sleep 5`n"
+  "    `${Post-diskpart.exe Pause Seconds} = 5`n"
+  "    Write-Host -Object $([System.Char]34)diskpart.exe completed for disk number `$(`${non-USB disk}.Number). Pausing for `${Post-diskpart.exe Pause Seconds} seconds...$([System.Char]34)`n"
+  "    Start-Sleep `${Post-diskpart.exe Pause Seconds}`n"
   "  }`n"
-  "  Remove-Item -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34)`n"
   "}`n"
   "`t`t"
   #endregion
 
-
-
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
-      ${non-USB disks} = Import-CliXml -Path "X:\Scriptoids\non-USB disks.clixml"
+      $PSModuleInfo = Import-Module 'Storage' -PassThru -Force
+
+      ${non-USB disks} = [System.Collections.ArrayList]::New()
+      (Get-Disk).Where({$_.BusType -match 'NVMe|SATA'}) `
+      | Sort-Object -Property 'Size' `
+      | ForEach-Object -Process {
+        ${non-USB disks}.Add(
+          $_
+        ) | Out-Null
+      }
+
       foreach (${non-USB disk} in ${non-USB disks}) {
         ${DiskPartClean Here-String Precursor} = "select disk %_DISK_NUMBER_%"
         ${DiskPartClean Here-String Precursor} += "`n"
@@ -186,33 +197,28 @@ ${04-DiskPartClean Command Here-String Precursor} = $(
           $ContentPath
         )
         Start-Process diskpart.exe -ArgumentList $ArgumentList # -NoNewWindow
-        Write-Host -Object 'diskpart.exe completed. Pausing for 5 seconds...'
-        Start-Sleep 5
+        ${Post-diskpart.exe Pause Seconds} = 5
+        Write-Host -Object "diskpart.exe completed for disk number $(${non-USB disk}.Number). Pausing for ${Post-diskpart.exe Pause Seconds} seconds..."
+        Start-Sleep ${Post-diskpart.exe Pause Seconds}
       }
-      Remove-Item -Path "X:\Scriptoids\non-USB disks.clixml"
     }
   } | Out-Null
   #########################################-BOUNDARY-#########################################
 ) -join ''
 
-${04-DiskPartClean Command Here-String} = ${04-DiskPartClean Command Here-String Precursor}
-${04-DiskPartClean Command} = [ScriptBlock]::Create(${04-DiskPartClean Command Here-String})
+${04v1-DiskPartClean Command Here-String} = ${04v1-DiskPartClean Command Here-String Precursor}
+${04v1-DiskPartClean Command} = [ScriptBlock]::Create(${04v1-DiskPartClean Command Here-String})
 
-${04-DiskPartClean Script Path} = "${WinPE Image Creation Parent Folder}\04-DiskPartClean.ps1"
-Set-Content -Path ${04-DiskPartClean Script Path} -Value (${04-DiskPartClean Command Here-String})
+${04v1-DiskPartClean Script Path} = "${WinPE Image Creation Parent Folder}\04v1-DiskPartClean.ps1"
+Set-Content -Path ${04v1-DiskPartClean Script Path} -Value (${04v1-DiskPartClean Command Here-String})
 #endregion
-
-#region | Write "${env:.CommonItems}\WinPE\08-OsDiskPart1.ps1" to the file system of the technician PC |
-${08-OsDiskPart1 Command Here-String Precursor} = $(
-
-
-
+#region | Write "${env:.CommonItems}\WinPE\08v1-OsDiskPart1-FourPartitions.ps1" to the file system of the technician PC |
+${08v1-OsDiskPart1-FourPartitions Command Here-String Precursor} = $(
 
   #region |  |
   "`n"
   "& {`n"
   "  `$PSModuleInfo = Import-Module $([System.Char]39)Storage$([System.Char]39) -PassThru -Force`n"
-  "  #`${non-USB disks} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34)`n"
   "  `${non-USB disks} = [System.Collections.ArrayList]::New()`n"
   "  (Get-Disk).Where({`$_.BusType -match $([System.Char]39)NVMe|SATA$([System.Char]39)}) $([System.Char]96)`n"
   "  | Sort-Object -Property $([System.Char]39)Size$([System.Char]39) $([System.Char]96)`n"
@@ -221,9 +227,8 @@ ${08-OsDiskPart1 Command Here-String Precursor} = $(
   "      `$_`n"
   "    ) | Out-Null`n"
   "  }`n"
-  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34) -InputObject (`${non-USB disks})`n"
-  "  #region | Initialize All SATA/NVMe Disks |`n"
   "`n"
+  "  #region | Initialize All SATA/NVMe Disks |`n"
   "  `${Initialized non-USB Disk CIM Instances} = foreach (`${non-USB disk} in `${non-USB disks}) {`n"
   "    do {`n"
   "      try {`n"
@@ -256,12 +261,14 @@ ${08-OsDiskPart1 Command Here-String Precursor} = $(
   "        )`n"
   "        Start-Process diskpart.exe -ArgumentList `$ArgumentList # -NoNewWindow`n"
   "`n"
-  "        Write-Host -Object $([System.Char]39)Pausing for 10 seconds...$([System.Char]39)`n"
-  "        Start-Sleep 10`n"
+  "        `${Post-diskpart.exe Pause Seconds} = 10`n"
+  "        Write-Host -Object $([System.Char]34)Pausing for `${Post-diskpart.exe Pause Seconds} seconds.$([System.Char]34)`n"
+  "        Start-Sleep `${Post-diskpart.exe Pause Seconds}`n"
   "      }`n"
   "    } while (`$RedirectedErr0rs.Count -ne 0)`n"
   "  }`n"
   "  #endregion`n"
+  "`n"
   "  #region | OS Disk |`n"
   "  `${OS Disk CIM Instance} = `${non-USB disks}[0]`n"
   "  Set-Disk -Number `${OS Disk CIM Instance}.Number -PartitionStyle $([System.Char]39)GPT$([System.Char]39)`n"
@@ -295,21 +302,15 @@ ${08-OsDiskPart1 Command Here-String Precursor} = $(
   "  #endregion`n"
   "  # Values of Disk/Partition/Volume attributes seem to change whenever operations are performed on `n"
   "  # storage-related objects (which makes sense), so do not rely on .clixml files of exported CIM instances`n"
-  "  # of Disk/Partition/Volume objects unless the .clixml was created within the script: `n"
-  "  Remove-Item -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34)`n"
+  "  # of Disk/Partition/Volume objects unless the .clixml was created within the script.`n"
   "}`n"
   "`t`t"
   #endregion
-
-
-
-
 
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
       $PSModuleInfo = Import-Module 'Storage' -PassThru -Force
-      #${non-USB disks} = Import-CliXml -Path "X:\Scriptoids\non-USB disks.clixml"
       ${non-USB disks} = [System.Collections.ArrayList]::New()
       (Get-Disk).Where({$_.BusType -match 'NVMe|SATA'}) `
       | Sort-Object -Property 'Size' `
@@ -318,9 +319,8 @@ ${08-OsDiskPart1 Command Here-String Precursor} = $(
           $_
         ) | Out-Null
       }
-      Export-CliXml -Path "X:\Scriptoids\non-USB disks.clixml" -InputObject (${non-USB disks})
-      #region | Initialize All SATA/NVMe Disks |
 
+      #region | Initialize All SATA/NVMe Disks |
       ${Initialized non-USB Disk CIM Instances} = foreach (${non-USB disk} in ${non-USB disks}) {
         do {
           try {
@@ -353,12 +353,14 @@ ${08-OsDiskPart1 Command Here-String Precursor} = $(
             )
             Start-Process diskpart.exe -ArgumentList $ArgumentList # -NoNewWindow
 
-            Write-Host -Object 'Pausing for 10 seconds...'
-            Start-Sleep 10
+            ${Post-diskpart.exe Pause Seconds} = 10
+            Write-Host -Object "Pausing for ${Post-diskpart.exe Pause Seconds} seconds."
+            Start-Sleep ${Post-diskpart.exe Pause Seconds}
           }
         } while ($RedirectedErr0rs.Count -ne 0)
       }
       #endregion
+
       #region | OS Disk |
       ${OS Disk CIM Instance} = ${non-USB disks}[0]
       Set-Disk -Number ${OS Disk CIM Instance}.Number -PartitionStyle 'GPT'
@@ -392,24 +394,19 @@ ${08-OsDiskPart1 Command Here-String Precursor} = $(
       #endregion
       # Values of Disk/Partition/Volume attributes seem to change whenever operations are performed on 
       # storage-related objects (which makes sense), so do not rely on .clixml files of exported CIM instances
-      # of Disk/Partition/Volume objects unless the .clixml was created within the script: 
-      Remove-Item -Path "X:\Scriptoids\non-USB disks.clixml"
+      # of Disk/Partition/Volume objects unless the .clixml was created within the script.
     }
   } | Out-Null
   #########################################-BOUNDARY-#########################################
 ) -join ''
 
-${08-OsDiskPart1 Command Here-String} = ${08-OsDiskPart1 Command Here-String Precursor}
-${08-OsDiskPart1 Command} = [ScriptBlock]::Create(${08-OsDiskPart1 Command Here-String})
-${08-OsDiskPart1 Script Path} = "${WinPE Image Creation Parent Folder}\08-OsDiskPart1.ps1"
-Set-Content -Path ${08-OsDiskPart1 Script Path} -Value (${08-OsDiskPart1 Command Here-String})
+${08v1-OsDiskPart1-FourPartitions Command Here-String} = ${08v1-OsDiskPart1-FourPartitions Command Here-String Precursor}
+${08v1-OsDiskPart1-FourPartitions Command} = [ScriptBlock]::Create(${08v1-OsDiskPart1-FourPartitions Command Here-String})
+${08v1-OsDiskPart1-FourPartitions Script Path} = "${WinPE Image Creation Parent Folder}\08v1-OsDiskPart1-FourPartitions.ps1"
+Set-Content -Path ${08v1-OsDiskPart1-FourPartitions Script Path} -Value (${08v1-OsDiskPart1-FourPartitions Command Here-String})
 #endregion
-
-#region | Write "${env:.CommonItems}\WinPE\12-OsDiskPart2.ps1" to the file system of the technician PC |
-${12-OsDiskPart2 Command Here-String Precursor} = $(
-
-
-
+#region | Write "${env:.CommonItems}\WinPE\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1" to the file system of the technician PC |
+${12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes Command Here-String Precursor} = $(
 
   #region |  |
   "`n"
@@ -467,9 +464,6 @@ ${12-OsDiskPart2 Command Here-String Precursor} = $(
   "`t`t"
   #endregion
 
-
-
-
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
@@ -515,14 +509,13 @@ ${12-OsDiskPart2 Command Here-String Precursor} = $(
   #########################################-BOUNDARY-#########################################
 ) -join ''
 
-${12-OsDiskPart2 Command Here-String} = ${12-OsDiskPart2 Command Here-String Precursor}
-${12-OsDiskPart2 Command} = [ScriptBlock]::Create(${12-OsDiskPart2 Command Here-String})
-${12-OsDiskPart2 Script Path} = "${WinPE Image Creation Parent Folder}\12-OsDiskPart2.ps1"
-Set-Content -Path ${12-OsDiskPart2 Script Path} -Value (${12-OsDiskPart2 Command Here-String})
+${12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes Command Here-String} = ${12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes Command Here-String Precursor}
+${12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes Command} = [ScriptBlock]::Create(${12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes Command Here-String})
+${12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes Script Path} = "${WinPE Image Creation Parent Folder}\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1"
+Set-Content -Path ${12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes Script Path} -Value (${12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes Command Here-String})
 #endregion
-
-#region | Write "${env:.CommonItems}\WinPE\16-DismLoad-ApplyImage.ps1" to the file system of the technician PC |
-${16-DismLoad-ApplyImage Command Here-String Precursor} = $(
+#region | Write "${env:.CommonItems}\WinPE\16v1-DismLoad-ApplyImage.ps1" to the file system of the technician PC |
+${16v1-DismLoad-ApplyImage Command Here-String Precursor} = $(
 
   #region |  |
   "`n"
@@ -715,15 +708,13 @@ ${16-DismLoad-ApplyImage Command Here-String Precursor} = $(
   #########################################-BOUNDARY-#########################################
 ) -join ''
 
-${16-DismLoad-ApplyImage Command Here-String} = ${16-DismLoad-ApplyImage Command Here-String Precursor}
-${16-DismLoad-ApplyImage Command} = [ScriptBlock]::Create(${16-DismLoad-ApplyImage Command Here-String})
-${16-DismLoad-ApplyImage Script Path} = "${WinPE Image Creation Parent Folder}\16-DismLoad-ApplyImage.ps1"
-Set-Content -Path ${16-DismLoad-ApplyImage Script Path} -Value (${16-DismLoad-ApplyImage Command Here-String})
+${16v1-DismLoad-ApplyImage Command Here-String} = ${16v1-DismLoad-ApplyImage Command Here-String Precursor}
+${16v1-DismLoad-ApplyImage Command} = [ScriptBlock]::Create(${16v1-DismLoad-ApplyImage Command Here-String})
+${16v1-DismLoad-ApplyImage Script Path} = "${WinPE Image Creation Parent Folder}\16v1-DismLoad-ApplyImage.ps1"
+Set-Content -Path ${16v1-DismLoad-ApplyImage Script Path} -Value (${16v1-DismLoad-ApplyImage Command Here-String})
 #endregion
-
-#region | Write "${env:.CommonItems}\WinPE\20-MultiDrive-Prep.ps1" to the file system of the technician PC |
-${20-MultiDrive-Prep Command Here-String Precursor} = $(
-
+#region | Write "${env:.CommonItems}\WinPE\20v1-MultiDrive-Prep.ps1" to the file system of the technician PC |
+${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
 
 
 
@@ -887,7 +878,9 @@ ${20-MultiDrive-Prep Command Here-String Precursor} = $(
   "      `${HvH Volume HvH Partition HvH Disk CIM Instance} = `${HvH Partition HvH Disk CIM Instance} | Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -NewFileSystemLabel $([System.Char]39)HvH$([System.Char]39)`n"
   "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\HvH Volume HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${HvH Volume HvH Partition HvH Disk CIM Instance})`n"
   "    }`n"
-  "    default {Write-Host -Object $([System.Char]34)Storage Spaces is the best option for the non-system disks if 4 or more SATA/NVMe devices have been installed.$([System.Char]34)}`n"
+  "    default {`n"
+  "      Write-Host -Object $([System.Char]34)Storage Spaces is the best option for the non-system disks if 4 or more SATA/NVMe devices have been installed?$([System.Char]34)`n"
+  "    }`n"
   "  }`n"
   "  #endregion`n"
   "}`n"
@@ -997,11 +990,11 @@ ${20-MultiDrive-Prep Command Here-String Precursor} = $(
       #region | switch keyword |
       switch (${non-USB disks}.Count) {
         1 {
-          Export-CliXml -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -InputObject (${OS Disk CIM Instance})
+          Export-CliXml -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -InputObject (${OS Disk CIM Instance}) # <--- YES, THIS IS CORRECT!
           Export-CliXml -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -InputObject (${OS Partition OS Disk CIM Instance})
           Export-CliXml -Path "X:\Scriptoids\DSC Volume DSC Partition DSC Disk CIM Instance.clixml" -InputObject (${OS Volume OS Partition OS Disk CIM Instance})
 
-          Export-CliXml -Path "X:\Scriptoids\HvH Disk CIM Instance.clixml" -InputObject (${OS Disk CIM Instance})
+          Export-CliXml -Path "X:\Scriptoids\HvH Disk CIM Instance.clixml" -InputObject (${OS Disk CIM Instance}) # <--- YES, THIS IS CORRECT!
           Export-CliXml -Path "X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml" -InputObject (${OS Partition OS Disk CIM Instance})
           Export-CliXml -Path "X:\Scriptoids\HvH Volume HvH Partition HvH Disk CIM Instance.clixml" -InputObject (${OS Volume OS Partition OS Disk CIM Instance})
         }
@@ -1056,7 +1049,9 @@ ${20-MultiDrive-Prep Command Here-String Precursor} = $(
           ${HvH Volume HvH Partition HvH Disk CIM Instance} = ${HvH Partition HvH Disk CIM Instance} | Format-Volume -FileSystem 'NTFS' -NewFileSystemLabel 'HvH'
           Export-CliXml -Path "X:\Scriptoids\HvH Volume HvH Partition HvH Disk CIM Instance.clixml" -InputObject (${HvH Volume HvH Partition HvH Disk CIM Instance})
         }
-        default {Write-Host -Object "Storage Spaces is the best option for the non-system disks if 4 or more SATA/NVMe devices have been installed."}
+        default {
+          Write-Host -Object "Storage Spaces is the best option for the non-system disks if 4 or more SATA/NVMe devices have been installed?"
+        }
       }
       #endregion
     }
@@ -1064,14 +1059,13 @@ ${20-MultiDrive-Prep Command Here-String Precursor} = $(
   #########################################-BOUNDARY-#########################################
 ) -join ''
 
-${20-MultiDrive-Prep Command Here-String} = ${20-MultiDrive-Prep Command Here-String Precursor}
-${20-MultiDrive-Prep Command} = [ScriptBlock]::Create(${20-MultiDrive-Prep Command Here-String})
-${20-MultiDrive-Prep Script Path} = "${WinPE Image Creation Parent Folder}\20-MultiDrive-Prep.ps1"
-Set-Content -Path ${20-MultiDrive-Prep Script Path} -Value (${20-MultiDrive-Prep Command Here-String})
+${20v1-MultiDrive-Prep Command Here-String} = ${20v1-MultiDrive-Prep Command Here-String Precursor}
+${20v1-MultiDrive-Prep Command} = [ScriptBlock]::Create(${20v1-MultiDrive-Prep Command Here-String})
+${20v1-MultiDrive-Prep Script Path} = "${WinPE Image Creation Parent Folder}\20v1-MultiDrive-Prep.ps1"
+Set-Content -Path ${20v1-MultiDrive-Prep Script Path} -Value (${20v1-MultiDrive-Prep Command Here-String})
 #endregion
-
-#region | Write "${env:.CommonItems}\WinPE\24-x2cCopyOps.ps1" to the file system of the technician PC |
-${24-x2cCopyOps Command Here-String Precursor} = $(
+#region | Write "${env:.CommonItems}\WinPE\24v1-x2cCopyOps.ps1" to the file system of the technician PC |
+${24v1-x2cCopyOps Command Here-String Precursor} = $(
 
 
 
@@ -1822,11 +1816,1288 @@ ${24-x2cCopyOps Command Here-String Precursor} = $(
   #########################################-BOUNDARY-#########################################
 ) -join ''
 
-${24-x2cCopyOps Command Here-String} = ${24-x2cCopyOps Command Here-String Precursor}
-${24-x2cCopyOps Command} = [ScriptBlock]::Create(${24-x2cCopyOps Command Here-String})
-${24-x2cCopyOps Script Path} = "${WinPE Image Creation Parent Folder}\24-x2cCopyOps.ps1"
-Set-Content -Path ${24-x2cCopyOps Script Path} -Value (${24-x2cCopyOps Command Here-String})
+${24v1-x2cCopyOps Command Here-String} = ${24v1-x2cCopyOps Command Here-String Precursor}
+${24v1-x2cCopyOps Command} = [ScriptBlock]::Create(${24v1-x2cCopyOps Command Here-String})
+${24v1-x2cCopyOps Script Path} = "${WinPE Image Creation Parent Folder}\24v1-x2cCopyOps.ps1"
+Set-Content -Path ${24v1-x2cCopyOps Script Path} -Value (${24v1-x2cCopyOps Command Here-String})
 #endregion
+
+# 'v2' is the attempt at bare-metal deployment of Windows Server OS to a Storage Spaces Virtual Disk. 
+#region | Write "${env:.CommonItems}\WinPE\04v2-DiskPartClean.ps1" to the file system of the technician PC |
+${04v2-DiskPartClean Command Here-String Precursor} = $(
+
+
+
+
+  #region |  |
+  "`n"
+  "& {`n"
+  "  `$PSModuleInfo = Import-Module $([System.Char]39)Storage$([System.Char]39) -PassThru -Force`n"
+  "`n"
+  "  `${non-USB disks} = [System.Collections.ArrayList]::New()`n"
+  "  (Get-Disk).Where({`$_.BusType -match $([System.Char]39)NVMe|SATA$([System.Char]39)}) $([System.Char]96)`n"
+  "  | Sort-Object -Property $([System.Char]39)Size$([System.Char]39) $([System.Char]96)`n"
+  "  | ForEach-Object -Process {`n"
+  "    `${non-USB disks}.Add(`n"
+  "      `$_`n"
+  "    ) | Out-Null`n"
+  "  }`n"
+  "`n"
+  "  foreach (`${non-USB disk} in `${non-USB disks}) {`n"
+  "    `${DiskPartClean Here-String Precursor} = $([System.Char]34)select disk %_DISK_NUMBER_%$([System.Char]34)`n"
+  "    `${DiskPartClean Here-String Precursor} += $([System.Char]34)`n$([System.Char]34)`n"
+  "    `${DiskPartClean Here-String Precursor} += $([System.Char]34)clean$([System.Char]34)`n"
+  "    `${DiskPartClean Here-String} = `${DiskPartClean Here-String Precursor} -replace $([System.Char]39)%_DISK_NUMBER_%$([System.Char]39),`${non-USB disk}.Number`n"
+  "    `$ContentPath = $([System.Char]34)X:\Scriptoids\DiskPartClean`$(`${non-USB disk}.Number).txt$([System.Char]34)`n"
+  "    Set-Content -Path `$ContentPath -Value (`${DiskPartClean Here-String})`n"
+  "    `$ArgumentList = @(`n"
+  "      $([System.Char]39)/s$([System.Char]39)`n"
+  "      `$ContentPath`n"
+  "    )`n"
+  "    Start-Process diskpart.exe -ArgumentList `$ArgumentList # -NoNewWindow`n"
+  "    Write-Host -Object $([System.Char]39)diskpart.exe completed. Pausing for 5 seconds...$([System.Char]39)`n"
+  "    Start-Sleep 5`n"
+  "  }`n"
+  "`n"
+  "  `${Physical Disks for Pooling} = Get-PhysicalDisk | Where-Object -FilterScript {`n"
+  "    `$_.BusType -match $([System.Char]39)SATA|NVMe$([System.Char]39) -and $([System.Char]96)`n"
+  "    `$_.CanPool -eq    `$true`n"
+  "  }`n"
+  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\Physical Disks for Pooling.clixml$([System.Char]34) -InputObject (`${Physical Disks for Pooling})`n"
+  "`n"
+  "  `$HT = @{`n"
+  "    FriendlyName                 = $([System.Char]39)Storage Pool$([System.Char]39)`n"
+  "    StorageSubSystemUniqueId     = `$((Get-StorageSubSystem).UniqueId)`n"
+  "    PhysicalDisks                = `${Physical Disks for Pooling}`n"
+  "    ProvisioningTypeDefault      = $([System.Char]39)Thin$([System.Char]39)`n"
+  "    ResiliencySettingNameDefault = $([System.Char]39)Parity$([System.Char]39)`n"
+  "    Verbose                      = `$true`n"
+  "  }`n"
+  "  `${Storage Pool} = New-StoragePool @HT`n"
+  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\Storage Pool CIM Instance.clixml$([System.Char]34) -InputObject (`${Storage Pool})`n"
+  "`n"
+  "  `${Virtual Disk Friendly Name} = $([System.Char]39)Helium$([System.Char]39)`n"
+  "  `$InputHT = @{`n"
+  "    FriendlyName            = `${Virtual Disk Friendly Name}`n"
+  "    ResiliencySettingName   = $([System.Char]39)Parity$([System.Char]39)`n"
+  "    StoragePoolFriendlyName = $([System.Char]39)Storage Pool$([System.Char]39)`n"
+  "    ProvisioningType        = $([System.Char]39)Thin$([System.Char]39)`n"
+  "    Size                    = 256GB`n"
+  "    Verbose                 = `$true`n"
+  "  }`n"
+  "  `${Virtual Disk CIM Instance} = New-VirtualDisk @InputHT`n"
+  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\`${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${Virtual Disk CIM Instance})`n"
+  "`n"
+  "  `${Virtual Disk Friendly Name} = $([System.Char]39)Neon$([System.Char]39)`n"
+  "  `$InputHT = @{`n"
+  "    FriendlyName            = `${Virtual Disk Friendly Name}`n"
+  "    ResiliencySettingName   = $([System.Char]39)Parity$([System.Char]39)`n"
+  "    StoragePoolFriendlyName = $([System.Char]39)Storage Pool$([System.Char]39)`n"
+  "    ProvisioningType        = $([System.Char]39)Thin$([System.Char]39)`n"
+  "    Size                    = 384GB`n"
+  "    Verbose                 = `$true`n"
+  "  }`n"
+  "  `${Virtual Disk CIM Instance} = New-VirtualDisk @InputHT`n"
+  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\`${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${Virtual Disk CIM Instance})`n"
+  "`n"
+  "  `${Virtual Disk Friendly Name} = $([System.Char]39)Argon$([System.Char]39)`n"
+  "  `$InputHT = @{`n"
+  "    FriendlyName            = `${Virtual Disk Friendly Name}`n"
+  "    ResiliencySettingName   = $([System.Char]39)Parity$([System.Char]39)`n"
+  "    StoragePoolFriendlyName = $([System.Char]39)Storage Pool$([System.Char]39)`n"
+  "    ProvisioningType        = $([System.Char]39)Thin$([System.Char]39)`n"
+  "    Size                    = 512GB`n"
+  "    Verbose                 = `$true`n"
+  "  }`n"
+  "  `${Virtual Disk CIM Instance} = New-VirtualDisk @InputHT`n"
+  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\`${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${Virtual Disk CIM Instance})`n"
+  "}`n"
+  "`t`t"
+  #endregion
+
+
+
+
+  #########################################-BOUNDARY-#########################################
+  { # Create with ConvertTo-HereStringPrecursor |
+    & {
+      $PSModuleInfo = Import-Module 'Storage' -PassThru -Force
+
+      ${non-USB disks} = [System.Collections.ArrayList]::New()
+      (Get-Disk).Where({$_.BusType -match 'NVMe|SATA'}) `
+      | Sort-Object -Property 'Size' `
+      | ForEach-Object -Process {
+        ${non-USB disks}.Add(
+          $_
+        ) | Out-Null
+      }
+
+      foreach (${non-USB disk} in ${non-USB disks}) {
+        ${DiskPartClean Here-String Precursor} = "select disk %_DISK_NUMBER_%"
+        ${DiskPartClean Here-String Precursor} += "`n"
+        ${DiskPartClean Here-String Precursor} += "clean"
+        ${DiskPartClean Here-String} = ${DiskPartClean Here-String Precursor} -replace '%_DISK_NUMBER_%',${non-USB disk}.Number
+        $ContentPath = "X:\Scriptoids\DiskPartClean$(${non-USB disk}.Number).txt"
+        Set-Content -Path $ContentPath -Value (${DiskPartClean Here-String})
+        $ArgumentList = @(
+          '/s'
+          $ContentPath
+        )
+        Start-Process diskpart.exe -ArgumentList $ArgumentList # -NoNewWindow
+        Write-Host -Object 'diskpart.exe completed. Pausing for 5 seconds...'
+        Start-Sleep 5
+      }
+
+      ${Physical Disks for Pooling} = Get-PhysicalDisk | Where-Object -FilterScript {
+        $_.BusType -match 'SATA|NVMe' -and `
+        $_.CanPool -eq    $true
+      }
+      Export-CliXml -Path "X:\Scriptoids\Physical Disks for Pooling.clixml" -InputObject (${Physical Disks for Pooling})
+
+      $HT = @{
+        FriendlyName                 = 'Storage Pool'
+        StorageSubSystemUniqueId     = $((Get-StorageSubSystem).UniqueId)
+        PhysicalDisks                = ${Physical Disks for Pooling}
+        ProvisioningTypeDefault      = 'Thin'
+        ResiliencySettingNameDefault = 'Parity'
+        Verbose                      = $true
+      }
+      ${Storage Pool} = New-StoragePool @HT
+      Export-CliXml -Path "X:\Scriptoids\Storage Pool CIM Instance.clixml" -InputObject (${Storage Pool})
+
+      ${Virtual Disk Friendly Name} = 'Helium'
+      $InputHT = @{
+        FriendlyName            = ${Virtual Disk Friendly Name}
+        ResiliencySettingName   = 'Parity'
+        StoragePoolFriendlyName = 'Storage Pool'
+        ProvisioningType        = 'Thin'
+        Size                    = 256GB
+        Verbose                 = $true
+      }
+      ${Virtual Disk CIM Instance} = New-VirtualDisk @InputHT
+      Export-CliXml -Path "X:\Scriptoids\${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml" -InputObject (${Virtual Disk CIM Instance})
+
+      ${Virtual Disk Friendly Name} = 'Neon'
+      $InputHT = @{
+        FriendlyName            = ${Virtual Disk Friendly Name}
+        ResiliencySettingName   = 'Parity'
+        StoragePoolFriendlyName = 'Storage Pool'
+        ProvisioningType        = 'Thin'
+        Size                    = 384GB
+        Verbose                 = $true
+      }
+      ${Virtual Disk CIM Instance} = New-VirtualDisk @InputHT
+      Export-CliXml -Path "X:\Scriptoids\${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml" -InputObject (${Virtual Disk CIM Instance})
+
+      ${Virtual Disk Friendly Name} = 'Argon'
+      $InputHT = @{
+        FriendlyName            = ${Virtual Disk Friendly Name}
+        ResiliencySettingName   = 'Parity'
+        StoragePoolFriendlyName = 'Storage Pool'
+        ProvisioningType        = 'Thin'
+        Size                    = 512GB
+        Verbose                 = $true
+      }
+      ${Virtual Disk CIM Instance} = New-VirtualDisk @InputHT
+      Export-CliXml -Path "X:\Scriptoids\${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml" -InputObject (${Virtual Disk CIM Instance})
+    }
+  } | Out-Null
+  #########################################-BOUNDARY-#########################################
+) -join ''
+
+${04v2-DiskPartClean Command Here-String} = ${04v2-DiskPartClean Command Here-String Precursor}
+${04v2-DiskPartClean Command} = [ScriptBlock]::Create(${04v2-DiskPartClean Command Here-String})
+
+${04v2-DiskPartClean Script Path} = "${WinPE Image Creation Parent Folder}\04v2-DiskPartClean.ps1"
+Set-Content -Path ${04v2-DiskPartClean Script Path} -Value (${04v2-DiskPartClean Command Here-String})
+#endregion
+#region | Write "${env:.CommonItems}\WinPE\08v2-OsDisk.ps1" to the file system of the technician PC |
+${08v2-OsDisk Command Here-String Precursor} = $(
+
+  #region |  |
+  "`n"
+  "& {`n"
+  "  `$PSModuleInfo = Import-Module $([System.Char]39)Storage$([System.Char]39) -PassThru -Force`n"
+  "  #region | Initialize/Partition/Format Virtual Disk holding Operating System |`n"
+  "  `${Virtual Disk Friendly Name} = $([System.Char]39)Helium$([System.Char]39)`n"
+  "  `${Virtual Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\`${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml$([System.Char]34) `n"
+  "  Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Set-Disk -IsOffline `$false -Verbose`n"
+  "  Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Initialize-Disk -PartitionStyle $([System.Char]39)GPT$([System.Char]39) -Verbose`n"
+  "  Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Set-Disk -IsReadOnly `$false -Verbose`n"
+  "`n"
+  "  `${EFI System Partition Size} = 499MB`n"
+  "  `${Microsoft Reserved Partition Size} = 20MB`n"
+  "  `${Recovery Partition Size} = 888MB`n"
+  "  `${OS Partition Size} = `${Virtual Disk CIM Instance}.Size - (`${EFI System Partition Size} + `${Microsoft Reserved Partition Size} + `${Recovery Partition Size})`n"
+  "`n"
+  "  `${EFI System Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | New-Partition -GptType $([System.Char]39){c12a7328-f81f-11d2-ba4b-00a0c93ec93b}$([System.Char]39) -Size `${EFI System Partition Size} -AssignDriveLetter -Verbose`n"
+  "  # The entirety of the EFI System Partition must contain a FAT32-formatted volume:`n"
+  "  `${New File-System Label} = $([System.Char]39)System$([System.Char]39)`n"
+  "  `${File-System Format} = $([System.Char]39)FAT32$([System.Char]39)`n"
+  "  `${FAT32 Volume on EFI System Partition Virtual Disk CIM Instance} = `${EFI System Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem `${File-System Format} -NewFileSystemLabel `${New File-System Label}`n"
+  "`n"
+  "  `${Microsoft Reserved Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | New-Partition -GptType $([System.Char]39){e3c9e316-0b5c-4db8-817d-f92df00215ae}$([System.Char]39) -Size `${Microsoft Reserved Partition Size} -Verbose`n"
+  "`n"
+  "  `${PrimaryOS Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | New-Partition -GptType $([System.Char]39){ebd0a0a2-b9e5-4433-87c0-68b6b72699c7}$([System.Char]39) -Size (`${OS Partition Size}) -AssignDriveLetter`n"
+  "  `${New File-System Label} = $([System.Char]39)LocalOS$([System.Char]39)`n"
+  "  `${File-System Format} = $([System.Char]39)NTFS$([System.Char]39)`n"
+  "  `${Volume PrimaryOS Partition Virtual Disk CIM Instance} = `${PrimaryOS Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem `${File-System Format} -NewFileSystemLabel `${New File-System Label}`n"
+  "`n"
+  "  `${Recovery Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | New-Partition -GptType $([System.Char]39){de94bba4-06d1-4d40-a16a-bfd50179d6ac}$([System.Char]39) -UseMaximumSize`n"
+  "  `${New File-System Label} = $([System.Char]39)Recovery$([System.Char]39)`n"
+  "  `${File-System Format} = $([System.Char]39)NTFS$([System.Char]39)`n"
+  "  `${Volume Recovery Partition Virtual Disk CIM Instance} = `${Recovery Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem `${File-System Format} -NewFileSystemLabel `${New File-System Label}`n"
+  "  #region | Apply GPT attributes to Recovery Partition |`n"
+  "  # As of Feb 2026, no native PowerShell cmdlet supports applying GPT attributes to a partition. Must write a wrapper that calls diskpart.exe`n"
+  "  # References: $([System.Char]39)https://learn.microsoft.com/en-us/answers/questions/5789419/if-powershell-is-so-great-why-cant-it-completely-p$([System.Char]39), $([System.Char]39)https://github.com/PowerShell/PowerShell/issues/26909$([System.Char]39)`n"
+  "  `${Apply GPT Attributes to Recovery Partition Here-String Precursor} = $([System.Char]34)select disk %_DISK_NUMBER_%$([System.Char]34)`n"
+  "  `${Apply GPT Attributes to Recovery Partition Here-String Precursor} += $([System.Char]34)`n$([System.Char]34)`n"
+  "  `${Apply GPT Attributes to Recovery Partition Here-String Precursor} += $([System.Char]34)select partition %_PARTITION_NUMBER_%$([System.Char]34)`n"
+  "  `${Apply GPT Attributes to Recovery Partition Here-String Precursor} += $([System.Char]34)`n$([System.Char]34)`n"
+  "  `${Apply GPT Attributes to Recovery Partition Here-String Precursor} += $([System.Char]34)gpt attributes=0x8000000000000001$([System.Char]34)`n"
+  "`n"
+  "  `${Apply GPT Attributes to Recovery Partition Here-String} = `${Apply GPT Attributes to Recovery Partition Here-String Precursor} $([System.Char]96)`n"
+  "    -replace $([System.Char]39)%_DISK_NUMBER_%$([System.Char]39),`$(Get-Disk -VirtualDisk `${Virtual Disk CIM Instance}).Number $([System.Char]96)`n"
+  "    -replace $([System.Char]39)%_PARTITION_NUMBER_%$([System.Char]39),`${Recovery Partition Virtual Disk CIM Instance}.PartitionNumber`n"
+  "  `$ContentPath = $([System.Char]34)X:\Scriptoids\ApplyGptAttributesToRecoveryPartition.txt$([System.Char]34)`n"
+  "  Set-Content -Path `$ContentPath -Value (`${Apply GPT Attributes to Recovery Partition Here-String})`n"
+  "  `$ArgumentList = @(`n"
+  "    $([System.Char]39)/s$([System.Char]39)`n"
+  "    `$ContentPath`n"
+  "  )`n"
+  "  Start-Process diskpart.exe -ArgumentList `$ArgumentList -NoNewWindow`n"
+  "  #     $([System.Char]34)echo CREATE PARTITION PRIMARY$([System.Char]34)`n"
+  "  #     $([System.Char]34)&echo FORMAT QUICK FS=NTFS LABEL=`$([System.Char]34)Recovery`$([System.Char]34)$([System.Char]34)`n"
+  "  #     $([System.Char]34)&echo SET ID=`$([System.Char]34)DE94BBA4-06D1-4D40-A16A-BFD50179D6AC`$([System.Char]34)$([System.Char]34)`n"
+  "  #     $([System.Char]34)&echo GPT ATTRIBUTES=0x8000000000000001$([System.Char]34)`n"
+  "`n"
+  "`n"
+  "  #endregion`n"
+  "`n"
+  "  #endregion`n"
+  "  #region | Initialize/Partition/Format Virtual Disks holding Data |`n"
+  "  `${Virtual Disk Friendly Name} = $([System.Char]39)Neon$([System.Char]39)`n"
+  "  `${New File-System Label} = $([System.Char]39)DSC$([System.Char]39)`n"
+  "  `${Virtual Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\`${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml$([System.Char]34) `n"
+  "  Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Set-Disk -IsOffline `$false -Verbose`n"
+  "  Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Initialize-Disk -PartitionStyle $([System.Char]39)GPT$([System.Char]39) -Verbose`n"
+  "  Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Set-Disk -IsReadOnly `$false -Verbose`n"
+  "  `${Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | New-Partition -UseMaximumSize -AssignDriveLetter -Verbose`n"
+  "  `${Volume Virtual Disk CIM Instance} = `${Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -NewFileSystemLabel `${New File-System Label} -Verbose`n"
+  "`n"
+  "  `${Virtual Disk Friendly Name} = $([System.Char]39)Argon$([System.Char]39)`n"
+  "  `${New File-System Label} = $([System.Char]39)HvH$([System.Char]39)`n"
+  "  `${Virtual Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\`${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml$([System.Char]34) `n"
+  "  Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Set-Disk -IsOffline `$false -Verbose`n"
+  "  Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Initialize-Disk -PartitionStyle $([System.Char]39)GPT$([System.Char]39) -Verbose`n"
+  "  Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Set-Disk -IsReadOnly `$false -Verbose`n"
+  "  `${Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | New-Partition -UseMaximumSize -AssignDriveLetter -Verbose`n"
+  "  `${Volume Virtual Disk CIM Instance} = `${Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -NewFileSystemLabel `${New File-System Label} -Verbose`n"
+  "  #endregion`n"
+  "}`n"
+  "`t`t"
+  #endregion
+
+  #########################################-BOUNDARY-#########################################
+  { # Create with ConvertTo-HereStringPrecursor |
+    & {
+      $PSModuleInfo = Import-Module 'Storage' -PassThru -Force
+      #region | Initialize/Partition/Format Virtual Disk holding Operating System |
+      ${Virtual Disk Friendly Name} = 'Helium'
+      ${Virtual Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml" 
+      Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Set-Disk -IsOffline $false -Verbose
+      Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Initialize-Disk -PartitionStyle 'GPT' -Verbose
+      Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Set-Disk -IsReadOnly $false -Verbose
+
+      ${EFI System Partition Size} = 499MB
+      ${Microsoft Reserved Partition Size} = 20MB
+      ${Recovery Partition Size} = 888MB
+      ${PrimaryOS Partition Size} = ${Virtual Disk CIM Instance}.Size - (${EFI System Partition Size} + ${Microsoft Reserved Partition Size} + ${Recovery Partition Size})
+
+      ${EFI System Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | New-Partition -GptType '{c12a7328-f81f-11d2-ba4b-00a0c93ec93b}' -Size ${EFI System Partition Size} -AssignDriveLetter -Verbose
+      # The entirety of the EFI System Partition must contain a FAT32-formatted volume:
+      ${New File-System Label} = 'System'
+      ${File-System Format} = 'FAT32'
+      ${FAT32 Volume on EFI System Partition Virtual Disk CIM Instance} = ${EFI System Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem ${File-System Format} -NewFileSystemLabel ${New File-System Label}
+
+      ${Microsoft Reserved Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | New-Partition -GptType '{e3c9e316-0b5c-4db8-817d-f92df00215ae}' -Size ${Microsoft Reserved Partition Size} -Verbose
+
+      ${PrimaryOS Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | New-Partition -GptType '{ebd0a0a2-b9e5-4433-87c0-68b6b72699c7}' -Size (${PrimaryOS Partition Size}) -AssignDriveLetter
+      ${New File-System Label} = 'LocalOS'
+      ${File-System Format} = 'NTFS'
+      ${Volume PrimaryOS Partition Virtual Disk CIM Instance} = ${PrimaryOS Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem ${File-System Format} -NewFileSystemLabel ${New File-System Label}
+
+      ${Recovery Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | New-Partition -GptType '{de94bba4-06d1-4d40-a16a-bfd50179d6ac}' -UseMaximumSize
+      ${New File-System Label} = 'Recovery'
+      ${File-System Format} = 'NTFS'
+      ${Volume Recovery Partition Virtual Disk CIM Instance} = ${Recovery Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem ${File-System Format} -NewFileSystemLabel ${New File-System Label}
+      #region | Apply GPT attributes to Recovery Partition |
+      # As of Feb 2026, no native PowerShell cmdlet supports applying GPT attributes to a partition. Must write a wrapper that calls diskpart.exe
+      # References: 'https://learn.microsoft.com/en-us/answers/questions/5789419/if-powershell-is-so-great-why-cant-it-completely-p', 'https://github.com/PowerShell/PowerShell/issues/26909'
+      ${Apply GPT Attributes to Recovery Partition Here-String Precursor} = "select disk %_DISK_NUMBER_%"
+      ${Apply GPT Attributes to Recovery Partition Here-String Precursor} += "`n"
+      ${Apply GPT Attributes to Recovery Partition Here-String Precursor} += "select partition %_PARTITION_NUMBER_%"
+      ${Apply GPT Attributes to Recovery Partition Here-String Precursor} += "`n"
+      ${Apply GPT Attributes to Recovery Partition Here-String Precursor} += "gpt attributes=0x8000000000000001"
+
+      ${Apply GPT Attributes to Recovery Partition Here-String} = ${Apply GPT Attributes to Recovery Partition Here-String Precursor} `
+        -replace '%_DISK_NUMBER_%',$(Get-Disk -VirtualDisk ${Virtual Disk CIM Instance}).Number `
+        -replace '%_PARTITION_NUMBER_%',${Recovery Partition Virtual Disk CIM Instance}.PartitionNumber
+      $ContentPath = "X:\Scriptoids\ApplyGptAttributesToRecoveryPartition.txt"
+      Set-Content -Path $ContentPath -Value (${Apply GPT Attributes to Recovery Partition Here-String})
+      $ArgumentList = @(
+        '/s'
+        $ContentPath
+      )
+      Start-Process diskpart.exe -ArgumentList $ArgumentList -NoNewWindow
+      #     "echo CREATE PARTITION PRIMARY"
+      #     "&echo FORMAT QUICK FS=NTFS LABEL=$([System.Char]34)Recovery$([System.Char]34)"
+      #     "&echo SET ID=$([System.Char]34)DE94BBA4-06D1-4D40-A16A-BFD50179D6AC$([System.Char]34)"
+      #     "&echo GPT ATTRIBUTES=0x8000000000000001"
+      #endregion
+
+      #endregion
+      #region | Initialize/Partition/Format Virtual Disks holding Data |
+      ${Virtual Disk Friendly Name} = 'Neon'
+      ${New File-System Label} = 'DSC'
+      ${Virtual Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml" 
+      Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Set-Disk -IsOffline $false -Verbose
+      Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Initialize-Disk -PartitionStyle 'GPT' -Verbose
+      Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Set-Disk -IsReadOnly $false -Verbose
+      ${Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | New-Partition -UseMaximumSize -AssignDriveLetter -Verbose
+      ${Volume Virtual Disk CIM Instance} = ${Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem 'NTFS' -NewFileSystemLabel ${New File-System Label} -Verbose
+
+      ${Virtual Disk Friendly Name} = 'Argon'
+      ${New File-System Label} = 'HvH'
+      ${Virtual Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml" 
+      Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Set-Disk -IsOffline $false -Verbose
+      Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Initialize-Disk -PartitionStyle 'GPT' -Verbose
+      Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Set-Disk -IsReadOnly $false -Verbose
+      ${Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | New-Partition -UseMaximumSize -AssignDriveLetter -Verbose
+      ${Volume Virtual Disk CIM Instance} = ${Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem 'NTFS' -NewFileSystemLabel ${New File-System Label} -Verbose
+      #endregion
+    }
+  } | Out-Null
+  #########################################-BOUNDARY-#########################################
+) -join ''
+
+${08v2-OsDisk Command Here-String} = ${08v2-OsDisk Command Here-String Precursor}
+${08v2-OsDisk Command} = [ScriptBlock]::Create(${08v2-OsDisk Command Here-String})
+${08v2-OsDisk Script Path} = "${WinPE Image Creation Parent Folder}\08v2-OsDisk.ps1"
+Set-Content -Path ${08v2-OsDisk Script Path} -Value (${08v2-OsDisk Command Here-String})
+#endregion
+#region | Write "${env:.CommonItems}\WinPE\16v2-DismLoad-ApplyImage.ps1" to the file system of the technician PC |
+${16v2-DismLoad-ApplyImage Command Here-String Precursor} = $(
+
+  #region |  |
+  "`n"
+  "& {`n"
+  "  `$PSModuleInfo = Import-Module $([System.Char]39)Storage$([System.Char]39) -PassThru -Force`n"
+  "  #region | Precursor Variable Series I |`n"
+  "  `${Pattern UniqueId Raw} = $([System.Char]39)^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?`$$([System.Char]39)`n"
+  "  #region | External Removable Media |`n"
+  "  # YES WE NEED THESE underscores left of $([System.Char]39)FriendlyName$([System.Char]39), $([System.Char]39)SerialNumber$([System.Char]39), and $([System.Char]39)UniqueId Raw$([System.Char]39) in the variable name! `n"
+  "  `${OSDeploy_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${OSDeploy_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${OSDeploy_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${OSDeploy_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${OSDeploy_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "`n"
+  "  `$OSDeployDisk = Get-Disk | Where-Object -FilterScript {`n"
+  "    `$_.FriendlyName -eq    `${OSDeploy_FriendlyName}                                             -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(`${OSDeploy_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${OSDeploy_SerialNumber}`n"
+  "  }`n"
+  "`n"
+  "  if (`$null -ne `$OSDeployDisk) {`n"
+  "    `${Volume DriveLetters Precursor} = Get-Partition -DiskNumber `$OSDeployDisk.Number | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)`n"
+  "    foreach (`${Volume DriveLetter Precursor} in `${Volume DriveLetters Precursor}) {`n"
+  "      `${Volume DriveLetter} = [System.String]`${Volume DriveLetter Precursor} + $([System.Char]39):$([System.Char]39)`n"
+  "      `$IsWindowsOS = Test-Path -Path $([System.Char]34)`${Volume DriveLetter}\setup.exe$([System.Char]34)`n"
+  "      if (`$IsWindowsOS) {`n"
+  "        `$OSDeploy = `${Volume DriveLetter}`n"
+  "      }`n"
+  "    }`n"
+  "  }`n"
+  "`n"
+  "  `${usb0_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb0 FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usb0_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb0 SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usb0_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb0 UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usb0_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${usb0_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "  `${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {`n"
+  "    `$_.FriendlyName -eq    `${usb0_FriendlyName}              -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [Regex]::Escape(`${usb0_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${usb0_SerialNumber}`n"
+  "  }`n"
+  "  if (`$null -ne `${Removable External Storage Media Disk CIM Instance}) {`n"
+  "    `${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber `${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1`n"
+  "    `$usb0 = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
+  "  }`n"
+  "`n"
+  "  `${usb1_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usb1_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usb1_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usb1_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${usb1_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "  `${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {`n"
+  "    `$_.FriendlyName -eq    `${usb1_FriendlyName}              -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [Regex]::Escape(`${usb1_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${usb1_SerialNumber}`n"
+  "  }`n"
+  "  if (`$null -ne `${Removable External Storage Media Disk CIM Instance}) {`n"
+  "    `${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber `${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1`n"
+  "    `$usb1 = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
+  "  }`n"
+  "  #endregion`n"
+  "  #region | Local Virtual Disk |`n"
+  "  `${Virtual Disk Friendly Name} = $([System.Char]39)Helium$([System.Char]39)`n"
+  "  `${Virtual Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\`${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml$([System.Char]34)`n"
+  "  `${PrimaryOS Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {`$_.Type -eq $([System.Char]39)Basic$([System.Char]39)}`n"
+  "  `${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} = [System.String](`${PrimaryOS Partition Virtual Disk CIM Instance} | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)) + $([System.Char]39):$([System.Char]39)`n"
+  "  `${EFI System Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {`$_.Type -eq $([System.Char]39)System$([System.Char]39)}`n"
+  "  `${Volume Letter EFI System Partition Virtual Disk CIM Instance} = [System.String](`${EFI System Partition Virtual Disk CIM Instance} | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)) + $([System.Char]39):$([System.Char]39)`n"
+  "  #endregion`n"
+  "  #endregion`n"
+  "`n"
+  "  #region | Activate New Version of DISM |`n"
+  "  . $([System.Char]39)X:\DISM\WimMountAdkSetupAmd64.exe$([System.Char]39) /Install /q`n"
+  "  #endregion`n"
+  "  #region | Apply ImageIndex 4 |`n"
+  "  #. $([System.Char]39)X:\DISM\dism.exe$([System.Char]39) /Apply-Image /ImageFile:$([System.Char]34)`$OSDeploy\sources\install.wim$([System.Char]34) /Index:4 /ApplyDir:`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} /CheckIntegrity /Verify`n"
+  "  . $([System.Char]39)X:\DISM\dism.exe$([System.Char]39) /Apply-Image /ImageFile:$([System.Char]34)`$OSDeploy\sources\install.wim$([System.Char]34) /Index:4 /ApplyDir:`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} /Compact`n"
+  "  #endregion`n"
+  "  #region | Make the EFI System Partition (the EFS) bootable |`n"
+  "  . $([System.Char]39)X:\Windows\System32\bcdboot.exe$([System.Char]39) $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows$([System.Char]34) /l $([System.Char]34)en-us$([System.Char]34) /s $([System.Char]34)`${Volume Letter EFI System Partition Virtual Disk CIM Instance}$([System.Char]34) /f $([System.Char]34)UEFI$([System.Char]34)`n"
+  "  #   . $([System.Char]39)X:\Windows\System32\bcdedit.exe$([System.Char]39) /set {fwbootmgr} bootsequence {bootmgr}`n"
+  "  #endregion`n"
+  "}`n"
+  "`t`t"
+  #endregion
+
+  #########################################-BOUNDARY-#########################################
+  { # Create with ConvertTo-HereStringPrecursor |
+    & {
+      $PSModuleInfo = Import-Module 'Storage' -PassThru -Force
+      #region | Precursor Variable Series I |
+      ${Pattern UniqueId Raw} = '^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?$'
+      #region | External Removable Media |
+      # YES WE NEED THESE underscores left of 'FriendlyName', 'SerialNumber', and 'UniqueId Raw' in the variable name! 
+      ${OSDeploy_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy FriendlyName.clixml') -replace "'",""
+      ${OSDeploy_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy SerialNumber.clixml') -replace "'",""
+      ${OSDeploy_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy UniqueId Raw.clixml') -replace "'",""
+      ${OSDeploy_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${OSDeploy_UniqueId} = $Matches['Unique_ID']
+
+      $OSDeployDisk = Get-Disk | Where-Object -FilterScript {
+        $_.FriendlyName -eq    ${OSDeploy_FriendlyName}                                             -and `
+        $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${OSDeploy_UniqueId}) -and `
+        $_.SerialNumber -eq    ${OSDeploy_SerialNumber}
+      }
+
+      if ($null -ne $OSDeployDisk) {
+        ${Volume DriveLetters Precursor} = Get-Partition -DiskNumber $OSDeployDisk.Number | Get-Volume | Select-Object -ExpandProperty 'DriveLetter'
+        foreach (${Volume DriveLetter Precursor} in ${Volume DriveLetters Precursor}) {
+          ${Volume DriveLetter} = [System.String]${Volume DriveLetter Precursor} + ':'
+          $IsWindowsOS = Test-Path -Path "${Volume DriveLetter}\setup.exe"
+          if ($IsWindowsOS) {
+            $OSDeploy = ${Volume DriveLetter}
+          }
+        }
+      }
+
+      ${usb0_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usb0 FriendlyName.clixml') -replace "'",""
+      ${usb0_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usb0 SerialNumber.clixml') -replace "'",""
+      ${usb0_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usb0 UniqueId Raw.clixml') -replace "'",""
+      ${usb0_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${usb0_UniqueId} = $Matches['Unique_ID']
+      ${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
+        $_.FriendlyName -eq    ${usb0_FriendlyName}              -and `
+        $_.UniqueId     -match [Regex]::Escape(${usb0_UniqueId}) -and `
+        $_.SerialNumber -eq    ${usb0_SerialNumber}
+      }
+      if ($null -ne ${Removable External Storage Media Disk CIM Instance}) {
+        ${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber ${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1
+        $usb0 = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
+      }
+
+      ${usb1_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usb1 FriendlyName.clixml') -replace "'",""
+      ${usb1_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usb1 SerialNumber.clixml') -replace "'",""
+      ${usb1_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usb1 UniqueId Raw.clixml') -replace "'",""
+      ${usb1_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${usb1_UniqueId} = $Matches['Unique_ID']
+      ${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
+        $_.FriendlyName -eq    ${usb1_FriendlyName}              -and `
+        $_.UniqueId     -match [Regex]::Escape(${usb1_UniqueId}) -and `
+        $_.SerialNumber -eq    ${usb1_SerialNumber}
+      }
+      if ($null -ne ${Removable External Storage Media Disk CIM Instance}) {
+        ${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber ${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1
+        $usb1 = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
+      }
+      #endregion
+      #region | Local Virtual Disk |
+      ${Virtual Disk Friendly Name} = 'Helium'
+      ${Virtual Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml"
+      ${PrimaryOS Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'Basic'}
+      ${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} = [System.String](${PrimaryOS Partition Virtual Disk CIM Instance} | Get-Volume | Select-Object -ExpandProperty 'DriveLetter') + ':'
+      ${EFI System Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'System'}
+      ${Volume Letter EFI System Partition Virtual Disk CIM Instance} = [System.String](${EFI System Partition Virtual Disk CIM Instance} | Get-Volume | Select-Object -ExpandProperty 'DriveLetter') + ':'
+      #endregion
+      #endregion
+
+      #region | Activate New Version of DISM |
+      . 'X:\DISM\WimMountAdkSetupAmd64.exe' /Install /q
+      #endregion
+      #region | Apply ImageIndex 4 |
+      #. 'X:\DISM\dism.exe' /Apply-Image /ImageFile:"$OSDeploy\sources\install.wim" /Index:4 /ApplyDir:${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} /CheckIntegrity /Verify
+      . 'X:\DISM\dism.exe' /Apply-Image /ImageFile:"$OSDeploy\sources\install.wim" /Index:4 /ApplyDir:${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} /Compact
+      #endregion
+      #region | Make the EFI System Partition (the EFS) bootable |
+      . 'X:\Windows\System32\bcdboot.exe' "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows" /l "en-us" /s "${Volume Letter EFI System Partition Virtual Disk CIM Instance}" /f "UEFI"
+      #   . 'X:\Windows\System32\bcdedit.exe' /set {fwbootmgr} bootsequence {bootmgr}
+      #endregion
+    }
+  } | Out-Null
+  #########################################-BOUNDARY-#########################################
+) -join ''
+
+${16v2-DismLoad-ApplyImage Command Here-String} = ${16v2-DismLoad-ApplyImage Command Here-String Precursor}
+${16v2-DismLoad-ApplyImage Command} = [ScriptBlock]::Create(${16v2-DismLoad-ApplyImage Command Here-String})
+${16v2-DismLoad-ApplyImage Script Path} = "${WinPE Image Creation Parent Folder}\16v2-DismLoad-ApplyImage.ps1"
+Set-Content -Path ${16v2-DismLoad-ApplyImage Script Path} -Value (${16v2-DismLoad-ApplyImage Command Here-String})
+#endregion
+#region | Write "${env:.CommonItems}\WinPE\24v2-x2cCopyOps.ps1" to the file system of the technician PC |
+${24v2-x2cCopyOps Command Here-String Precursor} = $(
+
+
+
+  #region |  |
+  "`n"
+  "& {`n"
+  "  `$PSModuleInfo = Import-Module $([System.Char]39)Storage$([System.Char]39) -PassThru -Force`n"
+  "  #region | Precursor Variable Series I |`n"
+  "  `${Pattern UniqueId Raw} = $([System.Char]39)^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?`$$([System.Char]39)`n"
+  "  #region | External Removable Media |`n"
+  "  # YES WE NEED THESE underscores left of $([System.Char]39)FriendlyName$([System.Char]39), $([System.Char]39)SerialNumber$([System.Char]39), and $([System.Char]39)UniqueId Raw$([System.Char]39) in the variable name! `n"
+  "  `${OSDeploy_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${OSDeploy_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${OSDeploy_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${OSDeploy_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${OSDeploy_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "`n"
+  "  `$OSDeployDisk = Get-Disk | Where-Object -FilterScript {`n"
+  "    `$_.FriendlyName -eq    `${OSDeploy_FriendlyName}                                             -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(`${OSDeploy_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${OSDeploy_SerialNumber}`n"
+  "  }`n"
+  "`n"
+  "  if (`$null -ne `$OSDeployDisk) {`n"
+  "    `${Volume DriveLetters Precursor} = Get-Partition -DiskNumber `$OSDeployDisk.Number | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)`n"
+  "    foreach (`${Volume DriveLetter Precursor} in `${Volume DriveLetters Precursor}) {`n"
+  "      `${Volume DriveLetter} = [System.String]`${Volume DriveLetter Precursor} + $([System.Char]39):$([System.Char]39)`n"
+  "      `$IsWindowsOS = Test-Path -Path $([System.Char]34)`${Volume DriveLetter}\setup.exe$([System.Char]34)`n"
+  "      if (`$IsWindowsOS) {`n"
+  "        `$OSDeploy = `${Volume DriveLetter}`n"
+  "      }`n"
+  "    }`n"
+  "  }`n"
+  "`n"
+  "  `${usb0_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb0 FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usb0_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb0 SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usb0_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb0 UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usb0_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${usb0_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "  `${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {`n"
+  "    `$_.FriendlyName -eq    `${usb0_FriendlyName}              -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [Regex]::Escape(`${usb0_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${usb0_SerialNumber}`n"
+  "  }`n"
+  "  if (`$null -ne `${Removable External Storage Media Disk CIM Instance}) {`n"
+  "    `${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber `${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1`n"
+  "    `$usb0 = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
+  "  }`n"
+  "`n"
+  "  `${usb1_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usb1_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usb1_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usb1_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${usb1_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "  `${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {`n"
+  "    `$_.FriendlyName -eq    `${usb1_FriendlyName}              -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [Regex]::Escape(`${usb1_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${usb1_SerialNumber}`n"
+  "  }`n"
+  "  if (`$null -ne `${Removable External Storage Media Disk CIM Instance}) {`n"
+  "    `${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber `${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1`n"
+  "    `$usb1 = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
+  "  }`n"
+  "  #endregion`n"
+  "  `$__DirectoryForDscConfigs = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\__DirectoryForDscConfigs.clixml$([System.Char]34)`n"
+  "  `$ProjectTitle = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\ProjectTitle.clixml$([System.Char]34)`n"
+  "  #endregion`n"
+  "  #region | Local Virtual Disks | Export of CIM Instance objects to .clixml |`n"
+  "  `${Virtual Disk Friendly Name} = $([System.Char]39)Helium$([System.Char]39)`n"
+  "  `${Virtual Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\`${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml$([System.Char]34)`n"
+  "  `${PrimaryOS Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {`$_.Type -eq $([System.Char]39)Basic$([System.Char]39)}`n"
+  "  `${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} = [System.String](`${PrimaryOS Partition Virtual Disk CIM Instance} | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)) + $([System.Char]39):$([System.Char]39)`n"
+  "`n"
+  "  `${Virtual Disk Friendly Name} = $([System.Char]39)Neon$([System.Char]39)`n"
+  "  `${Virtual Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\`${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml$([System.Char]34)`n"
+  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${Virtual Disk CIM Instance})`n"
+  "  `${DSC Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {`$_.Type -eq $([System.Char]39)Basic$([System.Char]39)}`n"
+  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${DSC Partition Virtual Disk CIM Instance})`n"
+  "  `${Volume Letter DSC Partition Virtual Disk CIM Instance} = [System.String](`${DSC Partition Virtual Disk CIM Instance} | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)) + $([System.Char]39):$([System.Char]39)`n"
+  "`n"
+  "  `${Virtual Disk Friendly Name} = $([System.Char]39)Argon$([System.Char]39)`n"
+  "  `${Virtual Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\`${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml$([System.Char]34)`n"
+  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\HvH Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${Virtual Disk CIM Instance})`n"
+  "  `${HvH Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {`$_.Type -eq $([System.Char]39)Basic$([System.Char]39)}`n"
+  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${HvH Partition Virtual Disk CIM Instance})`n"
+  "  `${Volume Letter HvH Partition Virtual Disk CIM Instance} = [System.String](`${HvH Partition Virtual Disk CIM Instance} | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)) + $([System.Char]39):$([System.Char]39)`n"
+  "  #endregion`n"
+  "  #region | Copy Operations |`n"
+  "  #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local OS volume. |`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -File | ForEach-Object -Process {`n"
+  "    `$HT = @{`n"
+  "      Path        = `$_.FullName`n"
+  "      Destination = $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows\System32\WindowsPowerShell\v1.0$([System.Char]34)`n"
+  "      Force       = `$false`n"
+  "      Verbose     = `$true`n"
+  "    }`n"
+  "    Copy-Item @HT`n"
+  "  }`n"
+  "`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -Directory | ForEach-Object -Process {`n"
+  "    `$HT = @{`n"
+  "      Path        = `$_.FullName`n"
+  "      Destination = $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows\System32\WindowsPowerShell\v1.0$([System.Char]34)`n"
+  "      Force       = `$false`n"
+  "      Verbose     = `$true`n"
+  "      Recurse     = `$true`n"
+  "    }`n"
+  "    Copy-Item @HT`n"
+  "  }`n"
+  "`n"
+  "  #region | $([System.Char]39).\ProfileAlt.ps1$([System.Char]39) experiment |`n"
+  "  `$path = $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows\System32\WindowsPowerShell\v1.0\ProfileAlt$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -File | ForEach-Object -Process {`n"
+  "    `$HT = @{`n"
+  "      Path        = `$_.FullName`n"
+  "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
+  "      Force       = `$false`n"
+  "      Verbose     = `$true`n"
+  "    }`n"
+  "    Copy-Item @HT`n"
+  "  }`n"
+  "`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -Directory | ForEach-Object -Process {`n"
+  "    `$HT = @{`n"
+  "      Path        = `$_.FullName`n"
+  "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
+  "      Force       = `$false`n"
+  "      Verbose     = `$true`n"
+  "      Recurse     = `$true`n"
+  "    }`n"
+  "    Copy-Item @HT`n"
+  "  }`n"
+  "  #endregion`n"
+  "  #endregion`n"
+  "  #region | Copy autounattend.xml into root of local OS volume | Copy autounattend.xml into Panther directory and rename to unattend.xml |`n"
+  "  `$HT = @{`n"
+  "    Path        = $([System.Char]34)`$usb0\autounattend.xml$([System.Char]34)`n"
+  "    Destination = $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}$([System.Char]34)`n"
+  "    Force       = `$false`n"
+  "    Verbose     = `$true`n"
+  "  }`n"
+  "  Copy-Item @HT`n"
+  "`n"
+  "  `$path = $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows\Panther$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "  `$HT = @{`n"
+  "    Path        = $([System.Char]34)`$usb0\autounattend.xml$([System.Char]34)`n"
+  "    Destination = $([System.Char]34)`$folder\unattend.xml$([System.Char]34)`n"
+  "    Force       = `$true`n"
+  "    Verbose     = `$true`n"
+  "  }`n"
+  "  Copy-Item @HT`n"
+  "  #endregion`n"
+  "  #region | Copy modules to local DSC volume |`n"
+  "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\DSC Resource Modules$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb0\`$ProjectTitle\cfg\DSC Resources$([System.Char]34) -Filter $([System.Char]39)*.zip$([System.Char]39) -Recurse $([System.Char]96)`n"
+  "  | ForEach-Object -Process {`n"
+  "    `$HT = @{`n"
+  "      Path        = `$_.FullName`n"
+  "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
+  "      Force       = `$false`n"
+  "      Verbose     = `$true`n"
+  "    }`n"
+  "    Copy-Item @HT`n"
+  "  }`n"
+  "`n"
+  "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\Installs\Modules\5.1$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\Modules\5.1$([System.Char]34) -Filter $([System.Char]39)*.zip$([System.Char]39) -Recurse $([System.Char]96)`n"
+  "  | ForEach-Object -Process {`n"
+  "    `$HT = @{`n"
+  "      Path        = `$_.FullName`n"
+  "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
+  "      Force       = `$false`n"
+  "      Verbose     = `$true`n"
+  "    }`n"
+  "    Copy-Item @HT`n"
+  "  }`n"
+  "  #endregion`n"
+  "  #region | Copy lockscreen.png into root of local OS volume + into $([System.Char]39)DSC_CFG_ROOT\Preboots$([System.Char]39) directory of local DSC volume |`n"
+  "  `$HT = @{`n"
+  "    Path        = $([System.Char]34)`$usb0\lockscreen.png$([System.Char]34)`n"
+  "    Destination = $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\$([System.Char]34)`n"
+  "    Force       = `$false`n"
+  "    Verbose     = `$true`n"
+  "  }`n"
+  "  Copy-Item @HT`n"
+  "`n"
+  "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\Preboots$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "  `$HT = @{`n"
+  "    Path        = $([System.Char]34)`$usb0\lockscreen.png$([System.Char]34)`n"
+  "    Destination = $([System.Char]34)`$folder\$([System.Char]34)`n"
+  "    Force       = `$false`n"
+  "    Verbose     = `$true`n"
+  "  }`n"
+  "  Copy-Item @HT`n"
+  "  #endregion`n"
+  "  #region | Copy Application Installation Files into local DSC volume |`n"
+  "  #region | Visual Studio Code |`n"
+  "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\Installs\Visual Studio Code\##$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\Visual Studio Code\##$([System.Char]34) -Recurse -File $([System.Char]96)`n"
+  "  | ForEach-Object -Process {`n"
+  "    `$HT = @{`n"
+  "      Path        = `$_.FullName`n"
+  "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
+  "      Force       = `$false`n"
+  "      Verbose     = `$true`n"
+  "    }`n"
+  "    Copy-Item @HT`n"
+  "  }`n"
+  "  #endregion`n"
+  "  #region | OneDrive |`n"
+  "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\Installs\OneDrive\##$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\OneDrive\##$([System.Char]34) -Recurse -File $([System.Char]96)`n"
+  "  | ForEach-Object -Process {`n"
+  "    `$HT = @{`n"
+  "      Path        = `$_.FullName`n"
+  "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
+  "      Force       = `$false`n"
+  "      Verbose     = `$true`n"
+  "    }`n"
+  "    Copy-Item @HT`n"
+  "  }`n"
+  "  #endregion`n"
+  "  #region | PowerShell 7 |`n"
+  "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\Installs\PowerShell 7$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\PowerShell 7$([System.Char]34) -Directory $([System.Char]96)`n"
+  "  | ForEach-Object -Process {`n"
+  "    `$HT = @{`n"
+  "      Path        = `$_.FullName`n"
+  "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
+  "      Force       = `$false`n"
+  "      Verbose     = `$true`n"
+  "      Recurse     = `$true`n"
+  "    }`n"
+  "    Copy-Item @HT`n"
+  "  }`n"
+  "  #endregion`n"
+  "  #region | SysinternalsSuite | SysinternalsSuite-Nano |`n"
+  "  #region | EXTRACT SysinternalsSuite into root of local DSC volume |`n"
+  "  `$ZipFileBaseName = $([System.Char]39)SysinternalsSuite$([System.Char]39)`n"
+  "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$ZipFileBaseName$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "  `$HT = @{`n"
+  "    Path            = $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\`$ZipFileBaseName\`$ZipFileBaseName.zip$([System.Char]34)`n"
+  "    DestinationPath = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$ZipFileBaseName$([System.Char]34)`n"
+  "  }`n"
+  "  Expand-Archive @HT`n"
+  "  #endregion`n"
+  "  #region | Copy .zip files into Installs on local DSC volume |`n"
+  "  `$ZipFileBaseNames = @($([System.Char]39)SysinternalsSuite$([System.Char]39),$([System.Char]39)SysinternalsSuite-Nano$([System.Char]39))`n"
+  "  foreach (`$ZipFileBaseName in `$ZipFileBaseNames) {`n"
+  "    `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\Installs\`$ZipFileBaseName$([System.Char]34); `n"
+  "    `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "    `$HT = @{`n"
+  "      Path        = $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\`$ZipFileBaseName\`$ZipFileBaseName.zip$([System.Char]34)`n"
+  "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
+  "    }`n"
+  "    Copy-Item @HT`n"
+  "  }`n"
+  "  #endregion`n"
+  "  #endregion`n"
+  "  #region | Windows ADK + WinPE copy into Installs on local DSC volume |`n"
+  "  `$ZipFileBaseNames = @($([System.Char]39)Windows ADK 2026-09$([System.Char]39),$([System.Char]39)WinPE 2026-09$([System.Char]39))`n"
+  "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\Installs$([System.Char]34)`n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "  foreach (`$ZipFileBaseName in `$ZipFileBaseNames) {`n"
+  "    `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\Installs\`$ZipFileBaseName$([System.Char]34)`n"
+  "    `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "    `$HT = @{`n"
+  "      Path            = $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\`$ZipFileBaseName\`$ZipFileBaseName.zip$([System.Char]34)`n"
+  "      DestinationPath = $([System.Char]34)`$folder$([System.Char]34)`n"
+  "    }`n"
+  "    Expand-Archive @HT`n"
+  "    `n"
+  "    `$HT = @{`n"
+  "      Path        = $([System.Char]34)`$usb0\`$ProjectTitle\cfg\installs\`$ZipFileBaseName\`$ZipFileBaseName.zip$([System.Char]34)`n"
+  "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
+  "    }`n"
+  "    Copy-Item @HT`n"
+  "  }`n"
+  "  #endregion`n"
+  "  #endregion`n"
+  "  #region | Copy OS .iso files into Hyper-V Prep directory on local DSC volume |`n"
+  "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\Hyper-V Prep\Images$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "`n"
+  "  `$ParentDirectoryNames = @($([System.Char]39)Original$([System.Char]39),$([System.Char]39)Patched$([System.Char]39))`n"
+  "  foreach (`$ParentDirectoryName in `$ParentDirectoryNames) {`n"
+  "    `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\Hyper-V Prep\Images$([System.Char]34); `n"
+  "    `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "    `$HT = @{`n"
+  "      Path        = $([System.Char]34)`$usb0\`$ProjectTitle\Microsoft\OS\Server 25\`$ParentDirectoryName$([System.Char]34)`n"
+  "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
+  "      Recurse     = `$true`n"
+  "      Verbose     = `$true`n"
+  "    }`n"
+  "    Copy-Item @HT`n"
+  "  }`n"
+  "  #endregion`n"
+  "  #region | Copy .clixml Files into local DSC volume |`n"
+  "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\CliXmls$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\clixmls$([System.Char]34) -Filter $([System.Char]34)*.clixml$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
+  "`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
+  "  #endregion`n"
+  "  #region | Copy the A0 tools into local DSC volume |`n"
+  "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\`$ProjectTitle$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\A0$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
+  "  #endregion`n"
+  "  #region | Copy Instant-ADSC environmental data & structural data |`n"
+  "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\`$ProjectTitle$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle$([System.Char]34) -Filter $([System.Char]34)*.ps1$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
+  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\Dot-Sourced Structural Data$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true -Recurse`n"
+  "  #endregion`n"
+  "  #region | Credential Manager backup file |`n"
+  "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\sec$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "  `$IsPresent = Test-Path -Path $([System.Char]34)`$usb0\`$ProjectTitle\sec\`$ProjectTitle.crd$([System.Char]34)`n"
+  "  if (`$IsPresent) {`n"
+  "    Get-Item -Path $([System.Char]34)`$usb0\`$ProjectTitle\sec\`$ProjectTitle.crd$([System.Char]34) | ForEach-Object -Process {`n"
+  "      `$HT = @{`n"
+  "        Path        = `$_.FullName`n"
+  "        Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
+  "        Force       = `$false`n"
+  "        Verbose     = `$true`n"
+  "      }`n"
+  "      Copy-Item @HT`n"
+  "    }`n"
+  "  }`n"
+  "  #endregion`n"
+  "  #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local DSC volume. |`n"
+  "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Recurse -Verbose`n"
+  "  #endregion`n"
+  "  #endregion`n"
+  "  #region | Copy into root of local OS volume the .clixml files that help resolve `$env:DSC_CFG_ROOT and `${env:VM Folder Path} & `${env:VHD Folder Path} |`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\$([System.Char]34) -Verbose:`$true`n"
+  "`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\$([System.Char]34) -Verbose:`$true`n"
+  "  #endregion`n"
+  "}`n"
+  "`t`t"
+  #endregion
+
+
+
+  #########################################-BOUNDARY-#########################################
+  { # Create with ConvertTo-HereStringPrecursor |
+    & {
+      $PSModuleInfo = Import-Module 'Storage' -PassThru -Force
+      #region | Precursor Variable Series I |
+      ${Pattern UniqueId Raw} = '^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?$'
+      #region | External Removable Media |
+      # YES WE NEED THESE underscores left of 'FriendlyName', 'SerialNumber', and 'UniqueId Raw' in the variable name! 
+      ${OSDeploy_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy FriendlyName.clixml') -replace "'",""
+      ${OSDeploy_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy SerialNumber.clixml') -replace "'",""
+      ${OSDeploy_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy UniqueId Raw.clixml') -replace "'",""
+      ${OSDeploy_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${OSDeploy_UniqueId} = $Matches['Unique_ID']
+
+      $OSDeployDisk = Get-Disk | Where-Object -FilterScript {
+        $_.FriendlyName -eq    ${OSDeploy_FriendlyName}                                             -and `
+        $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${OSDeploy_UniqueId}) -and `
+        $_.SerialNumber -eq    ${OSDeploy_SerialNumber}
+      }
+
+      if ($null -ne $OSDeployDisk) {
+        ${Volume DriveLetters Precursor} = Get-Partition -DiskNumber $OSDeployDisk.Number | Get-Volume | Select-Object -ExpandProperty 'DriveLetter'
+        foreach (${Volume DriveLetter Precursor} in ${Volume DriveLetters Precursor}) {
+          ${Volume DriveLetter} = [System.String]${Volume DriveLetter Precursor} + ':'
+          $IsWindowsOS = Test-Path -Path "${Volume DriveLetter}\setup.exe"
+          if ($IsWindowsOS) {
+            $OSDeploy = ${Volume DriveLetter}
+          }
+        }
+      }
+
+      ${usb0_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usb0 FriendlyName.clixml') -replace "'",""
+      ${usb0_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usb0 SerialNumber.clixml') -replace "'",""
+      ${usb0_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usb0 UniqueId Raw.clixml') -replace "'",""
+      ${usb0_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${usb0_UniqueId} = $Matches['Unique_ID']
+      ${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
+        $_.FriendlyName -eq    ${usb0_FriendlyName}              -and `
+        $_.UniqueId     -match [Regex]::Escape(${usb0_UniqueId}) -and `
+        $_.SerialNumber -eq    ${usb0_SerialNumber}
+      }
+      if ($null -ne ${Removable External Storage Media Disk CIM Instance}) {
+        ${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber ${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1
+        $usb0 = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
+      }
+
+      ${usb1_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usb1 FriendlyName.clixml') -replace "'",""
+      ${usb1_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usb1 SerialNumber.clixml') -replace "'",""
+      ${usb1_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usb1 UniqueId Raw.clixml') -replace "'",""
+      ${usb1_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${usb1_UniqueId} = $Matches['Unique_ID']
+      ${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
+        $_.FriendlyName -eq    ${usb1_FriendlyName}              -and `
+        $_.UniqueId     -match [Regex]::Escape(${usb1_UniqueId}) -and `
+        $_.SerialNumber -eq    ${usb1_SerialNumber}
+      }
+      if ($null -ne ${Removable External Storage Media Disk CIM Instance}) {
+        ${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber ${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1
+        $usb1 = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
+      }
+      #endregion
+      $__DirectoryForDscConfigs = Import-CliXml -Path "X:\Scriptoids\__DirectoryForDscConfigs.clixml"
+      $ProjectTitle = Import-CliXml -Path "X:\Scriptoids\ProjectTitle.clixml"
+      #endregion
+      #region | Local Virtual Disks | Export of CIM Instance objects to .clixml |
+      ${Virtual Disk Friendly Name} = 'Helium'
+      ${Virtual Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml"
+      ${PrimaryOS Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'Basic'}
+      ${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} = [System.String](${PrimaryOS Partition Virtual Disk CIM Instance} | Get-Volume | Select-Object -ExpandProperty 'DriveLetter') + ':'
+
+      ${Virtual Disk Friendly Name} = 'Neon'
+      ${Virtual Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml"
+      Export-CliXml -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -InputObject (${Virtual Disk CIM Instance})
+      ${DSC Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'Basic'}
+      Export-CliXml -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -InputObject (${DSC Partition Virtual Disk CIM Instance})
+      ${Volume Letter DSC Partition Virtual Disk CIM Instance} = [System.String](${DSC Partition Virtual Disk CIM Instance} | Get-Volume | Select-Object -ExpandProperty 'DriveLetter') + ':'
+
+      ${Virtual Disk Friendly Name} = 'Argon'
+      ${Virtual Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml"
+      Export-CliXml -Path "X:\Scriptoids\HvH Disk CIM Instance.clixml" -InputObject (${Virtual Disk CIM Instance})
+      ${HvH Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'Basic'}
+      Export-CliXml -Path "X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml" -InputObject (${HvH Partition Virtual Disk CIM Instance})
+      ${Volume Letter HvH Partition Virtual Disk CIM Instance} = [System.String](${HvH Partition Virtual Disk CIM Instance} | Get-Volume | Select-Object -ExpandProperty 'DriveLetter') + ':'
+      #endregion
+      #region | Copy Operations |
+      #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local OS volume. |
+      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -File | ForEach-Object -Process {
+        $HT = @{
+          Path        = $_.FullName
+          Destination = "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows\System32\WindowsPowerShell\v1.0"
+          Force       = $false
+          Verbose     = $true
+        }
+        Copy-Item @HT
+      }
+
+      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -Directory | ForEach-Object -Process {
+        $HT = @{
+          Path        = $_.FullName
+          Destination = "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows\System32\WindowsPowerShell\v1.0"
+          Force       = $false
+          Verbose     = $true
+          Recurse     = $true
+        }
+        Copy-Item @HT
+      }
+
+      #region | '.\ProfileAlt.ps1' experiment |
+      $path = "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows\System32\WindowsPowerShell\v1.0\ProfileAlt"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -File | ForEach-Object -Process {
+        $HT = @{
+          Path        = $_.FullName
+          Destination = "$folder"
+          Force       = $false
+          Verbose     = $true
+        }
+        Copy-Item @HT
+      }
+
+      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -Directory | ForEach-Object -Process {
+        $HT = @{
+          Path        = $_.FullName
+          Destination = "$folder"
+          Force       = $false
+          Verbose     = $true
+          Recurse     = $true
+        }
+        Copy-Item @HT
+      }
+      #endregion
+      #endregion
+      #region | Copy autounattend.xml into root of local OS volume | Copy autounattend.xml into Panther directory and rename to unattend.xml |
+      $HT = @{
+        Path        = "$usb0\autounattend.xml"
+        Destination = "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}"
+        Force       = $false
+        Verbose     = $true
+      }
+      Copy-Item @HT
+
+      $path = "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows\Panther"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+      $HT = @{
+        Path        = "$usb0\autounattend.xml"
+        Destination = "$folder\unattend.xml"
+        Force       = $true
+        Verbose     = $true
+      }
+      Copy-Item @HT
+      #endregion
+      #region | Copy modules to local DSC volume |
+      $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\DSC Resource Modules"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+      Get-ChildItem -Path "$usb0\$ProjectTitle\cfg\DSC Resources" -Filter '*.zip' -Recurse `
+      | ForEach-Object -Process {
+        $HT = @{
+          Path        = $_.FullName
+          Destination = "$folder"
+          Force       = $false
+          Verbose     = $true
+        }
+        Copy-Item @HT
+      }
+
+      $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\Installs\Modules\5.1"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+      Get-ChildItem -Path "$usb0\$ProjectTitle\cfg\installs\Modules\5.1" -Filter '*.zip' -Recurse `
+      | ForEach-Object -Process {
+        $HT = @{
+          Path        = $_.FullName
+          Destination = "$folder"
+          Force       = $false
+          Verbose     = $true
+        }
+        Copy-Item @HT
+      }
+      #endregion
+      #region | Copy lockscreen.png into root of local OS volume + into 'DSC_CFG_ROOT\Preboots' directory of local DSC volume |
+      $HT = @{
+        Path        = "$usb0\lockscreen.png"
+        Destination = "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\"
+        Force       = $false
+        Verbose     = $true
+      }
+      Copy-Item @HT
+
+      $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\Preboots"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+      $HT = @{
+        Path        = "$usb0\lockscreen.png"
+        Destination = "$folder\"
+        Force       = $false
+        Verbose     = $true
+      }
+      Copy-Item @HT
+      #endregion
+      #region | Copy Application Installation Files into local DSC volume |
+      #region | Visual Studio Code |
+      $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\Installs\Visual Studio Code\##"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+      Get-ChildItem -Path "$usb0\$ProjectTitle\cfg\installs\Visual Studio Code\##" -Recurse -File `
+      | ForEach-Object -Process {
+        $HT = @{
+          Path        = $_.FullName
+          Destination = "$folder"
+          Force       = $false
+          Verbose     = $true
+        }
+        Copy-Item @HT
+      }
+      #endregion
+      #region | OneDrive |
+      $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\Installs\OneDrive\##"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+      Get-ChildItem -Path "$usb0\$ProjectTitle\cfg\installs\OneDrive\##" -Recurse -File `
+      | ForEach-Object -Process {
+        $HT = @{
+          Path        = $_.FullName
+          Destination = "$folder"
+          Force       = $false
+          Verbose     = $true
+        }
+        Copy-Item @HT
+      }
+      #endregion
+      #region | PowerShell 7 |
+      $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\Installs\PowerShell 7"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+      Get-ChildItem -Path "$usb0\$ProjectTitle\cfg\installs\PowerShell 7" -Directory `
+      | ForEach-Object -Process {
+        $HT = @{
+          Path        = $_.FullName
+          Destination = "$folder"
+          Force       = $false
+          Verbose     = $true
+          Recurse     = $true
+        }
+        Copy-Item @HT
+      }
+      #endregion
+      #region | SysinternalsSuite | SysinternalsSuite-Nano |
+      #region | EXTRACT SysinternalsSuite into root of local DSC volume |
+      $ZipFileBaseName = 'SysinternalsSuite'
+      $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$ZipFileBaseName"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+      $HT = @{
+        Path            = "$usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName\$ZipFileBaseName.zip"
+        DestinationPath = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$ZipFileBaseName"
+      }
+      Expand-Archive @HT
+      #endregion
+      #region | Copy .zip files into Installs on local DSC volume |
+      $ZipFileBaseNames = @('SysinternalsSuite','SysinternalsSuite-Nano')
+      foreach ($ZipFileBaseName in $ZipFileBaseNames) {
+        $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\Installs\$ZipFileBaseName"; 
+        $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+        $HT = @{
+          Path        = "$usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName\$ZipFileBaseName.zip"
+          Destination = "$folder"
+        }
+        Copy-Item @HT
+      }
+      #endregion
+      #endregion
+      #region | Windows ADK + WinPE copy into Installs on local DSC volume |
+      $ZipFileBaseNames = @('Windows ADK 2026-09','WinPE 2026-09')
+      $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\Installs"
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+      foreach ($ZipFileBaseName in $ZipFileBaseNames) {
+        $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\Installs\$ZipFileBaseName"
+        $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+        $HT = @{
+          Path            = "$usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName\$ZipFileBaseName.zip"
+          DestinationPath = "$folder"
+        }
+        Expand-Archive @HT
+        
+        $HT = @{
+          Path        = "$usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName\$ZipFileBaseName.zip"
+          Destination = "$folder"
+        }
+        Copy-Item @HT
+      }
+      #endregion
+      #endregion
+      #region | Copy OS .iso files into Hyper-V Prep directory on local DSC volume |
+      $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\Hyper-V Prep\Images"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+
+      $ParentDirectoryNames = @('Original','Patched')
+      foreach ($ParentDirectoryName in $ParentDirectoryNames) {
+        $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\Hyper-V Prep\Images"; 
+        $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+        $HT = @{
+          Path        = "$usb0\$ProjectTitle\Microsoft\OS\Server 25\$ParentDirectoryName"
+          Destination = "$folder"
+          Recurse     = $true
+          Verbose     = $true
+        }
+        Copy-Item @HT
+      }
+      #endregion
+      #region | Copy .clixml Files into local DSC volume |
+      $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\CliXmls"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+      Get-ChildItem -Path "$usb1\$ProjectTitle\clixmls" -Filter "*.clixml" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
+
+      Copy-Item -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
+      Copy-Item -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
+      Copy-Item -Path "X:\Scriptoids\HvH Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
+      Copy-Item -Path "X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
+      #endregion
+      #region | Copy the A0 tools into local DSC volume |
+      $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\$ProjectTitle"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+      Copy-Item -Path "$usb1\$ProjectTitle\A0" -Destination "$folder" -Verbose:$true
+      #endregion
+      #region | Copy Instant-ADSC environmental data & structural data |
+      $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\$ProjectTitle"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+
+      Get-ChildItem -Path "$usb1\$ProjectTitle" -Filter "*.ps1" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
+      Copy-Item -Path "$usb1\$ProjectTitle\Dot-Sourced Structural Data" -Destination "$folder" -Verbose:$true -Recurse
+      #endregion
+      #region | Credential Manager backup file |
+      $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\sec"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+      $IsPresent = Test-Path -Path "$usb0\$ProjectTitle\sec\$ProjectTitle.crd"
+      if ($IsPresent) {
+        Get-Item -Path "$usb0\$ProjectTitle\sec\$ProjectTitle.crd" | ForEach-Object -Process {
+          $HT = @{
+            Path        = $_.FullName
+            Destination = "$folder"
+            Force       = $false
+            Verbose     = $true
+          }
+          Copy-Item @HT
+        }
+      }
+      #endregion
+      #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local DSC volume. |
+      $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+      Copy-Item -Path "$usb1\$ProjectTitle\Base" -Destination "$folder" -Recurse -Verbose
+      #endregion
+      #endregion
+      #region | Copy into root of local OS volume the .clixml files that help resolve $env:DSC_CFG_ROOT and ${env:VM Folder Path} & ${env:VHD Folder Path} |
+      Copy-Item -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -Destination "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\" -Verbose:$true
+      Copy-Item -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -Destination "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\" -Verbose:$true
+
+      Copy-Item -Path "X:\Scriptoids\HvH Disk CIM Instance.clixml" -Destination "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\" -Verbose:$true
+      Copy-Item -Path "X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml" -Destination "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\" -Verbose:$true
+      #endregion
+    }
+  } | Out-Null
+  #########################################-BOUNDARY-#########################################
+) -join ''
+
+${24v2-x2cCopyOps Command Here-String} = ${24v2-x2cCopyOps Command Here-String Precursor}
+${24v2-x2cCopyOps Command} = [ScriptBlock]::Create(${24v2-x2cCopyOps Command Here-String})
+${24v2-x2cCopyOps Script Path} = "${WinPE Image Creation Parent Folder}\24v2-x2cCopyOps.ps1"
+Set-Content -Path ${24v2-x2cCopyOps Script Path} -Value (${24v2-x2cCopyOps Command Here-String})
+#endregion
+
+
 
 #region | Write "${env:.CommonItems}\WinPE\99-MachineRecon.ps1" to the file system of the technician PC |
 ${99-MachineRecon Command Here-String Precursor} = $(
@@ -1882,9 +3153,6 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "`n"
   #endregion
   #region | New Precursor Volume for eventual WinPE | Custom WinPE image written to USB Flash Drive |
-
-
-
 
   #region |  |
   "`n"
@@ -2114,12 +3382,16 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "    Get-ChildItem -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\..\*.clixml$([System.Char]34) | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34)}`n"
   "`n"
   "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\00-ExecPol-FwCheck-PreDiskOps.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
-  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\04-DiskPartClean.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
-  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\08-OsDiskPart1.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
-  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\12-OsDiskPart2.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
-  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\16-DismLoad-ApplyImage.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
-  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\20-MultiDrive-Prep.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
-  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\24-x2cCopyOps.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
+  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\04v1-DiskPartClean.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
+  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\04v2-DiskPartClean.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
+  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\08v2-OsDisk.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
+  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\08v1-OsDiskPart1-FourPartitions.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
+  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
+  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\16v1-DismLoad-ApplyImage.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
+  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\16v2-DismLoad-ApplyImage.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
+  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\20v1-MultiDrive-Prep.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
+  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\24v1-x2cCopyOps.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
+  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\24v2-x2cCopyOps.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
   "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\99-MachineRecon.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
   "`n"
   "    `$path = $([System.Char]34)`${Mount Directory Path}\Scriptoids\5.1$([System.Char]34)`n"
@@ -2197,9 +3469,6 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "}`n"
   "`t`t"
   #endregion
-
-
-
 
   #endregion
   #########################################-BOUNDARY-#########################################
@@ -2430,12 +3699,16 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
         Get-ChildItem -Path "${WinPE Image Creation Parent Folder}\..\*.clixml" | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder"}
 
         Move-Item -Path "${WinPE Image Creation Parent Folder}\00-ExecPol-FwCheck-PreDiskOps.ps1" -Destination "$folder"
-        Move-Item -Path "${WinPE Image Creation Parent Folder}\04-DiskPartClean.ps1" -Destination "$folder"
-        Move-Item -Path "${WinPE Image Creation Parent Folder}\08-OsDiskPart1.ps1" -Destination "$folder"
-        Move-Item -Path "${WinPE Image Creation Parent Folder}\12-OsDiskPart2.ps1" -Destination "$folder"
-        Move-Item -Path "${WinPE Image Creation Parent Folder}\16-DismLoad-ApplyImage.ps1" -Destination "$folder"
-        Move-Item -Path "${WinPE Image Creation Parent Folder}\20-MultiDrive-Prep.ps1" -Destination "$folder"
-        Move-Item -Path "${WinPE Image Creation Parent Folder}\24-x2cCopyOps.ps1" -Destination "$folder"
+        Move-Item -Path "${WinPE Image Creation Parent Folder}\04v1-DiskPartClean.ps1" -Destination "$folder"
+        Move-Item -Path "${WinPE Image Creation Parent Folder}\04v2-DiskPartClean.ps1" -Destination "$folder"
+        Move-Item -Path "${WinPE Image Creation Parent Folder}\08v2-OsDisk.ps1" -Destination "$folder"
+        Move-Item -Path "${WinPE Image Creation Parent Folder}\08v1-OsDiskPart1-FourPartitions.ps1" -Destination "$folder"
+        Move-Item -Path "${WinPE Image Creation Parent Folder}\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1" -Destination "$folder"
+        Move-Item -Path "${WinPE Image Creation Parent Folder}\16v1-DismLoad-ApplyImage.ps1" -Destination "$folder"
+        Move-Item -Path "${WinPE Image Creation Parent Folder}\16v2-DismLoad-ApplyImage.ps1" -Destination "$folder"
+        Move-Item -Path "${WinPE Image Creation Parent Folder}\20v1-MultiDrive-Prep.ps1" -Destination "$folder"
+        Move-Item -Path "${WinPE Image Creation Parent Folder}\24v1-x2cCopyOps.ps1" -Destination "$folder"
+        Move-Item -Path "${WinPE Image Creation Parent Folder}\24v2-x2cCopyOps.ps1" -Destination "$folder"
         Move-Item -Path "${WinPE Image Creation Parent Folder}\99-MachineRecon.ps1" -Destination "$folder"
 
         $path = "${Mount Directory Path}\Scriptoids\5.1"
@@ -2534,3 +3807,7 @@ return @{
   'WinPE Image Creation Parent Folder'                     = ${WinPE Image Creation Parent Folder}
 }
 #endregion
+
+
+
+
