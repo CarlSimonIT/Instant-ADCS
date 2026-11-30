@@ -104,8 +104,8 @@ param (
   $CloningRepoPath = "$env:UserProfile\GitHub\CarlSimonIT"; $CloningRepoFolder = try {Get-Item -Path $CloningRepoPath -ErrorAction 'Stop'} catch {New-Item -Path $CloningRepoPath -ItemType 'Directory' -Force}; Set-Location -Path "$CloningRepoFolder"
   Set-ExecutionPolicy -ExecutionPolicy 'RemoteSigned' -Scope 'Process' -Force; 
   ipmo "$env:UserProfile\GitHub\CarlSimonIT\Instant-ADCS\A0\HereStringConversionModule.psm1"; 
-  $HT = @{'Bitwarden Account Email Address' = 'pwdsec3@gmail.com'; 'Folder Fully Qualified Name' = 'Instant-ADCS'; BadPassword = 'BadPassword!'; 'NetBIOS Name of Root Domain in AD Forest' = 'NET-W0RK'; 'Substring from DNS Namespace of Root Domain in AD Forest' = -join ((0..24) | %{ '-.'}) + '-'}; & '.\Instant-ADCS\Start.ps1' @HT; Set-Location -Path 'C:\'; (Get-Job).Where({$_.State -ne 'Running'}) | Remove-Job; Get-Job | Format-Table -AutoSize; 
-  Set-ExecutionPolicy -ExecutionPolicy 'RemoteSigned' -Scope 'Process' -Force; $CloningRepoPath = "$env:UserProfile\GitHub\CarlSimonIT"; $CloningRepoFolder = try {Get-Item -Path $CloningRepoPath -ErrorAction 'Stop'} catch {New-Item -Path $CloningRepoPath -ItemType 'Directory' -Force}; Set-Location -Path "$CloningRepoFolder"; $HT = @{'Bitwarden Account Email Address' = 'pwdsec3@gmail.com'; 'Folder Fully Qualified Name' = 'Instant-ADCS'; BadPassword = 'BadPassword!'; 'NetBIOS Name of Root Domain in AD Forest' = 'NET-W0RK'; 'Substring from DNS Namespace of Root Domain in AD Forest'=-join((0..24)|%{'-.'})+'-'}; & '.\Instant-ADCS\Start.ps1' @HT; Set-Location -Path 'C:\'; (Get-Job).Where({$_.State -ne 'Running'}) | Remove-Job; Get-Job | Format-Table -AutoSize; 
+  $HT = @{'Bitwarden Account Email Address' = 'pwdsec3@gmail.com'; 'Folder Fully Qualified Name' = 'Instant-ADCS'; BadPassword = 'BadPassword!'; 'NetBIOS Name of Root Domain in AD Forest' = 'BlackCoffee'; 'Substring from DNS Namespace of Root Domain in AD Forest' = 'pacific-beverage'; & '.\Instant-ADCS\Start.ps1' @HT; Set-Location -Path 'C:\'; (Get-Job).Where({$_.State -ne 'Running'}) | Remove-Job; Get-Job | Format-Table -AutoSize; 
+  Set-ExecutionPolicy -ExecutionPolicy 'RemoteSigned' -Scope 'Process' -Force; $CloningRepoPath = "$env:UserProfile\GitHub\CarlSimonIT"; $CloningRepoFolder = try {Get-Item -Path $CloningRepoPath -ErrorAction 'Stop'} catch {New-Item -Path $CloningRepoPath -ItemType 'Directory' -Force}; Set-Location -Path "$CloningRepoFolder"; $HT = @{'Bitwarden Account Email Address' = 'pwdsec3@gmail.com'; 'Folder Fully Qualified Name' = 'Instant-ADCS'; BadPassword = 'BadPassword!'; 'NetBIOS Name of Root Domain in AD Forest' = 'BlackCoffee'; 'Substring from DNS Namespace of Root Domain in AD Forest' = 'pacific-beverage'}; & '.\Instant-ADCS\Start.ps1' @HT; Set-Location -Path 'C:\'; (Get-Job).Where({$_.State -ne 'Running'}) | Remove-Job; Get-Job | Format-Table -AutoSize; 
   (Get-Job).Where({$_.State -ne 'Running'}) | Remove-Job; Get-Job | Format-Table -AutoSize; 
   Clear-Host
   # see 'https://www.hurryupandwait.io/blog/certificate-password-less-based-authentication-in-winrm'
@@ -277,10 +277,23 @@ if (${Win32_Product Name} -eq $null) {
   . powershell.exe -NoProfile -File "$PSScriptRoot\Start\Install machine-scope PowerShell 7 and register Event Logging Manifest.ps1"
 }
 
-# Enumerate the list of Cultures defined on this machine with PowerShell 7. Windows PowerShell does not support the -ListAvailable parameter of Get-Culture
-$IsPresent = Test-Path -Path "$PSScriptRoot\..\.CommonItems\Cultures Defined.clixml"
-if (-not $IsPresent) {
-  . "$env:ProgramFiles\PowerShell\7\pwsh.exe" -NoProfile -File "$PSScriptRoot\Start\Cultures Defined.ps1"
+# Verify beyond all doubt that PowerShell 7 is installed. 
+# Enumerate the list of Cultures defined on this machine with PowerShell 7. 
+# Windows PowerShell does not support the -ListAvailable parameter of Get-Culture
+${Win32_Product Name} = Get-ChildItem -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall' `
+| Where-Object -PipelineVariable 'Candidate Registry Key' -FilterScript {$_.Name -match "\{${regex literal GUID (Anchorless)}\}$([System.Char]36)"} `
+| ForEach-Object -Process {
+  Get-ItemPropertyValue -Path ${Candidate Registry Key}.PSPath -Name 'DisplayName' | Where-Object -FilterScript {$_ -eq 'PowerShell 7-x64'}
+}
+if (${Win32_Product Name} -eq $null) {
+  $IsPresent = Test-Path -Path "$PSScriptRoot\..\.CommonItems\Cultures Defined.clixml"
+  if (-not $IsPresent) {
+
+    ${Is Cultures Defined Complete?} = (Test-Path -Path "$PSScriptRoot\..\.CommonItems\Cultures Defined.clixml") -and (Test-Path -Path "$PSScriptRoot\..\.CommonItems\SubjectDN-Country-2 Char.clixml")
+    if (${Is Cultures Defined Complete?}) {
+      . "$env:ProgramFiles\PowerShell\7\pwsh.exe" -NoProfile -File "$PSScriptRoot\Start\Cultures Defined.ps1"
+    }
+  }
 }
 #endregion
 #region | Install Bitwarden CLI, log into Bitwarden CLI, and Build SAT module |
@@ -910,155 +923,6 @@ if (${Dell WinPE Driver Pack A11 File} -eq $null) {
 . "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
 #endregion
 
-<#
-  # [ ] Implementation Complete
-  # Notes on running Windows Setup in Windows PE: 
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/winpe-intro?view=windows-11#notes-on-running-windows-setup-in-windows-pe'
-  # Configuration Passes Explained:
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-setup-configuration-passes?view=windows-11'
-
-  Pure gold: 
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install#download-the-adk-101280001-november-2025'
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/download-winpe--windows-pe?view=windows-11'
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/deploy-a-custom-image?view=windows-11'
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/winpe-intro?view=windows-11'
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/winpe-mount-and-customize?view=windows-11'
-
-  # Unmount the WinPE image and create media
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/winpe-mount-and-customize?view=windows-11#unmount-the-windows-pe-image-and-create-media'
-  
-  # CLI Options for the MakeWinPeMedia.cmd batch file
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/makewinpemedia-command-line-options?view=windows-11&source=recommendations#makewinpemedia-parameters'
-
-  # DISM in PowerShell
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/use-dism-in-windows-powershell-s14?view=windows-11'
-
-  # Windows 11 Image Creation for OEMs (professional-level)
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/system-builder-deployment?view=windows-11'
-
-  # Install Windows from a Flash Drive
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/install-windows-from-a-usb-flash-drive?view=windows-11'
-
-  On GPT drives the System partition is the "EFI System Partition", or the ESP. 
-  Stored on primary hard drive, which means the hard drive that contains an OS for the end-user? 
-  A device boots to the ESP:   start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions?view=windows-11#system-partition'
-
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set-id'
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions?view=windows-11'
-
-  # WinPE Startup Scripts: 
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/wpeinit-and-startnetcmd-using-winpe-startup-scripts?view=windows-11'
-
-  # Apply Windows images on a newly created partition: 
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/capture-and-apply-windows-system-and-recovery-partitions?view=windows-11'
-
-  # Windows Factory OS for OEMs. Windows Factory OS is targeted at two use cases: factory floor and driver development. 
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/factoryos/?view=windows-11'
-
-  # Install Windows from a Flash Drive
-  'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/install-windows-from-a-usb-flash-drive?view=windows-11'
-
-  # Deployment Lab Sample Scripts
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/oem-deployment-of-windows-desktop-editions-sample-scripts?view=windows-11&preserve-view=true#-createpartitions-uefitxt'
-  
-  # GPT Type
-  start msedge.exe 'https://learn.microsoft.com/en-us/powershell/module/storage/new-partition?view=windowsserver2025-ps#-gpttype'
-
-  Deployment Tools Reference for WinPE. 
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/winpe-intro?view=windows-11'
-
-  All changes to the running instance of a WinPE OS are lost when WinPE reboots, including drivers, drive letters, and the WinPE Registry. 
-  You'll want a customized WinPE image to work with:  
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/winpe-mount-and-customize?view=windows-11'
-
-  Create bootable WinPE Media
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/winpe-create-usb-bootable-drive?view=windows-11'
-
-  Boot To WinPE:
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/boot-to-winpe?view=windows-11'
-  
-  # Add Windows PowerShell support to the WinPE OS
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/winpe-adding-powershell-support-to-windows-pe?view=windows-11'
-
-
-  Installation of the RSATs on an offline mounted image of Windows 11 Enterprise | I'm starting to accept that this isn't possible! |
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/features-on-demand-non-language-fod?view=windows-11#remote-server-administration-tools-rsat'
-  start msedge.exe 'https://github.com/IrrevocableNoob/RSAT-FOD-Offline-Install'
-  start msedge.exe 'https://learn.microsoft.com/en-us/azure/virtual-desktop/windows-11-language-packs'
-  start msedge.exe 'https://learn.microsoft.com/en-us/azure/virtual-desktop/windows-11-language-packs#prerequisites'
-  start msedge.exe 'https://software-static.download.prss.microsoft.com/dbazure/888969d5-f34g-4e03-ac9d-1f9786c66749/26100.6584.250904-1728.ge_release_svc_prod1_amd64fre_InboxApps.iso'
-
-  # Add Windows Capabilities: 
-  DISM.exe /Image:"$ns\reimages\m0unted_w1m" /Add-Capability /CapabilityName:"Rsat.ServerManager.Tools~~~~0.0.1.0" /Source:"$usb0\"
-
-
-  On GPT drives the System partition is the "EFI System Partition", or the ESP. 
-  Stored on primary hard drive, which means the hard drive that contains an OS for the end-user? 
-  A device boots to the ESP. 
-
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions?view=windows-11#system-partition'
-
-  # Capture and apply a Windows image using a single .WIM file
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/capture-and-apply-windows-using-a-single-wim?view=windows-11'
-
-  # [x] Implementation Complete
-  # Use newer version of DISM in WinPE: 
-  # Step 1: start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/copy-dism-to-another-computer?view=windows-11'
-  # Step 2: start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/copy-dism-to-another-computer?view=windows-11#use-the-new-version-of-dism'
-#>
-
-<#
-  # Windows Setup Technical Reference. Install Windows OS from a USB:
-  start msedge.exe 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-setup-technical-reference?view=windows-11'
-#>
-
-<#
-  Set-Location -Path "C:\Users\lowpr\GitHub\CarlSimonIT\.CommonItems\usb0\Instant-ADCS\cfg\installs\PowerShell 7\7.4"
-  $msiParams = @(
-    '/package'
-    'PowerShell-7.4.22-win-x64.msi'
-    '/quiet'
-    'ADD_EXPLORER_CONTEXT_MENU_OPENPOWERSHELL=0'
-    'ADD_FILE_CONTEXT_MENU_RUNPOWERSHELL=0'
-    'ENABLE_PSREMOTING=1'
-    'REGISTER_MANIFEST=1'
-    'USE_MU=0'
-    'ENABLE_MU=0'
-    'ADD_PATH=0'
-  )
-  msiexec.exe @msiParams
-
-  Set-Location -Path "C:\Users\lowpr\GitHub\CarlSimonIT\.CommonItems\usb0\Instant-ADCS\cfg\installs\PowerShell 7\7.5"
-  $msiParams = @(
-    '/package'
-    'PowerShell-7.5.13-win-x64.msi'
-    '/quiet'
-    'ADD_EXPLORER_CONTEXT_MENU_OPENPOWERSHELL=0'
-    'ADD_FILE_CONTEXT_MENU_RUNPOWERSHELL=0'
-    'ENABLE_PSREMOTING=1'
-    'REGISTER_MANIFEST=1'
-    'USE_MU=0'
-    'ENABLE_MU=0'
-    'ADD_PATH=0'
-  )
-  msiexec.exe @msiParams
-
-  Set-Location -Path "C:\Users\lowpr\GitHub\CarlSimonIT\.CommonItems\usb0\Instant-ADCS\cfg\installs\PowerShell 7\7.6"
-  $msiParams = @(
-    '/package'
-    'PowerShell-7.6.10-win-x64.msi'
-    '/quiet'
-    'ADD_EXPLORER_CONTEXT_MENU_OPENPOWERSHELL=0'
-    'ADD_FILE_CONTEXT_MENU_RUNPOWERSHELL=0'
-    'ENABLE_PSREMOTING=1'
-    'REGISTER_MANIFEST=1'
-    'USE_MU=0'
-    'ENABLE_MU=0'
-    'ADD_PATH=0'
-  )
-  msiexec.exe @msiParams
-#>
-
 #region | XML Files |
 $path = "$PSScriptRoot\..\.CommonItems\usb0"
 $usb0folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
@@ -1172,7 +1036,7 @@ $path = "$PSScriptRoot\..\.CommonItems\Offline WU\Drivers"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 Write-Host -Object "`n  Prepare your Drivers folder. Press Enter when ready to proceed.`n" -ForegroundColor $(rFc)
 <#
-  $drivers128 = 'I:'
+  $drivers128 = 'D:'
   $destination = "$env:UserProfile\GitHub\CarlSimonIT\.CommonItems\Offline WU\Drivers"
 
   $HT = @{
@@ -1359,7 +1223,7 @@ if ($null -ne "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso
     ${Windows Server Image Index Set} = [System.UInt32[]]@(
       [System.UInt32][WindowsServerImageIndex]::StandardServerCore
       [System.UInt32][WindowsServerImageIndex]::StandardDesktopExperience
-      [System.UInt32][WindowsServerImageIndex]::DatacenterServerCore
+      #[System.UInt32][WindowsServerImageIndex]::DatacenterServerCore
       [System.UInt32][WindowsServerImageIndex]::DatacenterDesktopExperience
     )
     #endregion
@@ -1912,16 +1776,29 @@ $InputHT = @{
 }
 & "$PSScriptRoot\Start\AdHocInstantAdcsDsc\build.ps1" @InputHT
 #endregion
-#region |  |
+#region | Copy of Extracted ISO to UFD |
 . "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
 ${OSDeploy Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
   $_.FriendlyName -eq    ${OSDeploy FriendlyName}                                             -and `
   $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${OSDeploy UniqueId}) -and `
   $_.SerialNumber -eq    ${OSDeploy SerialNumber}
 }
-${Server25 Volume} = ${OSDeploy Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
 
+${Seconds to Wait for Server25 Volume} = 13
+${Server25 Volume} = ${OSDeploy Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
 ${Is Volume holding Server25 defined} = $null -ne ${Server25 Volume}
+if (-not ${Is Volume holding Server25 defined}) {
+  Write-Host -Object "`n  Waiting ${Seconds to Wait for Server25 Volume} seconds for the volume with label 'Server25' to be created + detected...`n"
+  Start-Sleep ${Seconds to Wait for Server25 Volume}
+  ${Server25 Volume} = ${OSDeploy Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
+  ${Is Volume holding Server25 defined} = $null -ne ${Server25 Volume}
+  if ($null -ne ${Server25 Volume}) {
+    Write-Host -Object "`n  Waiting ${Seconds to Wait for Server25 Volume} more seconds because the 'Server25' volume still hasn't been detected!`n"
+    Start-Sleep ${Seconds to Wait for Server25 Volume}
+    ${Server25 Volume} = ${OSDeploy Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
+    ${Is Volume holding Server25 defined} = $null -ne ${Server25 Volume}
+  }
+}
 ${Is setup.exe present in Extracted ISO} = Test-Path -Path "${Extracted ISO Folder Path}\setup.exe"
 ${Is mounted_wim folder deleted} = -not (Test-Path -Path ${mounted_wim Folder Path})
 
