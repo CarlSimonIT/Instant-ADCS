@@ -5819,39 +5819,6 @@
           #endregion
 
           #region | "IPv4 Address Space Definitions with System account.ps1" "Sample Without Replacement Random IPv4 Addresses to Ensure Uniqueness with System account.ps1" |
-          '_Outline Random Exclusion-Inclusion Address Spaces' = $(
-            if ($null -ne $ConfigurationData) {
-              ${All Vlan Titles-Unsorted with Duplicates} = $ConfigurationData.AllNodes.Where({
-                $null -ne $_.NodeMgmtCname
-              }).'Network Refined v2'.'Adapters Config'.'VLAN Title'
-
-              ${All Vlan Titles} = ${All Vlan Titles-Unsorted with Duplicates} | Sort-Object | Get-Unique
-
-              #region | Credentials |
-              $Target = "$NodeMgmtCname 544"
-              $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
-              $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
-              $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
-              $PsDscRunAsCredential = [PSCredential]::New($un,$pw)
-              #endregion
-              foreach (${Single Vlan Title} in ${All Vlan Titles}) {
-                $IsVlanIdDefined = Test-Path -Path "$Statics\MaxIP\VLANs\${Single Vlan Title}.txt"
-                if ($IsVlanIdDefined) {
-                  ${Vlan ID-Binary} = Get-Content -Path "$Statics\MaxIP\VLANs\${Single Vlan Title}.txt"
-                  ${Vlan ID-Base10} = [System.Convert]::ToInt32(${Vlan ID-Binary},2)
-
-                  $Resource_Title = "${Single Vlan Title} ${Vlan ID-Base10}" -replace '[^a-z0-9- _\.]','\'
-                  $FilePath = "$Statics\MaxIP\IPv4\${Single Vlan Title} $(${Vlan ID-Base10}.ToString('0000'))\ExcIncOutline.clixml"
-                  @{
-                    Resource_Title       = $Resource_Title
-                    FilePath             = $FilePath
-                    Ensure               = 'Present'
-                    PsDscRunAsCredential = $PsDscRunAsCredential
-                  }
-                }
-              }
-            }
-          )
           'DHCPv4 Exclusion-Inclusion Address Space Collection' = $(
             if ($null -ne $ConfigurationData) {
               ${All Vlan Titles-Unsorted with Duplicates} = $ConfigurationData.AllNodes.Where({
@@ -5894,129 +5861,6 @@
               }).'Network Refined v2'.'Adapters Config'.'VLAN Title'
               ${All Vlan Titles} = ${All Vlan Titles-Unsorted with Duplicates} | Sort-Object | Get-Unique
               ${All Vlan Titles}
-            }
-          )
-          '_Define Exclusion Address Spaces' = $(
-            if ($null -ne $ConfigurationData) {
-              $SelfRef = $(
-                ${All Vlan Titles-Unsorted with Duplicates} = $ConfigurationData.AllNodes.Where({
-                  $null -ne $_.NodeMgmtCname
-                }).'Network Refined v2'.'Adapters Config'.'VLAN Title'
-
-                ${All Vlan Titles} = ${All Vlan Titles-Unsorted with Duplicates} | Sort-Object | Get-Unique
-
-                #region | Credentials |
-                $Target = "$NodeMgmtCname 544"
-                $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
-                $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
-                $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
-                $PsDscRunAsCredential = [PSCredential]::New($un,$pw)
-                #endregion
-              )
-              foreach (${Single Vlan Title} in ${All Vlan Titles}) {
-                $IsVlanIdDefined = Test-Path -Path "$Statics\MaxIP\VLANs\${Single Vlan Title}.txt"
-                if ($IsVlanIdDefined) {
-                  ${Vlan ID-Binary} = Get-Content -Path "$Statics\MaxIP\VLANs\${Single Vlan Title}.txt"
-                  ${Vlan ID-Base10} = [System.Convert]::ToInt32(${Vlan ID-Binary},2)
-
-                  $Resource_Title = "${Single Vlan Title} ${Vlan ID-Base10}" -replace '[^a-z0-9- _\.]','\'
-                  $OutputPath = "$Statics\MaxIP\IPv4\${Single Vlan Title} $(${Vlan ID-Base10}.ToString('0000'))\ExclusionSpace.clixml"
-                  $InputPath = "$Statics\MaxIP\IPv4\${Single Vlan Title} $(${Vlan ID-Base10}.ToString('0000'))\ExcIncOutline.clixml"
-                  $IsExclusionInclusionOutlineDefined = Test-Path -Path $InputPath
-                  if ($IsExclusionInclusionOutlineDefined) {
-                    @{
-                      Resource_Title       = $Resource_Title
-                      OutputPath           = $OutputPath
-                      InputPath            = $InputPath
-                      VLAN_ID_Binary       = ${Vlan ID-Binary}
-                      Ensure               = 'Present'
-                      PsDscRunAsCredential = $PsDscRunAsCredential
-                    }
-                  }
-                }
-              }
-            }
-          )
-          '_Define Inclusion Address Spaces' = $(
-            if ($null -ne $ConfigurationData) {
-              $SelfRef = $(
-                ${All Vlan Titles-Unsorted with Duplicates} = $ConfigurationData.AllNodes.Where({
-                  $null -ne $_.NodeMgmtCname
-                }).'Network Refined v2'.'Adapters Config'.'VLAN Title'
-
-                ${All Vlan Titles} = ${All Vlan Titles-Unsorted with Duplicates} | Sort-Object | Get-Unique
-
-                #region | Credentials |
-                $Target = "$NodeMgmtCname 544"
-                $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
-                $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
-                $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
-                $PsDscRunAsCredential = [PSCredential]::New($un,$pw)
-                #endregion
-              )
-              foreach (${Single Vlan Title} in ${All Vlan Titles}) {
-                $IsVlanIdDefined = Test-Path -Path "$Statics\MaxIP\VLANs\${Single Vlan Title}.txt"
-                if ($IsVlanIdDefined) {
-                  ${Vlan ID-Binary} = Get-Content -Path "$Statics\MaxIP\VLANs\${Single Vlan Title}.txt"
-                  ${Vlan ID-Base10} = [System.Convert]::ToInt32(${Vlan ID-Binary},2)
-
-                  $Resource_Title = "${Single Vlan Title} ${Vlan ID-Base10}" -replace '[^a-z0-9- _\.]','\'
-                  $OutputPath = "$Statics\MaxIP\IPv4\${Single Vlan Title} $(${Vlan ID-Base10}.ToString('0000'))\InclusionSpace.clixml"
-                  $InputPath = "$Statics\MaxIP\IPv4\${Single Vlan Title} $(${Vlan ID-Base10}.ToString('0000'))\ExcIncOutline.clixml"
-                  $IsExclusionInclusionOutlineDefined = Test-Path -Path $InputPath
-                  if ($IsExclusionInclusionOutlineDefined) {
-                    @{
-                      Resource_Title       = $Resource_Title
-                      OutputPath           = $OutputPath
-                      InputPath            = $InputPath
-                      VLAN_ID_Binary       = ${Vlan ID-Binary}
-                      Ensure               = 'Present'
-                      PsDscRunAsCredential = $PsDscRunAsCredential
-                    }
-                  }
-                }
-              }
-            }
-          )
-          '_Define Exclusion Ranges Collection' = $(
-            if ($null -ne $ConfigurationData) {
-              $SelfRef = $(
-                ${All Vlan Titles-Unsorted with Duplicates} = $ConfigurationData.AllNodes.Where({
-                  $null -ne $_.NodeMgmtCname
-                }).'Network Refined v2'.'Adapters Config'.'VLAN Title'
-
-                ${All Vlan Titles} = ${All Vlan Titles-Unsorted with Duplicates} | Sort-Object | Get-Unique
-
-                #region | Credentials |
-                $Target = "$NodeMgmtCname 544"
-                $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
-                $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
-                $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
-                $PsDscRunAsCredential = [PSCredential]::New($un,$pw)
-                #endregion
-              )
-              foreach (${Single Vlan Title} in ${All Vlan Titles}) {
-                $IsVlanIdDefined = Test-Path -Path "$Statics\MaxIP\VLANs\${Single Vlan Title}.txt"
-                if ($IsVlanIdDefined) {
-                  ${Vlan ID-Binary} = Get-Content -Path "$Statics\MaxIP\VLANs\${Single Vlan Title}.txt"
-                  ${Vlan ID-Base10} = [System.Convert]::ToInt32(${Vlan ID-Binary},2)
-
-                  $Resource_Title = "${Single Vlan Title} ${Vlan ID-Base10}" -replace '[^a-z0-9- _\.]','\'
-                  $OutputPath = "$Statics\MaxIP\IPv4\${Single Vlan Title} $(${Vlan ID-Base10}.ToString('0000'))\ExclusionRangesDDN.clixml"
-                  $InputPath = "$Statics\MaxIP\IPv4\${Single Vlan Title} $(${Vlan ID-Base10}.ToString('0000'))\ExcIncOutline.clixml"
-                  $IsExclusionInclusionOutlineDefined = Test-Path -Path $InputPath
-                  if ($IsExclusionInclusionOutlineDefined) {
-                    @{
-                      Resource_Title       = $Resource_Title
-                      OutputPath           = $OutputPath
-                      InputPath            = $InputPath
-                      VLAN_ID_Binary       = ${Vlan ID-Binary}
-                      Ensure               = 'Present'
-                      PsDscRunAsCredential = $PsDscRunAsCredential
-                    }
-                  }
-                }
-              }
             }
           )
           'Randomly Assign Unique IPv4 Addresses to Net IP Interfaces' = $(
@@ -49102,7 +48946,7 @@
                     Edit Security... > 
                     Add Groups of trusted computer account creators and owners to the Allow permission
 
-                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
+                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
                     Elevation of Privilege Vulnerability from CVE-2022-38042
                     start msedge.exe 'https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-38042'
                   #>
@@ -50321,7 +50165,7 @@
                     Add Groups of trusted computer account creators and owners to the Allow permission
 
 
-                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
+                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
                     Elevation of Privilege Vulnerability from CVE-2022-38042
                     https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-38042
                   #>
@@ -50976,7 +50820,7 @@
                     Add Groups of trusted computer account creators and owners to the Allow permission
 
 
-                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
+                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
                     Elevation of Privilege Vulnerability from CVE-2022-38042
                     https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-38042
                   #>
