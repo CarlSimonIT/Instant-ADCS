@@ -590,7 +590,12 @@ param (
     Mandatory = $false
   )]
   [System.String]
-  ${SubjectDN-Country-2 Char} = $((Get-Language).LanguageId.Substring(3,2)),
+  ${SubjectDN-Country-2 Char} = $(
+    $CliXmlPath = "$PSScriptRoot\..\..\..\.CommonItems\SubjectDN-Country-2 Char.clixml"
+    if (Test-Path -Path $CliXmlPath) {
+      Import-CliXml -Path $CliXmlPath
+    }
+  ),
   #endregion
 
   #region | Location for output content inside '.\output' directory of project root |
