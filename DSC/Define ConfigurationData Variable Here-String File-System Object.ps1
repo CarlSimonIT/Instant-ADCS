@@ -417,7 +417,7 @@
           Genus         = ''
           Species       = 'Primordial Hyper-V Host'
           #endregion
-          #region | Essential Key-Value Pairs | Local Configuration Manager |  |
+          #region | Essential Key-Value Pairs | Local Configuration Manager |
           NodeName = $NodeName
           NodeMgmtCname = $NodeMgmtCname
           'Windows Server Image Index' = ${Windows Server Image Index}
@@ -446,7 +446,14 @@
               )
             }
           )
-          CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
+          #region | Credentials |
+          $Target = "$NodeMgmtCname 544"
+          $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
+          $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
+          $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
+          $Credential = [PSCredential]::New($un,$pw)
+          #endregion
+          #Do We Need This? # CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
           #endregion
 
           #region | "Strict PowerShell 5.1 Tracking with System account.ps1" |
@@ -1425,6 +1432,9 @@
             }
           )
           #endregion
+          #endregion
+          #region | Node-specific Environment Data for unattend.xml/autounattend.xml file |
+
           #endregion
           #region | "Firewall-Allow Inbound HTTPS-secured WinRM with System account.ps1" |
           'Firewall-Allow Inbound HTTPS-secured WinRM' = $(
@@ -5729,7 +5739,7 @@
             }
           )
           #endregion
-          #region | "New Hyper-V VM + Components with System account.ps1" |
+          #region | "Hyper-V VM + Components (Version 1) with System account.ps1" |
           'All VM-related Environment Data for All VMs' = $(
             if ($null -ne $ConfigurationData) {
               #region |  |
@@ -5737,7 +5747,7 @@
               #endregion
               foreach (${All Environment Data for this Individual VM} in ${Collection of Environment Data for All VMs}) {
                 @{
-                  'ConfigTargetMgmtCname'                       = ${All Environment Data for this Individual VM}.NodeMgmtCname
+                  'Cname of Mgmt Net IP Int on CfgTgt'          = ${All Environment Data for this Individual VM}.NodeMgmtCname
                   'System Disk'                                 = ${All Environment Data for this Individual VM}.'System Disk'
                   'Non-System Virtual Disks'                    = ${All Environment Data for this Individual VM}.'OS-level non-system disks'
                   'Hyper-V Virtual Machine'                     = ${All Environment Data for this Individual VM}.'Hyper-V Virtual Machine'
@@ -5818,7 +5828,7 @@
           )
           #endregion
 
-          #region | "IPv4 Address Space Definitions with System account.ps1" "Sample Without Replacement Random IPv4 Addresses to Ensure Uniqueness with System account.ps1" |
+          #region | "One-time Write of VLAN Title and New Random VLAN ID with System account.ps1" "Sample Without Replacement Random IPv4 Addresses to Ensure Uniqueness Revision 2 with System account.ps1" |
           'DHCPv4 Exclusion-Inclusion Address Space Collection' = $(
             if ($null -ne $ConfigurationData) {
               ${All Vlan Titles-Unsorted with Duplicates} = $ConfigurationData.AllNodes.Where({
@@ -7239,7 +7249,7 @@
           Genus         = ''
           Species       = ''
           #endregion
-          #region | Essential Node-Specific Key-Value Pairs |
+          #region | Essential Node-Specific Key-Value Pairs | Local Configuration Manager |
           NodeName = $NodeName
           NodeMgmtCname = $NodeMgmtCname
           'Windows Server Image Index' = ${Windows Server Image Index}
@@ -7268,7 +7278,13 @@
               )
             }
           )
-          CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
+          #region | Credentials |
+          $un = "$AD_NetBIOS 544"
+          $HT = @{Target = $un; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
+          $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
+          $Credential = [PSCredential]::New($un,$pw)
+          #endregion
+          #Do We Need This? # CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
           #endregion
 
           #region | "Strict PowerShell 5.1 Tracking with System account.ps1" |
@@ -7385,56 +7401,7 @@
           )
           #endregion
           #region | "Local Accounts and Group Membership with System account.ps1" |
-          'Local User Accounts' = $(
-            if ($null -ne $ConfigurationData) {
-              if (
-                $null -ne $ConfigurationData.AllNodes.Where({
-                  $_.NodeMgmtCname -eq $NodeMgmtCname
-                }).'Everything AD'
-              ) {
-                #region |  |
-                ${Enabled Local User Accounts} = $ConfigurationData.AllNodes.Where({
-                  $_.NodeMgmtCname -eq $NodeMgmtCname
-                }).'Everything AD'.GetEnumerator().Where({
-                  $_.Key -match '^Tier [0-9a-f]$'
-                }).Value.ForEach({
-                  $_.GetEnumerator()
-                }).Where({
-                  $_.Name -match '^AD User Accounts( |_)'
-                }).Value.Where({
-                  #$_.UserName -ne "DC OS Deploy"
-                  $_.UserName -ne ([QuickMgmtCnameConversion]::Un($NodeMgmtCname))
-                  #$null -ne $_.UserName
-                  # $_.UserName -ne "DC OS Deploy" -and ($_.UserName -eq "DC_LocalAdmin" -or $_.UserName -eq "$AD_NetBIOS 580" -or $_.UserName -eq "$AD_NetBIOS 544")
-                })
 
-                #region | Credentials |
-                $un = "$AD_NetBIOS 544"
-                $HT = @{Target = $un; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
-                $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
-                $PsDscRunAsCredential = [PSCredential]::New($un,$pw)
-                #endregion
-                #endregion
-                foreach ($acct in ${Enabled Local User Accounts}) {
-                  $UserName = $acct.UserName
-                  $Resource_Title = "Local User Account $UserName" -replace '[^\w\d-\\ \.]','\\'
-                  @{
-                    Resource_Title           = $Resource_Title
-                    UserName                 = $UserName
-                    FullName                 = $UserName
-                    Password                 = $acct.Password
-                    Description              = $acct.Description
-                    Disabled                 = -not $acct.Enabled
-                    PasswordChangeNotAllowed = $acct.CannotChangePassword
-                    PasswordChangeRequired   = $acct.ChangePasswordAtLogon
-                    PasswordNeverExpires     = $true
-                    Ensure                   = $acct.Ensure
-                    PsDscRunAsCredential     = $PsDscRunAsCredential
-                  }
-                }
-              }
-            }
-          )
           'DISABLED Local User Accounts' = $(
             if ($null -ne $ConfigurationData) {
               if (
@@ -7470,20 +7437,21 @@
                 $PsDscRunAsCredential = [PSCredential]::New($PsDscUn,$PsDscPw)
                 #endregion
                 #endregion
-                foreach ($acct in ${DISABLED Local User Accounts}) {
-                  $UserName = $acct.UserName
-                  $Resource_Title = "Local User Account $UserName" -replace '[^\w\d-\\ \.]','\\'
+                foreach (${DISABLED Local User Account Object} in ${DISABLED Local User Accounts}) {
+                  $UserName = ${DISABLED Local User Account Object}.UserName
+                  ${Exploratory UPN} = ${DISABLED Local User Account Object}.UserPrincipalName
+                  $Resource_Title = "DISABLED Local User Account $UserName ${Exploratory UPN}" -replace '[^\w\d-\\ \.]','\\'
                   @{
                     Resource_Title           = $Resource_Title
                     UserName                 = $UserName
                     FullName                 = $UserName
-                    Password                 = $acct.Password
-                    Description              = $acct.Description
-                    Disabled                 = -not $acct.Enabled
-                    PasswordChangeNotAllowed = $acct.CannotChangePassword
-                    PasswordChangeRequired   = $acct.ChangePasswordAtLogon
+                    Password                 = ${DISABLED Local User Account Object}.Password
+                    Description              = ${DISABLED Local User Account Object}.Description
+                    Disabled                 = -not ${DISABLED Local User Account Object}.Enabled
+                    PasswordChangeNotAllowed = ${DISABLED Local User Account Object}.CannotChangePassword
+                    PasswordChangeRequired   = ${DISABLED Local User Account Object}.ChangePasswordAtLogon
                     PasswordNeverExpires     = $true
-                    Ensure                   = $acct.Ensure
+                    Ensure                   = ${DISABLED Local User Account Object}.Ensure
                     PsDscRunAsCredential     = $PsDscRunAsCredential
                   }
                 }
@@ -7562,6 +7530,64 @@
               }
             )
           )
+
+
+          'Local User Accounts' = $(
+            if ($null -ne $ConfigurationData) {
+              if (
+                $null -ne $ConfigurationData.AllNodes.Where({
+                  $_.NodeMgmtCname -eq $NodeMgmtCname
+                }).'Everything AD'
+              ) {
+                #region |  |
+                ${Enabled Local User Accounts} = $ConfigurationData.AllNodes.Where({
+                  $_.NodeMgmtCname -eq $NodeMgmtCname
+                }).'Everything AD'.GetEnumerator().Where({
+                  $_.Key -match '^Tier [0-9a-f]$'
+                }).Value.ForEach({
+                  $_.GetEnumerator()
+                }).Where({
+                  $_.Name -match '^AD User Accounts( |_)'
+                }).Value.Where({
+                  #$_.UserName -ne "DC OS Deploy"
+                  $_.UserName -ne ([QuickMgmtCnameConversion]::Un($NodeMgmtCname))
+                  #$null -ne $_.UserName
+                  # $_.UserName -ne "DC OS Deploy" -and ($_.UserName -eq "DC_LocalAdmin" -or $_.UserName -eq "$AD_NetBIOS 580" -or $_.UserName -eq "$AD_NetBIOS 544")
+                })
+
+                #region | Credentials |
+                $un = "$AD_NetBIOS 544"
+                $HT = @{Target = $un; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
+                $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
+                $PsDscRunAsCredential = [PSCredential]::New($un,$pw)
+                #endregion
+                #endregion
+                foreach ($acct in ${Enabled Local User Accounts}) {
+                  $UserName = $acct.UserName
+                  $Resource_Title = "Local User Account $UserName" -replace '[^\w\d-\\ \.]','\\'
+                  @{
+                    Resource_Title           = $Resource_Title
+                    UserName                 = $UserName
+                    FullName                 = $UserName
+                    Password                 = $acct.Password
+                    Description              = $acct.Description
+                    Disabled                 = -not $acct.Enabled
+                    PasswordChangeNotAllowed = $acct.CannotChangePassword
+                    PasswordChangeRequired   = $acct.ChangePasswordAtLogon
+                    PasswordNeverExpires     = $true
+                    Ensure                   = $acct.Ensure
+                    PsDscRunAsCredential     = $PsDscRunAsCredential
+                  }
+                }
+              }
+            }
+          )
+
+
+
+
+
+
           #endregion
           #region | "Event Logs-Activate Channels of Microsoft-Windows-Dsc Provider with System account.ps1" |
           'Channels in the Event Log Provider Microsoft-Windows-Dsc' = $(
@@ -8420,7 +8446,7 @@
               PsDscRunAsCredential = $PsDscRunAsCredential
             }
           )
-          #region | "OS-level non-system disks with System account.ps1" |
+          #region | Supplied to "Non-System .vhdx File-System Objects with System account.ps1" on unclustered Hyper-V Host |
           'OS-level non-system disks' = $(
             #region |  |
             [QuickMgmtCnameConversion]::VM($NodeMgmtCname) -match '^(?<Ordinal>\d\d\.\d\d)\s(?<Colloquial>.+)$' | Out-Null
@@ -9481,49 +9507,6 @@
               )
             )
           )
-          'Virtual Disk Structure' = $(
-            #region |  |
-            $ResiliencySettingName   = 'Parity'
-            $StoragePoolFriendlyName = 'Storage Pool'
-            $ProvisioningType        = 'Thin'
-            $Size                    = 128GB
-            #endregion
-            @(
-              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Helium; ${Volume Letter} = $($advol -replace ':',''); ${Volume Label} = "Active Directory";
-                @{
-                  FriendlyName            = $FriendlyName
-                  ResiliencySettingName   = $ResiliencySettingName
-                  StoragePoolFriendlyName = $StoragePoolFriendlyName
-                  ProvisioningType        = $ProvisioningType
-                  Size                    = $Size
-                  'Volume Letter'         = ${Volume Letter}
-                  'Volume Label'          = ${Volume Label}
-                }
-              )
-              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Neon; ${Volume Letter} = "K"; ${Volume Label} = "Apps-00";
-                @{
-                  FriendlyName            = $FriendlyName
-                  ResiliencySettingName   = $ResiliencySettingName
-                  StoragePoolFriendlyName = $StoragePoolFriendlyName
-                  ProvisioningType        = $ProvisioningType
-                  Size                    = $Size
-                  'Volume Letter'         = ${Volume Letter}
-                  'Volume Label'          = ${Volume Label}
-                }
-              )
-              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Argon; ${Volume Letter} = "L"; ${Volume Label} = "Backup-AD";
-                @{
-                  FriendlyName            = $FriendlyName
-                  ResiliencySettingName   = $ResiliencySettingName
-                  StoragePoolFriendlyName = $StoragePoolFriendlyName
-                  ProvisioningType        = $ProvisioningType
-                  Size                    = $Size
-                  'Volume Letter'         = ${Volume Letter}
-                  'Volume Label'          = ${Volume Label}
-                }
-              )
-            )
-          )
           #endregion
           'Hyper-V Virtual Machine' = $(${Virtual Switch Name} = 'SET-enabled External vSwitch'; [System.UInt16]${Memory Divisor} = 8; $vCpuQty = 2; $StartupMemoryScale = 1.00; 
             #region |  |
@@ -9730,6 +9713,68 @@
                 }
               }
             }
+          )
+          #endregion
+          #region | Node-specific Environment Data for unattend.xml/autounattend.xml file |
+          'Abstract Structures of Storage Spaces Virtual Disks' = $(
+            #region |  |
+            $ResiliencySettingName   = 'Parity'
+            $StoragePoolFriendlyName = 'Storage Pool'
+            $ProvisioningType        = 'Thin'
+            $Size                    = 128GB
+            #endregion
+            @(
+              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Helium; ${Volume Label} = 'Active Directory';
+                @{
+                  FriendlyName            = $FriendlyName
+                  ResiliencySettingName   = $ResiliencySettingName
+                  StoragePoolFriendlyName = $StoragePoolFriendlyName
+                  ProvisioningType        = $ProvisioningType
+                  Size                    = $Size
+                  'Volume Label'          = ${Volume Label}
+                }
+              )
+              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Neon; ${Volume Label} = 'Apps-00';
+                @{
+                  FriendlyName            = $FriendlyName
+                  ResiliencySettingName   = $ResiliencySettingName
+                  StoragePoolFriendlyName = $StoragePoolFriendlyName
+                  ProvisioningType        = $ProvisioningType
+                  Size                    = $Size
+                  'Volume Label'          = ${Volume Label}
+                }
+              )
+              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Argon; ${Volume Label} = 'AD-Cold Backup';
+                @{
+                  FriendlyName            = $FriendlyName
+                  ResiliencySettingName   = $ResiliencySettingName
+                  StoragePoolFriendlyName = $StoragePoolFriendlyName
+                  ProvisioningType        = $ProvisioningType
+                  Size                    = $Size
+                  'Volume Label'          = ${Volume Label}
+                }
+              )
+              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Krypton; ${Volume Label} = 'AD-Hot Backup';
+                @{
+                  FriendlyName            = $FriendlyName
+                  ResiliencySettingName   = $ResiliencySettingName
+                  StoragePoolFriendlyName = $StoragePoolFriendlyName
+                  ProvisioningType        = $ProvisioningType
+                  Size                    = $Size
+                  'Volume Label'          = ${Volume Label}
+                }
+              )
+              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Xenon; ${Volume Label} = 'DSC Alpha';
+                @{
+                  FriendlyName            = $FriendlyName
+                  ResiliencySettingName   = $ResiliencySettingName
+                  StoragePoolFriendlyName = $StoragePoolFriendlyName
+                  ProvisioningType        = $ProvisioningType
+                  Size                    = $Size
+                  'Volume Label'          = ${Volume Label}
+                }
+              )
+            )
           )
           #endregion
           #region | "Firewall-Allow Inbound HTTPS-secured WinRM with System account.ps1" |
@@ -38658,7 +38703,7 @@
                       ${Path in Domain Partition} = ${Us OU}
                       #endregion
                       @(
-                        $($UpnPrefix = 'Workstation Joiner 0'; $UpnSuffix = ${Upn Suffix Theta};
+                        $($UpnPrefix = 'Workstation Joiner 0'; $UpnSuffix = ${Upn Suffix Kappa};
                           #region |  |
                           #region | Credentials |
                           $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
@@ -38718,7 +38763,7 @@
                             PsDscRunAsCredential  = $PsDscRunAsCredential
                           }
                         )
-                        $($UpnPrefix = 'Workstation Joiner 1'; $UpnSuffix = ${Upn Suffix Theta};
+                        $($UpnPrefix = 'Workstation Joiner 1'; $UpnSuffix = ${Upn Suffix Kappa};
                           #region |  |
                           #region | Credentials |
                           $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
@@ -38785,7 +38830,7 @@
                       ${Path in Domain Partition} = ${Us OU}
                       #endregion
                       @(
-                        $($UpnPrefix = 'Overprivileged Domain Joiner 0'; $UpnSuffix = ${Upn Suffix Theta};
+                        $($UpnPrefix = 'Overprivileged Domain Joiner 0'; $UpnSuffix = ${Upn Suffix Kappa};
                           #region |  |
                           #region | Credentials |
                           $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
@@ -38845,7 +38890,7 @@
                             PsDscRunAsCredential  = $PsDscRunAsCredential
                           }
                         )
-                        $($UpnPrefix = 'Overprivileged Domain Joiner 1'; $UpnSuffix = ${Upn Suffix Theta};
+                        $($UpnPrefix = 'Overprivileged Domain Joiner 1'; $UpnSuffix = ${Upn Suffix Kappa};
                           #region |  |
                           #region | Credentials |
                           $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
@@ -48946,7 +48991,7 @@
                     Edit Security... > 
                     Add Groups of trusted computer account creators and owners to the Allow permission
 
-                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
+                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
                     Elevation of Privilege Vulnerability from CVE-2022-38042
                     start msedge.exe 'https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-38042'
                   #>
@@ -50165,7 +50210,7 @@
                     Add Groups of trusted computer account creators and owners to the Allow permission
 
 
-                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
+                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
                     Elevation of Privilege Vulnerability from CVE-2022-38042
                     https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-38042
                   #>
@@ -50820,7 +50865,7 @@
                     Add Groups of trusted computer account creators and owners to the Allow permission
 
 
-                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
+                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
                     Elevation of Privilege Vulnerability from CVE-2022-38042
                     https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-38042
                   #>
@@ -51047,7 +51092,7 @@
           Genus         = ''
           Species       = ''
           #endregion
-          #region | Essential Key-Value Pairs | Local Configuration Manager |  |
+          #region | Essential Key-Value Pairs | Local Configuration Manager |
           NodeName      = $NodeName
           NodeMgmtCname = $NodeMgmtCname
           'Windows Server Image Index' = ${Windows Server Image Index}
@@ -51076,7 +51121,14 @@
               )
             }
           )
-          CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
+          #region | Credentials |
+          $Target = "$NodeMgmtCname 544"
+          $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
+          $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
+          $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
+          $Credential = [PSCredential]::New($un,$pw)
+          #endregion
+          #Do We Need This? # CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
           #endregion
 
           #region | "Strict PowerShell 5.1 Tracking with System account.ps1" |
@@ -52225,7 +52277,7 @@
               PsDscRunAsCredential = $PsDscRunAsCredential
             }
           )
-          #region | "OS-level non-system disks with System account.ps1" |
+          #region | Supplied to "Non-System .vhdx File-System Objects with System account.ps1" on unclustered Hyper-V Host |
           'OS-level non-system disks' = $(
             #region |  |
             [QuickMgmtCnameConversion]::VM($NodeMgmtCname) -match '^(?<Ordinal>\d\d\.\d\d)\s(?<Colloquial>.+)$' | Out-Null
@@ -53286,49 +53338,6 @@
               )
             )
           )
-          'Virtual Disk Structure' = $(
-            #region |  |
-            $ResiliencySettingName   = 'Parity'
-            $StoragePoolFriendlyName = 'Storage Pool'
-            $ProvisioningType        = 'Thin'
-            $Size                    = 128GB
-            #endregion
-            @(
-              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Helium; ${Volume Letter} = $($advol -replace ':',''); ${Volume Label} = "Active Directory";
-                @{
-                  FriendlyName            = $FriendlyName
-                  ResiliencySettingName   = $ResiliencySettingName
-                  StoragePoolFriendlyName = $StoragePoolFriendlyName
-                  ProvisioningType        = $ProvisioningType
-                  Size                    = $Size
-                  'Volume Letter'         = ${Volume Letter}
-                  'Volume Label'          = ${Volume Label}
-                }
-              )
-              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Neon; ${Volume Letter} = "K"; ${Volume Label} = "Apps-00";
-                @{
-                  FriendlyName            = $FriendlyName
-                  ResiliencySettingName   = $ResiliencySettingName
-                  StoragePoolFriendlyName = $StoragePoolFriendlyName
-                  ProvisioningType        = $ProvisioningType
-                  Size                    = $Size
-                  'Volume Letter'         = ${Volume Letter}
-                  'Volume Label'          = ${Volume Label}
-                }
-              )
-              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Argon; ${Volume Letter} = "L"; ${Volume Label} = "Backup-DSC";
-                @{
-                  FriendlyName            = $FriendlyName
-                  ResiliencySettingName   = $ResiliencySettingName
-                  StoragePoolFriendlyName = $StoragePoolFriendlyName
-                  ProvisioningType        = $ProvisioningType
-                  Size                    = $Size
-                  'Volume Letter'         = ${Volume Letter}
-                  'Volume Label'          = ${Volume Label}
-                }
-              )
-            )
-          )
           #endregion
           'Hyper-V Virtual Machine' = $(${Virtual Switch Name} = 'SET-enabled External vSwitch'; [System.UInt16]${Memory Divisor} = 8; $vCpuQty = 2; $StartupMemoryScale = 1.00; 
             #region |  |
@@ -53535,6 +53544,58 @@
                 }
               }
             }
+          )
+          #endregion
+          #region | Node-specific Environment Data for unattend.xml/autounattend.xml file |
+          'Abstract Structures of Storage Spaces Virtual Disks' = $(
+            #region |  |
+            $ResiliencySettingName   = 'Parity'
+            $StoragePoolFriendlyName = 'Storage Pool'
+            $ProvisioningType        = 'Thin'
+            $Size                    = 128GB
+            #endregion
+            @(
+              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Helium; ${Volume Label} = 'DSC v1.1';
+                @{
+                  FriendlyName            = $FriendlyName
+                  ResiliencySettingName   = $ResiliencySettingName
+                  StoragePoolFriendlyName = $StoragePoolFriendlyName
+                  ProvisioningType        = $ProvisioningType
+                  Size                    = $Size
+                  'Volume Label'          = ${Volume Label}
+                }
+              )
+              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Neon; ${Volume Label} = 'Apps-00';
+                @{
+                  FriendlyName            = $FriendlyName
+                  ResiliencySettingName   = $ResiliencySettingName
+                  StoragePoolFriendlyName = $StoragePoolFriendlyName
+                  ProvisioningType        = $ProvisioningType
+                  Size                    = $Size
+                  'Volume Label'          = ${Volume Label}
+                }
+              )
+              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Argon; ${Volume Label} = 'Cold Backup';
+                @{
+                  FriendlyName            = $FriendlyName
+                  ResiliencySettingName   = $ResiliencySettingName
+                  StoragePoolFriendlyName = $StoragePoolFriendlyName
+                  ProvisioningType        = $ProvisioningType
+                  Size                    = $Size
+                  'Volume Label'          = ${Volume Label}
+                }
+              )
+              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Krypton; ${Volume Label} = 'DSC Alpha';
+                @{
+                  FriendlyName            = $FriendlyName
+                  ResiliencySettingName   = $ResiliencySettingName
+                  StoragePoolFriendlyName = $StoragePoolFriendlyName
+                  ProvisioningType        = $ProvisioningType
+                  Size                    = $Size
+                  'Volume Label'          = ${Volume Label}
+                }
+              )
+            )
           )
           #endregion
           #region | "Firewall-Allow Inbound HTTPS-secured WinRM with System account.ps1" |
@@ -63693,7 +63754,7 @@
           Genus         = ''
           Species       = ''
           #endregion
-          #region | Essential Key-Value Pairs | Local Configuration Manager |  |
+          #region | Essential Key-Value Pairs | Local Configuration Manager |
           NodeName      = $NodeName
           NodeMgmtCname = $NodeMgmtCname
           'Windows Server Image Index' = ${Windows Server Image Index}
@@ -63722,7 +63783,14 @@
               )
             }
           )
-          CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
+          #region | Credentials |
+          $Target = "$NodeMgmtCname 544"
+          $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
+          $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
+          $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
+          $Credential = [PSCredential]::New($un,$pw)
+          #endregion
+          #Do We Need This? # CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
           #endregion
 
           #region | "Strict PowerShell 5.1 Tracking with System account.ps1" |
@@ -64872,7 +64940,7 @@
               PsDscRunAsCredential = $PsDscRunAsCredential
             }
           )
-          #region | "OS-level non-system disks with System account.ps1" |
+          #region | Supplied to "Non-System .vhdx File-System Objects with System account.ps1" on unclustered Hyper-V Host |
           'OS-level non-system disks' = $(
             #region |  |
             [QuickMgmtCnameConversion]::VM($NodeMgmtCname) -match '^(?<Ordinal>\d\d\.\d\d)\s(?<Colloquial>.+)$' | Out-Null
@@ -65933,38 +66001,6 @@
               )
             )
           )
-          'Virtual Disk Structure' = $(
-            #region |  |
-            $ResiliencySettingName   = 'Parity'
-            $StoragePoolFriendlyName = 'Storage Pool'
-            $ProvisioningType        = 'Thin'
-            $Size                    = 128GB
-            #endregion
-            @(
-              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Helium; ${Volume Letter} = "G"; ${Volume Label} = "Storage 00";
-                @{
-                  FriendlyName            = $FriendlyName
-                  ResiliencySettingName   = $ResiliencySettingName
-                  StoragePoolFriendlyName = $StoragePoolFriendlyName
-                  ProvisioningType        = $ProvisioningType
-                  Size                    = $Size
-                  'Volume Letter'         = ${Volume Letter}
-                  'Volume Label'          = ${Volume Label}
-                }
-              )
-              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Neon; ${Volume Letter} = "H"; ${Volume Label} = "Storage 01";
-                @{
-                  FriendlyName            = $FriendlyName
-                  ResiliencySettingName   = $ResiliencySettingName
-                  StoragePoolFriendlyName = $StoragePoolFriendlyName
-                  ProvisioningType        = $ProvisioningType
-                  Size                    = $Size
-                  'Volume Letter'         = ${Volume Letter}
-                  'Volume Label'          = ${Volume Label}
-                }
-              )
-            )
-          )
           #endregion
           'Hyper-V Virtual Machine' = $(${Virtual Switch Name} = 'SET-enabled External vSwitch'; [System.UInt16]${Memory Divisor} = 8; $vCpuQty = 2; $StartupMemoryScale = 0.75; 
             #region |  |
@@ -66171,6 +66207,48 @@
                 }
               }
             }
+          )
+          #endregion
+          #region | Node-specific Environment Data for unattend.xml/autounattend.xml file |
+          'Abstract Structures of Storage Spaces Virtual Disks' = $(
+            #region |  |
+            $ResiliencySettingName   = 'Parity'
+            $StoragePoolFriendlyName = 'Storage Pool'
+            $ProvisioningType        = 'Thin'
+            $Size                    = 128GB
+            #endregion
+            @(
+              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Helium; ${Volume Label} = 'Storage 00';
+                @{
+                  FriendlyName            = $FriendlyName
+                  ResiliencySettingName   = $ResiliencySettingName
+                  StoragePoolFriendlyName = $StoragePoolFriendlyName
+                  ProvisioningType        = $ProvisioningType
+                  Size                    = $Size
+                  'Volume Label'          = ${Volume Label}
+                }
+              )
+              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Neon; ${Volume Label} = 'Cold Backup-DHCP';
+                @{
+                  FriendlyName            = $FriendlyName
+                  ResiliencySettingName   = $ResiliencySettingName
+                  StoragePoolFriendlyName = $StoragePoolFriendlyName
+                  ProvisioningType        = $ProvisioningType
+                  Size                    = $Size
+                  'Volume Label'          = ${Volume Label}
+                }
+              )
+              $($FriendlyName = [StoragePoolVirtualDiskFriendlyName]::Argon; ${Volume Label} = 'DSC Alpha';
+                @{
+                  FriendlyName            = $FriendlyName
+                  ResiliencySettingName   = $ResiliencySettingName
+                  StoragePoolFriendlyName = $StoragePoolFriendlyName
+                  ProvisioningType        = $ProvisioningType
+                  Size                    = $Size
+                  'Volume Label'          = ${Volume Label}
+                }
+              )
+            )
           )
           #endregion
           #region | "Firewall-Allow Inbound HTTPS-secured WinRM with System account.ps1" |
