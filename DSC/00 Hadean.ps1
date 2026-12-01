@@ -2,6 +2,8 @@
 #Requires -PSEdition Desktop
 #Requires -RunAsAdministrator
 
+# powershell.exe -NoProfile -WindowStyle "Normal" -Command "`$ProjectTitle = Import-Clixml -Path $([System.Char]34)$env:DSC_CFG_ROOT\CliXmls\ProjectTitle.clixml$([System.Char]34); Set-Location -Path $env:DSC_CFG_ROOT\`$ProjectTitle; Get-Content -Raw -Path '.\00 Hadean.ps1' | Invoke-Expression"
+
 #region | Classes/Functions/Variables defined before launching a chronological unit |
 $ProjectTitle = Import-Clixml -Path "$env:DSC_CFG_ROOT\CliXmls\ProjectTitle.clixml";
 ${.s} = "$env:DSC_CFG_ROOT\$ProjectTitle\Dot-Sourced Structural Data"
@@ -133,6 +135,13 @@ Configuration $InstanceName {
       DependsOn = [System.String[]]@(
         "[xRegistry]PowerShell 5.1 Transcription-Enable Transcripting"
       )
+    }
+    #endregion
+
+    #region | High Performance Power Plan |
+    PowerPlan 'Power Plan-High Performance' {
+      IsSingleInstance = 'Yes'
+      Name             = 'High Performance'
     }
     #endregion
 
