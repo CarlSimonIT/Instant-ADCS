@@ -103,16 +103,16 @@ $RandomObject = [System.Random]::New()
 #${Console Output-Foreground Colors} = [System.ConsoleColor]::New() | Get-Member -Static -MemberType 'Property' | Select-Object -ExpandProperty 'Name' 
 #${Console Output-Foreground Colors} = [System.ConsoleColor]::New() | Get-Member -Static -MemberType 'Property' | Select-Object -ExpandProperty 'Name' | Where-Object -FilterScript {$_ -notmatch 'Red'}
 ${Console Output-Foreground Colors} = @(
-  #[System.ConsoleColor]::Black
-  #[System.ConsoleColor]::DarkBlue
+  [System.ConsoleColor]::Black
+  [System.ConsoleColor]::DarkBlue
   [System.ConsoleColor]::DarkGreen
   [System.ConsoleColor]::DarkCyan
   #[System.ConsoleColor]::DarkRed
-  [System.ConsoleColor]::DarkMagenta
+  #[System.ConsoleColor]::DarkMagenta
   [System.ConsoleColor]::DarkYellow
   [System.ConsoleColor]::Gray
   [System.ConsoleColor]::DarkGray
-  #[System.ConsoleColor]::Blue
+  [System.ConsoleColor]::Blue
   [System.ConsoleColor]::Green
   [System.ConsoleColor]::Cyan
   #[System.ConsoleColor]::Red
