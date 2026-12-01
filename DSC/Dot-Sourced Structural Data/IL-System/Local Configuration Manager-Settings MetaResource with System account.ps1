@@ -48,16 +48,16 @@
 #>
 
 Settings {
-  ActionAfterReboot              = [System.String]$Node.'Local Configuration Manager-PUSH MODE'.Settings.ActionAfterReboot
-  AllowModuleOverwrite           = [System.Boolean]$Node.'Local Configuration Manager-PUSH MODE'.Settings.AllowModuleOverwrite
-  CertificateID                  = [System.String]$Node.'Local Configuration Manager-PUSH MODE'.Settings.CertificateID
-  ConfigurationMode              = [System.String]$Node.'Local Configuration Manager-PUSH MODE'.Settings.ConfigurationMode
-  ConfigurationModeFrequencyMins = [System.UInt32]$Node.'Local Configuration Manager-PUSH MODE'.Settings.ConfigurationModeFrequencyMins
-  DebugMode                      = [System.String[]]$Node.'Local Configuration Manager-PUSH MODE'.Settings.DebugMode
-  RefreshFrequencyMins           = [System.UInt32]$Node.'Local Configuration Manager-PUSH MODE'.Settings.RefreshFrequencyMins
-  RebootNodeIfNeeded             = [System.Boolean]$Node.'Local Configuration Manager-PUSH MODE'.Settings.RebootNodeIfNeeded
-  RefreshMode                    = [System.String]$Node.'Local Configuration Manager-PUSH MODE'.Settings.RefreshMode
-  StatusRetentionTimeInDays      = [System.UInt32]$Node.'Local Configuration Manager-PUSH MODE'.Settings.StatusRetentionTimeInDays
+  ActionAfterReboot                  =      [System.String]$Node.'Local Configuration Manager-PUSH MODE'.Settings.ActionAfterReboot
+  AllowModuleOverwrite               =      [System.Boolean]$Node.'Local Configuration Manager-PUSH MODE'.Settings.AllowModuleOverwrite
+  CertificateID                      =      [System.String]$Node.'Local Configuration Manager-PUSH MODE'.Settings.CertificateID
+  ConfigurationMode                  =      [System.String]$Node.'Local Configuration Manager-PUSH MODE'.Settings.ConfigurationMode
+  ConfigurationModeFrequencyMins     =      [System.UInt32]$Node.'Local Configuration Manager-PUSH MODE'.Settings.ConfigurationModeFrequencyMins
+  DebugMode                          =      [System.String[]]$Node.'Local Configuration Manager-PUSH MODE'.Settings.DebugMode
+  RefreshFrequencyMins               =      [System.UInt32]$Node.'Local Configuration Manager-PUSH MODE'.Settings.RefreshFrequencyMins
+  RebootNodeIfNeeded                 =      [System.Boolean]$Node.'Local Configuration Manager-PUSH MODE'.Settings.RebootNodeIfNeeded
+  RefreshMode                        =      [System.String]$Node.'Local Configuration Manager-PUSH MODE'.Settings.RefreshMode
+  StatusRetentionTimeInDays          =      [System.UInt32]$Node.'Local Configuration Manager-PUSH MODE'.Settings.StatusRetentionTimeInDays
 }
 
 <# Properties of the in-box 'LocalConfigurationManager' DSC resource provided by the 'PSDesiredStateConfiguration' module |
@@ -85,5 +85,5 @@ Settings {
   SignatureValidationPolicy      False     False String                             {}
   SignatureValidations           False     False MSFT_SignatureValidation[]         {}
   StatusRetentionTimeInDays      False     False UInt32                             {}
-  Credentia1                     False     False MSFT_Credential                    {}
+  Credentia1                     False     False MSFT_Credentia1                    {}
 #>
