@@ -1067,8 +1067,6 @@ Set-Content -Path ${20v1-MultiDrive-Prep Script Path} -Value (${20v1-MultiDrive-
 #region | Write "${env:.CommonItems}\WinPE\24v1-x2cCopyOps.ps1" to the file system of the technician PC |
 ${24v1-x2cCopyOps Command Here-String Precursor} = $(
 
-
-
   #region |  |
   "`n"
   "& {`n"
@@ -1395,7 +1393,7 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | Copy the A0 tools into local DSC volume |`n"
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\`$ProjectTitle$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\A0$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\A0$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Recurse -Verbose:`$true`n"
   "  #endregion`n"
   "  #region | Copy Instant-ADSC environmental data & structural data |`n"
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\`$ProjectTitle$([System.Char]34); `n"
@@ -1440,8 +1438,6 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "}`n"
   "`t`t"
   #endregion
-
-
 
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
@@ -1769,7 +1765,7 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
       #region | Copy the A0 tools into local DSC volume |
       $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\$ProjectTitle"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Copy-Item -Path "$usb1\$ProjectTitle\A0" -Destination "$folder" -Verbose:$true
+      Copy-Item -Path "$usb1\$ProjectTitle\A0" -Destination "$folder" -Recurse -Verbose:$true
       #endregion
       #region | Copy Instant-ADSC environmental data & structural data |
       $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\$ProjectTitle"; 
@@ -2370,8 +2366,6 @@ Set-Content -Path ${16v2-DismLoad-ApplyImage Script Path} -Value (${16v2-DismLoa
 #region | Write "${env:.CommonItems}\WinPE\24v2-x2cCopyOps.ps1" to the file system of the technician PC |
 ${24v2-x2cCopyOps Command Here-String Precursor} = $(
 
-
-
   #region |  |
   "`n"
   "& {`n"
@@ -2688,7 +2682,7 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | Copy the A0 tools into local DSC volume |`n"
   "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\`$ProjectTitle$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\A0$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\A0$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Recurse -Verbose:`$true`n"
   "  #endregion`n"
   "  #region | Copy Instant-ADSC environmental data & structural data |`n"
   "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\`$ProjectTitle$([System.Char]34); `n"
@@ -2729,8 +2723,6 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
   "}`n"
   "`t`t"
   #endregion
-
-
 
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
@@ -3048,7 +3040,7 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
       #region | Copy the A0 tools into local DSC volume |
       $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\$ProjectTitle"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Copy-Item -Path "$usb1\$ProjectTitle\A0" -Destination "$folder" -Verbose:$true
+      Copy-Item -Path "$usb1\$ProjectTitle\A0" -Destination "$folder" -Recurse -Verbose:$true
       #endregion
       #region | Copy Instant-ADSC environmental data & structural data |
       $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\$ProjectTitle"; 
