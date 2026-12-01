@@ -514,24 +514,24 @@ $XmlWriter.WriteStartDocument()
             ))
           $XmlWriter.WriteEndElement()
 
-          $XmlWriter.WriteStartElement('SynchronousCommand')
-            $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-            $XmlWriter.WriteElementString('Description',"Round #3 of '.\01 Eoarchean.ps1'")
-            $XmlWriter.WriteElementString('RequiresUserInput',"false")
-            $XmlWriter.WriteElementString('CommandLine',$(
-              -join @(
-                "powershell.exe "
-                "-NoProfile "
-                "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                "-Command "
-                $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
-                $([System.Char]34)
-              )
-            ))
-          $XmlWriter.WriteEndElement()
-
           <#
+            $XmlWriter.WriteStartElement('SynchronousCommand')
+              $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
+              $XmlWriter.WriteElementString('Description',"Round #3 of '.\01 Eoarchean.ps1'")
+              $XmlWriter.WriteElementString('RequiresUserInput',"false")
+              $XmlWriter.WriteElementString('CommandLine',$(
+                -join @(
+                  "powershell.exe "
+                  "-NoProfile "
+                  "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
+                  "-Command "
+                  $([System.Char]34)
+                  "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                  $([System.Char]34)
+                )
+              ))
+            $XmlWriter.WriteEndElement()
+
             $XmlWriter.WriteStartElement('SynchronousCommand')
               $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
               $XmlWriter.WriteElementString('Description',"Round #4 of '.\01 Eoarchean.ps1'")
