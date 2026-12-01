@@ -2,6 +2,8 @@
 #Requires -PSEdition Desktop
 #Requires -RunAsAdministrator
 
+# powershell.exe -NoProfile -WindowStyle "Normal" -Command "`$ProjectTitle = Import-Clixml -Path $([System.Char]34)$env:DSC_CFG_ROOT\CliXmls\ProjectTitle.clixml$([System.Char]34); Set-Location -Path $env:DSC_CFG_ROOT\`$ProjectTitle; Get-Content -Raw -Path '.\02 Paleoarchean.ps1' | Invoke-Expression"
+
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
 #region | Classes/Functions/Variables defined before launching a chronological unit |
 Set-Location -Path \
@@ -66,9 +68,9 @@ ${Define ConfigurationData Variable} = [ScriptBlock]::Create(${Define Configurat
 # ${Define ConfigurationData Variable Here-String Precursor} = Get-Content -Path ${Define ConfigurationData Variable Here-String Precursor File Path} -Raw
 # ${Define ConfigurationData Variable Here-String} = ${Define ConfigurationData Variable Here-String Precursor} -replace '%_Configuration_Document_Instance_Name_%',$Configuration_Document_Instance_Name
 # ${Define ConfigurationData Variable} = [ScriptBlock]::Create(${Define ConfigurationData Variable Here-String})
-$Cycle0Start = [System.DateTime]::Now; $ConfigurationData = & ${Define ConfigurationData Variable}; $Cycle0End = [System.DateTime]::Now; Write-Host -Object "c0 $(($Cycle0End - $Cycle0Start).TotalSeconds.ToString('n3'))s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
-$Cycle1Start = [System.DateTime]::Now; $ConfigurationData = & ${Define ConfigurationData Variable}; $Cycle1End = [System.DateTime]::Now; Write-Host -Object "c1 $(($Cycle1End - $Cycle1Start).TotalSeconds.ToString('n3'))s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
-$Cycle2Start = [System.DateTime]::Now; $ConfigurationData = & ${Define ConfigurationData Variable}; $Cycle2End = [System.DateTime]::Now; Write-Host -Object "c2 $(($Cycle2End - $Cycle2Start).TotalSeconds.ToString('n3'))s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
+$rfc = $(rFc); $Cycle0Start = [System.DateTime]::Now; $ConfigurationData = & ${Define ConfigurationData Variable}; $Cycle0End = [System.DateTime]::Now; Write-Host -Object "c0 $(($Cycle0End - $Cycle0Start).TotalSeconds.ToString('n3'))s $rfc" -ForegroundColor $rfc # -BackgroundColor $(rBc)
+$rfc = $(rFc); $Cycle1Start = [System.DateTime]::Now; $ConfigurationData = & ${Define ConfigurationData Variable}; $Cycle1End = [System.DateTime]::Now; Write-Host -Object "c1 $(($Cycle1End - $Cycle1Start).TotalSeconds.ToString('n3'))s $rfc" -ForegroundColor $rfc # -BackgroundColor $(rBc)
+$rfc = $(rFc); $Cycle2Start = [System.DateTime]::Now; $ConfigurationData = & ${Define ConfigurationData Variable}; $Cycle2End = [System.DateTime]::Now; Write-Host -Object "c2 $(($Cycle2End - $Cycle2Start).TotalSeconds.ToString('n3'))s $rfc" -ForegroundColor $rfc # -BackgroundColor $(rBc)
 # $Cycle3Start = [System.DateTime]::Now; $ConfigurationData = & ${Define ConfigurationData Variable}; $Cycle3End = [System.DateTime]::Now; Write-Host -Object "c3 $(($Cycle3End - $Cycle3Start).TotalSeconds.ToString('n3'))s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 # $Cycle4Start = [System.DateTime]::Now; $ConfigurationData = & ${Define ConfigurationData Variable}; $Cycle4End = [System.DateTime]::Now; Write-Host -Object "c4 $(($Cycle4End - $Cycle4Start).TotalSeconds.ToString('n3'))s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 # $Cycle5Start = [System.DateTime]::Now; $ConfigurationData = & ${Define ConfigurationData Variable}; $Cycle5End = [System.DateTime]::Now; Write-Host -Object "c5 $(($Cycle5End - $Cycle5Start).TotalSeconds.ToString('n3'))s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
@@ -82,12 +84,12 @@ Write-Host -Object "  Time to define `$ConfigurationData ---> $($ts.TotalSeconds
 Clear-Host
 #endregion
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
-# powershell.exe -NoProfile -WindowStyle "Maximized" -Command "Set-Location -Path $env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path '.\02 Paleoarchean.ps1' | Invoke-Expression"
-# code "$env:DSC_CFG_ROOT\$ProjectTitle\Use-Abuse-Lose XML Answer File Writer.ps1"
+# $ProjectTitle = Import-Clixml -Path "$env:DSC_CFG_ROOT\CliXmls\ProjectTitle.clixml";
 # Import-Module "$env:DSC_CFG_ROOT\$ProjectTitle\A0\HereStringConversionModule.psm1"
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
+#region | Write unattend.xml/autounattend.xml file to Preboots Directory |
 ${Node Configuration Hashtables} = $ConfigurationData.AllNodes.Where({$_.SubEmpire -eq 'Windows Server'})
-${Node Configuration Hashtable} = ${Node Configuration Hashtables}[0]
+# ${Node Configuration Hashtable} = ${Node Configuration Hashtables}[0]
 foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
   #region | Node-Specific Variables | Temporary File | XML Writer Settings |
   ${Config Target Mgmt Cname} = ${Node Configuration Hashtable}.NodeMgmtCname
@@ -136,13 +138,13 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
     # save .clixml file to local file system
     Export-CliXml -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\OS-level non-system disks.clixml" -InputObject (${OS-level non-system disks})
 
-    ${Virtual Disk Structure} = ${Node Configuration Hashtable}.'Virtual Disk Structure'
-    # Rename current 'Virtual Disk Structure.clixml' file, if present |
-    if (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\Virtual Disk Structure.clixml") {
-      Rename-Item -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\Virtual Disk Structure.clixml" -NewName "Virtual Disk Structure $(Call-DateVar).clixml"
+    ${Abstract Structures of Storage Spaces Virtual Disks} = ${Node Configuration Hashtable}.'Abstract Structures of Storage Spaces Virtual Disks'
+    # Rename current 'Abstract Structures of Storage Spaces Virtual Disks.clixml' file, if present |
+    if (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\Abstract Structures of Storage Spaces Virtual Disks.clixml") {
+      Rename-Item -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\Abstract Structures of Storage Spaces Virtual Disks.clixml" -NewName "Abstract Structures of Storage Spaces Virtual Disks $(Call-DateVar).clixml"
     }
     # save .clixml file to local file system
-    Export-CliXml -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\Virtual Disk Structure.clixml" -InputObject (${Virtual Disk Structure})
+    Export-CliXml -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\Abstract Structures of Storage Spaces Virtual Disks.clixml" -InputObject (${Abstract Structures of Storage Spaces Virtual Disks})
   }
   #endregion
   
@@ -870,7 +872,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
               }).NodeMgmtCname
             ) {}
 
-            if ( # any VM running Windows Server | Bootstrap MOF-Run 0 | StorageSpaces1.ps1 |
+            if ( # any VM running Windows Server | StorageSpaces1.ps1 | Bootstrap MOF-Run 0 |
               ${Config Target Mgmt Cname} -in $ConfigurationData.AllNodes.Where({
                 $_.Life          -eq $true            -and `
                 $_.SuperEmpire   -eq 'Microsoft'      -and `
@@ -878,21 +880,6 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                 $_.SubEmpire     -eq 'Windows Server'
               }).NodeMgmtCname
             ) {
-              $XmlWriter.WriteStartElement('SynchronousCommand'); $XmlWriter.WriteElementString('Description',"Bootstrap MOF-Run 0")
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                $XmlWriter.WriteElementString('RequiresUserInput',"false")
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "powershell.exe "
-                    "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                    "-Command "
-                    $([System.Char]34)
-                    "Start-DscConfiguration -UseExisting -Force -Verbose -Wait"
-                    $([System.Char]34)
-                  )
-                ))
-              $XmlWriter.WriteEndElement()
-
               $XmlWriter.WriteStartElement('SynchronousCommand')
                 $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
                 $XmlWriter.WriteElementString('Description',"Execute StorageSpaces1.ps1 script.")
@@ -914,6 +901,39 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                   )
                 ))
               $XmlWriter.WriteEndElement()
+
+              $XmlWriter.WriteStartElement('SynchronousCommand'); $XmlWriter.WriteElementString('Description',"PAUSE")
+                $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
+                $XmlWriter.WriteElementString('RequiresUserInput',"true")
+                $XmlWriter.WriteElementString('CommandLine',$(
+                  -join @(
+                    "powershell.exe "
+                    "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
+                    "-Command "
+                    $([System.Char]34)
+                    "write-host -object 'just wait a fucking second, okay?'"
+                    $([System.Char]34)
+                  )
+                ))
+              $XmlWriter.WriteEndElement()
+
+
+
+              $XmlWriter.WriteStartElement('SynchronousCommand'); $XmlWriter.WriteElementString('Description',"Bootstrap MOF-Run 0")
+                $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
+                $XmlWriter.WriteElementString('RequiresUserInput',"false")
+                $XmlWriter.WriteElementString('CommandLine',$(
+                  -join @(
+                    "powershell.exe "
+                    "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
+                    "-Command "
+                    $([System.Char]34)
+                    "Start-DscConfiguration -UseExisting -Force -Verbose -Wait"
+                    $([System.Char]34)
+                  )
+                ))
+              $XmlWriter.WriteEndElement()
+
             }
 
           $XmlWriter.WriteEndElement()
@@ -1095,8 +1115,6 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
           Set-ItemProperty @params -Name 'PauseQualityUpdatesEndTime' -Value $End
           Set-ItemProperty @params -Name 'PauseUpdatesStartTime' -Value $Start
           Set-ItemProperty @params -Name 'PauseUpdatesExpiryTime' -Value $End
-
-
           # Register-ScheduledTask -TaskName 'PauseWindowsUpdate' -Xml $( Get-Content -LiteralPath 'C:\Windows\Setup\Scripts\PauseWindowsUpdate.xml' -Raw );
         } | Out-Null
       ) -join ''
@@ -1109,6 +1127,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
       #region | "PauseWindowsUpdate.xml" XML Element | Pause Windows Update until AFTER WSUS construction |
       ${file PauseWindowsUpdate.xml} = New-TemporaryFile
       ${XmlFile PauseWindowsUpdate.xml} = Rename-Item -Path "${file PauseWindowsUpdate.xml}" -NewName $(${file PauseWindowsUpdate.xml}.BaseName + '.xml') -PassThru
+      Get-Item -Path ${XmlFile PauseWindowsUpdate.xml}.FullName | Remove-Item
       ${XmlWriterSettings PauseWindowsUpdate.xml} = [System.Xml.XmlWriterSettings]::New()
       ${XmlWriterSettings PauseWindowsUpdate.xml}.OmitXmlDeclaration = $true
       ${XmlWriterSettings PauseWindowsUpdate.xml}.NewLineOnAttributes = $false
@@ -1167,13 +1186,13 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         ${XmlWriter PauseWindowsUpdate.xml}.WriteEndElement()
       ${XmlWriter PauseWindowsUpdate.xml}.WriteEndDocument()
       ${XmlWriter PauseWindowsUpdate.xml}.Close()
-      Remove-Variable -Name 'XmlWriter PauseWindowsUpdate.xml'
-      Remove-Variable -Name 'XmlWriterSettings PauseWindowsUpdate.xml'
+      Get-Variable -Name 'XmlWriter PauseWindowsUpdate.xml' | Remove-Variable
+      #Get-Variable -Name 'XmlWriterSettings PauseWindowsUpdate.xml' | Remove-Variable
 
       ${File PauseWindowsUpdate.xml Here-String} = $(
         $([System.Char]10)
         (
-          Get-Content -Path $XmlFile.FullName | ForEach-Object -Process {"`t`t`t" + $_}
+          Get-Content -Path ${XmlFile PauseWindowsUpdate.xml}.FullName | ForEach-Object -Process {"`t`t`t" + $_}
         ) -join $([System.Char]10)
         $([System.Char]10) + $([System.Char]9) + $([System.Char]9)
       ) -join ''
@@ -2039,13 +2058,16 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
           "`t`t`t  {& $([System.Char]39)C:\Windows\Setup\Scripts\Microsoft Edge-Startup Boost-DISABLED.ps1$([System.Char]39)}`n"
         }
         "`t`t`t)`n"
+
+        "`n"
+        "`t`t`t`n"
         "`t`t`t& {`n"
         "`t`t`t  [System.Single] `$Complete = 0`n"
         "`t`t`t  [System.Single] `$Increment = 100 / `$SpecializeScriptBlocks.Count`n"
         "`t`t`t  foreach (`$script in `$SpecializeScriptBlocks) {`n"
         "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in Specialize.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$Complete`n"
-        "`t`t`t    $([System.Char]34)*** Will now execute command Ã‚Â«{0}Ã‚Â»$([System.Char]34) -f `$(`n"
-        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦$([System.Char]39)`n"
+        "`t`t`t    $([System.Char]34)*** Will now execute command `$([System.Char]171){0}`$([System.Char]187)$([System.Char]34) -f `$(`n"
+        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]34)`$([System.Char]36)1`$([System.Char]2026)$([System.Char]34)`n"
         "`t`t`t    )`n"
         "`t`t`t    `$start = [System.DateTime]::Now`n"
         "`t`t`t    & `$script`n"
@@ -2054,6 +2076,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`t  }`n"
         "`t`t`t} *>&1 | Out-String -Width 1KB -Stream >> $([System.Char]34)C:\Windows\Setup\Scripts\Specialize.log$([System.Char]34)`n"
         "`t`t"
+
         #endregion
         { # ConvertTo-HereStringCompatible |
           $SpecializeScriptBlocks = $(
@@ -2085,13 +2108,14 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             {& 'C:\Windows\Setup\Scripts\Lock Screen-Do Not Require Ctrl+Alt+Del.ps1'}
             {& 'C:\Windows\Setup\Scripts\Windows Command Processor Default Location.ps1'}
           )
+
           & {
             [System.Single] $Complete = 0
             [System.Single] $Increment = 100 / $SpecializeScriptBlocks.Count
             foreach ($script in $SpecializeScriptBlocks) {
               Write-Progress -Activity 'Running scriptblocks in Specialize.ps1. Do not close this window.' -PercentComplete $Complete
-              "*** Will now execute command Ã‚Â«{0}Ã‚Â»" -f $(
-                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦'
+              "*** Will now execute command $([System.Char]171){0}$([System.Char]187)" -f $(
+                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', "$([System.Char]36)1$([System.Char]2026)"
               )
               $start = [System.DateTime]::Now
               & $script
@@ -4444,13 +4468,14 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
           "`t`t`t  {& $([System.Char]39)C:\Windows\Setup\Scripts\Multitasking Reduction-DefaultUser.ps1$([System.Char]39)}`n"
         }
         "`t`t`t)`n"
+        "`n"
         "`t`t`t& { # Default User ScriptBlocks Logging |`n"
         "`t`t`t  [System.Single] `$Complete = 0`n"
         "`t`t`t  [System.Single] `$Increment = 100 / `$DefaultUserScriptBlocks.Count`n"
         "`t`t`t  foreach (`$script in `$DefaultUserScriptBlocks) {`n"
         "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in DefaultUser.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$Complete`n"
-        "`t`t`t    $([System.Char]34)*** Will now execute command Ã‚Â«{0}Ã‚Â»$([System.Char]34) -f `$(`n"
-        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦$([System.Char]39)`n"
+        "`t`t`t    $([System.Char]34)*** Will now execute command `$([System.Char]171){0}`$([System.Char]187)$([System.Char]34) -f `$(`n"
+        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]34)`$([System.Char]36)1`$([System.Char]2026)$([System.Char]34)`n"
         "`t`t`t    )`n"
         "`t`t`t    `$start = [System.DateTime]::Now`n"
         "`t`t`t    & `$script`n"
@@ -4485,8 +4510,8 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             [System.Single] $Increment = 100 / $DefaultUserScriptBlocks.Count
             foreach ($script in $DefaultUserScriptBlocks) {
               Write-Progress -Activity 'Running scriptblocks in DefaultUser.ps1. Do not close this window.' -PercentComplete $Complete
-              "*** Will now execute command Ã‚Â«{0}Ã‚Â»" -f $(
-                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦'
+              "*** Will now execute command $([System.Char]171){0}$([System.Char]187)" -f $(
+                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', "$([System.Char]36)1$([System.Char]2026)"
               )
               $start = [System.DateTime]::Now
               & $script
@@ -5235,13 +5260,14 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
           "`t`t`t  #{& $([System.Char]39)C:\Windows\Setup\Scripts\HideTaskBar-UserOnce.ps1$([System.Char]39)}`n"
         }
         "`t`t`t)`n"
+        "`n"
         "`t`t`t& {`n"
         "`t`t`t  [System.Single] `$Complete = 0`n"
         "`t`t`t  [System.Single] `$Increment = 100 / `$UserOnceScriptBlocks.Count`n"
         "`t`t`t  foreach (`$script in `$UserOnceScriptBlocks) {`n"
         "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in UserOnce.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$complete`n"
-        "`t`t`t    $([System.Char]34)*** Will now execute command Ã‚Â«{0}Ã‚Â»$([System.Char]34) -f `$(`n"
-        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦$([System.Char]39)`n"
+        "`t`t`t    $([System.Char]34)*** Will now execute command `$([System.Char]171){0}`$([System.Char]187)$([System.Char]34) -f `$(`n"
+        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]34)`$([System.Char]36)1`$([System.Char]2026)$([System.Char]34)`n"
         "`t`t`t    )`n"
         "`t`t`t    `$start = [System.DateTime]::Now`n"
         "`t`t`t    & `$script`n"
@@ -5273,8 +5299,8 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             [System.Single] $Increment = 100 / $UserOnceScriptBlocks.Count
             foreach ($script in $UserOnceScriptBlocks) {
               Write-Progress -Activity 'Running scriptblocks in UserOnce.ps1. Do not close this window.' -PercentComplete $complete
-              "*** Will now execute command Ã‚Â«{0}Ã‚Â»" -f $(
-                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦'
+              "*** Will now execute command $([System.Char]171){0}$([System.Char]187)" -f $(
+                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', "$([System.Char]36)1$([System.Char]2026)"
               )
               $start = [System.DateTime]::Now
               & $script
@@ -5885,13 +5911,16 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
           "`t`t`t  {& $([System.Char]39)C:\Windows\Setup\Scripts\HideTaskBar-FirstLogon.ps1$([System.Char]39)}`n"
         }
         "`t`t`t)`n"
+
+
+        "`n"
         "`t`t`t& {`n"
         "`t`t`t  [System.Single] `$Complete = 0`n"
         "`t`t`t  [System.Single] `$Increment = 100 / `$FirstLogonScriptBlocks.Count`n"
         "`t`t`t  foreach (`$script in `$FirstLogonScriptBlocks) {`n"
         "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in FirstLogon.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$Complete`n"
-        "`t`t`t    $([System.Char]34)*** Will now execute command Ã‚Â«{0}Ã‚Â»$([System.Char]34) -f `$(`n"
-        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦$([System.Char]39)`n"
+        "`t`t`t    $([System.Char]34)*** Will now execute command `$([System.Char]171){0}`$([System.Char]187)$([System.Char]34) -f `$(`n"
+        "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]34)`$([System.Char]36)1`$([System.Char]2026)$([System.Char]34)`n"
         "`t`t`t    )`n"
         "`t`t`t    `$start = [System.DateTime]::Now`n"
         "`t`t`t    & `$script`n"
@@ -5900,6 +5929,8 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`t  }`n"
         "`t`t`t} *>&1 | Out-String -Width 1KB -Stream >> $([System.Char]34)`$env:UserProfile\FirstLogon.log$([System.Char]34) # $([System.Char]34)C:\Windows\Setup\Scripts\FirstLogon.log$([System.Char]34)`n"
         "`t`t"
+
+
         #endregion
 
         { # ConvertTo-HereStringCompatible -esq 8 |
@@ -5914,13 +5945,14 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             {& 'C:\Windows\Setup\Scripts\SetWallpaper-FirstLogon.ps1'}
             {& 'C:\Windows\Setup\Scripts\HideTaskBar-FirstLogon.ps1'}
           )
+
           & {
             [System.Single] $Complete = 0
             [System.Single] $Increment = 100 / $FirstLogonScriptBlocks.Count
             foreach ($script in $FirstLogonScriptBlocks) {
               Write-Progress -Activity 'Running scriptblocks in FirstLogon.ps1. Do not close this window.' -PercentComplete $Complete
-              "*** Will now execute command Ã‚Â«{0}Ã‚Â»" -f $(
-                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1Ã¢â‚¬Â¦Ã¢â‚¬Â¦'
+              "*** Will now execute command $([System.Char]171){0}$([System.Char]187)" -f $(
+                $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', "$([System.Char]36)1$([System.Char]2026)"
               )
               $start = [System.DateTime]::Now
               & $script
@@ -5939,9 +5971,9 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
 
       #region | StorageSpaces0.ps1 |
       if ($false) { # any VM running Windows Server |
-        ${Storage Pool Names} = ${Node Configuration Hashtable}.'Virtual Disk Structure'.'StoragePoolFriendlyName' | Sort-Object | Get-Unique
-        ${Virtual Disk Structure} = ${Node Configuration Hashtable}.'Virtual Disk Structure'
-        if ($null -ne ${Virtual Disk Structure}) {
+        ${Storage Pool Names} = ${Node Configuration Hashtable}.'Abstract Structures of Storage Spaces Virtual Disks'.'StoragePoolFriendlyName' | Sort-Object | Get-Unique
+        ${Abstract Structures of Storage Spaces Virtual Disks} = ${Node Configuration Hashtable}.'Abstract Structures of Storage Spaces Virtual Disks'
+        if ($null -ne ${Abstract Structures of Storage Spaces Virtual Disks}) {
           ${File StorageSpaces0.ps1 Here-String} = $(
             #region | KNOWN GOOD |
             "`n"
@@ -5976,32 +6008,32 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
               }
               ${Storage Pool} = New-StoragePool @HT
             } | Out-Null
-            foreach (${Virtual Disk} in ${Virtual Disk Structure}) {
+            foreach (${Abstract Structure of Storage Spaces Virtual Disk} in ${Abstract Structures of Storage Spaces Virtual Disks}) {
               #region | KNOWN GOOD |
               "`t`t`t`$HT = @{`n"
-              "`t`t`t  FriendlyName            = $([System.Char]34)$(${Virtual Disk}.FriendlyName)$([System.Char]34)`n"
-              "`t`t`t  ResiliencySettingName   = $([System.Char]34)$(${Virtual Disk}.ResiliencySettingName)$([System.Char]34)`n"
-              "`t`t`t  StoragePoolFriendlyName = $([System.Char]34)$(${Virtual Disk}.StoragePoolFriendlyName)$([System.Char]34)`n"
-              "`t`t`t  ProvisioningType        = $([System.Char]34)$(${Virtual Disk}.ProvisioningType)$([System.Char]34)`n"
-              "`t`t`t  Size                    = $(${Virtual Disk}.Size)`n"
+              "`t`t`t  FriendlyName            = $([System.Char]34)$(${Abstract Structure of Storage Spaces Virtual Disk}.FriendlyName)$([System.Char]34)`n"
+              "`t`t`t  ResiliencySettingName   = $([System.Char]34)$(${Abstract Structure of Storage Spaces Virtual Disk}.ResiliencySettingName)$([System.Char]34)`n"
+              "`t`t`t  StoragePoolFriendlyName = $([System.Char]34)$(${Abstract Structure of Storage Spaces Virtual Disk}.StoragePoolFriendlyName)$([System.Char]34)`n"
+              "`t`t`t  ProvisioningType        = $([System.Char]34)$(${Abstract Structure of Storage Spaces Virtual Disk}.ProvisioningType)$([System.Char]34)`n"
+              "`t`t`t  Size                    = $(${Abstract Structure of Storage Spaces Virtual Disk}.Size)`n"
               "`t`t`t  Verbose                 = `$true`n"
               "`t`t`t}`n"
               "`t`t`t`${New Virtual Disk} = New-VirtualDisk @HT`n"
               "`t`t`tGet-Disk -VirtualDisk `${New Virtual Disk} | Set-Disk -IsOffline `$false -Verbose`n"
               "`t`t`tGet-Disk -VirtualDisk `${New Virtual Disk} | Initialize-Disk -PartitionStyle $([System.Char]39)GPT$([System.Char]39) -Verbose`n"
               "`t`t`tGet-Disk -VirtualDisk `${New Virtual Disk} | Set-Disk -IsReadOnly `$false -Verbose`n"
-              "`t`t`t`$Partition = Get-Disk -VirtualDisk `${New Virtual Disk} | New-Partition -UseMaximumSize -DriveLetter $([System.Char]39)$(${Virtual Disk}.'Volume Letter')$([System.Char]39) -Verbose`n"
-              "`t`t`t`$Volumes = `$Partition | Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -NewFileSystemLabel $([System.Char]39)$(${Virtual Disk}.'Volume Label')$([System.Char]39) -Verbose`n"
+              "`t`t`t`$Partition = Get-Disk -VirtualDisk `${New Virtual Disk} | New-Partition -UseMaximumSize -DriveLetter $([System.Char]39)$(${Abstract Structure of Storage Spaces Virtual Disk}.'Volume Letter')$([System.Char]39) -Verbose`n"
+              "`t`t`t`$Volumes = `$Partition | Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -NewFileSystemLabel $([System.Char]39)$(${Abstract Structure of Storage Spaces Virtual Disk}.'Volume Label')$([System.Char]39) -Verbose`n"
               #endregion
               #region |  |
               #endregion
               { # Figure this out some other time... |
                 $HT = @{
-                  FriendlyName            = "$(${Virtual Disk}.FriendlyName)"
-                  ResiliencySettingName   = "$(${Virtual Disk}.ResiliencySettingName)"
-                  StoragePoolFriendlyName = "$(${Virtual Disk}.StoragePoolFriendlyName)"
-                  ProvisioningType        = "$(${Virtual Disk}.ProvisioningType)"
-                  Size                    = $(${Virtual Disk}.Size)
+                  FriendlyName            = "$(${Abstract Structure of Storage Spaces Virtual Disk}.FriendlyName)"
+                  ResiliencySettingName   = "$(${Abstract Structure of Storage Spaces Virtual Disk}.ResiliencySettingName)"
+                  StoragePoolFriendlyName = "$(${Abstract Structure of Storage Spaces Virtual Disk}.StoragePoolFriendlyName)"
+                  ProvisioningType        = "$(${Abstract Structure of Storage Spaces Virtual Disk}.ProvisioningType)"
+                  Size                    = $(${Abstract Structure of Storage Spaces Virtual Disk}.Size)
                   Verbose                 = $true
                 }
                 ${New Virtual Disk} = New-VirtualDisk @HT
@@ -6032,88 +6064,146 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
           $_.SubEmpire     -eq 'Windows Server'
         }).NodeMgmtCname
       ) {
-        ${Storage Pool Names} = ${Node Configuration Hashtable}.'Virtual Disk Structure'.'StoragePoolFriendlyName' | Sort-Object | Get-Unique
-        ${Virtual Disk Structure} = ${Node Configuration Hashtable}.'Virtual Disk Structure'
-        if ($null -ne ${Virtual Disk Structure}) {
+        ${Storage Pool Names} = ${Node Configuration Hashtable}.'Abstract Structures of Storage Spaces Virtual Disks'.'StoragePoolFriendlyName' | Sort-Object | Get-Unique
+        ${Abstract Structures of Storage Spaces Virtual Disks} = ${Node Configuration Hashtable}.'Abstract Structures of Storage Spaces Virtual Disks'
+        if ($null -ne ${Abstract Structures of Storage Spaces Virtual Disks}) {
           ${File StorageSpaces1.ps1 Here-String} = $(
             #region |  |
             "`n"
-            "`t`t`t`${OS-level non-system disks} = Import-CliXml -Path $([System.Char]39)C:\Windows\Setup\Scripts\OS-level non-system disks.clixml$([System.Char]39)`n"
-            "`t`t`t`${OS-level non-system disks in SSVD} = `${OS-level non-system disks} | Where-Object -FilterScript {`$_.$([System.Char]39)Storage Resiliency Reference$([System.Char]39) -eq [StorageResiliencyReference]::SSVD}`n"
-            "`t`t`t`${SSVD UniqueID .txt File Paths} = `${OS-level non-system disks in SSVD}.$([System.Char]39)Text File with UniqueId$([System.Char]39).DestinationPath`n"
-            "`t`t`t`${SSVD UniqueIDs} = Get-Content -Path `${SSVD UniqueID .txt File Paths}`n"
-            "`t`t`t`${Physical Disks for Pooling} = Get-PhysicalDisk | Where-Object -FilterScript {`n"
-            "`t`t`t  `${SSVD UniqueIDs} -contains `$_.UniqueId -and $([System.Char]96)`n"
-            "`t`t`t  `$_.CanPool        -eq       `$true`n"
-            "`t`t`t}`n"
-            "`t`t`tif (`${Physical Disks for Pooling} -eq `$null) {`n"
-            "`t`t`t  break`n"
-            "`t`t`t}`n"
-            "`t`t`t`$InputHT = @{`n"
-            "`t`t`t  FriendlyName                 = $([System.Char]39)Storage Pool$([System.Char]39)`n"
-            "`t`t`t  StorageSubSystemUniqueId     = `$((Get-StorageSubSystem).UniqueId)`n"
-            "`t`t`t  PhysicalDisks                = `${Physical Disks for Pooling}`n"
-            "`t`t`t  ProvisioningTypeDefault      = $([System.Char]39)Thin$([System.Char]39)`n"
-            "`t`t`t  ResiliencySettingNameDefault = $([System.Char]39)Parity$([System.Char]39)`n"
-            "`t`t`t  Verbose                      = `$true`n"
-            "`t`t`t}`n"
-            "`t`t`t`${Storage Pool} = New-StoragePool @InputHT`n"
+            "`t`t`t& {`n"
+            "`t`t`t  `${OS-level non-system disks} = Import-CliXml -Path $([System.Char]39)C:\Windows\Setup\Scripts\OS-level non-system disks.clixml$([System.Char]39)`n"
+            "`t`t`t  `${OS-level non-system disks in SSVD} = `${OS-level non-system disks} | Where-Object -FilterScript {`$_.$([System.Char]39)Storage Resiliency Reference$([System.Char]39) -eq [StorageResiliencyReference]::SSVD}`n"
+            "`t`t`t  `${SSVD UniqueID .txt File Paths} = `${OS-level non-system disks in SSVD}.$([System.Char]39)Text File with UniqueId$([System.Char]39).DestinationPath`n"
+            "`t`t`t  `${SSVD UniqueIDs} = Get-Content -Path `${SSVD UniqueID .txt File Paths}`n"
+            "`t`t`t  `${Physical Disks for Pooling} = Get-PhysicalDisk | Where-Object -FilterScript {`n"
+            "`t`t`t    `${SSVD UniqueIDs} -contains `$_.UniqueId -and $([System.Char]96)`n"
+            "`t`t`t    `$_.CanPool        -eq       `$true`n"
+            "`t`t`t  }`n"
+            "`t`t`t  if (`${Physical Disks for Pooling} -eq `$null) {`n"
+            "`t`t`t    break`n"
+            "`t`t`t  }`n"
+            "`t`t`t  `$InputHT = @{`n"
+            "`t`t`t    FriendlyName                 = $([System.Char]39)Storage Pool$([System.Char]39)`n"
+            "`t`t`t    StorageSubSystemUniqueId     = `$((Get-StorageSubSystem).UniqueId)`n"
+            "`t`t`t    PhysicalDisks                = `${Physical Disks for Pooling}`n"
+            "`t`t`t    ProvisioningTypeDefault      = $([System.Char]39)Thin$([System.Char]39)`n"
+            "`t`t`t    ResiliencySettingNameDefault = $([System.Char]39)Parity$([System.Char]39)`n"
+            "`t`t`t    Verbose                      = `$true`n"
+            "`t`t`t  }`n"
+            "`t`t`t  `${Storage Pool} = New-StoragePool @InputHT`n"
             "`t`t`t`n"
-            "`t`t`t`${Virtual Disk Structure} = Import-CliXml -Path $([System.Char]39)C:\Windows\Setup\Scripts\Virtual Disk Structure.clixml$([System.Char]39)`n"
-            "`t`t`t`$InputHT = @{`n"
-            "`t`t`t  FriendlyName            = `${Virtual Disk}.FriendlyName`n"
-            "`t`t`t  ResiliencySettingName   = `${Virtual Disk}.ResiliencySettingName`n"
-            "`t`t`t  StoragePoolFriendlyName = `${Virtual Disk}.StoragePoolFriendlyName`n"
-            "`t`t`t  ProvisioningType        = `${Virtual Disk}.ProvisioningType`n"
-            "`t`t`t  Size                    = `${Virtual Disk}.Size`n"
-            "`t`t`t  Verbose                 = `$true`n"
+            "`t`t`t  `${Abstract Structures of Storage Spaces Virtual Disks} = Import-CliXml -Path $([System.Char]39)C:\Windows\Setup\Scripts\Abstract Structures of Storage Spaces Virtual Disks.clixml$([System.Char]39)`n"
+            "`t`t`t  foreach (`${Abstract Structure of Storage Spaces Virtual Disk} in `${Abstract Structures of Storage Spaces Virtual Disks}) {`n"
+            "`t`t`t    `$InputHT = @{`n"
+            "`t`t`t      FriendlyName            = `${Abstract Structure of Storage Spaces Virtual Disk}.FriendlyName`n"
+            "`t`t`t      ResiliencySettingName   = `${Abstract Structure of Storage Spaces Virtual Disk}.ResiliencySettingName`n"
+            "`t`t`t      StoragePoolFriendlyName = `${Abstract Structure of Storage Spaces Virtual Disk}.StoragePoolFriendlyName`n"
+            "`t`t`t      ProvisioningType        = `${Abstract Structure of Storage Spaces Virtual Disk}.ProvisioningType`n"
+            "`t`t`t      Size                    = `${Abstract Structure of Storage Spaces Virtual Disk}.Size`n"
+            "`t`t`t      Verbose                 = `$true`n"
+            "`t`t`t    }`n"
+            "`t`t`t    `${Virtual Disk CIM Instance} = New-VirtualDisk @InputHT`n"
+            "`t`t`t    Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Set-Disk -IsOffline `$false -Verbose`n"
+            "`t`t`t    Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Initialize-Disk -PartitionStyle $([System.Char]39)GPT$([System.Char]39) -Verbose`n"
+            "`t`t`t    Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Set-Disk -IsReadOnly `$false -Verbose`n"
+            "`t`t`t    `${Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | New-Partition -UseMaximumSize -AssignDriveLetter -Verbose`n"
+            "`t`t`t    `${Volume Virtual Disk CIM Instance} = `${Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -NewFileSystemLabel `${Abstract Structure of Storage Spaces Virtual Disk}.$([System.Char]39)Volume Label$([System.Char]39) -Verbose`n"
+            "`t`t`t  }`n"
+            "`t`t`t`n"
+            "`t`t`t  `${DSC Alpha Volume Drive Letter} = [System.String](Get-Volume -FileSystemLabel $([System.Char]39)DSC Alpha$([System.Char]39) | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)) + $([System.Char]39):$([System.Char]39)`n"
+            "`t`t`t  `${HKLM Sess Mgr Env} = $([System.Char]39)HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment$([System.Char]39)`n"
+            "`t`t`t  `$HT = @{`n"
+            "`t`t`t    $([System.Char]39)DSC_CFG_ROOT$([System.Char]39)        =    $([System.Char]34)`${DSC Alpha Volume Drive Letter}\$__DirectoryForDscConfigs$([System.Char]34)`n"
+            "`t`t`t    $([System.Char]39)SystemModules$([System.Char]39)       =    $([System.Char]34)`$env:WinDir\System32\WindowsPowerShell\v1.0\Modules$([System.Char]34)`n"
+            "`t`t`t    $([System.Char]39)SysMods$([System.Char]39)             =    $([System.Char]34)`$env:WinDir\System32\WindowsPowerShell\v1.0\Modules$([System.Char]34)`n"
+            "`t`t`t    $([System.Char]39)SMs$([System.Char]39)                 =    $([System.Char]34)`$env:WinDir\System32\WindowsPowerShell\v1.0\Modules$([System.Char]34)`n"
+            "`t`t`t    $([System.Char]39)ProgramModules$([System.Char]39)      =    $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34)`n"
+            "`t`t`t    $([System.Char]39)ProgMods$([System.Char]39)            =    $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34)`n"
+            "`t`t`t    $([System.Char]39)PMs$([System.Char]39)                 =    $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34)`n"
+            "`t`t`t    $([System.Char]39)MOFs$([System.Char]39)                =    $([System.Char]34)`${DSC Alpha Volume Drive Letter}\$__DirectoryForDscConfigs\Managed Object Format Files$([System.Char]34)`n"
+            "`t`t`t    $([System.Char]39)Statics$([System.Char]39)             =    $([System.Char]34)`${DSC Alpha Volume Drive Letter}\$__DirectoryForDscConfigs\Statics$([System.Char]34)`n"
+            "`t`t`t    $([System.Char]39)ResMod$([System.Char]39)              =    $([System.Char]34)`${DSC Alpha Volume Drive Letter}\$__DirectoryForDscConfigs\DSC Resource Modules$([System.Char]34)`n"
+            "`t`t`t    $([System.Char]39)Pre-PKI CertFSOs$([System.Char]39)    =    $([System.Char]34)`${DSC Alpha Volume Drive Letter}\$__DirectoryForDscConfigs\Pre-PKI Certificate File-System Objects$([System.Char]34)`n"
+            "`t`t`t  }`n"
+            "`t`t`t  `$DictionaryEntrySet = `$HT.GetEnumerator() | Write-Output`n"
+            "`t`t`t  foreach (`$DictionaryEntry in `$DictionaryEntrySet) {`n"
+            "`t`t`t    try {`n"
+            "`t`t`t      Get-ItemProperty -Path `${HKLM Sess Mgr Env} -Name `$DictionaryEntry.Name -ErrorAction $([System.Char]39)Stop$([System.Char]39) | Out-Null`n"
+            "`t`t`t    } catch {`n"
+            "`t`t`t      New-ItemProperty -Path `${HKLM Sess Mgr Env} -Name `$DictionaryEntry.Name -Value `$DictionaryEntry.Value | Out-Null`n"
+            "`t`t`t    }`n"
+            "`t`t`t  }`n"
+            "`t`t`t`n"
+            "`t`t`t  Restart-Computer`n"
             "`t`t`t}`n"
-            "`t`t`t`${New Virtual Disk} = New-VirtualDisk @InputHT`n"
-            "`t`t`tGet-Disk -VirtualDisk `${New Virtual Disk} | Set-Disk -IsOffline `$false -Verbose`n"
-            "`t`t`tGet-Disk -VirtualDisk `${New Virtual Disk} | Initialize-Disk -PartitionStyle $([System.Char]39)GPT$([System.Char]39) -Verbose`n"
-            "`t`t`tGet-Disk -VirtualDisk `${New Virtual Disk} | Set-Disk -IsReadOnly `$false -Verbose`n"
-            "`t`t`t`${Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk `${New Virtual Disk} | New-Partition -UseMaximumSize -DriveLetter `${Virtual Disk}.$([System.Char]39)Volume Letter$([System.Char]39) -Verbose`n"
-            "`t`t`t`${Volume Virtual Disk CIM Instance} = `${Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -NewFileSystemLabel `${Virtual Disk}.$([System.Char]39)Volume Label$([System.Char]39) -Verbose`n"
             "`t`t"
             #endregion
             { # ConvertTo-HereStringCompatible -esq 12 |
-              ${OS-level non-system disks} = Import-CliXml -Path 'C:\Windows\Setup\Scripts\OS-level non-system disks.clixml'
-              ${OS-level non-system disks in SSVD} = ${OS-level non-system disks} | Where-Object -FilterScript {$_.'Storage Resiliency Reference' -eq [StorageResiliencyReference]::SSVD}
-              ${SSVD UniqueID .txt File Paths} = ${OS-level non-system disks in SSVD}.'Text File with UniqueId'.DestinationPath
-              ${SSVD UniqueIDs} = Get-Content -Path ${SSVD UniqueID .txt File Paths}
-              ${Physical Disks for Pooling} = Get-PhysicalDisk | Where-Object -FilterScript {
-                ${SSVD UniqueIDs} -contains $_.UniqueId -and `
-                $_.CanPool        -eq       $true
-              }
-              if (${Physical Disks for Pooling} -eq $null) {
-                break
-              }
-              $InputHT = @{
-                FriendlyName                 = 'Storage Pool'
-                StorageSubSystemUniqueId     = $((Get-StorageSubSystem).UniqueId)
-                PhysicalDisks                = ${Physical Disks for Pooling}
-                ProvisioningTypeDefault      = 'Thin'
-                ResiliencySettingNameDefault = 'Parity'
-                Verbose                      = $true
-              }
-              ${Storage Pool} = New-StoragePool @InputHT
-
-              ${Virtual Disk Structure} = Import-CliXml -Path 'C:\Windows\Setup\Scripts\Virtual Disk Structure.clixml'
-              foreach (${Virtual Disk} in ${Virtual Disk Structure}) {
-                $InputHT = @{
-                  FriendlyName            = ${Virtual Disk}.FriendlyName
-                  ResiliencySettingName   = ${Virtual Disk}.ResiliencySettingName
-                  StoragePoolFriendlyName = ${Virtual Disk}.StoragePoolFriendlyName
-                  ProvisioningType        = ${Virtual Disk}.ProvisioningType
-                  Size                    = ${Virtual Disk}.Size
-                  Verbose                 = $true
+              & {
+                ${OS-level non-system disks} = Import-CliXml -Path 'C:\Windows\Setup\Scripts\OS-level non-system disks.clixml'
+                ${OS-level non-system disks in SSVD} = ${OS-level non-system disks} | Where-Object -FilterScript {$_.'Storage Resiliency Reference' -eq [StorageResiliencyReference]::SSVD}
+                ${SSVD UniqueID .txt File Paths} = ${OS-level non-system disks in SSVD}.'Text File with UniqueId'.DestinationPath
+                ${SSVD UniqueIDs} = Get-Content -Path ${SSVD UniqueID .txt File Paths}
+                ${Physical Disks for Pooling} = Get-PhysicalDisk | Where-Object -FilterScript {
+                  ${SSVD UniqueIDs} -contains $_.UniqueId -and `
+                  $_.CanPool        -eq       $true
                 }
-                ${New Virtual Disk} = New-VirtualDisk @InputHT
-                Get-Disk -VirtualDisk ${New Virtual Disk} | Set-Disk -IsOffline $false -Verbose
-                Get-Disk -VirtualDisk ${New Virtual Disk} | Initialize-Disk -PartitionStyle 'GPT' -Verbose
-                Get-Disk -VirtualDisk ${New Virtual Disk} | Set-Disk -IsReadOnly $false -Verbose
-                ${Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${New Virtual Disk} | New-Partition -UseMaximumSize -DriveLetter ${Virtual Disk}.'Volume Letter' -Verbose
-                ${Volume Virtual Disk CIM Instance} = ${Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem 'NTFS' -NewFileSystemLabel ${Virtual Disk}.'Volume Label' -Verbose
+                if (${Physical Disks for Pooling} -eq $null) {
+                  break
+                }
+                $InputHT = @{
+                  FriendlyName                 = 'Storage Pool'
+                  StorageSubSystemUniqueId     = $((Get-StorageSubSystem).UniqueId)
+                  PhysicalDisks                = ${Physical Disks for Pooling}
+                  ProvisioningTypeDefault      = 'Thin'
+                  ResiliencySettingNameDefault = 'Parity'
+                  Verbose                      = $true
+                }
+                ${Storage Pool} = New-StoragePool @InputHT
+
+                ${Abstract Structures of Storage Spaces Virtual Disks} = Import-CliXml -Path 'C:\Windows\Setup\Scripts\Abstract Structures of Storage Spaces Virtual Disks.clixml'
+                foreach (${Abstract Structure of Storage Spaces Virtual Disk} in ${Abstract Structures of Storage Spaces Virtual Disks}) {
+                  $InputHT = @{
+                    FriendlyName            = ${Abstract Structure of Storage Spaces Virtual Disk}.FriendlyName
+                    ResiliencySettingName   = ${Abstract Structure of Storage Spaces Virtual Disk}.ResiliencySettingName
+                    StoragePoolFriendlyName = ${Abstract Structure of Storage Spaces Virtual Disk}.StoragePoolFriendlyName
+                    ProvisioningType        = ${Abstract Structure of Storage Spaces Virtual Disk}.ProvisioningType
+                    Size                    = ${Abstract Structure of Storage Spaces Virtual Disk}.Size
+                    Verbose                 = $true
+                  }
+                  ${Virtual Disk CIM Instance} = New-VirtualDisk @InputHT
+                  Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Set-Disk -IsOffline $false -Verbose
+                  Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Initialize-Disk -PartitionStyle 'GPT' -Verbose
+                  Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Set-Disk -IsReadOnly $false -Verbose
+                  ${Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | New-Partition -UseMaximumSize -AssignDriveLetter -Verbose
+                  ${Volume Virtual Disk CIM Instance} = ${Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem 'NTFS' -NewFileSystemLabel ${Abstract Structure of Storage Spaces Virtual Disk}.'Volume Label' -Verbose
+                }
+
+                ${DSC Alpha Volume Drive Letter} = [System.String](Get-Volume -FileSystemLabel 'DSC Alpha' | Select-Object -ExpandProperty 'DriveLetter') + ':'
+                ${HKLM Sess Mgr Env} = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment'
+                $HT = @{
+                  'DSC_CFG_ROOT'        =    "${DSC Alpha Volume Drive Letter}\$__DirectoryForDscConfigs"
+                  'SystemModules'       =    "$env:WinDir\System32\WindowsPowerShell\v1.0\Modules"
+                  'SysMods'             =    "$env:WinDir\System32\WindowsPowerShell\v1.0\Modules"
+                  'SMs'                 =    "$env:WinDir\System32\WindowsPowerShell\v1.0\Modules"
+                  'ProgramModules'      =    "$env:ProgramFiles\WindowsPowerShell\Modules"
+                  'ProgMods'            =    "$env:ProgramFiles\WindowsPowerShell\Modules"
+                  'PMs'                 =    "$env:ProgramFiles\WindowsPowerShell\Modules"
+                  'MOFs'                =    "${DSC Alpha Volume Drive Letter}\$__DirectoryForDscConfigs\Managed Object Format Files"
+                  'Statics'             =    "${DSC Alpha Volume Drive Letter}\$__DirectoryForDscConfigs\Statics"
+                  'ResMod'              =    "${DSC Alpha Volume Drive Letter}\$__DirectoryForDscConfigs\DSC Resource Modules"
+                  'Pre-PKI CertFSOs'    =    "${DSC Alpha Volume Drive Letter}\$__DirectoryForDscConfigs\Pre-PKI Certificate File-System Objects"
+                }
+                $DictionaryEntrySet = $HT.GetEnumerator() | Write-Output
+                foreach ($DictionaryEntry in $DictionaryEntrySet) {
+                  try {
+                    Get-ItemProperty -Path ${HKLM Sess Mgr Env} -Name $DictionaryEntry.Name -ErrorAction 'Stop' | Out-Null
+                  } catch {
+                    New-ItemProperty -Path ${HKLM Sess Mgr Env} -Name $DictionaryEntry.Name -Value $DictionaryEntry.Value | Out-Null
+                  }
+                }
+
+                Restart-Computer
               }
             } | Out-Null
           ) -join ''
@@ -6155,6 +6245,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
       ${RunSynchronousCommand}.SetAttribute('action', $wcmNamespaceUrl, 'add') | Out-Null
       ${RunSynchronousCommand}.Order = $OrderIndex
     }
+    Remove-Variable -Name 'RunSynchronousCommand Set'
   }
 
   $InputHT = @{
@@ -6170,6 +6261,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
       ${RunSynchronousCommand}.SetAttribute('action', $wcmNamespaceUrl, 'add') | Out-Null
       ${RunSynchronousCommand}.Order = $OrderIndex
     }
+    Remove-Variable -Name 'RunSynchronousCommand Set'
   }
 
   $InputHT = @{
@@ -6185,6 +6277,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
       ${SynchronousCommand}.SetAttribute('action', $wcmNamespaceUrl, 'add') | Out-Null
       ${SynchronousCommand}.Order = $OrderIndex
     }
+    Remove-Variable -Name 'SynchronousCommand Set'
   }
 
   $InputHT = @{
@@ -6245,13 +6338,14 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
   }
   #endregion
 }
+#endregion
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
 
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
 #region | Bootstrap_MOFs | Define MetaConfig.mof + Pending.mof for VMs |
 #region | Set Dot-Sourced DSC Resource Instance File as Read/Write and Delete |
 $Paths = $(
-  "${.s}\OS-level non-system disks_Destroy and Rebuild with System account.ps1"
+  #"${.s}\OS-level non-system disks_Destroy and Rebuild with System account.ps1"
   "${.s}\Network Refined v2-ALL Network Adapters with System account.ps1"
   "${.s}\DISABLED Local Accounts and Group Membership with System account.ps1"
 )
@@ -6278,17 +6372,19 @@ Invoke-Expression -Verbose:$true -Command "$LCM_InstanceName @lcmHT"
 #endregion
 #region | PreConfigurations |
 #region | "OS-level non-system disks_Destroy and Rebuild with System account.ps1" |
-${Here-String Precursor} = Get-Content -Path "${.s}\IL-System\OS-level non-system disks with System account.ps1"
-${Here-String} = ${Here-String Precursor} `
-  -replace '\sAllocationUnitSize',' #AllocationUnitSize' `
-  -replace '\sAllowDestructive',' #AllowDestructive' `
-  -replace '\sClearDisk',' #ClearDisk' `
-  -replace '\sDevDrive',' #DevDrive' `
-  -replace '\sSize',' #Size'
-$path = "${.s}\OS-level non-system disks_Destroy and Rebuild with System account.ps1"
-Set-Content -Path $path -ErrorAction 'SilentlyContinue' -Value ${Here-String}
-Set-ItemProperty -Path $path -Name 'IsReadOnly' -Value $true
-Remove-Variable -Name 'Here-String Precursor','Here-String'
+<#
+  ${Here-String Precursor} = Get-Content -Path "${.s}\IL-System\OS-level non-system disks with System account.ps1"
+  ${Here-String} = ${Here-String Precursor} `
+    -replace '\sAllocationUnitSize',' #AllocationUnitSize' `
+    -replace '\sAllowDestructive',' #AllowDestructive' `
+    -replace '\sClearDisk',' #ClearDisk' `
+    -replace '\sDevDrive',' #DevDrive' `
+    -replace '\sSize',' #Size'
+  $path = "${.s}\OS-level non-system disks_Destroy and Rebuild with System account.ps1"
+  Set-Content -Path $path -ErrorAction 'SilentlyContinue' -Value ${Here-String}
+  Set-ItemProperty -Path $path -Name 'IsReadOnly' -Value $true
+  Remove-Variable -Name 'Here-String Precursor','Here-String'
+#>
 #endregion
 #region | "Network Refined v2-ALL Network Adapters with System account.ps1" |
 ${Here-String Precursor} = Get-Content -Path "${.s}\IL-System\Network Refined v2 with System account.ps1"
