@@ -1076,10 +1076,10 @@ $ts = ${time_end Compile-Sign-Publish-Enact} - ${time_begin Compile-Sign-Publish
 
 
 
-
 $ts = ${time_end Enact} - ${Begin ConfigurationData Confirmation}; Write-Host -Object "    $($InstanceName): $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 
 Get-Variable -Name 'Define ConfigurationData Variable Here-String Precursor' | Remove-Variable
 Get-Variable -Name 'Define ConfigurationData Variable Here-String' | Remove-Variable
 Get-Variable -Name 'Define ConfigurationData Variable' | Remove-Variable
 Get-Variable -Name 'ConfigurationData' | Remove-Variable
+
