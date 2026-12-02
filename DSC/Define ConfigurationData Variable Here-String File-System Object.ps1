@@ -514,20 +514,6 @@
                   PsDscRunAsCredential = $PsDscRunAsCredential
                 }
               )
-              $($ValueName = "EnableInvocationHeader"; $Key = "$ParentPath\Transcription"; # PowerShell 5.1 Transcription-Enable Invocation Header |
-                #region |  |
-                #endregion
-                @{
-                  Resource_Title       = "PowerShell 5.1 Transcription-Enable Invocation Header"
-                  ValueName            = $ValueName
-                  Key                  = $Key
-                  ValueData            = '1'
-                  ValueType            = 'Dword'
-                  Force                = $true
-                  Ensure               = 'Present'
-                  PsDscRunAsCredential = $PsDscRunAsCredential
-                }
-              )
               $($ValueName = "EnableTranscribing"; $Key = "$ParentPath\Transcription"; # PowerShell 5.1 Transcription-Enable Transcribing |
                 #region |  |
                 #endregion
@@ -565,6 +551,34 @@
                   Key                  = $Key
                   ValueData            = "$env:ProgramData\Transcript-PowerShell 5.1"
                   ValueType            = 'String'
+                  Force                = $true
+                  Ensure               = 'Present'
+                  PsDscRunAsCredential = $PsDscRunAsCredential
+                }
+              )
+            )
+          )
+          'Overkill PowerShell 5.1 Trackers' = $(
+            #region |  |
+            $ParentPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell"
+            #region | Credentials |
+            $Target = "$NodeMgmtCname 544"
+            $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
+            $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
+            $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
+            $PsDscRunAsCredential = [PSCredential]::New($un,$pw)
+            #endregion
+            #endregion
+            @(
+              $($ValueName = "EnableInvocationHeader"; $Key = "$ParentPath\Transcription"; # PowerShell 5.1 Transcription-Enable Invocation Header |
+                #region |  |
+                #endregion
+                @{
+                  Resource_Title       = "PowerShell 5.1 Transcription-Enable Invocation Header"
+                  ValueName            = $ValueName
+                  Key                  = $Key
+                  ValueData            = '1'
+                  ValueType            = 'Dword'
                   Force                = $true
                   Ensure               = 'Present'
                   PsDscRunAsCredential = $PsDscRunAsCredential
@@ -7351,20 +7365,6 @@
                   PsDscRunAsCredential = $PsDscRunAsCredential
                 }
               )
-              $($ValueName = "EnableInvocationHeader"; $Key = "$ParentPath\Transcription"; # PowerShell 5.1 Transcription-Enable Invocation Header |
-                #region |  |
-                #endregion
-                @{
-                  Resource_Title       = "PowerShell 5.1 Transcription-Enable Invocation Header"
-                  ValueName            = $ValueName
-                  Key                  = $Key
-                  ValueData            = '1'
-                  ValueType            = 'Dword'
-                  Force                = $true
-                  Ensure               = 'Present'
-                  PsDscRunAsCredential = $PsDscRunAsCredential
-                }
-              )
               $($ValueName = "EnableTranscribing"; $Key = "$ParentPath\Transcription"; # PowerShell 5.1 Transcription-Enable Transcribing |
                 #region |  |
                 #endregion
@@ -7402,6 +7402,33 @@
                   Key                  = $Key
                   ValueData            = "$env:ProgramData\Transcript-PowerShell 5.1"
                   ValueType            = 'String'
+                  Force                = $true
+                  Ensure               = 'Present'
+                  PsDscRunAsCredential = $PsDscRunAsCredential
+                }
+              )
+            )
+          )
+          'Overkill PowerShell 5.1 Trackers' = $(
+            #region |  |
+            $ParentPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell"
+            #region | Credentials |
+            $un = "$AD_NetBIOS 544"
+            $HT = @{Target = $un; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
+            $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
+            $PsDscRunAsCredential = [PSCredential]::New($un,$pw)
+            #endregion
+            #endregion
+            @(
+              $($ValueName = "EnableInvocationHeader"; $Key = "$ParentPath\Transcription"; # PowerShell 5.1 Transcription-Enable Invocation Header |
+                #region |  |
+                #endregion
+                @{
+                  Resource_Title       = "PowerShell 5.1 Transcription-Enable Invocation Header"
+                  ValueName            = $ValueName
+                  Key                  = $Key
+                  ValueData            = '1'
+                  ValueType            = 'Dword'
                   Force                = $true
                   Ensure               = 'Present'
                   PsDscRunAsCredential = $PsDscRunAsCredential
@@ -51201,20 +51228,6 @@
                   PsDscRunAsCredential = $PsDscRunAsCredential
                 }
               )
-              $($ValueName = "EnableInvocationHeader"; $Key = "$ParentPath\Transcription"; # PowerShell 5.1 Transcription-Enable Invocation Header |
-                #region |  |
-                #endregion
-                @{
-                  Resource_Title       = "PowerShell 5.1 Transcription-Enable Invocation Header"
-                  ValueName            = $ValueName
-                  Key                  = $Key
-                  ValueData            = '1'
-                  ValueType            = 'Dword'
-                  Force                = $true
-                  Ensure               = 'Present'
-                  PsDscRunAsCredential = $PsDscRunAsCredential
-                }
-              )
               $($ValueName = "EnableTranscribing"; $Key = "$ParentPath\Transcription"; # PowerShell 5.1 Transcription-Enable Transcribing |
                 #region |  |
                 #endregion
@@ -51252,6 +51265,34 @@
                   Key                  = $Key
                   ValueData            = "$env:ProgramData\Transcript-PowerShell 5.1"
                   ValueType            = 'String'
+                  Force                = $true
+                  Ensure               = 'Present'
+                  PsDscRunAsCredential = $PsDscRunAsCredential
+                }
+              )
+            )
+          )
+          'Overkill PowerShell 5.1 Trackers' = $(
+            #region |  |
+            $ParentPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell"
+            #region | Credentials |
+            $Target = "$NodeMgmtCname 544"
+            $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
+            $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
+            $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
+            $PsDscRunAsCredential = [PSCredential]::New($un,$pw)
+            #endregion
+            #endregion
+            @(
+              $($ValueName = "EnableInvocationHeader"; $Key = "$ParentPath\Transcription"; # PowerShell 5.1 Transcription-Enable Invocation Header |
+                #region |  |
+                #endregion
+                @{
+                  Resource_Title       = "PowerShell 5.1 Transcription-Enable Invocation Header"
+                  ValueName            = $ValueName
+                  Key                  = $Key
+                  ValueData            = '1'
+                  ValueType            = 'Dword'
                   Force                = $true
                   Ensure               = 'Present'
                   PsDscRunAsCredential = $PsDscRunAsCredential
@@ -63868,20 +63909,6 @@
                   PsDscRunAsCredential = $PsDscRunAsCredential
                 }
               )
-              $($ValueName = "EnableInvocationHeader"; $Key = "$ParentPath\Transcription"; # PowerShell 5.1 Transcription-Enable Invocation Header |
-                #region |  |
-                #endregion
-                @{
-                  Resource_Title       = "PowerShell 5.1 Transcription-Enable Invocation Header"
-                  ValueName            = $ValueName
-                  Key                  = $Key
-                  ValueData            = '1'
-                  ValueType            = 'Dword'
-                  Force                = $true
-                  Ensure               = 'Present'
-                  PsDscRunAsCredential = $PsDscRunAsCredential
-                }
-              )
               $($ValueName = "EnableTranscribing"; $Key = "$ParentPath\Transcription"; # PowerShell 5.1 Transcription-Enable Transcribing |
                 #region |  |
                 #endregion
@@ -63919,6 +63946,34 @@
                   Key                  = $Key
                   ValueData            = "$env:ProgramData\Transcript-PowerShell 5.1"
                   ValueType            = 'String'
+                  Force                = $true
+                  Ensure               = 'Present'
+                  PsDscRunAsCredential = $PsDscRunAsCredential
+                }
+              )
+            )
+          )
+          'Overkill PowerShell 5.1 Trackers' = $(
+            #region |  |
+            $ParentPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell"
+            #region | Credentials |
+            $Target = "$NodeMgmtCname 544"
+            $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
+            $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
+            $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
+            $PsDscRunAsCredential = [PSCredential]::New($un,$pw)
+            #endregion
+            #endregion
+            @(
+              $($ValueName = "EnableInvocationHeader"; $Key = "$ParentPath\Transcription"; # PowerShell 5.1 Transcription-Enable Invocation Header |
+                #region |  |
+                #endregion
+                @{
+                  Resource_Title       = "PowerShell 5.1 Transcription-Enable Invocation Header"
+                  ValueName            = $ValueName
+                  Key                  = $Key
+                  ValueData            = '1'
+                  ValueType            = 'Dword'
                   Force                = $true
                   Ensure               = 'Present'
                   PsDscRunAsCredential = $PsDscRunAsCredential
