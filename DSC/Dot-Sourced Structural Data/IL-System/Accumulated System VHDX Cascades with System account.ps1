@@ -352,10 +352,10 @@ if ($null -ne ${System VHDX Cascades}) {
                 #Write-Host -Object "`${Is Destination File2 Present at Time of MOF Compilation} = ${Is Destination File2 Present at Time of MOF Compilation}; `$ConfigTargetCname.GetType() = $($ConfigTargetCname.GetType()); `$ConfigTargetCname = $ConfigTargetCname"
                 if (${Is Destination File2 Present at Time of MOF Compilation}) {
                   ${Is Paleoarchean Phase for this Configuration Target Complete at Time of MOF Compilation} = (
-                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\OS-level non-system disks.clixml") -and `
-                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\unattend.xml")                     -and `
-                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\Virtual Disk Structure.clixml")    -and `
-                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\localhost.meta.mof")               -and `
+                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\OS-level non-system disks.clixml")                           -and `
+                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\unattend.xml")                                               -and `
+                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\Abstract Structures of Storage Spaces Virtual Disks.clixml") -and `
+                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\localhost.meta.mof")                                         -and `
                     (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\localhost.mof")
                   )
                   if (${Is Paleoarchean Phase for this Configuration Target Complete at Time of MOF Compilation}) {
@@ -867,8 +867,7 @@ if ($null -ne ${System VHDX Cascades}) {
           }
         }
       }
-    } 
-    else {
+    } else {
       $Resource_Title = ${VHDX 1-Special 2xParent Path} -replace '[^a-z0-9- _\.]','\'
       File $Resource_Title {
         DestinationPath = ${VHDX 1-Special 2xParent Path}
