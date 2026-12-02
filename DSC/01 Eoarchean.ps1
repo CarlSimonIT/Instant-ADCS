@@ -40,7 +40,7 @@ $Host.PrivateData.VerboseForegroundColor = $(rFc)
 #endregion
 #region | Set Dot-Sourced DSC Resource Instance File as Read/Write and Delete |
 $Paths = $(
-  "${.s}\Strict PowerShell 5.1 Tracking.ps1"
+  "${.s}\Security Logging PowerShell 5.1-Strict.ps1"
   "${.s}\Event Logs-Activate Channels of Microsoft-Windows-Dsc Provider.ps1"
   "${.s}\Enable BuiltIn Administrator on instances of Desktop Experience.ps1"
   "${.s}\Environment Variable Definitions.ps1"
@@ -152,11 +152,11 @@ ${time_end LCM} = [System.DateTime]::Now
 $ts = ${time_end LCM} - ${time_begin LCM}; Write-Host -Object "  LCM $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 #endregion
 #region | PreConfigurations |
-#region | "Strict PowerShell 5.1 Tracking.ps1" |
-${Here-String Precursor} = Get-Content -Path "${.s}\IL-System\Strict PowerShell 5.1 Tracking with System account.ps1"
+#region | "Security Logging PowerShell 5.1-Strict.ps1" |
+${Here-String Precursor} = Get-Content -Path "${.s}\IL-System\Security Logging PowerShell 5.1-Base Instances with System account.ps1"
 ${Here-String} = ${Here-String Precursor} `
   -replace '\s#PsDscRunAsCredential',' PsDscRunAsCredential'
-$path = "${.s}\Strict PowerShell 5.1 Tracking.ps1"
+$path = "${.s}\Security Logging PowerShell 5.1-Strict.ps1"
 Set-Content -Path $path -ErrorAction 'SilentlyContinue' -Value ${Here-String}
 Set-ItemProperty -Path $path -Name 'IsReadOnly' -Value $true
 Remove-Variable -Name 'Here-String Precursor','Here-String'
@@ -572,7 +572,7 @@ Configuration $InstanceName {
     $_.Species       -eq 'Primordial Hyper-V Host'
   }).NodeName {
     . "${.s}\IL-System\Local Accounts and Group Membership with System account.ps1"
-    . "${.s}\Strict PowerShell 5.1 Tracking.ps1"
+    . "${.s}\Security Logging PowerShell 5.1-Strict.ps1"
     . "${.s}\Event Logs-Activate Channels of Microsoft-Windows-Dsc Provider.ps1"
     . "${.s}\Enable BuiltIn Administrator on instances of Desktop Experience.ps1"
     . "${.s}\Environment Variable Definitions.ps1"
@@ -704,7 +704,7 @@ Configuration $InstanceName {
     $_.Species       -eq 'Primordial Hyper-V Host'
   }).NodeName {
     . "${.s}\IL-System\Local Accounts and Group Membership with System account.ps1"
-    . "${.s}\Strict PowerShell 5.1 Tracking.ps1"
+    . "${.s}\Security Logging PowerShell 5.1-Strict.ps1"
     . "${.s}\Event Logs-Activate Channels of Microsoft-Windows-Dsc Provider.ps1"
     . "${.s}\Enable BuiltIn Administrator on instances of Desktop Experience.ps1"
     . "${.s}\Environment Variable Definitions.ps1"
@@ -836,7 +836,7 @@ Configuration $InstanceName {
     $_.Species       -eq 'Primordial Hyper-V Host'
   }).NodeName {
     . "${.s}\IL-System\Local Accounts and Group Membership with System account.ps1"
-    . "${.s}\Strict PowerShell 5.1 Tracking.ps1"
+    . "${.s}\Security Logging PowerShell 5.1-Strict.ps1"
     . "${.s}\Event Logs-Activate Channels of Microsoft-Windows-Dsc Provider.ps1"
     . "${.s}\Enable BuiltIn Administrator on instances of Desktop Experience.ps1"
     . "${.s}\Environment Variable Definitions.ps1"
@@ -968,7 +968,7 @@ Configuration $InstanceName {
     $_.Species       -eq 'Primordial Hyper-V Host'
   }).NodeName {
     . "${.s}\IL-System\Local Accounts and Group Membership with System account.ps1"
-    . "${.s}\Strict PowerShell 5.1 Tracking.ps1"
+    . "${.s}\Security Logging PowerShell 5.1-Strict.ps1"
     . "${.s}\Event Logs-Activate Channels of Microsoft-Windows-Dsc Provider.ps1"
     . "${.s}\Enable BuiltIn Administrator on instances of Desktop Experience.ps1"
     . "${.s}\Environment Variable Definitions.ps1"
