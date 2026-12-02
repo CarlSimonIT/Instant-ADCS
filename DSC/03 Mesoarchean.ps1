@@ -177,7 +177,7 @@ Configuration $InstanceName {
     $_.Species       -eq 'Primordial Hyper-V Host'
   }).NodeName {
     . "${.s}\Local Accounts and Group Membership.ps1"
-    . "${.s}\Strict PowerShell 5.1 Tracking.ps1"
+    . "${.s}\Security Logging PowerShell 5.1-Strict.ps1"
     . "${.s}\Event Logs-Activate Channels of Microsoft-Windows-Dsc Provider.ps1"
   }
   Node $AllNodes.Where({
