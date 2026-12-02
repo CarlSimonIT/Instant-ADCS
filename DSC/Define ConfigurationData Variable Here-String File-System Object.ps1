@@ -459,7 +459,7 @@
           CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
           #endregion
 
-          #region | "Strict PowerShell 5.1 Tracking with System account.ps1" |
+          #region | "Security Logging PowerShell 5.1-Base Instances with System account.ps1" |
           'Strict PowerShell 5.1 Trackers' = $(
             #region |  |
             $ParentPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell"
@@ -7297,7 +7297,7 @@
           CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
           #endregion
 
-          #region | "Strict PowerShell 5.1 Tracking with System account.ps1" |
+          #region | "Security Logging PowerShell 5.1-Base Instances with System account.ps1" |
           'Strict PowerShell 5.1 Trackers' = $(
             #region |  |
             $ParentPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell"
@@ -51146,7 +51146,7 @@
           CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
           #endregion
 
-          #region | "Strict PowerShell 5.1 Tracking with System account.ps1" |
+          #region | "Security Logging PowerShell 5.1-Base Instances with System account.ps1" |
           'Strict PowerShell 5.1 Trackers' = $(
             #region |  |
             $ParentPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell"
@@ -63813,7 +63813,7 @@
           CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
           #endregion
 
-          #region | "Strict PowerShell 5.1 Tracking with System account.ps1" |
+          #region | "Security Logging PowerShell 5.1-Base Instances with System account.ps1" |
           'Strict PowerShell 5.1 Trackers' = $(
             #region |  |
             $ParentPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell"
