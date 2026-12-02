@@ -398,6 +398,15 @@
 
         # Not really a node-specific variable value, but cuts down on redundant operations: 
         ${All Configuration Target Mgmt Cnames} = $ConfigurationData.AllNodes.Where({$null -ne $_.NodeMgmtCname}).NodeMgmtCname
+
+        #region | PSCredential object the LCM can accept? |
+        $Target = "$NodeMgmtCname 544"
+        $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
+        $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
+        $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
+        ${PSCredential object the LCM can accept?} = [PSCredential]::New($un,$pw)
+        #endregion
+
         #endregion
         @{
           #region | Structural Data Taxonomic Ranks |
@@ -446,14 +455,8 @@
               )
             }
           )
-          #region | Credentials |
-          $Target = "$NodeMgmtCname 544"
-          $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
-          $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
-          $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
-          $Credential = [PSCredential]::New($un,$pw)
-          #endregion
-          #Do We Need This? # CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
+          #Does this have a purpose? # Credential = ${PSCredential object the LCM can accept?}
+          CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
           #endregion
 
           #region | "Strict PowerShell 5.1 Tracking with System account.ps1" |
@@ -7230,6 +7233,18 @@
         | Where-Object -FilterScript {
           $_.Name -eq "Encrypt Passwords in MOF for LCM on $NodeMgmtCname.txt"
         } | Get-Content
+
+
+
+        #region | PSCredential object the LCM can accept? |
+        $un = "$AD_NetBIOS 544"
+        $HT = @{Target = $un; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
+        $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
+        ${PSCredential object the LCM can accept?} = [PSCredential]::New($un,$pw)
+        #endregion
+
+
+
         #endregion
         @{
           #region | Structural Data Taxonomic Ranks |
@@ -7278,13 +7293,8 @@
               )
             }
           )
-          #region | Credentials |
-          $un = "$AD_NetBIOS 544"
-          $HT = @{Target = $un; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
-          $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
-          $Credential = [PSCredential]::New($un,$pw)
-          #endregion
-          #Do We Need This? # CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
+          #Does this have a purpose? # Credential = ${PSCredential object the LCM can accept?}
+          CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
           #endregion
 
           #region | "Strict PowerShell 5.1 Tracking with System account.ps1" |
@@ -30655,12 +30665,6 @@
               )
               #endregion
 
-
-              <#
-              
-              #>
-
-
               #region | $LabelTheta |
               $LabelTheta = $(
                 #region | Tier-scope Variables |
@@ -46582,6 +46586,7 @@
                 if ($null -ne $ConfigurationData.AllNodes.Where({$_.NodeMgmtCname -eq $NodeMgmtCname}).'Everything AD'.$label) {
                   @(
                     $($GroupName = "!All $LabelGamma AD User Accounts"; $GroupScope = 'Global';
+                      Write-Host -Object "\______/ AD Security Group_!All $LabelGamma AD User Accounts-START"; ${Onion6 START} = [System.DateTime]::Now
                       #region |  |
                       $Description = $GroupName -replace '=','\' -replace '[^\w\d-\\ \.]',''
                       #region | Credentials |
@@ -46649,6 +46654,7 @@
                         Ensure                = 'Present'
                         PsDscRunAsCredential  = $PsDscRunAsCredential
                       }
+                      Write-Host -Object "\______/ AD Security Group_!All $LabelGamma AD User Accounts-FINISH" -NoNewLine; ${Onion6 FINISH} = [System.DateTime]::Now; ${Onion6 Timespan} = ${Onion6 FINISH} - ${Onion6 START}; Write-Host -Object "  $(${Onion6 Timespan}.TotalSeconds.ToString('n3'))s"
                     )
                   )
                 }
@@ -46662,6 +46668,7 @@
                 if ($null -ne $ConfigurationData.AllNodes.Where({$_.NodeMgmtCname -eq $NodeMgmtCname}).'Everything AD'.$label) {
                   @(
                     $($GroupName = "!All $LabelTheta AD User Accounts"; $GroupScope = 'Global';
+                      Write-Host -Object "\______/ AD Security Group_!All $LabelTheta AD User Accounts-START"; ${Onion6 START} = [System.DateTime]::Now
                       #region |  |
                       $Description = $GroupName -replace '=','\' -replace '[^\w\d-\\ \.]',''
                       #region | Credentials |
@@ -46729,6 +46736,7 @@
                         Ensure                = 'Present'
                         PsDscRunAsCredential  = $PsDscRunAsCredential
                       }
+                      Write-Host -Object "\______/ AD Security Group_!All $LabelTheta AD User Accounts-FINISH" -NoNewLine; ${Onion6 FINISH} = [System.DateTime]::Now; ${Onion6 Timespan} = ${Onion6 FINISH} - ${Onion6 START}; Write-Host -Object "  $(${Onion6 Timespan}.TotalSeconds.ToString('n3'))s"
                     )
                   )
                 }
@@ -46763,6 +46771,7 @@
                       #endregion
                       $Resource_Title = "AD Security Group_$($GroupName)" -replace '[^\w\d-\\ \.]','\\'
                       #endregion
+                      Write-Host -Object "\______/ AD Security Group_!All $LabelKappa AD User Accounts-START"; ${Onion6 START} = [System.DateTime]::Now
                       @{
                         Resource_Title        = "AD Security Group_$($_GroupName)"
                         GroupName             = $GroupName
@@ -46809,6 +46818,7 @@
                         Ensure                = 'Present'
                         PsDscRunAsCredential  = $PsDscRunAsCredential
                       }
+                      Write-Host -Object "\______/ AD Security Group_!All $LabelKappa AD User Accounts-FINISH" -NoNewLine; ${Onion6 FINISH} = [System.DateTime]::Now; ${Onion6 Timespan} = ${Onion6 FINISH} - ${Onion6 START}; Write-Host -Object "  $(${Onion6 Timespan}.TotalSeconds.ToString('n3'))s"
                     )
                   )
                 }
@@ -48991,7 +49001,7 @@
                     Edit Security... > 
                     Add Groups of trusted computer account creators and owners to the Allow permission
 
-                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
+                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
                     Elevation of Privilege Vulnerability from CVE-2022-38042
                     start msedge.exe 'https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-38042'
                   #>
@@ -50210,7 +50220,7 @@
                     Add Groups of trusted computer account creators and owners to the Allow permission
 
 
-                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
+                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
                     Elevation of Privilege Vulnerability from CVE-2022-38042
                     https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-38042
                   #>
@@ -50865,7 +50875,7 @@
                     Add Groups of trusted computer account creators and owners to the Allow permission
 
 
-                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
+                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
                     Elevation of Privilege Vulnerability from CVE-2022-38042
                     https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-38042
                   #>
@@ -51073,6 +51083,17 @@
         | Where-Object -FilterScript {
           $_.Name -eq "Encrypt Passwords in MOF for LCM on $NodeMgmtCname.txt"
         } | Get-Content
+
+
+        #region | PSCredential object the LCM can accept? |
+        $Target = "$NodeMgmtCname 544"
+        $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
+        $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
+        $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
+        ${PSCredential object the LCM can accept?} = [PSCredential]::New($un,$pw)
+        #endregion
+
+
         #endregion
         @{
           #region | Structural Data Taxonomic Ranks |
@@ -51121,14 +51142,8 @@
               )
             }
           )
-          #region | Credentials |
-          $Target = "$NodeMgmtCname 544"
-          $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
-          $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
-          $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
-          $Credential = [PSCredential]::New($un,$pw)
-          #endregion
-          #Do We Need This? # CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
+          #Does this have a purpose? # Credential = ${PSCredential object the LCM can accept?}
+          CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
           #endregion
 
           #region | "Strict PowerShell 5.1 Tracking with System account.ps1" |
@@ -63735,6 +63750,17 @@
         | Where-Object -FilterScript {
           $_.Name -eq "Encrypt Passwords in MOF for LCM on $NodeMgmtCname.txt"
         } | Get-Content
+
+
+        #region | PSCredential object the LCM can accept? |
+        $Target = "$NodeMgmtCname 544"
+        $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
+        $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
+        $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
+        ${PSCredential object the LCM can accept?} = [PSCredential]::New($un,$pw)
+        #endregion
+
+
         #endregion
         @{
           #region | Structural Data Taxonomic Ranks |
@@ -63783,14 +63809,8 @@
               )
             }
           )
-          #region | Credentials |
-          $Target = "$NodeMgmtCname 544"
-          $un = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + ' ' + 544
-          $HT = @{Target = $Target; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
-          $pw = Get-StoredCredential @HT | Select-Object -ExpandProperty 'Password'
-          $Credential = [PSCredential]::New($un,$pw)
-          #endregion
-          #Do We Need This? # CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
+          #Does this have a purpose? # Credential = ${PSCredential object the LCM can accept?}
+          CertificateID = ${CertificateID of Cert for Protecting Passwords in MOF File}
           #endregion
 
           #region | "Strict PowerShell 5.1 Tracking with System account.ps1" |
