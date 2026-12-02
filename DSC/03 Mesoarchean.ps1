@@ -2,7 +2,7 @@
 #Requires -PSEdition Desktop
 #Requires -RunAsAdministrator
 
-# powershell.exe -NoProfile -WindowStyle "Normal" -Command "`$ProjectTitle = Import-Clixml -Path $([System.Char]34)$env:DSC_CFG_ROOT\CliXmls\ProjectTitle.clixml$([System.Char]34); Set-Location -Path $env:DSC_CFG_ROOT\`$ProjectTitle; Get-Content -Raw -Path '.\03 Mesoarchean.ps1' | Invoke-Expression"
+# powershell.exe -NoProfile -WindowStyle "Normal" -Command "`$ProjectTitle = Import-Clixml -Path $([System.Char]34)$env:DSC_CFG_ROOT\CliXmls\ProjectTitle.clixml$([System.Char]34); Set-Location -Path $env:DSC_CFG_ROOT\`$ProjectTitle; Get-Content -Raw -Path '.\03 Mesoarchean.ps1' | Invoke-Expression"; 
 
 #region | Classes/Functions/Variables defined before launching a chronological unit |
 Set-Location -Path \
@@ -41,6 +41,7 @@ $Host.PrivateData.VerboseForegroundColor = $(rFc)
 #region | Set Dot-Sourced DSC Resource Instance File as Read/Write and Delete |
 $Paths = $(
   "${.s}\Local Accounts and Group Membership.ps1"
+  "${.s}\Hyper-V VM + Components (Version 1).ps1"
 )
 $Paths | ForEach-Object -Process {if (Test-Path -Path $_) {Set-FileAsWriteReadAndDelete -Path $_}}
 #endregion
@@ -112,7 +113,6 @@ Set-Content -Path $path -ErrorAction 'SilentlyContinue' -Value ${Here-String}
 Set-ItemProperty -Path $path -Name 'IsReadOnly' -Value $true
 Remove-Variable -Name 'Here-String Precursor','Here-String'
 #endregion
-
 #region | "Bind Storage Controllers to New OFF Hyper-V VM.ps1" |
 <#
   ${Here-String Precursor} = Get-Content -Path "${.s}\Bind Storage Controllers to New Hyper-V VM with System account.ps1"
@@ -128,14 +128,16 @@ Remove-Variable -Name 'Here-String Precursor','Here-String'
 #>
 #endregion
 #region | "Hyper-V VM + Components (Version 0).ps1" |
-${Here-String Precursor} = Get-Content -Path "${.s}\IL-System\Hyper-V VM + Components (Version 0) with System account.ps1"
-${Here-String} = ${Here-String Precursor} `
-  -replace '\s#PsDscRunAsCredential',' PsDscRunAsCredential' `
-  -replace '\s#Credential',' Credential'
-$path = "${.s}\Hyper-V VM + Components (Version 0).ps1"
-Set-Content -Path $path -ErrorAction 'SilentlyContinue' -Value ${Here-String}
-Set-ItemProperty -Path $path -Name 'IsReadOnly' -Value $true
-Remove-Variable -Name 'Here-String Precursor','Here-String'
+<#
+  ${Here-String Precursor} = Get-Content -Path "${.s}\IL-System\Hyper-V VM + Components (Version 0) with System account.ps1"
+  ${Here-String} = ${Here-String Precursor} `
+    -replace '\s#PsDscRunAsCredential',' PsDscRunAsCredential' `
+    -replace '\s#Credential',' Credential'
+  $path = "${.s}\Hyper-V VM + Components (Version 0).ps1"
+  Set-Content -Path $path -ErrorAction 'SilentlyContinue' -Value ${Here-String}
+  Set-ItemProperty -Path $path -Name 'IsReadOnly' -Value $true
+  Remove-Variable -Name 'Here-String Precursor','Here-String'
+#>
 #endregion
 #region | "Hyper-V VM + Components (Version 1).ps1" |
 ${Here-String Precursor} = Get-Content -Path "${.s}\IL-System\Hyper-V VM + Components (Version 1) with System account.ps1"
@@ -147,10 +149,7 @@ Set-Content -Path $path -ErrorAction 'SilentlyContinue' -Value ${Here-String}
 Set-ItemProperty -Path $path -Name 'IsReadOnly' -Value $true
 Remove-Variable -Name 'Here-String Precursor','Here-String'
 #endregion
-
-
 #endregion
-
 #region | Configuration |
 Configuration $InstanceName {
   #region | Import DSC Resources into the Configuration Document |
@@ -180,6 +179,17 @@ Configuration $InstanceName {
     . "${.s}\Local Accounts and Group Membership.ps1"
     . "${.s}\Strict PowerShell 5.1 Tracking.ps1"
     . "${.s}\Event Logs-Activate Channels of Microsoft-Windows-Dsc Provider.ps1"
+  }
+  Node $AllNodes.Where({
+    $_.Life          -eq $true                -and `
+    $_.SuperEmpire   -eq 'Microsoft'          -and `
+    $_.Empire        -eq 'PM'                 -and `
+    $_.SubEmpire     -eq 'Windows Server'     -and `
+    $_.SuperDominion -match '^Yes'            -and `
+    $_.Dominion      -eq 'Hyper-V'            -and `
+    $_.Kingdom       -eq 'Non-HA'             -and `
+    $_.Species       -eq 'Primordial Hyper-V Host'
+  }).NodeName {
     . "${.s}\Enable BuiltIn Administrator on instances of Desktop Experience.ps1"
     . "${.s}\Environment Variable Definitions.ps1"
     . "${.s}\Directory Tree inside DSC_CFG_ROOT.ps1"
@@ -232,7 +242,32 @@ Configuration $InstanceName {
     $_.Dominion      -eq 'Hyper-V'            -and `
     $_.Kingdom       -eq 'Non-HA'             -and `
     $_.Species       -eq 'Primordial Hyper-V Host'
+  }).NodeName {
+
+  }
+
+  Node $AllNodes.Where({
+    $_.Life          -eq $false                -and `
+    $_.SuperEmpire   -eq 'Microsoft'          -and `
+    $_.Empire        -eq 'PM'                 -and `
+    $_.SubEmpire     -eq 'Windows Server'     -and `
+    $_.SuperDominion -match '^Yes'            -and `
+    $_.Dominion      -eq 'Hyper-V'            -and `
+    $_.Kingdom       -eq 'Non-HA'             -and `
+    $_.Species       -eq 'Primordial Hyper-V Host'
   }).NodeName {}
+
+  Node $AllNodes.Where({
+    $_.Life          -eq $false                -and `
+    $_.SuperEmpire   -eq 'Microsoft'          -and `
+    $_.Empire        -eq 'PM'                 -and `
+    $_.SubEmpire     -eq 'Windows Server'     -and `
+    $_.SuperDominion -match '^Yes'            -and `
+    $_.Dominion      -eq 'Hyper-V'            -and `
+    $_.Kingdom       -eq 'Non-HA'             -and `
+    $_.Species       -eq 'Primordial Hyper-V Host'
+  }).NodeName {}
+
 
   Node $AllNodes.Where({
     $_.Life          -eq $true                -and `
@@ -245,8 +280,8 @@ Configuration $InstanceName {
     $_.Species       -eq 'Primordial Hyper-V Host'
   }).NodeName {
     ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    ${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #  ${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #  ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = $RootCAServerCname;         . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${Policy CA1 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${Leaf CA1 Server Cname};   . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -317,10 +352,18 @@ Publish-DscConfiguration -CN $env:ComputerName -Path $lcmHT['OutputPath'] -Force
 $Host.PrivateData.DebugForegroundColor = $(rFc)
 $Host.PrivateData.VerboseForegroundColor = $(rFc)
 ${time_begin Enact} = [System.DateTime]::Now
-Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$false
+Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$true
 ${time_end Enact} = [System.DateTime]::Now
 $ts = ${time_end Enact} - ${time_begin Enact}; Write-Host -Object "  Enact $($InstanceName): $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
 $ts = ${time_end Compile-Sign-Publish-Enact} - ${time_begin Compile-Sign-Publish-Enact}; Write-Host -Object "`tCompile-Sign-Publish-Enact $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 #endregion
 #endregion
+
+$ts = ${time_end Enact} - ${Begin ConfigurationData Confirmation}; Write-Host -Object "    $($InstanceName): $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
+
+Get-Variable -Name 'Define ConfigurationData Variable Here-String Precursor' | Remove-Variable
+Get-Variable -Name 'Define ConfigurationData Variable Here-String' | Remove-Variable
+Get-Variable -Name 'Define ConfigurationData Variable' | Remove-Variable
+Get-Variable -Name 'ConfigurationData' | Remove-Variable
+
