@@ -6434,7 +6434,7 @@ Configuration $InstanceName { # Pending_Configuration
     $_.Empire        -eq       'VM'              -and `
     $_.SubEmpire     -eq       'Windows Server'
   }).NodeName {
-    . "${.s}\IL-System\Strict PowerShell 5.1 Tracking with System account.ps1"
+    . "${.s}\IL-System\Security Logging PowerShell 5.1-Base Instances with System account.ps1"
     . "${.s}\IL-System\Event Logs-Activate Channels of Microsoft-Windows-Dsc Provider with System account.ps1"
     . "${.s}\DISABLED Local Accounts and Group Membership with System account.ps1"
     . "${.s}\IL-System\Environment Variable Definitions with System account.ps1"
@@ -6557,7 +6557,7 @@ Configuration $InstanceName { # Pending_Configuration
     $_.Class         -eq 'Secured Terminal' -and `
     $_.Family        -eq $LabelGamma
   }).NodeName {
-    . "${.s}\Strict PowerShell 5.1 Tracking with System account.ps1"
+    . "${.s}\Security Logging PowerShell 5.1-Base Instances with System account.ps1"
     . "${.s}\Event Logs-Activate Channels of Microsoft-Windows-Dsc Provider with System account.ps1"
     . "${.s}\Environment Variable Definitions with System account.ps1"
     . "${.s}\Network Connection Profiles with System account.ps1"
