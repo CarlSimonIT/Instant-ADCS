@@ -460,23 +460,6 @@ $XmlWriter.WriteStartDocument()
               )
             ))
           $XmlWriter.WriteEndElement()
-
-          $XmlWriter.WriteStartElement('SynchronousCommand')
-            $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-            $XmlWriter.WriteElementString('Description',"Round #8 of '.\00 Hadean.ps1'")
-            $XmlWriter.WriteElementString('RequiresUserInput',"false")
-            $XmlWriter.WriteElementString('CommandLine',$(
-              -join @(
-                "powershell.exe "
-                "-NoProfile "
-                "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
-                "-Command "
-                $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\00 Hadean.ps1$([System.Char]39) | Invoke-Expression"
-                $([System.Char]34)
-              )
-            ))
-          $XmlWriter.WriteEndElement()
           #endregion
 
           #region | Eoarchean |
