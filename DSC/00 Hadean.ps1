@@ -95,7 +95,7 @@ Configuration $InstanceName {
     xRegistry 'PowerShell 5.1 Transcription-Enable Invocation Header' { # PowerShell 5.1 Transcription-Enable Invocation Header |
       ValueName = 'EnableInvocationHeader'
       Key       = "$ParentPath\Transcription"
-      ValueData = '1'
+      ValueData = '0'
       ValueType = 'Dword'
       Force     = $true
       Ensure    = 'Present'
