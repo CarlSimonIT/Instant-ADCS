@@ -1784,7 +1784,7 @@ ${OSDeploy Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
   $_.SerialNumber -eq    ${OSDeploy SerialNumber}
 }
 
-${Seconds to Wait for Server25 Volume} = 13
+${Seconds to Wait for Server25 Volume} = 14
 ${Server25 Volume} = ${OSDeploy Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
 ${Is Volume holding Server25 defined} = $null -ne ${Server25 Volume}
 if (-not ${Is Volume holding Server25 defined}) {
