@@ -3215,7 +3215,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "  #endregion`n"
   "  #region | New volume for eventual Server25 |`n"
   "  # The remaining space can be NTFS. It will hold an extracted iso with setup.exe at the root. `n"
-  "  `${MBR Partition 2 on OSDeploy Disk CIM Instance} = `${OSDeploy Disk CIM Instance} | New-Partition -UseMaximumSize -AssignDriveLetter -MbrType $([System.Char]39)IFS$([System.Char]39) -Verbose:`$true`n"
+  "  `${MBR Partition 2 on OSDeploy Disk CIM Instance} = `${OSDeploy Disk CIM Instance} | New-Partition -Size 14GB -AssignDriveLetter -MbrType $([System.Char]39)IFS$([System.Char]39) -Verbose:`$true`n"
   "  `$NewFileSystemLabel = $([System.Char]39)Server25$([System.Char]39)`n"
   "  `${Server25 Volume on MBR Partition 2 on OSDeploy Disk CIM Instance} = Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -DriveLetter `${MBR Partition 2 on OSDeploy Disk CIM Instance}.DriveLetter -NewFileSystemLabel `$NewFileSystemLabel -Verbose:`$true`n"
   "  `${OSDeploy Volume Drive Letter} = [System.String]`${Server25 Volume on MBR Partition 2 on OSDeploy Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
@@ -3532,7 +3532,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
       #endregion
       #region | New volume for eventual Server25 |
       # The remaining space can be NTFS. It will hold an extracted iso with setup.exe at the root. 
-      ${MBR Partition 2 on OSDeploy Disk CIM Instance} = ${OSDeploy Disk CIM Instance} | New-Partition -UseMaximumSize -AssignDriveLetter -MbrType 'IFS' -Verbose:$true
+      ${MBR Partition 2 on OSDeploy Disk CIM Instance} = ${OSDeploy Disk CIM Instance} | New-Partition -Size 14GB -AssignDriveLetter -MbrType 'IFS' -Verbose:$true
       $NewFileSystemLabel = 'Server25'
       ${Server25 Volume on MBR Partition 2 on OSDeploy Disk CIM Instance} = Format-Volume -FileSystem 'NTFS' -DriveLetter ${MBR Partition 2 on OSDeploy Disk CIM Instance}.DriveLetter -NewFileSystemLabel $NewFileSystemLabel -Verbose:$true
       ${OSDeploy Volume Drive Letter} = [System.String]${Server25 Volume on MBR Partition 2 on OSDeploy Disk CIM Instance}.DriveLetter + ':'
