@@ -41,6 +41,7 @@ $Host.PrivateData.VerboseForegroundColor = $(rFc)
 #region | Set Dot-Sourced DSC Resource Instance File as Read/Write and Delete |
 $Paths = $(
   "${.s}\Security Logging PowerShell 5.1-Strict.ps1"
+  "${.s}\Security Logging PowerShell 5.1-Overkill.ps1"
   "${.s}\Event Logs-Activate Channels of Microsoft-Windows-Dsc Provider.ps1"
   "${.s}\Enable BuiltIn Administrator on instances of Desktop Experience.ps1"
   "${.s}\Environment Variable Definitions.ps1"
@@ -157,6 +158,15 @@ ${Here-String Precursor} = Get-Content -Path "${.s}\IL-System\Security Logging P
 ${Here-String} = ${Here-String Precursor} `
   -replace '\s#PsDscRunAsCredential',' PsDscRunAsCredential'
 $path = "${.s}\Security Logging PowerShell 5.1-Strict.ps1"
+Set-Content -Path $path -ErrorAction 'SilentlyContinue' -Value ${Here-String}
+Set-ItemProperty -Path $path -Name 'IsReadOnly' -Value $true
+Remove-Variable -Name 'Here-String Precursor','Here-String'
+#endregion
+#region | "Security Logging PowerShell 5.1-Overkill.ps1" |
+${Here-String Precursor} = Get-Content -Path "${.s}\Security Logging PowerShell 5.1-Strict.ps1"
+${Here-String} = ${Here-String Precursor} `
+  -replace '#Delete_To_Implement_Excessive_Windows_PowerShell_Security_Logging#',''
+$path = "${.s}\Security Logging PowerShell 5.1-Overkill.ps1"
 Set-Content -Path $path -ErrorAction 'SilentlyContinue' -Value ${Here-String}
 Set-ItemProperty -Path $path -Name 'IsReadOnly' -Value $true
 Remove-Variable -Name 'Here-String Precursor','Here-String'
