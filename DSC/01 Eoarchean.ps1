@@ -755,7 +755,7 @@ Configuration $InstanceName {
     . "${.s}\Network Refined v2-Abstraction-based Network Adapters ONLY.ps1"
     #endregion
     . "${.s}\Hypervisor Config without Live Migration on UnClustered Hyper-V Host.ps1"
-    #region | Integrate if/when reboot of HvH becomes necessary |
+    #region | Integrate if/when reboot of the unclustered HvH becomes necessary |
     #. "${.s}\Windows ADK 2026-09-Archive Extraction.ps1"
     #. "${.s}\Windows ADK 2026-09-Offline Installation.ps1"
     #. "${.s}\WinPE 2026-09-Archive Extraction.ps1"
