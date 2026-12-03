@@ -100,16 +100,6 @@ param (
   $ProjectTitle = 'Instant-ADCS'
 )
 
-<#
-  $CloningRepoPath = "$env:UserProfile\GitHub\CarlSimonIT"; $CloningRepoFolder = try {Get-Item -Path $CloningRepoPath -ErrorAction 'Stop'} catch {New-Item -Path $CloningRepoPath -ItemType 'Directory' -Force}; Set-Location -Path "$CloningRepoFolder"
-  Set-ExecutionPolicy -ExecutionPolicy 'RemoteSigned' -Scope 'Process' -Force; 
-  ipmo "$env:UserProfile\GitHub\CarlSimonIT\Instant-ADCS\A0\HereStringConversionModule.psm1"; 
-  Set-ExecutionPolicy -ExecutionPolicy 'RemoteSigned' -Scope 'Process' -Force; $CloningRepoPath = "$env:UserProfile\GitHub\CarlSimonIT"; $CloningRepoFolder = try {Get-Item -Path $CloningRepoPath -ErrorAction 'Stop'} catch {New-Item -Path $CloningRepoPath -ItemType 'Directory' -Force}; Set-Location -Path "$CloningRepoFolder"; $HT = @{'Bitwarden Account Email Address' = 'pwdsec3@gmail.com'; 'Folder Fully Qualified Name' = 'Instant-ADCS'; BadPassword = 'BadPassword!'; 'NetBIOS Name of Root Domain in AD Forest' = 'BlackCoffee'; 'Substring from DNS Namespace of Root Domain in AD Forest' = 'pacific-beverage'}; & '.\Instant-ADCS\Start.ps1' @HT; Set-Location -Path 'C:\'; (Get-Job).Where({$_.State -ne 'Running'}) | Remove-Job; Get-Job | Format-Table -AutoSize; 
-  (Get-Job).Where({$_.State -ne 'Running'}) | Remove-Job; Get-Job | Format-Table -AutoSize; 
-  Clear-Host
-  # see 'https://www.hurryupandwait.io/blog/certificate-password-less-based-authentication-in-winrm'
-#>
-
 #region | Set latest Strict Mode | Exit '.\Start.ps1' script if launched in a powershell.exe process instance running at Integrity Level-High |
 Set-StrictMode -Version 'Latest'; 
 
@@ -146,18 +136,8 @@ $InputHT = @{
 }
 $OutputHT = & "$PSScriptRoot\Start\New directory set via script with returned objects.ps1" @InputHT
 
-# $path = "$PSScriptRoot\..\.CommonItems\Offline WU\Server 25\Original"
-# ${Offline WU-Original Server 2025 Folder} = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-# $path = "$PSScriptRoot\..\.CommonItems\Offline WU\Server 25\Patched"
-# ${Offline WU-Patched Server 2025 Folder} = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-
-# $InstallsPath = "$PSScriptRoot\..\.CommonItems\WinPE"
-# $path = "$InstallsPath\ADK + WinPE (2026-09)"
-# $AppFolder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-
 ${Offline WU-Original Server 2025 Folder} = $OutputHT['Offline WU-Original Server 2025 Folder']
 ${Offline WU-Patched Server 2025 Folder} = $OutputHT['Offline WU-Patched Server 2025 Folder']
-#$AppFolder = $OutputHT['Apps for OS Image Prep Folder']
 ${Apps for OS Image Prep Folder} = $OutputHT['Apps for OS Image Prep Folder']
 #endregion
 #region | Install NuGet | Set PSGallery as Trusted | Update PowerShellGet module | Install 'CredentialManager' module |
@@ -184,38 +164,6 @@ $InputHT = @{
   'SHA256 of Get-XDayOfMonth.ps1 File'   = ${SHA256 of Get-XDayOfMonth.ps1 File}
 }
 $OutputHT = & "$PSScriptRoot\Start\Calculate Patch Tuesday date for this month.ps1" @InputHT
-
-# ${Target Get-XDayOfMonth.ps1 File} = [System.IO.FileInfo]"$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Get-XDayOfMonth.ps1"
-# #
-# $hash = ${SHA256 of Get-XDayOfMonth.ps1 File}
-# ${Local Get-XDayOfMonth.ps1 File} = Get-ChildItem -Path "$PSScriptRoot\output" -Recurse -File `
-# | Where-Object -PipelineVariable 'file' -FilterScript {$_.Name -eq 'Get-XDayOfMonth.ps1'} `
-# | ForEach-Object -Process {Get-FileHash -Path $file.FullName -Algorithm 'SHA256' `
-# | Where-Object -PipelineVariable 'AlgoHashPath' -FilterScript {$_.Hash -eq $hash} `
-# | ForEach-Object -Process {Get-Item -Path $AlgoHashPath.Path}} `
-# | Sort-Object -Property 'LastWriteTime' -Descending `
-# | Select-Object -First 1
-# #
-# if ($null -ne ${Local Get-XDayOfMonth.ps1 File}) {
-#   Copy-Item -Path ${Local Get-XDayOfMonth.ps1 File}.FullName -Destination ${Target Get-XDayOfMonth.ps1 File}.DirectoryName
-# } else {
-#   $Uri = 'https://gist.githubusercontent.com/andyzib/22c4732627ae9a1d3f1776374980ec9c/raw/6442a572cbf096b62004c30097cd1aac1e99d18a/Get-XDayOfMonth.ps1'
-#   do {
-#     Invoke-WebRequest -Uri $Uri -OutFile ${Target Get-XDayOfMonth.ps1 File}.FullName
-#     Start-Sleep 5
-#   } until ({
-#     $IsPresent = Test-Path -Path ${Target Get-XDayOfMonth.ps1 File}.FullName
-#     return $IsPresent
-#   })
-# }
-# . ${Target Get-XDayOfMonth.ps1 File}
-# $HT = @{
-#   Find    = 'Second'
-#   Weekday = 'Tuesday'
-#   Month   = $([System.String]::Format('{0:MM}',[System.DateTime]::Now))
-#   Year    = $([System.String]::Format('{0:yyyy}',[System.DateTime]::Now))
-# }
-# ${Patch Tuesday Of This Month} = Get-XDayOfMonth @HT
 ${Patch Tuesday Of This Month} = $OutputHT['Patch Tuesday Of This Month']
 #endregion
 #region | Unique Identifiers of Removable (both Storage & Bootable) External Media |
@@ -249,8 +197,8 @@ if (
 #endregion
 #region | Generate Windows PowerShell-compatible profile.ps1 file for Instant-ADCS |
 $HT = @{
-  'NetBIOS Name of Root Domain in AD Forest' = ${NetBIOS Name of Root Domain in AD Forest}
-  'Substring from DNS Namespace of Root Domain in AD Forest'     = ${Substring from DNS Namespace of Root Domain in AD Forest}
+  'NetBIOS Name of Root Domain in AD Forest'                 = ${NetBIOS Name of Root Domain in AD Forest}
+  'Substring from DNS Namespace of Root Domain in AD Forest' = ${Substring from DNS Namespace of Root Domain in AD Forest}
 }
 & "$PSScriptRoot\Start\Construct profile.ps1 for Windows PowerShell.ps1" @HT
 
@@ -1019,10 +967,12 @@ if (-not ${Is ISO Already Relocated and Renamed}) {
 } else {${Windows Server 2025 ISO Original File} = [System.IO.FileInfo]"${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso"}
 #endregion
 #region | Deploy new directory for downloading latest Windows Updates |
-Write-Host "`n`tPatch Tuesday Of This Month:`n"
+${Random Foreground Color} = $(rFc)
+Write-Host -Object "`n`tPatch Tuesday Of This Month:`n" -ForegroundColor ${Random Foreground Color}
 ${Patch Tuesday Of This Month}
 ${Patch Tuesday Of This Month Has Already Arrived} = [System.DateTime]::Now -gt ${Patch Tuesday Of This Month}
-Write-Host "`n`tHas Patch Tuesday Of This Month Already Arrived?`n`n`t`${Patch Tuesday Of This Month Has Already Arrived} = ${Patch Tuesday Of This Month Has Already Arrived}`n"
+Write-Host -Object "`n`tHas Patch Tuesday Of This Month Already Arrived?`n`n`t`${Patch Tuesday Of This Month Has Already Arrived} = ${Patch Tuesday Of This Month Has Already Arrived}`n" -ForegroundColor ${Random Foreground Color}
+Remove-Variable -Name 'Random Foreground Color'
 
 if (${Patch Tuesday Of This Month Has Already Arrived}) {
   ${Windows Updates Directory BaseName} = [System.String]::Format('{0:yyyy}-{0:MM}',[System.DateTime]::Now)
