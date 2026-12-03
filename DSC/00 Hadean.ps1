@@ -425,6 +425,15 @@ Configuration $InstanceName {
                     SkipWindowsUpdate           = $false
                     DependsOn                   = ${Dependency %xComputerName% Update}
                   }
+
+                  # Define Server Auth cert here to avoid the workaround created in the region titled
+                  # 'This unusual order is INTENTIONAL' within '.\01 Eoarchean.ps1' and onward
+                  PrePKIServerAuthenticationCertificateSequence0 'New Server Authentication cert for Mutual Authentication' {
+                    FriendlyName = [System.String]"WS-Man Connection Into ${DSC Authoring Station Mgmt Cname}"
+                    DnsZoneName  = [System.String]${env:Zone Title 00_Non-AD DNS}
+                    Ensure       = [System.String]'Present'
+                    DependsOn    = ${Dependency PrePKIGlobalCertificateSignerSequence0}
+                  }
                 }
                 #endregion
               }
