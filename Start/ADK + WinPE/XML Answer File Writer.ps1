@@ -862,7 +862,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t}`n"
       "`t`t`tSet-ItemProperty @HT`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         # Explicitly DISABLE the "Force audit policy subcategory settings to override audit policy category settings" policy setting |
         # This project applies policy settings specific to audit policy through Group Policy Objects.
         # Reference: 'https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/security-auditing-settings-not-applied-when-deploy-domain-based-policy#symptoms'
@@ -885,7 +885,7 @@ $XmlWriter.WriteStartDocument()
       "`n"
       "`t`t`tSet-Item -Path $([System.Char]39)WSMan:\localhost\MaxEnvelopeSizeKb$([System.Char]39) -Value $([System.Char]39)327680$([System.Char]39) -Force`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         Set-Item -Path 'WSMan:\localhost\MaxEnvelopeSizeKb' -Value '327680' -Force
       } | Out-Null
     ) -join ''
@@ -908,25 +908,29 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t`${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34))`n"
       "`t`t`t`${HvH Volume Letter} = [System.String]`${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
       "`t`t`t`n"
-      "`t`t`t#`${04f1in3 path} = $([System.Char]34)`$env:SystemDrive\$__DirectoryForDscConfigs\Instant-ADCS$([System.Char]34)`n"
-      "`t`t`t`${HKLM Sess Mgr Env} = $([System.Char]39)HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment$([System.Char]39)`n"
-      "`t`t`t`$HT = @{`n"
-      "`t`t`t  $([System.Char]39)DSC_CFG_ROOT$([System.Char]39)        =    $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs$([System.Char]34)`n"
-      "`t`t`t  #$([System.Char]39)04f1in3$([System.Char]39)             =    `${04f1in3 path}`n"
-      "`t`t`t  $([System.Char]39)SystemModules$([System.Char]39)       =    $([System.Char]34)`$env:WinDir\System32\WindowsPowerShell\v1.0\Modules$([System.Char]34)`n"
-      "`t`t`t  $([System.Char]39)SysMods$([System.Char]39)             =    $([System.Char]34)`$env:WinDir\System32\WindowsPowerShell\v1.0\Modules$([System.Char]34)`n"
-      "`t`t`t  $([System.Char]39)SMs$([System.Char]39)                 =    $([System.Char]34)`$env:WinDir\System32\WindowsPowerShell\v1.0\Modules$([System.Char]34)`n"
-      "`t`t`t  $([System.Char]39)ProgramModules$([System.Char]39)      =    $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34)`n"
-      "`t`t`t  $([System.Char]39)ProgMods$([System.Char]39)            =    $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34)`n"
-      "`t`t`t  $([System.Char]39)PMs$([System.Char]39)                 =    $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34)`n"
-      "`t`t`t  $([System.Char]39)MOFs$([System.Char]39)                =    $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\Managed Object Format Files$([System.Char]34)`n"
-      "`t`t`t  $([System.Char]39)Statics$([System.Char]39)             =    $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\Statics$([System.Char]34)`n"
-      "`t`t`t  $([System.Char]39)ResMod$([System.Char]39)              =    $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\DSC Resource Modules$([System.Char]34)`n"
-      "`t`t`t  $([System.Char]39)Pre-PKI CertFSOs$([System.Char]39)    =    $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\Pre-PKI Certificate File-System Objects$([System.Char]34)`n"
-      "`t`t`t  $([System.Char]39)VHD Folder Path$([System.Char]39)     =    $([System.Char]34)`${HvH Volume Letter}\ProgramData\Microsoft\Windows\Virtual Hard Disks$([System.Char]34)`n"
-      "`t`t`t  $([System.Char]39)VM Folder Path$([System.Char]39)      =    $([System.Char]34)`${HvH Volume Letter}\ProgramData\Microsoft\Windows\Hyper-V$([System.Char]34)`n"
+      "`t`t`t`${Variables CliXml File} = Get-ChildItem -Path $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\CliXmls\Variables *.clixml$([System.Char]34) | Sort-Object -Property $([System.Char]39)BaseName$([System.Char]39) | Select-Object -Last 1`n"
+      "`t`t`t`${Variables HT} = Import-CliXml -Path `${Variables CliXml File}`n"
+      "`t`t`t`n"
+      "`t`t`t`$InputHT = @{`n"
+      "`t`t`t  $([System.Char]39)DSC_CFG_ROOT$([System.Char]39)             = $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs$([System.Char]34)`n"
+      "`t`t`t  $([System.Char]39)SystemModules$([System.Char]39)            = $([System.Char]34)`$env:WinDir\System32\WindowsPowerShell\v1.0\Modules$([System.Char]34)`n"
+      "`t`t`t  $([System.Char]39)SysMods$([System.Char]39)                  = $([System.Char]34)`$env:WinDir\System32\WindowsPowerShell\v1.0\Modules$([System.Char]34)`n"
+      "`t`t`t  $([System.Char]39)SMs$([System.Char]39)                      = $([System.Char]34)`$env:WinDir\System32\WindowsPowerShell\v1.0\Modules$([System.Char]34)`n"
+      "`t`t`t  $([System.Char]39)ProgramModules$([System.Char]39)           = $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34)`n"
+      "`t`t`t  $([System.Char]39)ProgMods$([System.Char]39)                 = $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34)`n"
+      "`t`t`t  $([System.Char]39)PMs$([System.Char]39)                      = $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34)`n"
+      "`t`t`t  $([System.Char]39)MOFs$([System.Char]39)                     = $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\Managed Object Format Files$([System.Char]34)`n"
+      "`t`t`t  $([System.Char]39)Statics$([System.Char]39)                  = $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\Statics$([System.Char]34)`n"
+      "`t`t`t  $([System.Char]39)ResMod$([System.Char]39)                   = $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\DSC Resource Modules$([System.Char]34)`n"
+      "`t`t`t  $([System.Char]39)Pre-PKI CertFSOs$([System.Char]39)         = $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\Pre-PKI Certificate File-System Objects$([System.Char]34)`n"
+      "`t`t`t  $([System.Char]39)VHD Folder Path$([System.Char]39)          = $([System.Char]34)`${HvH Volume Letter}\ProgramData\Microsoft\Windows\Virtual Hard Disks$([System.Char]34)`n"
+      "`t`t`t  $([System.Char]39)VM Folder Path$([System.Char]39)           = $([System.Char]34)`${HvH Volume Letter}\ProgramData\Microsoft\Windows\Hyper-V$([System.Char]34)`n"
+      "`t`t`t  $([System.Char]39)Zone Title 00_Non-AD DNS$([System.Char]39) = `$(`${Variables HT}[$([System.Char]39)Zone Title 00_Non-AD DNS$([System.Char]39)])`n"
+      "`t`t`t  $([System.Char]39)Zone Title 01_Non-AD DNS$([System.Char]39) = `$(`${Variables HT}[$([System.Char]39)Zone Title 01_Non-AD DNS$([System.Char]39)])`n"
       "`t`t`t}`n"
-      "`t`t`t`$DictionaryEntrySet = `$HT.GetEnumerator() | Write-Output`n"
+      "`t`t`t`n"
+      "`t`t`t`${HKLM Sess Mgr Env} = $([System.Char]39)HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment$([System.Char]39)`n"
+      "`t`t`t`$DictionaryEntrySet = `$InputHT.GetEnumerator() | Write-Output`n"
       "`t`t`tforeach (`$DictionaryEntry in `$DictionaryEntrySet) {`n"
       "`t`t`t  try {`n"
       "`t`t`t    Get-ItemProperty -Path `${HKLM Sess Mgr Env} -Name `$DictionaryEntry.Name -ErrorAction $([System.Char]39)Stop$([System.Char]39) | Out-Null`n"
@@ -936,7 +940,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t}`n"
       "`t`t"
       #endregion
-      {
+      { # Created with ConvertTo-HereStringCompatible |
         ${DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Disk CIM Instance.clixml"
         ${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml"
         ${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml")
@@ -947,25 +951,29 @@ $XmlWriter.WriteStartDocument()
         ${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml")
         ${HvH Volume Letter} = [System.String]${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + ':'
 
-        #${04f1in3 path} = "$env:SystemDrive\$__DirectoryForDscConfigs\Instant-ADCS"
-        ${HKLM Sess Mgr Env} = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment'
-        $HT = @{
-          'DSC_CFG_ROOT'        =    "${DSC Volume Letter}\$__DirectoryForDscConfigs"
-          #'04f1in3'             =    ${04f1in3 path}
-          'SystemModules'       =    "$env:WinDir\System32\WindowsPowerShell\v1.0\Modules"
-          'SysMods'             =    "$env:WinDir\System32\WindowsPowerShell\v1.0\Modules"
-          'SMs'                 =    "$env:WinDir\System32\WindowsPowerShell\v1.0\Modules"
-          'ProgramModules'      =    "$env:ProgramFiles\WindowsPowerShell\Modules"
-          'ProgMods'            =    "$env:ProgramFiles\WindowsPowerShell\Modules"
-          'PMs'                 =    "$env:ProgramFiles\WindowsPowerShell\Modules"
-          'MOFs'                =    "${DSC Volume Letter}\$__DirectoryForDscConfigs\Managed Object Format Files"
-          'Statics'             =    "${DSC Volume Letter}\$__DirectoryForDscConfigs\Statics"
-          'ResMod'              =    "${DSC Volume Letter}\$__DirectoryForDscConfigs\DSC Resource Modules"
-          'Pre-PKI CertFSOs'    =    "${DSC Volume Letter}\$__DirectoryForDscConfigs\Pre-PKI Certificate File-System Objects"
-          'VHD Folder Path'     =    "${HvH Volume Letter}\ProgramData\Microsoft\Windows\Virtual Hard Disks"
-          'VM Folder Path'      =    "${HvH Volume Letter}\ProgramData\Microsoft\Windows\Hyper-V"
+        ${Variables CliXml File} = Get-ChildItem -Path "${DSC Volume Letter}\$__DirectoryForDscConfigs\CliXmls\Variables *.clixml" | Sort-Object -Property 'BaseName' | Select-Object -Last 1
+        ${Variables HT} = Import-CliXml -Path ${Variables CliXml File}
+
+        $InputHT = @{
+          'DSC_CFG_ROOT'             = "${DSC Volume Letter}\$__DirectoryForDscConfigs"
+          'SystemModules'            = "$env:WinDir\System32\WindowsPowerShell\v1.0\Modules"
+          'SysMods'                  = "$env:WinDir\System32\WindowsPowerShell\v1.0\Modules"
+          'SMs'                      = "$env:WinDir\System32\WindowsPowerShell\v1.0\Modules"
+          'ProgramModules'           = "$env:ProgramFiles\WindowsPowerShell\Modules"
+          'ProgMods'                 = "$env:ProgramFiles\WindowsPowerShell\Modules"
+          'PMs'                      = "$env:ProgramFiles\WindowsPowerShell\Modules"
+          'MOFs'                     = "${DSC Volume Letter}\$__DirectoryForDscConfigs\Managed Object Format Files"
+          'Statics'                  = "${DSC Volume Letter}\$__DirectoryForDscConfigs\Statics"
+          'ResMod'                   = "${DSC Volume Letter}\$__DirectoryForDscConfigs\DSC Resource Modules"
+          'Pre-PKI CertFSOs'         = "${DSC Volume Letter}\$__DirectoryForDscConfigs\Pre-PKI Certificate File-System Objects"
+          'VHD Folder Path'          = "${HvH Volume Letter}\ProgramData\Microsoft\Windows\Virtual Hard Disks"
+          'VM Folder Path'           = "${HvH Volume Letter}\ProgramData\Microsoft\Windows\Hyper-V"
+          'Zone Title 00_Non-AD DNS' = $(${Variables HT}['Zone Title 00_Non-AD DNS'])
+          'Zone Title 01_Non-AD DNS' = $(${Variables HT}['Zone Title 01_Non-AD DNS'])
         }
-        $DictionaryEntrySet = $HT.GetEnumerator() | Write-Output
+
+        ${HKLM Sess Mgr Env} = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment'
+        $DictionaryEntrySet = $InputHT.GetEnumerator() | Write-Output
         foreach ($DictionaryEntry in $DictionaryEntrySet) {
           try {
             Get-ItemProperty -Path ${HKLM Sess Mgr Env} -Name $DictionaryEntry.Name -ErrorAction 'Stop' | Out-Null
@@ -991,7 +999,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t}`n"
       "`t`t`tCopy-Item -Path $([System.Char]34)`$usb1\Instant-ADCS$([System.Char]34) -Destination `$folder.FullName -Recurse`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         # Copy files of DSC structural and environmental data from external storage to local drive
         $folder = try {
           Get-Item -Path "$env:SystemDrive\$__DirectoryForDscConfigs" -ErrorAction 'Stop'
@@ -1053,7 +1061,7 @@ $XmlWriter.WriteStartDocument()
       "`n"
       "`t`t`tnet.exe accounts /maxpwage:UNLIMITED`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         net.exe accounts /maxpwage:UNLIMITED
       } | Out-Null
     ) -join ''
@@ -1068,7 +1076,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t# allow very long paths in the file system |`n"
       "`t`t`treg.exe add $([System.Char]34)HKLM\SYSTEM\CurrentControlSet\Control\FileSystem$([System.Char]34) /v $([System.Char]34)LongPathsEnabled$([System.Char]34) /t $([System.Char]34)REG_DWORD$([System.Char]34) /d $([System.Char]34)1$([System.Char]34) /f`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         # allow very long paths in the file system |
         reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\FileSystem" /v "LongPathsEnabled" /t "REG_DWORD" /d "1" /f
       } | Out-Null
@@ -1084,7 +1092,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`treg.exe add $([System.Char]34)HKLM\Software\Policies\Microsoft\Windows\CloudContent$([System.Char]34) /v $([System.Char]34)DisableCloudOptimizedContent$([System.Char]34) /t $([System.Char]34)REG_DWORD$([System.Char]34) /d $([System.Char]34)1$([System.Char]34) /f`n"
       "`t`t`t[System.Diagnostics.EventLog]::CreateEventSource($([System.Char]39)UnattendGenerator$([System.Char]39),$([System.Char]39)Application$([System.Char]39))`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         reg.exe add "HKLM\Software\Policies\Microsoft\Windows\CloudContent" /v "DisableCloudOptimizedContent" /t "REG_DWORD" /d "1" /f
         [System.Diagnostics.EventLog]::CreateEventSource('UnattendGenerator','Application')
       } | Out-Null
@@ -1104,7 +1112,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t}`n"
       "`t`t`tRegister-ScheduledTask @InputHT`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         $InputHT = @{
           TaskName = 'UnlockStartLayout'
           Xml      = $(Get-Content -LiteralPath 'C:\Windows\Setup\Scripts\UnlockStartLayout.xml' -Raw)
@@ -1127,7 +1135,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`tauditpol.exe /set /subcategory:$([System.Char]34){0CCE922B-69AE-11D9-BED3-505054503030}$([System.Char]34) /success:enable /failure:enable`n"
       "`t`t`treg.exe add $([System.Char]34)HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit$([System.Char]34) /v $([System.Char]34)ProcessCreationIncludeCmdLine_Enabled$([System.Char]34) /t $([System.Char]34)REG_DWORD$([System.Char]34) /d $([System.Char]34)1$([System.Char]34) /f`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         # The GUID "{0CCE922B-69AE-11D9-BED3-505054503030}" identifies the 'Process Creation' audit subcategory.
         # The 'Process Creation' subcategory audits events generated when a process is created or starts.
         # The name of the user/app that launched the process is also audited.
@@ -1150,7 +1158,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  New-ItemProperty -Path $([System.Char]34)HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System$([System.Char]34) -Name $([System.Char]39)VerboseStatus$([System.Char]39) -Type $([System.Char]39)DWORD$([System.Char]39) -Value $([System.Char]39)1$([System.Char]39)`n"
       "`t`t`t}`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         # Display highly detailed status messages | gpedit.msc com adm sys |
         try {
           Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" -Name 'VerboseStatus' -ErrorAction 'Stop'
@@ -1291,7 +1299,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t# Leave automatic restart sign-on ENABLED`n"
       "`t`t`treg.exe add $([System.Char]34)HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System$([System.Char]34) /v $([System.Char]34)DisableAutomaticRestartSignOn$([System.Char]34) /t $([System.Char]34)REG_DWORD$([System.Char]34) /d $([System.Char]34)1$([System.Char]34) /f`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         # Leave automatic restart sign-on ENABLED
         reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System" /v "DisableAutomaticRestartSignOn" /t "REG_DWORD" /d "1" /f
       } | Out-Null
@@ -1379,7 +1387,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  reg.exe add $([System.Char]34)HKLM\Software\Microsoft\Windows\CurrentVersion\PersonalizationCSP$([System.Char]34) /v $([System.Char]34)LockScreenImagePath$([System.Char]34) /t $([System.Char]34)REG_SZ$([System.Char]34) /d $([System.Char]34)C:\Windows\Setup\Scripts\LockScreenImage.png$([System.Char]34) /f`n"
       "`t`t`t} catch {`$_}`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         try {
           $bytes = & 'C:\Windows\Setup\Scripts\GetLockScreenImage.ps1'
           [System.IO.File]::WriteAllBytes('C:\Windows\Setup\Scripts\LockScreenImage.png',$bytes)
@@ -1402,7 +1410,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t}`n"
       "`t`t`tRemove-Item @InputHT`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         $InputHT = @{
           LiteralPath = 'C:\Users\Public\Desktop\Microsoft Edge.lnk'
           ErrorAction = 'SilentlyContinue'
@@ -1427,7 +1435,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t}`n"
       "`t`t`tRemove-Item @HT`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         $HT = @{
           LiteralPath = 'Registry::HKLM\Software\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\DevHomeUpdate'
           ErrorAction = 'SilentlyContinue'
@@ -1453,7 +1461,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t}`n"
       "`t`t`tRemove-Item @HT`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         $HT = @{
           LiteralPath = 'Registry::HKLM\Software\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\OutlookUpdate'
           ErrorAction = 'SilentlyContinue'
@@ -1473,7 +1481,7 @@ $XmlWriter.WriteStartDocument()
       "`n"
       "`t`t`treg.exe add $([System.Char]34)HKU\.DEFAULT\Control Panel\Accessibility\StickyKeys$([System.Char]34) /v $([System.Char]34)Flags$([System.Char]34) /t $([System.Char]34)REG_SZ$([System.Char]34) /d $([System.Char]34)10$([System.Char]34) /f`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         reg.exe add "HKU\.DEFAULT\Control Panel\Accessibility\StickyKeys" /v "Flags" /t "REG_SZ" /d "10" /f
       } | Out-Null
     ) -join ''
@@ -1487,7 +1495,7 @@ $XmlWriter.WriteStartDocument()
       "`n"
       "`t`t`treg.exe add $([System.Char]34)HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Communications$([System.Char]34) /v $([System.Char]34)ConfigureChatAutoInstall$([System.Char]34) /t $([System.Char]34)REG_DWORD$([System.Char]34) /d $([System.Char]34)0$([System.Char]34) /f`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         reg.exe add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Communications" /v "ConfigureChatAutoInstall" /t "REG_DWORD" /d "0" /f
       } | Out-Null
     ) -join ''
@@ -1501,7 +1509,7 @@ $XmlWriter.WriteStartDocument()
       "`n"
       "`t`t`treg.exe add $([System.Char]34)HKLM\SOFTWARE\Policies\Microsoft\Dsh$([System.Char]34) /v $([System.Char]34)AllowNewsAndInterests$([System.Char]34) /t $([System.Char]34)REG_DWORD$([System.Char]34) /d $([System.Char]34)0$([System.Char]34) /f`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Dsh" /v "AllowNewsAndInterests" /t "REG_DWORD" /d "0" /f
       } | Out-Null
     ) -join ''
@@ -1515,7 +1523,7 @@ $XmlWriter.WriteStartDocument()
       "`n"
       "`t`t`treg.exe add $([System.Char]34)HKLM\Software\Policies\Microsoft\Windows\CloudContent$([System.Char]34) /v $([System.Char]34)DisableWindowsConsumerFeatures$([System.Char]34) /t $([System.Char]34)REG_DWORD$([System.Char]34) /d $([System.Char]34)1$([System.Char]34) /f`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         reg.exe add "HKLM\Software\Policies\Microsoft\Windows\CloudContent" /v "DisableWindowsConsumerFeatures" /t "REG_DWORD" /d "1" /f
       } | Out-Null
     ) -join ''
@@ -1529,7 +1537,7 @@ $XmlWriter.WriteStartDocument()
       "`n"
       "`t`t`treg.exe add $([System.Char]34)HKLM\Software\Policies\Microsoft\Edge$([System.Char]34) /v $([System.Char]34)HideFirstRunExperience$([System.Char]34) /t $([System.Char]34)REG_DWORD$([System.Char]34) /d $([System.Char]34)1$([System.Char]34) /f`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         reg.exe add "HKLM\Software\Policies\Microsoft\Edge" /v "HideFirstRunExperience" /t "REG_DWORD" /d "1" /f
       } | Out-Null
     ) -join ''
@@ -1543,7 +1551,7 @@ $XmlWriter.WriteStartDocument()
       "`n"
       "`t`t`treg.exe add $([System.Char]34)HKLM\Software\Policies\Microsoft\Edge\Recommended$([System.Char]34) /v $([System.Char]34)BackgroundModeEnabled$([System.Char]34) /t $([System.Char]34)REG_DWORD$([System.Char]34) /d $([System.Char]34)0$([System.Char]34) /f`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         reg.exe add "HKLM\Software\Policies\Microsoft\Edge\Recommended" /v "BackgroundModeEnabled" /t "REG_DWORD" /d "0" /f
       } | Out-Null
     ) -join ''
@@ -1557,7 +1565,7 @@ $XmlWriter.WriteStartDocument()
       "`n"
       "`t`t`treg.exe add $([System.Char]34)HKLM\Software\Policies\Microsoft\Edge\Recommended$([System.Char]34) /v $([System.Char]34)StartupBoostEnabled$([System.Char]34) /t $([System.Char]34)REG_DWORD$([System.Char]34) /d $([System.Char]34)0$([System.Char]34) /f`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         reg.exe add "HKLM\Software\Policies\Microsoft\Edge\Recommended" /v "StartupBoostEnabled" /t "REG_DWORD" /d "0" /f
       } | Out-Null
     ) -join ''
@@ -1580,7 +1588,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  New-ItemProperty -Path $([System.Char]34)HKLM:\SOFTWARE\Policies\Microsoft\Windows\Personalization$([System.Char]34) -Name $([System.Char]39)NoLockScreen$([System.Char]39) -PropertyType $([System.Char]39)DWORD$([System.Char]39) -Value $([System.Char]39)1$([System.Char]39)`n"
       "`t`t`t}`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         try {
           Get-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Personalization" -ErrorAction 'Stop'
         } catch {
@@ -1608,7 +1616,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  New-ItemProperty -Path $([System.Char]34)HKLM:\Software\Microsoft\Command Processor$([System.Char]34) -Name $([System.Char]39)AutoRun$([System.Char]39) -PropertyType $([System.Char]39)STRING$([System.Char]39) -Value $([System.Char]34)cd\ && cls$([System.Char]34)`n"
       "`t`t`t}`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         try {
           Get-ItemProperty -Path "HKLM:\Software\Microsoft\Command Processor" -Name 'AutoRun' -ErrorAction 'Stop'
         } catch {
@@ -1679,7 +1687,7 @@ $XmlWriter.WriteStartDocument()
       #endregion
 
 
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         $SpecializeScriptBlocks = $(
           {& 'C:\Windows\Setup\Scripts\Windows Update-PAUSE.ps1'}
           {& 'C:\Windows\Setup\Scripts\No non-GPO audit policy settings.ps1'}
@@ -2075,7 +2083,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  New-ItemProperty @InputHT`n"
       "`t`t`t}`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         $path = "Registry::HKEY_USERS\DefaultUser\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Modules\GlobalSettings\Sizer"
         $name = 'PageSpaceControlSizer'
         $RegItem = try {
@@ -2109,7 +2117,7 @@ $XmlWriter.WriteStartDocument()
       "`n"
       "`t`t`tSet-ItemProperty -LiteralPath $([System.Char]34)Registry::HKEY_USERS\DefaultUser\Control Panel\Accessibility\Keyboard Preference$([System.Char]34) -Name $([System.Char]39)On$([System.Char]39) -Value $([System.Char]39)1$([System.Char]39) -Verbose`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         Set-ItemProperty -LiteralPath "Registry::HKEY_USERS\DefaultUser\Control Panel\Accessibility\Keyboard Preference" -Name 'On' -Value '1' -Verbose
       } | Out-Null
     ) -join ''
@@ -2532,7 +2540,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  New-ItemProperty @InputHT`n"
       "`t`t`t}`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         #reg.exe add "HKU\DefaultUser\Software\Policies\Microsoft\Windows\WindowsCopilot" /v TurnOffWindowsCopilot /t REG_DWORD /d 1 /f
         $path = "Registry::HKEY_USERS\DefaultUser\Software\Policies\Microsoft\Windows"
         $name = 'WindowsCopilot'
@@ -2831,7 +2839,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  New-ItemProperty @InputHT`n"
       "`t`t`t}`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         ## Show all icons in the System Tray. Do not collapse system tray icons into a sub-menu
 
         # reg.exe add "HKU\DefaultUser\Software\Policies\Microsoft\Windows\Explorer" /v "StartLayoutFile" /t "REG_SZ" /d "C:\Windows\Setup\Scripts\TaskbarLayoutModification.xml" /f
@@ -2913,7 +2921,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  Set-ItemProperty @InputHT`n"
       "`t`t`t}`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         # reg.exe add "HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v ShowTaskViewButton /t REG_DWORD /d 0 /f
         # Set-ItemProperty -LiteralPath "Registry::HKU\DefaultUser\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name 'ShowTaskViewButton' -Type 'DWORD' -Value "0x0" -Force -Verbose
         $path = "Registry::HKEY_USERS\DefaultUser\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
@@ -2990,7 +2998,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  }`n"
       "`t`t`t}`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         $names = @(
           'ContentDeliveryAllowed'
           'FeatureManagementEnabled'
@@ -3066,7 +3074,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  New-ItemProperty @InputHT`n"
       "`t`t`t}`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         # reg.exe add "HKU\DefaultUser\Control Panel\Accessibility\StickyKeys" /v Flags /t REG_SZ /d 10 /f
         $path = "Registry::HKEY_USERS\DefaultUser\Control Panel\Accessibility\StickyKeys"
         $name = 'Flags'
@@ -3702,7 +3710,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t}`n"
       "`t`t`tSet-ItemProperty -Path `$path -Name $([System.Char]39)TaskbarMn$([System.Char]39) -Value $([System.Char]39)0$([System.Char]39)`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         $path = "HKU:\$((Get-LocalUser ${explorer.exe Owner} -ErrorAction 'Stop').sid.value)\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
         try {
           Get-Item -Path $path -Name 'TaskbarMn' -ErrorAction 'Stop'
@@ -3722,7 +3730,7 @@ $XmlWriter.WriteStartDocument()
       "`n"
       "`t`t`tGet-AppxPackage -Name $([System.Char]39)Microsoft.Windows.Ai.Copilot.Provider$([System.Char]39) -Verbose | Remove-AppxPackage -Verbose`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         Get-AppxPackage -Name 'Microsoft.Windows.Ai.Copilot.Provider' -Verbose | Remove-AppxPackage -Verbose
       } | Out-Null
     ) -join ''
@@ -3736,7 +3744,7 @@ $XmlWriter.WriteStartDocument()
       "`n"
       "`t`t`t[System.Diagnostics.EventLog]::WriteEntry( $([System.Char]39)UnattendGenerator$([System.Char]39), $([System.Char]34)User $([System.Char]39)`$env:USERNAME$([System.Char]39) has requested to unlock the Start menu layout.$([System.Char]34), [System.Diagnostics.EventLogEntryType]::Information, 1 )`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         [System.Diagnostics.EventLog]::WriteEntry( 'UnattendGenerator', "User '$env:USERNAME' has requested to unlock the Start menu layout.", [System.Diagnostics.EventLogEntryType]::Information, 1 )
       } | Out-Null
     ) -join ''
@@ -3774,7 +3782,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  }`n"
       "`t`t`t}`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         $paths = @(
           "$env:SystemDrive\Users\${explorer.exe Owner}\Desktop\Microsoft Edge.lnk"
           "$env:SystemDrive\Users\${explorer.exe Owner}\OneDrive\Desktop\Microsoft Edge.lnk"
@@ -3805,7 +3813,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`tSet-ItemProperty @InputHT -Name $([System.Char]39)(Default)$([System.Char]39) -Value $([System.Char]39)$([System.Char]39) -Type $([System.Char]39)String$([System.Char]39)`n"
       "`t`t`t# reg.exe add $([System.Char]34)HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32$([System.Char]34) /ve /f;`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         $InputHT = @{
           Path        = 'Registry::HKEY_CURRENT_USER\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32'
           ErrorAction = 'SilentlyContinue'
@@ -3827,7 +3835,7 @@ $XmlWriter.WriteStartDocument()
       "`n"
       "`t`t`tSet-ItemProperty -LiteralPath $([System.Char]39)Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search$([System.Char]39) -Name $([System.Char]39)SearchboxTaskbarMode$([System.Char]39) -Type $([System.Char]39)DWord$([System.Char]39) -Value $([System.Char]39)0$([System.Char]39) -Verbose`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         Set-ItemProperty -LiteralPath 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search' -Name 'SearchboxTaskbarMode' -Type 'DWord' -Value '0' -Verbose
       } | Out-Null
     ) -join ''
@@ -3877,7 +3885,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`tforeach (`$guid in `$guids) {Set-ItemProperty -Path `$path -Name `$guid -Value $([System.Char]39)1$([System.Char]39) -Type $([System.Char]39)DWord$([System.Char]39) -Verbose}`n"
       "`t`t`tSet-ItemProperty -Path `$path -Name $([System.Char]39){645ff040-5081-101b-9f08-00aa002f954e}$([System.Char]39) -Value $([System.Char]39)0$([System.Char]39) -Type $([System.Char]39)DWord$([System.Char]39) -Verbose`n"
       "`t`t"
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         $path = 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu'
         New-Item -Path $path -Force
         $guids = @(
@@ -4993,7 +5001,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`tStart-Sleep 20`n"
       "`t`t"
       #endregion
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         # Restore Credential Manager data |
         #"$usb0\$ProjectTitle\sec\$ProjectTitle.crd" | Set-Clipboard
         #"$env:DSC_CFG_ROOT\$ProjectTitle\sec\$ProjectTitle.crd" | Set-Clipboard
@@ -5552,7 +5560,7 @@ $XmlWriter.WriteStartDocument()
       #endregion
 
 
-      { # ConvertTo-HereStringCompatible |
+      { # Created with ConvertTo-HereStringCompatible |
         #region | Classes/Functions/Variables defined before launching a chronological unit |
         $ProjectName = "$ProjectTitle"
         # ".s" stands for "dot-sourced"
