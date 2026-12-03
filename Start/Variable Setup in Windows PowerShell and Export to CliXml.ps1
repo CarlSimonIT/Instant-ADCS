@@ -86,6 +86,10 @@ ${Early Local Admin UserNames for OS Deploy} = foreach ($CanonicalName in ${Cano
 }
 $HT.Add('Early Local Admin UserNames for OS Deploy',${Early Local Admin UserNames for OS Deploy})
 
+. "$PSScriptRoot\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\File-based DNS Naming.ps1"
+$HT.Add('Zone Title 00_Non-AD DNS',${Zone Title 00_Non-AD DNS})
+$HT.Add('Zone Title 01_Non-AD DNS',${Zone Title 01_Non-AD DNS})
+
 $path = "$PSScriptRoot\..\..\.CommonItems\Variables $TimeDate.clixml"
 $file = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'File' -Force}      
 Export-CliXml -Path $path -InputObject ($HT)
