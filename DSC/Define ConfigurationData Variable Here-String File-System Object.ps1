@@ -18670,7 +18670,7 @@
           )
           #endregion
 
-          #region | Active Directory prior to PKI | Mammoth AD |
+          #region | Active Directory prior to PKI |
           'Everything AD' = $(
             #region |  |
             Write-Host -Object "\_____/ Everything AD-START"; ${Onion5 START} = [System.DateTime]::Now
@@ -20932,12 +20932,12 @@
               $LabelGamma = $(
                 #region | Tier-scope Variables |
                 $label = $LabelGamma
-                Write-Host -Object "\______/ $label-START"; ${Onion6 START} = [System.DateTime]::Now
+                Write-Host -Object "\______/ Active Directory Security $label-START"; ${Onion6 START} = [System.DateTime]::Now
                 ${Us OU} = "OU=Us,OU=$label,OU=Org,$AD_DN"
                 ${Gs OU} = "OU=Gs,OU=$label,OU=Org,$AD_DN"
                 ${Cs OU} = "OU=Cs,OU=$label,OU=Org,$AD_DN"
                 ${FQDN of AD Forest Creator} = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + '.' + $AD_DNS
-                $RgUpnSuffix = ${Upn Suffix Gamma}
+                ${UPN Suffix-Accounts in Restricted Group} = ${Upn Suffix Gamma}
                 #endregion
                 @( # Is there a reason this single hashtable is wrapped in an array? 
                   @{
@@ -23215,7 +23215,7 @@
                     #region | "AD Gamma-AccountGroupOPE-Run 00 with System account.ps1" |
                     #region | Group Administrators-$LabelGamma |
                     "AD User Accounts_Group Administrators-$label" = $(
-                      Write-Host -Object "\_______/ $label-AccountGroupOPE-START"; ${Onion7 START} = [System.DateTime]::Now
+                      Write-Host -Object "\_______/ Active Directory Security $label-AccountGroupOPE-START"; ${Onion7 START} = [System.DateTime]::Now
                       #region |  |
                       ${Path in Domain Partition} = ${Us OU}
                       #endregion
@@ -24410,7 +24410,7 @@
                           ${Path in Domain Partition} = ${Gs OU}
                           #region | Credentials |
                           $UpnPrefix = "Group Administrator 1"
-                          $UpnSuffix = $RgUpnSuffix
+                          $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                           $upn = "$UpnPrefix@$UpnSuffix"
                           $un = [p2k]::un($upn)
                           $HT = @{Target = $upn; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
@@ -24784,7 +24784,7 @@
                       ${Path in Domain Partition} = ${Us OU}
                       #endregion
                       @(
-                        $($UpnPrefix = 'RSOP Planner 0'; $UpnSuffix = $RgUpnSuffix;
+                        $($UpnPrefix = 'RSOP Planner 0'; $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group};
                           #region |  |
                           #region | Credentials |
                           $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
@@ -24844,7 +24844,7 @@
                             PsDscRunAsCredential      = $PsDscRunAsCredential
                           }
                         )
-                        $($UpnPrefix = 'RSOP Planner 1'; $UpnSuffix = $RgUpnSuffix;
+                        $($UpnPrefix = 'RSOP Planner 1'; $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group};
                           #region |  |
                           $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
 
@@ -24920,7 +24920,7 @@
                           ${Path in Domain Partition} = ${Gs OU}
                           #region | Credentials |
                           $UpnPrefix = "Group Administrator 1"
-                          $UpnSuffix = $RgUpnSuffix
+                          $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                           $upn = "$UpnPrefix@$UpnSuffix"
                           $un = [p2k]::un($upn)
                           $HT = @{Target = $upn; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
@@ -25192,7 +25192,7 @@
                           ${Path in Domain Partition} = ${Gs OU}
                           #region | Credentials |
                           $UpnPrefix = "Group Administrator 0"
-                          $UpnSuffix = $RgUpnSuffix
+                          $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                           $upn = "$UpnPrefix@$UpnSuffix"
                           $un = [p2k]::un($upn)
                           $HT = @{Target = $upn; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
@@ -25464,7 +25464,7 @@
                           ${Path in Domain Partition} = ${Gs OU}
                           #region | Credentials |
                           $UpnPrefix = "Group Administrator 0"
-                          $UpnSuffix = $RgUpnSuffix
+                          $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                           $upn = "$UpnPrefix@$UpnSuffix"
                           $un = [p2k]::un($upn)
                           $HT = @{Target = $upn; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
@@ -25967,7 +25967,7 @@
                           }
                         )
                       )
-                      Write-Host -Object "\_______/ $label-AccountGroupOPE-FINISH" -NoNewLine; ${Onion7 FINISH} = [System.DateTime]::Now; ${Onion7 Timespan} = ${Onion7 FINISH} - ${Onion7 START}; Write-Host -Object "  $(${Onion7 Timespan}.TotalSeconds.ToString('n3'))s"
+                      Write-Host -Object "\_______/ Active Directory Security $label-AccountGroupOPE-FINISH" -NoNewLine; ${Onion7 FINISH} = [System.DateTime]::Now; ${Onion7 Timespan} = ${Onion7 FINISH} - ${Onion7 START}; Write-Host -Object "  $(${Onion7 Timespan}.TotalSeconds.ToString('n3'))s"
                     )
                     #endregion
                     #region | Overprivileged Domain Joiners-$LabelGamma |
@@ -25977,14 +25977,14 @@
                     #region | "AD Gamma-User Accounts + Restricted Group-Run 00 with System account.ps1" |
                     #region | Administrators-$LabelGamma (544) |
                     "AD User Accounts $($label)_Administrators"  = $(
-                      Write-Host -Object "\_______/ $label-User Accounts + Restricted Group-START"; ${Onion7 START} = [System.DateTime]::Now
+                      Write-Host -Object "\_______/ Active Directory Security $label-User Accounts + Restricted Group-START"; ${Onion7 START} = [System.DateTime]::Now
                       #region |  |
                       ${Path in Domain Partition} = ${Us OU}
                       #endregion
                       $($UpnPrefix = 'Administrator 0'; 
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -26045,7 +26045,7 @@
                       $($UpnPrefix = 'Administrator 1'; 
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -26189,7 +26189,7 @@
                       $($UpnPrefix = 'User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -26250,7 +26250,7 @@
                       $($UpnPrefix = 'User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -26394,7 +26394,7 @@
                       $($UpnPrefix = 'Guest 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -26455,7 +26455,7 @@
                       $($UpnPrefix = 'Guest 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -26599,7 +26599,7 @@
                       $($UpnPrefix = 'Power User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -26660,7 +26660,7 @@
                       $($UpnPrefix = 'Power User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -26804,7 +26804,7 @@
                       $($UpnPrefix = 'Backup Operator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -26865,7 +26865,7 @@
                       $($UpnPrefix = 'Backup Operator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -27009,7 +27009,7 @@
                       $($UpnPrefix = 'Replicator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -27070,7 +27070,7 @@
                       $($UpnPrefix = 'Replicator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -27214,7 +27214,7 @@
                       $($UpnPrefix = 'Remote Desktop User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -27275,7 +27275,7 @@
                       $($UpnPrefix = 'Remote Desktop User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -27419,7 +27419,7 @@
                       $($UpnPrefix = 'Network Configuration Operator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -27480,7 +27480,7 @@
                       $($UpnPrefix = 'Network Configuration Operator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -27624,7 +27624,7 @@
                       $($UpnPrefix = 'Performance Monitor User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -27690,7 +27690,7 @@
                       $($UpnPrefix = 'Performance Monitor User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -27834,7 +27834,7 @@
                       $($UpnPrefix = 'Performance Log User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -27895,7 +27895,7 @@
                       $($UpnPrefix = 'Performance Log User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -28039,7 +28039,7 @@
                       $($UpnPrefix = 'Distributed COM User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -28100,7 +28100,7 @@
                       $($UpnPrefix = 'Distributed COM User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -28244,7 +28244,7 @@
                       $($UpnPrefix = 'Cryptographic Operator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -28305,7 +28305,7 @@
                       $($UpnPrefix = 'Cryptographic Operator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -28449,7 +28449,7 @@
                       $($UpnPrefix = 'Event Log Reader 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -28510,7 +28510,7 @@
                       $($UpnPrefix = 'Event Log Reader 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -28654,7 +28654,7 @@
                       $($UpnPrefix = 'Certificate Service DCOM Access 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -28715,7 +28715,7 @@
                       $($UpnPrefix = 'Certificate Service DCOM Access 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -28859,7 +28859,7 @@
                       $($UpnPrefix = 'Hyper-V Administrator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -28920,7 +28920,7 @@
                       $($UpnPrefix = 'Hyper-V Administrator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -29064,7 +29064,7 @@
                       $($UpnPrefix = 'Access Control Assistance Operator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -29125,7 +29125,7 @@
                       $($UpnPrefix = 'Access Control Assistance Operator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -29269,7 +29269,7 @@
                       $($UpnPrefix = 'Remote Management User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -29330,7 +29330,7 @@
                       $($UpnPrefix = 'Remote Management User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -29474,7 +29474,7 @@
                       $($UpnPrefix = 'Storage Replica Administrator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -29535,7 +29535,7 @@
                       $($UpnPrefix = 'Storage Replica Administrator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -29679,7 +29679,7 @@
                       $($UpnPrefix = 'Device Owner 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -29740,7 +29740,7 @@
                       $($UpnPrefix = 'Device Owner 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -29884,7 +29884,7 @@
                       $($UpnPrefix = 'User Mode Hardware Operator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -29945,7 +29945,7 @@
                       $($UpnPrefix = 'User Mode Hardware Operator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -30089,7 +30089,7 @@
                       $($UpnPrefix = 'OpenSSH User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -30150,7 +30150,7 @@
                       $($UpnPrefix = 'OpenSSH User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -30284,7 +30284,7 @@
                           }
                         }
                       }
-                      Write-Host -Object "\_______/ $label-User Accounts + Restricted Group-FINISH" -NoNewLine; ${Onion7 FINISH} = [System.DateTime]::Now; ${Onion7 Timespan} = ${Onion7 FINISH} - ${Onion7 START}; Write-Host -Object "  $(${Onion7 Timespan}.TotalSeconds.ToString('n3'))s"
+                      Write-Host -Object "\_______/ Active Directory Security $label-User Accounts + Restricted Group-FINISH" -NoNewLine; ${Onion7 FINISH} = [System.DateTime]::Now; ${Onion7 Timespan} = ${Onion7 FINISH} - ${Onion7 START}; Write-Host -Object "  $(${Onion7 Timespan}.TotalSeconds.ToString('n3'))s"
                     )
                     #endregion
                     #endregion
@@ -30688,7 +30688,7 @@
                     #endregion
                   }
                 )
-                Write-Host -Object "\______/ $label-FINISH" -NoNewLine; ${Onion6 FINISH} = [System.DateTime]::Now; ${Onion6 Timespan} = ${Onion6 FINISH} - ${Onion6 START}; Write-Host -Object "  $(${Onion6 Timespan}.TotalSeconds.ToString('n3'))s"
+                Write-Host -Object "\______/ Active Directory Security $label-FINISH" -NoNewLine; ${Onion6 FINISH} = [System.DateTime]::Now; ${Onion6 Timespan} = ${Onion6 FINISH} - ${Onion6 START}; Write-Host -Object "  $(${Onion6 Timespan}.TotalSeconds.ToString('n3'))s"
               )
               #endregion
 
@@ -30696,12 +30696,12 @@
               $LabelTheta = $(
                 #region | Tier-scope Variables |
                 $label = $LabelTheta
-                Write-Host -Object "\______/ $label-START"; ${Onion6 START} = [System.DateTime]::Now
+                Write-Host -Object "\______/ Active Directory Security $label-START"; ${Onion6 START} = [System.DateTime]::Now
                 ${Us OU} = "OU=Us,OU=$label,OU=Org,$AD_DN"
                 ${Gs OU} = "OU=Gs,OU=$label,OU=Org,$AD_DN"
                 ${Cs OU} = "OU=Cs,OU=$label,OU=Org,$AD_DN"
                 ${FQDN of AD Forest Creator} = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + '.' + $AD_DNS
-                $RgUpnSuffix = ${Upn Suffix Theta}
+                ${UPN Suffix-Accounts in Restricted Group} = ${Upn Suffix Theta}
                 #endregion
                 @(
                   @{
@@ -31244,7 +31244,7 @@
                     #region | "AD Theta-AccountGroupOPE-Run 00 with System account.ps1" |
                     #region | Group Administrators-$LabelTheta |
                     "AD User Accounts_Group Administrators-$label" = $(
-                      Write-Host -Object "\_______/ $label-AccountGroupOPE-START"; ${Onion7 START} = [System.DateTime]::Now
+                      Write-Host -Object "\_______/ Active Directory Security $label-AccountGroupOPE-START"; ${Onion7 START} = [System.DateTime]::Now
                       #region |  |
                       ${Path in Domain Partition} = ${Us OU}
                       #endregion
@@ -32439,7 +32439,7 @@
                           ${Path in Domain Partition} = ${Gs OU}
                           #region | Credentials |
                           $UpnPrefix = "Group Administrator 1"
-                          $UpnSuffix = $RgUpnSuffix
+                          $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                           $upn = "$UpnPrefix@$UpnSuffix"
                           $un = [p2k]::un($upn)
                           $HT = @{Target = $upn; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
@@ -32813,7 +32813,7 @@
                       ${Path in Domain Partition} = ${Us OU}
                       #endregion
                       @(
-                        $($UpnPrefix = 'RSOP Planner 0'; $UpnSuffix = $RgUpnSuffix;
+                        $($UpnPrefix = 'RSOP Planner 0'; $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group};
                           #region |  |
                           #region | Credentials |
                           $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
@@ -32873,7 +32873,7 @@
                             PsDscRunAsCredential      = $PsDscRunAsCredential
                           }
                         )
-                        $($UpnPrefix = 'RSOP Planner 1'; $UpnSuffix = $RgUpnSuffix;
+                        $($UpnPrefix = 'RSOP Planner 1'; $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group};
                           #region |  |
                           $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
 
@@ -32949,7 +32949,7 @@
                           ${Path in Domain Partition} = ${Gs OU}
                           #region | Credentials |
                           $UpnPrefix = "Group Administrator 1"
-                          $UpnSuffix = $RgUpnSuffix
+                          $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                           $upn = "$UpnPrefix@$UpnSuffix"
                           $un = [p2k]::un($upn)
                           $HT = @{Target = $upn; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
@@ -33221,7 +33221,7 @@
                           ${Path in Domain Partition} = ${Gs OU}
                           #region | Credentials |
                           $UpnPrefix = "Group Administrator 0"
-                          $UpnSuffix = $RgUpnSuffix
+                          $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                           $upn = "$UpnPrefix@$UpnSuffix"
                           $un = [p2k]::un($upn)
                           $HT = @{Target = $upn; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
@@ -33493,7 +33493,7 @@
                           ${Path in Domain Partition} = ${Gs OU}
                           #region | Credentials |
                           $UpnPrefix = "Group Administrator 0"
-                          $UpnSuffix = $RgUpnSuffix
+                          $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                           $upn = "$UpnPrefix@$UpnSuffix"
                           $un = [p2k]::un($upn)
                           $HT = @{Target = $upn; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
@@ -33996,7 +33996,7 @@
                           }
                         )
                       )
-                      Write-Host -Object "\_______/ $label-AccountGroupOPE-FINISH" -NoNewLine; ${Onion7 FINISH} = [System.DateTime]::Now; ${Onion7 Timespan} = ${Onion7 FINISH} - ${Onion7 START}; Write-Host -Object "  $(${Onion7 Timespan}.TotalSeconds.ToString('n3'))s"
+                      Write-Host -Object "\_______/ Active Directory Security $label-AccountGroupOPE-FINISH" -NoNewLine; ${Onion7 FINISH} = [System.DateTime]::Now; ${Onion7 Timespan} = ${Onion7 FINISH} - ${Onion7 START}; Write-Host -Object "  $(${Onion7 Timespan}.TotalSeconds.ToString('n3'))s"
                     )
                     #endregion
                     #region | Overprivileged Domain Joiners-$LabelTheta |
@@ -34012,7 +34012,7 @@
                       $($UpnPrefix = 'Administrator 0'; 
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -34073,7 +34073,7 @@
                       $($UpnPrefix = 'Administrator 1'; 
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -34217,7 +34217,7 @@
                       $($UpnPrefix = 'User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -34278,7 +34278,7 @@
                       $($UpnPrefix = 'User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -34422,7 +34422,7 @@
                       $($UpnPrefix = 'Guest 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -34483,7 +34483,7 @@
                       $($UpnPrefix = 'Guest 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -34627,7 +34627,7 @@
                       $($UpnPrefix = 'Power User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -34688,7 +34688,7 @@
                       $($UpnPrefix = 'Power User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -34832,7 +34832,7 @@
                       $($UpnPrefix = 'Backup Operator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -34893,7 +34893,7 @@
                       $($UpnPrefix = 'Backup Operator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -35037,7 +35037,7 @@
                       $($UpnPrefix = 'Replicator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -35098,7 +35098,7 @@
                       $($UpnPrefix = 'Replicator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -35242,7 +35242,7 @@
                       $($UpnPrefix = 'Remote Desktop User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -35303,7 +35303,7 @@
                       $($UpnPrefix = 'Remote Desktop User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -35447,7 +35447,7 @@
                       $($UpnPrefix = 'Network Configuration Operator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -35508,7 +35508,7 @@
                       $($UpnPrefix = 'Network Configuration Operator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -35652,7 +35652,7 @@
                       $($UpnPrefix = 'Performance Monitor User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -35718,7 +35718,7 @@
                       $($UpnPrefix = 'Performance Monitor User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -35862,7 +35862,7 @@
                       $($UpnPrefix = 'Performance Log User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -35923,7 +35923,7 @@
                       $($UpnPrefix = 'Performance Log User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -36067,7 +36067,7 @@
                       $($UpnPrefix = 'Distributed COM User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -36128,7 +36128,7 @@
                       $($UpnPrefix = 'Distributed COM User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -36272,7 +36272,7 @@
                       $($UpnPrefix = 'Cryptographic Operator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -36333,7 +36333,7 @@
                       $($UpnPrefix = 'Cryptographic Operator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -36477,7 +36477,7 @@
                       $($UpnPrefix = 'Event Log Reader 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -36538,7 +36538,7 @@
                       $($UpnPrefix = 'Event Log Reader 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -36682,7 +36682,7 @@
                       $($UpnPrefix = 'Certificate Service DCOM Access 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -36743,7 +36743,7 @@
                       $($UpnPrefix = 'Certificate Service DCOM Access 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -36887,7 +36887,7 @@
                       $($UpnPrefix = 'Hyper-V Administrator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -36948,7 +36948,7 @@
                       $($UpnPrefix = 'Hyper-V Administrator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -37092,7 +37092,7 @@
                       $($UpnPrefix = 'Access Control Assistance Operator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -37153,7 +37153,7 @@
                       $($UpnPrefix = 'Access Control Assistance Operator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -37297,7 +37297,7 @@
                       $($UpnPrefix = 'Remote Management User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -37358,7 +37358,7 @@
                       $($UpnPrefix = 'Remote Management User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -37502,7 +37502,7 @@
                       $($UpnPrefix = 'Storage Replica Administrator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -37563,7 +37563,7 @@
                       $($UpnPrefix = 'Storage Replica Administrator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -37707,7 +37707,7 @@
                       $($UpnPrefix = 'Device Owner 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -37768,7 +37768,7 @@
                       $($UpnPrefix = 'Device Owner 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -37912,7 +37912,7 @@
                       $($UpnPrefix = 'User Mode Hardware Operator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -37973,7 +37973,7 @@
                       $($UpnPrefix = 'User Mode Hardware Operator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -38117,7 +38117,7 @@
                       $($UpnPrefix = 'OpenSSH User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -38178,7 +38178,7 @@
                       $($UpnPrefix = 'OpenSSH User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -38708,7 +38708,7 @@
 
                   }
                 )
-                Write-Host -Object "\______/ $label-FINISH" -NoNewLine; ${Onion6 FINISH} = [System.DateTime]::Now; ${Onion6 Timespan} = ${Onion6 FINISH} - ${Onion6 START}; Write-Host -Object "  $(${Onion6 Timespan}.TotalSeconds.ToString('n3'))s"
+                Write-Host -Object "\______/ Active Directory Security $label-FINISH" -NoNewLine; ${Onion6 FINISH} = [System.DateTime]::Now; ${Onion6 Timespan} = ${Onion6 FINISH} - ${Onion6 START}; Write-Host -Object "  $(${Onion6 Timespan}.TotalSeconds.ToString('n3'))s"
               )
 
               <#
@@ -38719,12 +38719,12 @@
               $LabelKappa = $(
                 #region | Tier-scope Variables |
                 $label = $LabelKappa
-                Write-Host -Object "\______/ $label-START"; ${Onion6 START} = [System.DateTime]::Now
+                Write-Host -Object "\______/ Active Directory Security $label-START"; ${Onion6 START} = [System.DateTime]::Now
                 ${Us OU} = "OU=Us,OU=$label,OU=Org,$AD_DN"
                 ${Gs OU} = "OU=Gs,OU=$label,OU=Org,$AD_DN"
                 ${Cs OU} = "OU=Cs,OU=$label,OU=Org,$AD_DN"
                 ${FQDN of AD Forest Creator} = [QuickMgmtCnameConversion]::CN($NodeMgmtCname) + '.' + $AD_DNS
-                $RgUpnSuffix = ${Upn Suffix Kappa}
+                ${UPN Suffix-Accounts in Restricted Group} = ${Upn Suffix Kappa}
                 #endregion
                 @(
                   @{
@@ -39062,7 +39062,7 @@
                     #region | "AD Kappa-AccountGroupOPE-Run 00 with System account.ps1" |
                     #region | Group Administrators-$LabelKappa |
                     "AD User Accounts_Group Administrators-$label" = $(
-                      Write-Host -Object "\_______/ $label-AccountGroupOPE-START"; ${Onion7 START} = [System.DateTime]::Now
+                      Write-Host -Object "\_______/ Active Directory Security $label-AccountGroupOPE-START"; ${Onion7 START} = [System.DateTime]::Now
                       #region |  |
                       ${Path in Domain Partition} = ${Us OU}
                       #endregion
@@ -40257,7 +40257,7 @@
                           ${Path in Domain Partition} = ${Gs OU}
                           #region | Credentials |
                           $UpnPrefix = "Group Administrator 1"
-                          $UpnSuffix = $RgUpnSuffix
+                          $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                           $upn = "$UpnPrefix@$UpnSuffix"
                           $un = [p2k]::un($upn)
                           $HT = @{Target = $upn; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
@@ -40631,7 +40631,7 @@
                       ${Path in Domain Partition} = ${Us OU}
                       #endregion
                       @(
-                        $($UpnPrefix = 'RSOP Planner 0'; $UpnSuffix = $RgUpnSuffix;
+                        $($UpnPrefix = 'RSOP Planner 0'; $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group};
                           #region |  |
                           #region | Credentials |
                           $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
@@ -40691,7 +40691,7 @@
                             PsDscRunAsCredential      = $PsDscRunAsCredential
                           }
                         )
-                        $($UpnPrefix = 'RSOP Planner 1'; $UpnSuffix = $RgUpnSuffix;
+                        $($UpnPrefix = 'RSOP Planner 1'; $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group};
                           #region |  |
                           $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
 
@@ -40767,7 +40767,7 @@
                           ${Path in Domain Partition} = ${Gs OU}
                           #region | Credentials |
                           $UpnPrefix = "Group Administrator 1"
-                          $UpnSuffix = $RgUpnSuffix
+                          $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                           $upn = "$UpnPrefix@$UpnSuffix"
                           $un = [p2k]::un($upn)
                           $HT = @{Target = $upn; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
@@ -41039,7 +41039,7 @@
                           ${Path in Domain Partition} = ${Gs OU}
                           #region | Credentials |
                           $UpnPrefix = "Group Administrator 0"
-                          $UpnSuffix = $RgUpnSuffix
+                          $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                           $upn = "$UpnPrefix@$UpnSuffix"
                           $un = [p2k]::un($upn)
                           $HT = @{Target = $upn; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
@@ -41311,7 +41311,7 @@
                           ${Path in Domain Partition} = ${Gs OU}
                           #region | Credentials |
                           $UpnPrefix = "Group Administrator 0"
-                          $UpnSuffix = $RgUpnSuffix
+                          $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                           $upn = "$UpnPrefix@$UpnSuffix"
                           $un = [p2k]::un($upn)
                           $HT = @{Target = $upn; Type = 'Generic'; Verbose = $false; ErrorAction = 'Stop'}
@@ -41814,7 +41814,7 @@
                           }
                         )
                       )
-                      Write-Host -Object "\_______/ $label-AccountGroupOPE-FINISH" -NoNewLine; ${Onion7 FINISH} = [System.DateTime]::Now; ${Onion7 Timespan} = ${Onion7 FINISH} - ${Onion7 START}; Write-Host -Object "  $(${Onion7 Timespan}.TotalSeconds.ToString('n3'))s"
+                      Write-Host -Object "\_______/ Active Directory Security $label-AccountGroupOPE-FINISH" -NoNewLine; ${Onion7 FINISH} = [System.DateTime]::Now; ${Onion7 Timespan} = ${Onion7 FINISH} - ${Onion7 START}; Write-Host -Object "  $(${Onion7 Timespan}.TotalSeconds.ToString('n3'))s"
                     )
                     #endregion
                     #region | Overprivileged Domain Joiners-$LabelKappa |
@@ -41830,7 +41830,7 @@
                       $($UpnPrefix = 'Administrator 0'; 
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -41891,7 +41891,7 @@
                       $($UpnPrefix = 'Administrator 1'; 
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -42035,7 +42035,7 @@
                       $($UpnPrefix = 'User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -42096,7 +42096,7 @@
                       $($UpnPrefix = 'User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -42240,7 +42240,7 @@
                       $($UpnPrefix = 'Guest 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -42301,7 +42301,7 @@
                       $($UpnPrefix = 'Guest 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -42445,7 +42445,7 @@
                       $($UpnPrefix = 'Power User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -42506,7 +42506,7 @@
                       $($UpnPrefix = 'Power User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -42650,7 +42650,7 @@
                       $($UpnPrefix = 'Backup Operator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -42711,7 +42711,7 @@
                       $($UpnPrefix = 'Backup Operator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -42855,7 +42855,7 @@
                       $($UpnPrefix = 'Replicator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -42916,7 +42916,7 @@
                       $($UpnPrefix = 'Replicator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -43060,7 +43060,7 @@
                       $($UpnPrefix = 'Remote Desktop User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -43121,7 +43121,7 @@
                       $($UpnPrefix = 'Remote Desktop User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -43265,7 +43265,7 @@
                       $($UpnPrefix = 'Network Configuration Operator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -43326,7 +43326,7 @@
                       $($UpnPrefix = 'Network Configuration Operator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -43470,7 +43470,7 @@
                       $($UpnPrefix = 'Performance Monitor User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -43536,7 +43536,7 @@
                       $($UpnPrefix = 'Performance Monitor User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -43680,7 +43680,7 @@
                       $($UpnPrefix = 'Performance Log User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -43741,7 +43741,7 @@
                       $($UpnPrefix = 'Performance Log User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -43885,7 +43885,7 @@
                       $($UpnPrefix = 'Distributed COM User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -43946,7 +43946,7 @@
                       $($UpnPrefix = 'Distributed COM User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -44090,7 +44090,7 @@
                       $($UpnPrefix = 'Cryptographic Operator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -44151,7 +44151,7 @@
                       $($UpnPrefix = 'Cryptographic Operator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -44295,7 +44295,7 @@
                       $($UpnPrefix = 'Event Log Reader 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -44356,7 +44356,7 @@
                       $($UpnPrefix = 'Event Log Reader 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -44500,7 +44500,7 @@
                       $($UpnPrefix = 'Certificate Service DCOM Access 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -44561,7 +44561,7 @@
                       $($UpnPrefix = 'Certificate Service DCOM Access 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -44705,7 +44705,7 @@
                       $($UpnPrefix = 'Hyper-V Administrator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -44766,7 +44766,7 @@
                       $($UpnPrefix = 'Hyper-V Administrator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -44910,7 +44910,7 @@
                       $($UpnPrefix = 'Access Control Assistance Operator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -44971,7 +44971,7 @@
                       $($UpnPrefix = 'Access Control Assistance Operator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -45115,7 +45115,7 @@
                       $($UpnPrefix = 'Remote Management User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -45176,7 +45176,7 @@
                       $($UpnPrefix = 'Remote Management User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -45320,7 +45320,7 @@
                       $($UpnPrefix = 'Storage Replica Administrator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -45381,7 +45381,7 @@
                       $($UpnPrefix = 'Storage Replica Administrator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -45525,7 +45525,7 @@
                       $($UpnPrefix = 'Device Owner 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -45586,7 +45586,7 @@
                       $($UpnPrefix = 'Device Owner 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -45730,7 +45730,7 @@
                       $($UpnPrefix = 'User Mode Hardware Operator 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -45791,7 +45791,7 @@
                       $($UpnPrefix = 'User Mode Hardware Operator 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -45935,7 +45935,7 @@
                       $($UpnPrefix = 'OpenSSH User 0';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -45996,7 +45996,7 @@
                       $($UpnPrefix = 'OpenSSH User 1';
                         #region |  |
                         #region | Credentials |
-                        $UpnSuffix = $RgUpnSuffix
+                        $UpnSuffix = ${UPN Suffix-Accounts in Restricted Group}
                         $UserPrincipalName = "$UpnPrefix@$UpnSuffix"
                         $UserName = [p2k]::un($UserPrincipalName)
 
@@ -46135,7 +46135,7 @@
                     #endregion
                   }
                 )
-                Write-Host -Object "\______/ $label-FINISH" -NoNewLine; ${Onion6 FINISH} = [System.DateTime]::Now; ${Onion6 Timespan} = ${Onion6 FINISH} - ${Onion6 START}; Write-Host -Object "  $(${Onion6 Timespan}.TotalSeconds.ToString('n3'))s"
+                Write-Host -Object "\______/ Active Directory Security $label-FINISH" -NoNewLine; ${Onion6 FINISH} = [System.DateTime]::Now; ${Onion6 Timespan} = ${Onion6 FINISH} - ${Onion6 START}; Write-Host -Object "  $(${Onion6 Timespan}.TotalSeconds.ToString('n3'))s"
               )
 
               <#
@@ -49028,7 +49028,7 @@
                     Edit Security... > 
                     Add Groups of trusted computer account creators and owners to the Allow permission
 
-                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
+                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
                     Elevation of Privilege Vulnerability from CVE-2022-38042
                     start msedge.exe 'https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-38042'
                   #>
@@ -50247,7 +50247,7 @@
                     Add Groups of trusted computer account creators and owners to the Allow permission
 
 
-                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
+                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
                     Elevation of Privilege Vulnerability from CVE-2022-38042
                     https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-38042
                   #>
@@ -50902,7 +50902,7 @@
                     Add Groups of trusted computer account creators and owners to the Allow permission
 
 
-                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
+                    KB5020276ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂNetjoin: Domain join hardening changes
                     Elevation of Privilege Vulnerability from CVE-2022-38042
                     https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-38042
                   #>
