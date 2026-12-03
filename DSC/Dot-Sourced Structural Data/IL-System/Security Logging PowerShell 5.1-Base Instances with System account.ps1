@@ -7,8 +7,89 @@
   start msedge.exe 'https://gpedit.tplant.com.au/en-us/policy/Microsoft.Policies.PowerShell/EnableTranscripting/'
 #>
 
-<# Notes from Chapter 18 of PowerShell Cookbook (4th Edition) |
+<# Confirm PowerShell Engine logging functionality |
+  $Milliseconds = 2*60*60*1000
+  $EventID = 400
+  $file = New-TemporaryFile
+  $XmlFile = Rename-Item -Path "$file" -NewName $($file.BaseName + '.xml') -PassThru
+  $XmlWriterSettings = [System.Xml.XmlWriterSettings]::New()
+  $XmlWriterSettings.OmitXmlDeclaration = $true
+  $XmlWriterSettings.NewLineOnAttributes = $false
+  $XmlWriterSettings.Indent = $true
+  $XmlWriter = [System.Xml.XmlWriter]::Create($XmlFile.FullName,$XmlWriterSettings)
+  $XmlWriter.WriteStartDocument()
+    $XmlWriter.WriteStartElement('QueryList')
+      $XmlWriter.WriteStartElement('Query')
+        $XmlWriter.WriteAttributeString('Id','0')
+        $XmlWriter.WriteAttributeString('Path','Windows PowerShell')
+        $XmlWriter.WriteStartElement('Select')
+          $XmlWriter.WriteAttributeString('Path','Windows PowerShell')
+          $XmlWriter.WriteString("*[System[(Level=0 or Level=1 or Level=2 or Level=3 or Level=4 or Level=5) and (EventID=$EventID) and TimeCreated[timediff(@SystemTime) <= $Milliseconds]]]")
+        $XmlWriter.WriteEndElement()
+      $XmlWriter.WriteEndElement()
+    $XmlWriter.WriteEndElement()
+  $XmlWriter.WriteEndDocument()
+  $XmlWriter.Close()
+  $XmlDocument = [System.Xml.XmlDocument](Get-Content -Path $XmlFile.FullName -Raw)
+  $ELRs = Get-WinEvent -FilterXml $XmlDocument
+  $ELRs[0] | Format-List -Property *
+#>
 
+<# Confirm PowerShell Module logging functionality |
+  $Milliseconds = 12*60*60*1000
+  $EventID = 4103
+  $file = New-TemporaryFile
+  $XmlFile = Rename-Item -Path "$file" -NewName $($file.BaseName + '.xml') -PassThru
+  $XmlWriterSettings = [System.Xml.XmlWriterSettings]::New()
+  $XmlWriterSettings.OmitXmlDeclaration = $true
+  $XmlWriterSettings.NewLineOnAttributes = $false
+  $XmlWriterSettings.Indent = $true
+  $XmlWriter = [System.Xml.XmlWriter]::Create($XmlFile.FullName,$XmlWriterSettings)
+  $XmlWriter.WriteStartDocument()
+    $XmlWriter.WriteStartElement('QueryList')
+      $XmlWriter.WriteStartElement('Query')
+        $XmlWriter.WriteAttributeString('Id','0')
+        $XmlWriter.WriteAttributeString('Path','Microsoft-Windows-PowerShell/Operational')
+        $XmlWriter.WriteStartElement('Select')
+          $XmlWriter.WriteAttributeString('Path','Microsoft-Windows-PowerShell/Operational')
+          $XmlWriter.WriteString("*[System[(Level=0 or Level=1 or Level=2 or Level=3 or Level=4 or Level=5) and (EventID=$EventID) and TimeCreated[timediff(@SystemTime) <= $Milliseconds]]]")
+        $XmlWriter.WriteEndElement()
+      $XmlWriter.WriteEndElement()
+    $XmlWriter.WriteEndElement()
+  $XmlWriter.WriteEndDocument()
+  $XmlWriter.Close()
+  $XmlDocument = [System.Xml.XmlDocument](Get-Content -Path $XmlFile.FullName -Raw)
+  $ELRs = Get-WinEvent -FilterXml $XmlDocument
+  $ELRs[0] | Format-List -Property *
+#>
+
+<# Confirm PowerShell Script Block logging functionality |
+  Read-Host -Prompt 'Supply a sensitive string' -AsSecureString
+  $Milliseconds = 5*1000
+  $EventID = 4104
+  $file = New-TemporaryFile
+  $XmlFile = Rename-Item -Path "$file" -NewName $($file.BaseName + '.xml') -PassThru
+  $XmlWriterSettings = [System.Xml.XmlWriterSettings]::New()
+  $XmlWriterSettings.OmitXmlDeclaration = $true
+  $XmlWriterSettings.NewLineOnAttributes = $false
+  $XmlWriterSettings.Indent = $true
+  $XmlWriter = [System.Xml.XmlWriter]::Create($XmlFile.FullName,$XmlWriterSettings)
+  $XmlWriter.WriteStartDocument()
+    $XmlWriter.WriteStartElement('QueryList')
+      $XmlWriter.WriteStartElement('Query')
+        $XmlWriter.WriteAttributeString('Id','0')
+        $XmlWriter.WriteAttributeString('Path','Microsoft-Windows-PowerShell/Operational')
+        $XmlWriter.WriteStartElement('Select')
+          $XmlWriter.WriteAttributeString('Path','Microsoft-Windows-PowerShell/Operational')
+          $XmlWriter.WriteString("*[System[(Level=0 or Level=1 or Level=2 or Level=3 or Level=4 or Level=5) and (EventID=$EventID) and TimeCreated[timediff(@SystemTime) <= $Milliseconds]]]")
+        $XmlWriter.WriteEndElement()
+      $XmlWriter.WriteEndElement()
+    $XmlWriter.WriteEndElement()
+  $XmlWriter.WriteEndDocument()
+  $XmlWriter.Close()
+  $XmlDocument = [System.Xml.XmlDocument](Get-Content -Path $XmlFile.FullName -Raw)
+  $ELRs = Get-WinEvent -FilterXml $XmlDocument
+  $ELRs[-1] | Select-Object -ExpandProperty 'Message'
 #>
 
 ${Strict PowerShell 5.1 Trackers} = $Node.'Strict PowerShell 5.1 Trackers'
