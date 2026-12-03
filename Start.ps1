@@ -104,7 +104,6 @@ param (
   $CloningRepoPath = "$env:UserProfile\GitHub\CarlSimonIT"; $CloningRepoFolder = try {Get-Item -Path $CloningRepoPath -ErrorAction 'Stop'} catch {New-Item -Path $CloningRepoPath -ItemType 'Directory' -Force}; Set-Location -Path "$CloningRepoFolder"
   Set-ExecutionPolicy -ExecutionPolicy 'RemoteSigned' -Scope 'Process' -Force; 
   ipmo "$env:UserProfile\GitHub\CarlSimonIT\Instant-ADCS\A0\HereStringConversionModule.psm1"; 
-  $HT = @{'Bitwarden Account Email Address' = 'pwdsec3@gmail.com'; 'Folder Fully Qualified Name' = 'Instant-ADCS'; BadPassword = 'BadPassword!'; 'NetBIOS Name of Root Domain in AD Forest' = 'BlackCoffee'; 'Substring from DNS Namespace of Root Domain in AD Forest' = 'pacific-beverage'; & '.\Instant-ADCS\Start.ps1' @HT; Set-Location -Path 'C:\'; (Get-Job).Where({$_.State -ne 'Running'}) | Remove-Job; Get-Job | Format-Table -AutoSize; 
   Set-ExecutionPolicy -ExecutionPolicy 'RemoteSigned' -Scope 'Process' -Force; $CloningRepoPath = "$env:UserProfile\GitHub\CarlSimonIT"; $CloningRepoFolder = try {Get-Item -Path $CloningRepoPath -ErrorAction 'Stop'} catch {New-Item -Path $CloningRepoPath -ItemType 'Directory' -Force}; Set-Location -Path "$CloningRepoFolder"; $HT = @{'Bitwarden Account Email Address' = 'pwdsec3@gmail.com'; 'Folder Fully Qualified Name' = 'Instant-ADCS'; BadPassword = 'BadPassword!'; 'NetBIOS Name of Root Domain in AD Forest' = 'BlackCoffee'; 'Substring from DNS Namespace of Root Domain in AD Forest' = 'pacific-beverage'}; & '.\Instant-ADCS\Start.ps1' @HT; Set-Location -Path 'C:\'; (Get-Job).Where({$_.State -ne 'Running'}) | Remove-Job; Get-Job | Format-Table -AutoSize; 
   (Get-Job).Where({$_.State -ne 'Running'}) | Remove-Job; Get-Job | Format-Table -AutoSize; 
   Clear-Host
@@ -261,36 +260,31 @@ $HT = @{
 . "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Regular Expression Patterns.ps1"
 #endregion
 #region | Install machine-scope PowerShell 7 and register Event Logging Manifest |
-<#
-  ${Win32_Product Name} = Get-CimInstance -ClassName 'Win32_Product' `
-  | Where-Object -FilterScript {$_.Name -eq 'PowerShell 7-x64'} `
-  | Select-Object -ExpandProperty 'Name'
-#>
-
 ${Win32_Product Name} = Get-ChildItem -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall' `
 | Where-Object -PipelineVariable 'Candidate Registry Key' -FilterScript {$_.Name -match "\{${regex literal GUID (Anchorless)}\}$([System.Char]36)"} `
 | ForEach-Object -Process {
   Get-ItemPropertyValue -Path ${Candidate Registry Key}.PSPath -Name 'DisplayName' | Where-Object -FilterScript {$_ -eq 'PowerShell 7-x64'}
 }
-
 if (${Win32_Product Name} -eq $null) {
   . powershell.exe -NoProfile -File "$PSScriptRoot\Start\Install machine-scope PowerShell 7 and register Event Logging Manifest.ps1"
 }
 
-# Verify beyond all doubt that PowerShell 7 is installed. 
-# Enumerate the list of Cultures defined on this machine with PowerShell 7. 
+#endregion
+#region | Enumerate the list of Cultures defined on this machine with PowerShell 7.  |
+# First, verify beyond all doubt that PowerShell 7 is installed. 
 # Windows PowerShell does not support the -ListAvailable parameter of Get-Culture
 ${Win32_Product Name} = Get-ChildItem -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall' `
 | Where-Object -PipelineVariable 'Candidate Registry Key' -FilterScript {$_.Name -match "\{${regex literal GUID (Anchorless)}\}$([System.Char]36)"} `
 | ForEach-Object -Process {
   Get-ItemPropertyValue -Path ${Candidate Registry Key}.PSPath -Name 'DisplayName' | Where-Object -FilterScript {$_ -eq 'PowerShell 7-x64'}
 }
-if (${Win32_Product Name} -eq $null) {
-  $IsPresent = Test-Path -Path "$PSScriptRoot\..\.CommonItems\Cultures Defined.clixml"
-  if (-not $IsPresent) {
-
+if ($null -ne ${Win32_Product Name}) {
+  ${Is Cultures Defined File Present?} = Test-Path -Path "$PSScriptRoot\..\.CommonItems\Cultures Defined.clixml"
+  if (-not ${Is Cultures Defined File Present?}) {
     ${Is Cultures Defined Complete?} = (Test-Path -Path "$PSScriptRoot\..\.CommonItems\Cultures Defined.clixml") -and (Test-Path -Path "$PSScriptRoot\..\.CommonItems\SubjectDN-Country-2 Char.clixml")
-    if (${Is Cultures Defined Complete?}) {
+    Write-HOst -Object "`${Is Cultures Defined Complete?} = ${Is Cultures Defined Complete?}"
+    pause
+    if (-not ${Is Cultures Defined Complete?}) {
       . "$env:ProgramFiles\PowerShell\7\pwsh.exe" -NoProfile -File "$PSScriptRoot\Start\Cultures Defined.ps1"
     }
   }
@@ -918,6 +912,14 @@ if (${Dell WinPE Driver Pack A11 File} -eq $null) {
     } | Out-Null
   }
 }
+
+
+
+# 'https://ftp.ext.hp.com/pub/softpaq/sp173001-173500/sp173204.exe'
+# 'https://ftp.ext.hp.com/pub/caps-softpaq/cmit/HP_WinPE_DriverPack.html'
+# 'https://ftp.ext.hp.com/pub/caps-softpaq/cmit/softpaq/WinPE11.html'
+
+
 #endregion
 #region | External Removable Bootable Media > Clear Disk > EFS (EFI System Partition) |
 . "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
@@ -1036,7 +1038,7 @@ $path = "$PSScriptRoot\..\.CommonItems\Offline WU\Drivers"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 Write-Host -Object "`n  Prepare your Drivers folder. Press Enter when ready to proceed.`n" -ForegroundColor $(rFc)
 <#
-  $drivers128 = 'D:'
+  $drivers128 = 'I:'
   $destination = "$env:UserProfile\GitHub\CarlSimonIT\.CommonItems\Offline WU\Drivers"
 
   $HT = @{
@@ -1627,21 +1629,19 @@ if ($DetectionSet -gt 0) {
 #>
 #endregion
 #region | Download latest version of Visual Studio Code | Download OneDriveSetup.exe |
+#region | Download system installer file for x64 Visual Studio Code |
 $path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\Visual Studio Code\##"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-<# Download Latest Version of Visual Studio Code |
-  start msedge.exe 'https://code.visualstudio.com/sha/download?build=stable&os=win32-x64'
-#>
 
 $FilesInFolder = Get-ChildItem -Path "$folder" -Filter "VSCodeSetup-x64-*.exe" -Recurse
 if ($FilesInFolder -eq $null) {
-  Write-Host -Object "`nNo system installation file for Visual Studio Code detected in directory`n" -ForegroundColor $(rFc)
+  Write-Host -Object "`nNo system installation file for Visual Studio Code detected in this directory:" -ForegroundColor $(rFc)
   Write-Host -Object "`n  '$folder'`n" -ForegroundColor $(rFc)
   pause
-  Write-Host -Object "`nMicrosoft Edge will now launch and download the latest version of Visual Studio Code from:`n" -ForegroundColor $(rFc)
+  Write-Host -Object "`nMicrosoft Edge will now launch and download the latest version of Visual Studio Code from:" -ForegroundColor $(rFc)
   Write-Host -Object "`n  'https://code.visualstudio.com/sha/download?build=stable&os=win32-x64'`n" -ForegroundColor $(rFc)
   pause
-  Write-Host -Object "`n  Press Enter to proceed with the download of Visual Studio Code`n  " -ForegroundColor $(rFc)
+  Write-Host -Object "`n  Press Enter to proceed with the download of Visual Studio Code.`n  NOTE: Visual Studio Code will not be installed on this technician PC.`n" -ForegroundColor $(rFc)
   pause
   Start-Process -FilePath 'msedge.exe' -ArgumentList @('https://code.visualstudio.com/sha/download?build=stable&os=win32-x64')
   Start-Sleep 10
@@ -1651,22 +1651,24 @@ if ($FilesInFolder -eq $null) {
   | Select-Object -Last 1 `
   | Copy-Item -Destination "$folder"
 }
-
-
+$FilesInFolder = Get-ChildItem -Path "$folder" -Filter "VSCodeSetup-x64-*.exe" -Recurse
+if ($null -ne $FilesInFolder) {
+  ${VSCode Installer on Fixed Disk} = Get-ChildItem -Path "$folder" -Filter "VSCodeSetup-x64-*.exe" -Recurse | Sort-Object LastWriteTime | Select-Object -Last 1
+}
+#endregion
+#region | Download OneDriveSetup.exe |
 $path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\OneDrive\##"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-<# Download Latest Version of OneDrive |
-  start msedge.exe 'https://go.microsoft.com/fwlink/p/?LinkID=2182910&clcid=0x409&culture=en-us&country=us'
-#>
+
 $FilesInFolder = Get-ChildItem -Path "$folder" -Filter "OneDriveSetup*.exe" -Recurse
 if ($FilesInFolder -eq $null) {
-  Write-Host -Object "`nNo system installation file for OneDrive detected in directory`n" -ForegroundColor $(rFc)
+  Write-Host -Object "`nNo system installation file for OneDrive detected in this directory" -ForegroundColor $(rFc)
   Write-Host -Object "`n  '$folder'`n" -ForegroundColor $(rFc)
   pause
-  Write-Host -Object "`nMicrosoft Edge will now launch and download the latest version of OneDrive from:`n" -ForegroundColor $(rFc)
+  Write-Host -Object "`nMicrosoft Edge will now launch and download the latest version of OneDrive from:" -ForegroundColor $(rFc)
   Write-Host -Object "`n  'https://go.microsoft.com/fwlink/p/?LinkID=2182910&clcid=0x409&culture=en-us&country=us'`n" -ForegroundColor $(rFc)
   pause
-  Write-Host -Object "`n  Press Enter to proceed with the download of OneDrive`n  " -ForegroundColor $(rFc)
+  Write-Host -Object "`n  Press Enter to proceed with the download of OneDriveSetup.exe`n  NOTE: OneDrive will not be installed on this technician PC.`n" -ForegroundColor $(rFc)
   pause
   Start-Process -FilePath 'msedge.exe' -ArgumentList @('https://go.microsoft.com/fwlink/p/?LinkID=2182910&clcid=0x409&culture=en-us&country=us')
   Start-Sleep 10
@@ -1676,9 +1678,15 @@ if ($FilesInFolder -eq $null) {
   | Select-Object -Last 1 `
   | Copy-Item -Destination "$folder"
 }
-
+${Is OneDriveSetup.exe Present on Fixed Disk?} = Test-Path -Path "$folder\OneDriveSetup.exe"
+if (${Is OneDriveSetup.exe Present on Fixed Disk?}) {
+  ${OneDrive Installer on Fixed Disk} = Get-Item -Path "$folder\OneDriveSetup.exe"
+  ${OneDrive ProductVersion on Fixed Disk} = ${OneDrive Installer on Fixed Disk} | Select-Object -ExpandProperty 'VersionInfo' | Select-Object -ExpandProperty 'ProductVersion'
+}
 #endregion
-#region | Download latest version of the Windows Sysinternals Suite |
+#endregion
+#region | Download latest version of the Windows Sysinternals Suites |
+#region | Sysinternals tools for Client and Server versions of Windows |
 $ZipFileBaseName = 'SysinternalsSuite'
 $path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
@@ -1707,9 +1715,8 @@ if (-not $IsPresent) {
     } | Out-Null
   }
 }
-
-
-
+#endregion
+#region | Sysinternals tools for NanoServer |
 $ZipFileBaseName = 'SysinternalsSuite-Nano'
 $path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
@@ -1738,12 +1745,7 @@ if (-not $IsPresent) {
     } | Out-Null
   }
 }
-
-
-
-
-
-
+#endregion
 #endregion
 #endregion
 #region | Misc. |
@@ -1947,7 +1949,6 @@ if ($null -ne $usb0) {
     }
   }
   #endregion
-
   #region | Windows ADK + WinPE offline installation components |
   $ZipFileBaseName = 'Windows ADK 2026-09'
   ${Job-Name} = "Copy of '$ZipFileBaseName' .zip file from Local Fixed Disk to External Removable Media"
@@ -2052,10 +2053,37 @@ if ($null -ne $usb0) {
     }
   }
   #endregion
-
   #region | Visual Studio Code |
+  $path = "$usb0\$ProjectTitle\cfg\installs\Visual Studio Code\##"; 
+  $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+
+  ${VSCode Installer on External Media} = Get-ChildItem -Path "$folder" -Filter "VSCodeSetup-x64-*.exe" -Recurse | Sort-Object LastWriteTime | Select-Object -Last 1
+  if ($null -ne ${VSCode Installer on External Media}) {
+    ${Is there mismatch between installer on external media vs fixed disk?} = ${VSCode Installer on Fixed Disk}.BaseName -ne ${VSCode Installer on External Media}.BaseName
+    if (${Is there mismatch between installer on external media vs fixed disk?}) {
+      Remove-Item -Path ${VSCode Installer on External Media}.FullName
+      Copy-Item -Path ${VSCode Installer on Fixed Disk}.FullName -Destination "$folder"
+    }
+  } else {
+    Copy-Item -Path ${VSCode Installer on Fixed Disk}.FullName -Destination "$folder"
+  }
   #endregion
   #region | OneDrive |
+  $path = "$usb0\$ProjectTitle\cfg\installs\OneDrive\##"; 
+  $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+
+  ${Is OneDriveSetup.exe Present on External Media?} = Test-Path -Path "$usb0\$ProjectTitle\cfg\installs\OneDrive\##\OneDriveSetup.exe"
+  if (${Is OneDriveSetup.exe Present on External Media?}) {
+    ${OneDrive Installer on External Media} = Get-Item -Path "$usb0\$ProjectTitle\cfg\installs\OneDrive\##\OneDriveSetup.exe"
+    ${OneDrive ProductVersion on External Media} = ${OneDrive Installer on External Media} | Select-Object -ExpandProperty 'VersionInfo' | Select-Object -ExpandProperty 'ProductVersion'
+    ${Is there mismatch between installer on external media vs fixed disk?} = ${OneDrive ProductVersion on External Media} -ne ${OneDrive ProductVersion on Fixed Disk}
+    if (${Is there mismatch between installer on external media vs fixed disk?}) {
+      Remove-Item -Path ${OneDrive Installer on External Media}.FullName
+      Copy-Item -Path ${OneDrive Installer on Fixed Disk}.FullName -Destination "$folder"
+    }
+  } else {
+    Copy-Item -Path ${OneDrive Installer on Fixed Disk}.FullName -Destination "$folder"
+  }
   #endregion
   #region | MikroTik WinBox |
   #endregion
