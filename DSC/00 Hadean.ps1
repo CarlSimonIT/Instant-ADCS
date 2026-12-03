@@ -57,6 +57,8 @@ Configuration $InstanceName {
   Import-DscResource -ModuleName 'AdHocInstantAdcsDsc'          -ModuleVersion 0.4.0
   Import-DscResource -ModuleName 'ComputerManagementDsc'        -ModuleVersion 10.0.1
   Import-DscResource -ModuleName 'CertificateDsc'               -ModuleVersion 6.1.0
+  Import-DscResource -ModuleName 'xComputerManagement'          -ModuleVersion 4.1.0.0
+  Import-DscResource -ModuleName 'xPendingReboot'               -ModuleVersion 0.4.0.0
   #endregion
 
   Node 'localhost' {
@@ -184,7 +186,7 @@ Configuration $InstanceName {
     #region | One-time Generation of New Random %ComputerNames% |
     ${Is file with new random %ComputerNames% present at time of MOF compilation} = Test-Path -Path "$Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt"
     if (-not ${Is file with new random %ComputerNames% present at time of MOF compilation}) {
-      File "New Random ComputerName for primordial Unclustered Hyper-V Host" {
+      File "New Random ComputerName with Computer resource for primordial Unclustered Hyper-V Host" {
         DestinationPath = "$Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt"
         Attributes      = @('ReadOnly')
         Contents        = $(('WIN-' + ([System.IO.Path]::GetRandomFileName()) -replace '\.','' -join '').ToUpper())
@@ -198,15 +200,15 @@ Configuration $InstanceName {
     }
     #region | Rename Computer and Reboot |
     if (${Is file with new random %ComputerNames% present at time of MOF compilation}) {
-      Computer "New Random ComputerName for primordial Unclustered Hyper-V Host" {
+      Computer "New Random ComputerName with Computer resource for primordial Unclustered Hyper-V Host" {
         Name                  = $(Get-Content -Path "$Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt")
-        Description           = 'Description TBD'
-        WorkGroupName         = 'NoNetwork'
+        Description           = $([QuickMgmtCnameConversion]::ComputerDescriptionBeforeDomainJoin(${DSC Authoring Station Mgmt Cname}))
+        WorkGroupName         = 'NETW0RK'
         DependsOn             = [System.String[]]@(
           "[WindowsEventLogChannelThatIsENABLEDforDscTracking]Debug channel for the Microsoft-Windows-Dsc event log provider on localhost"
         )
       }
-      PendingReboot "New Random ComputerName for primordial Unclustered Hyper-V Host" {
+      PendingReboot "New Random ComputerName with Computer resource for primordial Unclustered Hyper-V Host" {
         Name                        = "Hostname change on ${DSC Authoring Station Mgmt Cname} leads to Pending Reboot"
         SkipPendingComputerRename   = $false
         SkipCcmClientSDK            = $false
@@ -214,7 +216,7 @@ Configuration $InstanceName {
         SkipPendingFileRename       = $false
         SkipWindowsUpdate           = $false
         DependsOn                   = [System.String[]]@(
-          "[Computer]New Random ComputerName for primordial Unclustered Hyper-V Host"
+          "[Computer]New Random ComputerName with Computer resource for primordial Unclustered Hyper-V Host"
         )
       }
     }
@@ -395,13 +397,36 @@ Configuration $InstanceName {
                 xWindowsFeature "Install Hyper-V and only Hyper-V. IncludeAllSubfeature is FALSE" {
                   Name                 = 'Hyper-V'
                   IncludeAllSubfeature = $false
-                  LogPath              = "$env:ProgramData\$Name.log"
+                  LogPath              = "$env:ProgramData\Hyper-V.log"
                   Ensure               = 'Present'
                   DependsOn            = ${Dependency PrePKIGlobalCodeSignerSequence1}
                 }
                 ${Dependency Installation-HyperV} = [System.String[]]@(
                   "[xWindowsFeature]$('Install Hyper-V and only Hyper-V. IncludeAllSubfeature is FALSE')"
                 )
+                #region | SIGNAL | Has the 'Hyper-V' Windows Feature been installed at time of MOF compilation? |
+                ${Install State of Hyper-V Feature} = Get-WindowsFeature -Name 'Hyper-V' | Select-Object -ExpandProperty 'InstallState'
+                if (${Install State of Hyper-V Feature} -eq [Microsoft.Windows.ServerManager.Commands.InstallState]::Installed) {
+                  xComputer 'New Random ComputerName with xComputer resource for primordial Unclustered Hyper-V Host' {
+                    Name                        =       [System.String]$(Get-Content -Path "$Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt")
+                    Description                 =       [System.String]$([QuickMgmtCnameConversion]::ComputerDescriptionBeforeDomainJoin(${DSC Authoring Station Mgmt Cname}))
+                    WorkGroupName               =       [System.String]'NETW0RK'
+                    DependsOn                   =       ${Dependency Installation-HyperV}
+                  }
+                  ${Dependency %xComputerName% Update} = [System.String[]]@(
+                    '[xComputer]New Random ComputerName with xComputer resource for primordial Unclustered Hyper-V Host'
+                  )
+                  xPendingReboot 'New Random ComputerName with xComputer resource for primordial Unclustered Hyper-V Host' {
+                    Name                        = "Hostname change on ${DSC Authoring Station Mgmt Cname} leads to Pending Reboot"
+                    SkipPendingComputerRename   = $false
+                    SkipCcmClientSDK            = $false
+                    SkipComponentBasedServicing = $false
+                    SkipPendingFileRename       = $false
+                    SkipWindowsUpdate           = $false
+                    DependsOn                   = ${Dependency %xComputerName% Update}
+                  }
+                }
+                #endregion
               }
               #endregion
             }
