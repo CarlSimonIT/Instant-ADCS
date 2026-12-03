@@ -150,6 +150,7 @@ Set-ItemProperty -Path $path -Name 'IsReadOnly' -Value $true
 Remove-Variable -Name 'Here-String Precursor','Here-String'
 #endregion
 #endregion
+
 #region | Configuration |
 Configuration $InstanceName {
   #region | Import DSC Resources into the Configuration Document |
@@ -163,6 +164,7 @@ Configuration $InstanceName {
   Import-DscResource -ModuleName 'xCIMSecurity'                 -ModuleVersion 1.0.0.1
   Import-DscResource -ModuleName 'StorageDsc'                   -ModuleVersion 6.1.0
   Import-DscResource -ModuleName 'xComputerManagement'          -ModuleVersion 4.1.0.0
+  Import-DscResource -ModuleName 'xPendingReboot'               -ModuleVersion 0.4.0.0
   Import-DscResource -ModuleName 'HyperVDsc'                    -ModuleVersion 4.0.0
   Import-DscResource -ModuleName 'cHyper-V'                     -ModuleVersion 3.0.0.0
   #endregion
@@ -366,4 +368,3 @@ Get-Variable -Name 'Define ConfigurationData Variable Here-String Precursor' | R
 Get-Variable -Name 'Define ConfigurationData Variable Here-String' | Remove-Variable
 Get-Variable -Name 'Define ConfigurationData Variable' | Remove-Variable
 Get-Variable -Name 'ConfigurationData' | Remove-Variable
-
