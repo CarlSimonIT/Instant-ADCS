@@ -22,7 +22,24 @@ if ($null -ne ${Reboot After Updating %ComputerName%}) {
       DependsOn                   False     False StringArray     {}
     #>
 
-    PendingReboot ${Reboot After Updating %ComputerName%}.Resource_Title {
+    <# Older version using a 'PendingReboot' DSC Resource instance |
+      PendingReboot ${Reboot After Updating %ComputerName%}.Resource_Title {
+        Name                              =       [System.String]${Reboot After Updating %ComputerName%}.Name
+        SkipPendingComputerRename         =       [System.Boolean]${Reboot After Updating %ComputerName%}.SkipPendingComputerRename
+        SkipCcmClientSDK                  =       [System.Boolean]${Reboot After Updating %ComputerName%}.SkipCcmClientSDK
+        SkipComponentBasedServicing       =       [System.Boolean]${Reboot After Updating %ComputerName%}.SkipComponentBasedServicing
+        SkipPendingFileRename             =       [System.Boolean]${Reboot After Updating %ComputerName%}.SkipPendingFileRename
+        SkipWindowsUpdate                 =       [System.Boolean]${Reboot After Updating %ComputerName%}.SkipWindowsUpdate
+        #PsDscRunAsCredential             =       [PSCredential]${Reboot After Updating %ComputerName%}.PsDscRunAsCredential
+        DependsOn                         =       ${Dependency ComputerName_Update}  # what was I thinking on this one?! 
+      }
+
+      ${Dependency Reboot After Updating %ComputerName%} = [System.String[]]@(
+        "[PendingReboot]$(${Reboot After Updating %ComputerName%}.Resource_Title)"
+      )
+    #>
+
+    xPendingReboot ${Reboot After Updating %ComputerName%}.Resource_Title {
       Name                              =       [System.String]${Reboot After Updating %ComputerName%}.Name
       SkipPendingComputerRename         =       [System.Boolean]${Reboot After Updating %ComputerName%}.SkipPendingComputerRename
       SkipCcmClientSDK                  =       [System.Boolean]${Reboot After Updating %ComputerName%}.SkipCcmClientSDK
@@ -30,11 +47,11 @@ if ($null -ne ${Reboot After Updating %ComputerName%}) {
       SkipPendingFileRename             =       [System.Boolean]${Reboot After Updating %ComputerName%}.SkipPendingFileRename
       SkipWindowsUpdate                 =       [System.Boolean]${Reboot After Updating %ComputerName%}.SkipWindowsUpdate
       #PsDscRunAsCredential             =       [PSCredential]${Reboot After Updating %ComputerName%}.PsDscRunAsCredential
-      DependsOn                         =       ${Dependency ComputerName_Update}
+      DependsOn                         =       ${Dependency %ComputerName% Update}
     }
 
     ${Dependency Reboot After Updating %ComputerName%} = [System.String[]]@(
-      "[PendingReboot]$(${Reboot After Updating %ComputerName%}.Resource_Title)"
+      "[xPendingReboot]$(${Reboot After Updating %ComputerName%}.Resource_Title)"
     )
   }
 }
