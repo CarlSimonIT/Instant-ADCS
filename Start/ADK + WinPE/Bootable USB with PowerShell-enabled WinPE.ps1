@@ -46,13 +46,16 @@ ${startnet.cmd File Contents} = $(
   "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1$([System.Char]39)$([System.Char]34)`n"
   "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\20v1-MultiDrive-Prep.ps1$([System.Char]39)$([System.Char]34)`n"
   "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v1-x2cCopyOps.ps1$([System.Char]39)$([System.Char]34)`n"
+  "`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v2-DiskPartClean.ps1$([System.Char]39)$([System.Char]34)`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v2-OsDisk.ps1$([System.Char]39)$([System.Char]34)`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v2-DismLoad-ApplyImage.ps1$([System.Char]39)$([System.Char]34)`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v2-x2cCopyOps.ps1$([System.Char]39)$([System.Char]34)`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\99-MachineRecon.ps1$([System.Char]39)$([System.Char]34)`n"
-  "REM wpeutil.exe reboot`n"
-  "powershell.exe`n"
+  "`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\28-Firmware-Level-Settings.ps1$([System.Char]39)$([System.Char]34)`n"
+  "wpeutil.exe reboot`n"
+  "REM powershell.exe`n"
   "`t`t"
   #endregion
 
@@ -60,7 +63,7 @@ ${startnet.cmd File Contents} = $(
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     wpeinit.exe
-    powercfg.exe /s 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
+    powercfg.exe /SetActive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
     powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-ExecPol-FwCheck-PreDiskOps.ps1'"
     powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v1-DiskPartClean.ps1'"
     powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1'"
@@ -68,13 +71,16 @@ ${startnet.cmd File Contents} = $(
     powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1'"
     powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\20v1-MultiDrive-Prep.ps1'"
     powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v1-x2cCopyOps.ps1'"
+
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v2-DiskPartClean.ps1'"
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v2-OsDisk.ps1'"
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v2-DismLoad-ApplyImage.ps1'"
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v2-x2cCopyOps.ps1'"
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\99-MachineRecon.ps1'"
-    REM wpeutil.exe reboot
-    powershell.exe
+
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\28-Firmware-Level-Settings.ps1'"
+    wpeutil.exe reboot
+    REM powershell.exe
   } | Out-Null
   #########################################-BOUNDARY-#########################################
 ) -join ''
@@ -700,7 +706,6 @@ ${16v1-DismLoad-ApplyImage Command Here-String Precursor} = $(
       #endregion
       #region | Make the EFI System Partition (the EFS) bootable |
       . 'X:\Windows\System32\bcdboot.exe' "${LocalOS Volume Letter}\Windows" /l "en-us" /s "${EFI System Partition Volume Letter}" /f "UEFI"
-      #   . 'X:\Windows\System32\bcdedit.exe' /set {fwbootmgr} bootsequence {bootmgr}
       #endregion
       Remove-Item -Path "X:\Scriptoids\non-USB disks.clixml"
     }
@@ -1801,11 +1806,9 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
       #region | Copy into root of local OS volume the .clixml files that help resolve $env:DSC_CFG_ROOT and ${env:VM Folder Path} & ${env:VHD Folder Path} |
       Copy-Item -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -Destination "${LocalOS Volume Letter}\" -Verbose:$true
       Copy-Item -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -Destination "${LocalOS Volume Letter}\" -Verbose:$true
-      #Copy-Item -Path "X:\Scriptoids\DSC Volume DSC Partition DSC Disk CIM Instance.clixml" -Destination "${LocalOS Volume Letter}\"
 
       Copy-Item -Path "X:\Scriptoids\HvH Disk CIM Instance.clixml" -Destination "${LocalOS Volume Letter}\" -Verbose:$true
       Copy-Item -Path "X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml" -Destination "${LocalOS Volume Letter}\" -Verbose:$true
-      #Copy-Item -Path "X:\Scriptoids\HvH Volume HvH Partition HvH Disk CIM Instance.clixml" -Destination "${LocalOS Volume Letter}\"
       #endregion
     }
   } | Out-Null
@@ -3089,7 +3092,30 @@ ${24v2-x2cCopyOps Script Path} = "${WinPE Image Creation Parent Folder}\24v2-x2c
 Set-Content -Path ${24v2-x2cCopyOps Script Path} -Value (${24v2-x2cCopyOps Command Here-String})
 #endregion
 
+#region | Write "${env:.CommonItems}\WinPE\28-Firmware-Level-Settings.ps1" to the file system of the technician PC |
+${28-Firmware-Level-Settings Command Here-String Precursor} = $(
 
+  #region |  |
+  "`n"
+  "& {`n"
+  "  . $([System.Char]39)X:\Windows\System32\bcdedit.exe$([System.Char]39) /set {fwbootmgr} bootsequence {bootmgr}`n"
+  "}`n"
+  "`t`t"
+  #endregion
+
+  #########################################-BOUNDARY-#########################################
+  { # Create with ConvertTo-HereStringPrecursor |
+    & {
+      . 'X:\Windows\System32\bcdedit.exe' /set {fwbootmgr} bootsequence {bootmgr}
+    }
+  } | Out-Null
+  #########################################-BOUNDARY-#########################################
+) -join ''
+${28-Firmware-Level-Settings Command Here-String} = ${28-Firmware-Level-Settings Command Here-String Precursor}
+${28-Firmware-Level-Settings Command} = [ScriptBlock]::Create(${28-Firmware-Level-Settings Command Here-String})
+${28-Firmware-Level-Settings Script Path} = "${WinPE Image Creation Parent Folder}\28-Firmware-Level-Settings.ps1"
+Set-Content -Path ${28-Firmware-Level-Settings Script Path} -Value (${28-Firmware-Level-Settings Command Here-String})
+#endregion
 
 #region | Write "${env:.CommonItems}\WinPE\99-MachineRecon.ps1" to the file system of the technician PC |
 ${99-MachineRecon Command Here-String Precursor} = $(
@@ -3384,6 +3410,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\20v1-MultiDrive-Prep.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
   "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\24v1-x2cCopyOps.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
   "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\24v2-x2cCopyOps.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
+  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\28-Firmware-Level-Settings.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
   "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\99-MachineRecon.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
   "`n"
   "    `$path = $([System.Char]34)`${Mount Directory Path}\Scriptoids\5.1$([System.Char]34)`n"
@@ -3701,6 +3728,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
         Move-Item -Path "${WinPE Image Creation Parent Folder}\20v1-MultiDrive-Prep.ps1" -Destination "$folder"
         Move-Item -Path "${WinPE Image Creation Parent Folder}\24v1-x2cCopyOps.ps1" -Destination "$folder"
         Move-Item -Path "${WinPE Image Creation Parent Folder}\24v2-x2cCopyOps.ps1" -Destination "$folder"
+        Move-Item -Path "${WinPE Image Creation Parent Folder}\28-Firmware-Level-Settings.ps1" -Destination "$folder"
         Move-Item -Path "${WinPE Image Creation Parent Folder}\99-MachineRecon.ps1" -Destination "$folder"
 
         $path = "${Mount Directory Path}\Scriptoids\5.1"
