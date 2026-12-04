@@ -34,11 +34,10 @@ $__DirectoryForDscConfigs = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonI
 #region | Write "${env:.CommonItems}\WinPE\startnet.cmd" to the file system of the technician PC |
 ${startnet.cmd File Contents} = $(
 
-
   #region |  |
   "`n"
   "wpeinit.exe`n"
-  "powercfg.exe /s 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c`n"
+  "powercfg.exe /SetActive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c`n"
   "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-ExecPol-FwCheck-PreDiskOps.ps1$([System.Char]39)$([System.Char]34)`n"
   "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v1-DiskPartClean.ps1$([System.Char]39)$([System.Char]34)`n"
   "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1$([System.Char]39)$([System.Char]34)`n"
@@ -58,7 +57,6 @@ ${startnet.cmd File Contents} = $(
   "REM powershell.exe`n"
   "`t`t"
   #endregion
-
 
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
@@ -526,6 +524,15 @@ ${16v1-DismLoad-ApplyImage Command Here-String Precursor} = $(
   #region |  |
   "`n"
   "& {`n"
+  "  `${non-USB disks} = [System.Collections.ArrayList]::New()`n"
+  "  (Get-Disk).Where({`$_.BusType -match $([System.Char]39)NVMe|SATA$([System.Char]39)}) $([System.Char]96)`n"
+  "  | Sort-Object -Property $([System.Char]39)Size$([System.Char]39) $([System.Char]96)`n"
+  "  | ForEach-Object -Process {`n"
+  "    `${non-USB disks}.Add(`n"
+  "      `$_`n"
+  "    ) | Out-Null`n"
+  "  }`n"
+  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34) -InputObject (`${non-USB disks})`n"
   "  `$PSModuleInfo = Import-Module $([System.Char]39)Storage$([System.Char]39) -PassThru -Force`n"
   "  #region | Precursor Variable Series I |`n"
   "  `${Pattern UniqueId Raw} = $([System.Char]39)^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?`$$([System.Char]39)`n"
@@ -606,9 +613,7 @@ ${16v1-DismLoad-ApplyImage Command Here-String Precursor} = $(
   "  #endregion`n"
   "  #region | Make the EFI System Partition (the EFS) bootable |`n"
   "  . $([System.Char]39)X:\Windows\System32\bcdboot.exe$([System.Char]39) $([System.Char]34)`${LocalOS Volume Letter}\Windows$([System.Char]34) /l $([System.Char]34)en-us$([System.Char]34) /s $([System.Char]34)`${EFI System Partition Volume Letter}$([System.Char]34) /f $([System.Char]34)UEFI$([System.Char]34)`n"
-  "  #   . $([System.Char]39)X:\Windows\System32\bcdedit.exe$([System.Char]39) /set {fwbootmgr} bootsequence {bootmgr}`n"
   "  #endregion`n"
-  "  Remove-Variable -Name $([System.Char]39)non-USB disks$([System.Char]39)`n"
   "  Remove-Item -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34)`n"
   "}`n"
   "`t`t"
@@ -3098,7 +3103,12 @@ ${28-Firmware-Level-Settings Command Here-String Precursor} = $(
   #region |  |
   "`n"
   "& {`n"
-  "  . $([System.Char]39)X:\Windows\System32\bcdedit.exe$([System.Char]39) /set {fwbootmgr} bootsequence {bootmgr}`n"
+  "  `${OS Volume OS Partition OS Disk CIM Instance} = Get-Volume -FileSystemLabel $([System.Char]39)LocalOS$([System.Char]39)`n"
+  "  `${LocalOS Volume Letter} = [System.String]`${OS Volume OS Partition OS Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
+  "  `${FAT32 Volume on EFI System Partition OS Disk CIM Instance} = Get-Volume -FileSystemLabel $([System.Char]39)System$([System.Char]39)`n"
+  "  `${EFI System Partition Volume Letter} = [System.String]`${FAT32 Volume on EFI System Partition OS Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
+  "`n"
+  "  . $([System.Char]39)X:\Windows\System32\bcdedit.exe$([System.Char]39) /store $([System.Char]34)`${EFI System Partition Volume Letter}\EFI\Microsoft\Boot\BCD$([System.Char]34) /set $([System.Char]34){default}$([System.Char]34) device partition=`${EFI System Partition Volume Letter}`n"
   "}`n"
   "`t`t"
   #endregion
@@ -3106,7 +3116,12 @@ ${28-Firmware-Level-Settings Command Here-String Precursor} = $(
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
-      . 'X:\Windows\System32\bcdedit.exe' /set {fwbootmgr} bootsequence {bootmgr}
+      ${OS Volume OS Partition OS Disk CIM Instance} = Get-Volume -FileSystemLabel 'LocalOS'
+      ${LocalOS Volume Letter} = [System.String]${OS Volume OS Partition OS Disk CIM Instance}.DriveLetter + ':'
+      ${FAT32 Volume on EFI System Partition OS Disk CIM Instance} = Get-Volume -FileSystemLabel 'System'
+      ${EFI System Partition Volume Letter} = [System.String]${FAT32 Volume on EFI System Partition OS Disk CIM Instance}.DriveLetter + ':'
+
+      . 'X:\Windows\System32\bcdedit.exe' /store "${EFI System Partition Volume Letter}\EFI\Microsoft\Boot\BCD" /set "{default}" device partition=${EFI System Partition Volume Letter}
     }
   } | Out-Null
   #########################################-BOUNDARY-#########################################
