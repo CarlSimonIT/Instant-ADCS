@@ -505,7 +505,7 @@ $XmlWriter.WriteStartDocument()
               -join @(
                 "powershell.exe "
                 "-NoProfile "
-                "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
+                "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
                 "-Command "
                 $([System.Char]34)
                 "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
