@@ -1175,7 +1175,7 @@ if ($null -ne "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso
     ${Windows Server Image Index Set} = [System.UInt32[]]@(
       [System.UInt32][WindowsServerImageIndex]::StandardServerCore
       [System.UInt32][WindowsServerImageIndex]::StandardDesktopExperience
-      #[System.UInt32][WindowsServerImageIndex]::DatacenterServerCore
+      [System.UInt32][WindowsServerImageIndex]::DatacenterServerCore
       [System.UInt32][WindowsServerImageIndex]::DatacenterDesktopExperience
     )
     #endregion
@@ -1392,6 +1392,7 @@ $path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\PowerShel
 $WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.msi"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $FilePath = "$folder\PowerShell-7.$Minor.$Patch-win-x64.msi"
+${PowerShell 7.4 Fixed Disk Install File} = [System.IO.FileInfo]$FilePath
 $IsPresent = Test-Path -Path $FilePath
 if (-not $IsPresent) {
   $JobName = "Download PowerShell 7.$Minor.$Patch 64-bit .msi"
@@ -1427,6 +1428,7 @@ $path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\PowerShel
 $WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.msi"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $FilePath = "$folder\PowerShell-7.$Minor.$Patch-win-x64.msi"
+${PowerShell 7.5 Fixed Disk Install File} = [System.IO.FileInfo]$FilePath
 $IsPresent = Test-Path -Path $FilePath
 if (-not $IsPresent) {
   $JobName = "Download PowerShell 7.$Minor.$Patch 64-bit .msi"
@@ -1462,6 +1464,7 @@ $path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\PowerShel
 $WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.msi"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $FilePath = "$folder\PowerShell-7.$Minor.$Patch-win-x64.msi"
+${PowerShell 7.6 Fixed Disk Install File} = [System.IO.FileInfo]$FilePath
 $IsPresent = Test-Path -Path $FilePath
 if (-not $IsPresent) {
   $JobName = "Download PowerShell 7.$Minor.$Patch 64-bit .msi"
@@ -1497,14 +1500,15 @@ if (-not $IsPresent) {
 
 $Minor = 7
 $Patch = 0
-
+'https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/PowerShell-7.7.0-win-x64.zip'
 $path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.$Minor"
 $WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.zip"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $FilePath = "$folder\PowerShell-7.$Minor.$Patch-win-x64.zip"
+${PowerShell 7.7 Fixed Disk Install File} = [System.IO.FileInfo]$FilePath
 $IsPresent = Test-Path -Path $FilePath
 if (-not $IsPresent) {
-  $JobName = "Download PowerShell 7.$Minor.$Patch 64-bit .msi"
+  $JobName = "Download PowerShell 7.$Minor.$Patch 64-bit .zip"
   $RunningJob = Get-Job | Where-Object -FilterScript {
     $_.Name  -eq $JobName  -and `
     $_.State -eq 'Running'
@@ -2035,42 +2039,114 @@ if ($null -ne $usb0) {
     Copy-Item -Path ${OneDrive Installer on Fixed Disk}.FullName -Destination "$folder"
   }
   #endregion
+  #region | PowerShell 7 |
+  #region | 7.4 |
+  ${Present on Fixed Disk?} = Test-Path -Path ${PowerShell 7.4 Fixed Disk Install File}.FullName
+  if (${Present on Fixed Disk?}) {
+    $path = "$usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.4"; 
+    $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+    ${External Media Folder Contents} = Get-ChildItem -Path "$folder" -File -Recurse
+    if (${External Media Folder Contents} -eq $null) {
+      Copy-Item -Path ${PowerShell 7.4 Fixed Disk Install File}.FullName -Destination "$folder"
+    } else {
+      ${Is matched-name File on External Media?} = Test-Path -Path "$folder\$(${PowerShell 7.4 Fixed Disk Install File}.Name)"
+      if (${Is matched-name File on External Media?}) {
+        ${Hash on Fixed Disk} = (Get-FileHash -Path ${PowerShell 7.4 Fixed Disk Install File}.FullName -Algorithm 'SHA256').Hash
+        ${Hash on External Media} = (Get-FileHash -Path "$folder\$(${PowerShell 7.4 Fixed Disk Install File}.Name)" -Algorithm 'SHA256').Hash
+        ${Is matched-hash File on External Media?} = ${Hash on Fixed Disk} -eq ${Hash on External Media}
+        if (${Is matched-hash File on External Media?}) {
+          Write-Host -Object "`n  File '$(${PowerShell 7.4 Fixed Disk Install File}.Name)' already present on external media. No copy operation required.`n" -ForegroundColor $(rFc)
+        } else {
+          Remove-Item -Path "$folder\$(${PowerShell 7.4 Fixed Disk Install File}.Name)"
+          Copy-Item -Path ${PowerShell 7.4 Fixed Disk Install File}.FullName -Destination "$folder"
+        }
+      } else {
+        Copy-Item -Path ${PowerShell 7.4 Fixed Disk Install File}.FullName -Destination "$folder"
+      }
+    }
+  }
+  #endregion
+  #region | 7.5 |
+  ${Present on Fixed Disk?} = Test-Path -Path ${PowerShell 7.5 Fixed Disk Install File}.FullName
+  if (${Present on Fixed Disk?}) {
+    $path = "$usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.5"; 
+    $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+    ${External Media Folder Contents} = Get-ChildItem -Path "$folder" -File -Recurse
+    if (${External Media Folder Contents} -eq $null) {
+      Copy-Item -Path ${PowerShell 7.5 Fixed Disk Install File}.FullName -Destination "$folder"
+    } else {
+      ${Is matched-name File on External Media?} = Test-Path -Path "$folder\$(${PowerShell 7.5 Fixed Disk Install File}.Name)"
+      if (${Is matched-name File on External Media?}) {
+        ${Hash on Fixed Disk} = (Get-FileHash -Path ${PowerShell 7.5 Fixed Disk Install File}.FullName -Algorithm 'SHA256').Hash
+        ${Hash on External Media} = (Get-FileHash -Path "$folder\$(${PowerShell 7.5 Fixed Disk Install File}.Name)" -Algorithm 'SHA256').Hash
+        ${Is matched-hash File on External Media?} = ${Hash on Fixed Disk} -eq ${Hash on External Media}
+        if (${Is matched-hash File on External Media?}) {
+          Write-Host -Object "`n  File '$(${PowerShell 7.5 Fixed Disk Install File}.Name)' already present on external media. No copy operation required.`n" -ForegroundColor $(rFc)
+        } else {
+          Remove-Item -Path "$folder\$(${PowerShell 7.5 Fixed Disk Install File}.Name)"
+          Copy-Item -Path ${PowerShell 7.5 Fixed Disk Install File}.FullName -Destination "$folder"
+        }
+      } else {
+        Copy-Item -Path ${PowerShell 7.5 Fixed Disk Install File}.FullName -Destination "$folder"
+      }
+    }
+  }
+  #endregion
+  #region | 7.6 |
+  ${Present on Fixed Disk?} = Test-Path -Path ${PowerShell 7.6 Fixed Disk Install File}.FullName
+  if (${Present on Fixed Disk?}) {
+    $path = "$usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.6"; 
+    $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+    ${External Media Folder Contents} = Get-ChildItem -Path "$folder" -File -Recurse
+    if (${External Media Folder Contents} -eq $null) {
+      Copy-Item -Path ${PowerShell 7.6 Fixed Disk Install File}.FullName -Destination "$folder"
+    } else {
+      ${Is matched-name File on External Media?} = Test-Path -Path "$folder\$(${PowerShell 7.6 Fixed Disk Install File}.Name)"
+      if (${Is matched-name File on External Media?}) {
+        ${Hash on Fixed Disk} = (Get-FileHash -Path ${PowerShell 7.6 Fixed Disk Install File}.FullName -Algorithm 'SHA256').Hash
+        ${Hash on External Media} = (Get-FileHash -Path "$folder\$(${PowerShell 7.6 Fixed Disk Install File}.Name)" -Algorithm 'SHA256').Hash
+        ${Is matched-hash File on External Media?} = ${Hash on Fixed Disk} -eq ${Hash on External Media}
+        if (${Is matched-hash File on External Media?}) {
+          Write-Host -Object "`n  File '$(${PowerShell 7.6 Fixed Disk Install File}.Name)' already present on external media. No copy operation required.`n" -ForegroundColor $(rFc)
+        } else {
+          Remove-Item -Path "$folder\$(${PowerShell 7.6 Fixed Disk Install File}.Name)"
+          Copy-Item -Path ${PowerShell 7.6 Fixed Disk Install File}.FullName -Destination "$folder"
+        }
+      } else {
+        Copy-Item -Path ${PowerShell 7.6 Fixed Disk Install File}.FullName -Destination "$folder"
+      }
+    }
+  }
+  #endregion
+  #region | 7.7 |
+  ${Present on Fixed Disk?} = Test-Path -Path ${PowerShell 7.7 Fixed Disk Install File}.FullName
+  if (${Present on Fixed Disk?}) {
+    $path = "$usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.7"; 
+    $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+    ${External Media Folder Contents} = Get-ChildItem -Path "$folder" -File -Recurse
+    if (${External Media Folder Contents} -eq $null) {
+      Copy-Item -Path ${PowerShell 7.7 Fixed Disk Install File}.FullName -Destination "$folder"
+    } else {
+      ${Is matched-name File on External Media?} = Test-Path -Path "$folder\$(${PowerShell 7.7 Fixed Disk Install File}.Name)"
+      if (${Is matched-name File on External Media?}) {
+        ${Hash on Fixed Disk} = (Get-FileHash -Path ${PowerShell 7.7 Fixed Disk Install File}.FullName -Algorithm 'SHA256').Hash
+        ${Hash on External Media} = (Get-FileHash -Path "$folder\$(${PowerShell 7.7 Fixed Disk Install File}.Name)" -Algorithm 'SHA256').Hash
+        ${Is matched-hash File on External Media?} = ${Hash on Fixed Disk} -eq ${Hash on External Media}
+        if (${Is matched-hash File on External Media?}) {
+          Write-Host -Object "`n  File '$(${PowerShell 7.7 Fixed Disk Install File}.Name)' already present on external media. No copy operation required.`n" -ForegroundColor $(rFc)
+        } else {
+          Remove-Item -Path "$folder\$(${PowerShell 7.7 Fixed Disk Install File}.Name)"
+          Copy-Item -Path ${PowerShell 7.7 Fixed Disk Install File}.FullName -Destination "$folder"
+        }
+      } else {
+        Copy-Item -Path ${PowerShell 7.7 Fixed Disk Install File}.FullName -Destination "$folder"
+      }
+    }
+  }
+  #endregion
+  #endregion
   #region | MikroTik WinBox |
   #endregion
 }
-<#
-  Write-Host -Object "`nComparing two SHA256 hashes:`n" -ForegroundColor $(rFc)
-  ${Hash in usb0 Directory} = (Get-FileHash -Path "$path\Windows Server 2025.iso" -Algorithm 'SHA256').Hash
-  Write-Host -Object "`nComparing sizes of 'Windows Server 2025.iso' in usb0 directory vs Offline WU folder:`n" -ForegroundColor $(rFc)
-  ${Size in usb0 Directory} = (Get-Item -Path "$path\Windows Server 2025.iso").Length
-
-  if (Test-Path -Path "${Offline WU-Patched Server 2025 Folder}\Windows Server 2025.iso") {
-    ${Size in Offline WU} = (Get-Item -Path "${Offline WU-Patched Server 2025 Folder}\Windows Server 2025.iso").Length
-    Write-Host -Object "  `${Size in usb0 Directory} = ${Size in usb0 Directory}" -ForegroundColor $(rFc)
-    Write-Host -Object "  `${Size in Offline WU}     = ${Size in Offline WU}" -ForegroundColor $(rFc)
-
-    if (${Size in usb0 Directory} -ne ${Size in Offline WU}) {
-      Remove-Item -Path "$path\Windows Server 2025.iso"
-      Write-Host -Object "`nCopy Patched ISO file into usb0 directory`n" -ForegroundColor $(rFc)
-      Copy-Item -Path "${Offline WU-Patched Server 2025 Folder}\Windows Server 2025.iso" -Destination "$folder"
-    }
-
-    #${Hash in Offline WU} = (Get-FileHash -Path "${Offline WU-Patched Server 2025 Folder}\Windows Server 2025.iso" -Algorithm 'SHA256').Hash
-    #Write-Host -Object "  `${Hash in usb0 Directory} = ${Hash in usb0 Directory}" -ForegroundColor $(rFc)
-    #Write-Host -Object "  `${Hash in Offline WU}     = ${Hash in Offline WU}" -ForegroundColor $(rFc)
-
-    Write-Host -Object "`nComparing two SHA256 hashes:`n" -ForegroundColor $(rFc)
-    ${Hash in usb0 Directory} = (Get-FileHash -Path "$path\$ZipFileBaseName.zip" -Algorithm 'SHA256').Hash
-    ${Hash in ADK + WinPE} = (Get-FileHash -Path "${Windows ADK 2026-09 Extracted Folder Parent Path}\$ZipFileBaseName.zip" -Algorithm 'SHA256').Hash
-    Write-Host -Object "  `${Hash in usb0 Directory} = ${Hash in usb0 Directory}" -ForegroundColor $(rFc)
-    Write-Host -Object "  `${Hash in ADK + WinPE}    = ${Hash in ADK + WinPE}" -ForegroundColor $(rFc)
-
-    Write-Host -Object "`nComparing two SHA256 hashes:`n" -ForegroundColor $(rFc)
-    ${Hash in usb0 Directory} = (Get-FileHash -Path "$path\$ZipFileBaseName.zip" -Algorithm 'SHA256').Hash
-    ${Hash in ADK + WinPE} = (Get-FileHash -Path "${WinPE 2026-09 Extracted Folder Parent Path}\$ZipFileBaseName.zip" -Algorithm 'SHA256').Hash
-    Write-Host -Object "  `${Hash in usb0 Directory} = ${Hash in usb0 Directory}" -ForegroundColor $(rFc)
-    Write-Host -Object "  `${Hash in ADK + WinPE}    = ${Hash in ADK + WinPE}" -ForegroundColor $(rFc)
-  }
-#>
 #endregion
 
