@@ -1294,8 +1294,6 @@ $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $
 ${DSC Resource module Save Path} = "$folder"
 Export-CliXml -Path "$PSScriptRoot\..\.CommonItems\DSC Resource module Save Path.clixml" -InputObject (${DSC Resource module Save Path})
 
-#$ArrayList = [System.Collections.ArrayList]::New()
-
 ${DSC Resource Module Names} = @(
   'ActiveDirectoryCSDsc'
   'ActiveDirectoryDsc'
@@ -1327,7 +1325,7 @@ $_Var_Name = 'DetectionSet'
 try {Clear-Variable -Name $_Var_Name -ErrorAction 'Stop'} catch {New-Variable -Name $_Var_Name -Value $null}
 Set-Variable -Name $_Var_Name -Value (& {
   foreach (${DSC Resource Module Name} in ${DSC Resource Module Names}) {
-    $IsZipAbsent = -not (Test-Path -Path "${DSC Resource module Save Path}\${DSC Resource Module Name}.zip")
+    $IsZipAbsent = -not (Test-Path -Path "${DSC Resource module Save Path}\$(${DSC Resource Module Name}).zip")
     $DetectionSet += [System.Int32]$IsZipAbsent
   }
   return $DetectionSet
@@ -2007,6 +2005,8 @@ if ($null -ne $usb0) {
     }
   }
   #endregion
+  #region | MikroTik WinBox |
+  #endregion
   #region | Visual Studio Code |
   $path = "$usb0\$ProjectTitle\cfg\installs\Visual Studio Code\##"; 
   $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
@@ -2055,7 +2055,7 @@ if ($null -ne $usb0) {
         ${Hash on External Media} = (Get-FileHash -Path "$folder\$(${PowerShell 7.4 Fixed Disk Install File}.Name)" -Algorithm 'SHA256').Hash
         ${Is matched-hash File on External Media?} = ${Hash on Fixed Disk} -eq ${Hash on External Media}
         if (${Is matched-hash File on External Media?}) {
-          Write-Host -Object "`n  File '$(${PowerShell 7.4 Fixed Disk Install File}.Name)' already present on external media. No copy operation required.`n" -ForegroundColor $(rFc)
+          Write-Host -Object "  File '$(${PowerShell 7.4 Fixed Disk Install File}.Name)' already present on external media. No copy operation required." -ForegroundColor $(rFc)
         } else {
           Remove-Item -Path "$folder\$(${PowerShell 7.4 Fixed Disk Install File}.Name)"
           Copy-Item -Path ${PowerShell 7.4 Fixed Disk Install File}.FullName -Destination "$folder"
@@ -2081,7 +2081,7 @@ if ($null -ne $usb0) {
         ${Hash on External Media} = (Get-FileHash -Path "$folder\$(${PowerShell 7.5 Fixed Disk Install File}.Name)" -Algorithm 'SHA256').Hash
         ${Is matched-hash File on External Media?} = ${Hash on Fixed Disk} -eq ${Hash on External Media}
         if (${Is matched-hash File on External Media?}) {
-          Write-Host -Object "`n  File '$(${PowerShell 7.5 Fixed Disk Install File}.Name)' already present on external media. No copy operation required.`n" -ForegroundColor $(rFc)
+          Write-Host -Object "  File '$(${PowerShell 7.5 Fixed Disk Install File}.Name)' already present on external media. No copy operation required." -ForegroundColor $(rFc)
         } else {
           Remove-Item -Path "$folder\$(${PowerShell 7.5 Fixed Disk Install File}.Name)"
           Copy-Item -Path ${PowerShell 7.5 Fixed Disk Install File}.FullName -Destination "$folder"
@@ -2107,7 +2107,7 @@ if ($null -ne $usb0) {
         ${Hash on External Media} = (Get-FileHash -Path "$folder\$(${PowerShell 7.6 Fixed Disk Install File}.Name)" -Algorithm 'SHA256').Hash
         ${Is matched-hash File on External Media?} = ${Hash on Fixed Disk} -eq ${Hash on External Media}
         if (${Is matched-hash File on External Media?}) {
-          Write-Host -Object "`n  File '$(${PowerShell 7.6 Fixed Disk Install File}.Name)' already present on external media. No copy operation required.`n" -ForegroundColor $(rFc)
+          Write-Host -Object "  File '$(${PowerShell 7.6 Fixed Disk Install File}.Name)' already present on external media. No copy operation required." -ForegroundColor $(rFc)
         } else {
           Remove-Item -Path "$folder\$(${PowerShell 7.6 Fixed Disk Install File}.Name)"
           Copy-Item -Path ${PowerShell 7.6 Fixed Disk Install File}.FullName -Destination "$folder"
@@ -2133,7 +2133,7 @@ if ($null -ne $usb0) {
         ${Hash on External Media} = (Get-FileHash -Path "$folder\$(${PowerShell 7.7 Fixed Disk Install File}.Name)" -Algorithm 'SHA256').Hash
         ${Is matched-hash File on External Media?} = ${Hash on Fixed Disk} -eq ${Hash on External Media}
         if (${Is matched-hash File on External Media?}) {
-          Write-Host -Object "`n  File '$(${PowerShell 7.7 Fixed Disk Install File}.Name)' already present on external media. No copy operation required.`n" -ForegroundColor $(rFc)
+          Write-Host -Object "  File '$(${PowerShell 7.7 Fixed Disk Install File}.Name)' already present on external media. No copy operation required." -ForegroundColor $(rFc)
         } else {
           Remove-Item -Path "$folder\$(${PowerShell 7.7 Fixed Disk Install File}.Name)"
           Copy-Item -Path ${PowerShell 7.7 Fixed Disk Install File}.FullName -Destination "$folder"
@@ -2145,7 +2145,35 @@ if ($null -ne $usb0) {
   }
   #endregion
   #endregion
-  #region | MikroTik WinBox |
+  #region | DSC Resource Modules from PowerShell Gallery |
+  $path = "$usb0\$ProjectTitle\cfg\DSC Resources\PowerShell Gallery"
+  $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+  
+  foreach (${DSC Resource Module Name} in ${DSC Resource Module Names}) {
+    ${Present on Fixed Disk?} = Test-Path -Path "${DSC Resource module Save Path}\$(${DSC Resource Module Name}).zip"
+    if (${Present on Fixed Disk?}) {
+      ${External Media Folder Contents} = Get-ChildItem -Path "$folder" -Filter '*.zip' -File -Recurse
+      if ($null -ne ${External Media Folder Contents}) {
+        ${Is matched-name File on External Media?} = Test-Path -Path "$folder\$(${DSC Resource Module Name}).zip"
+        if (${Is matched-name File on External Media?}) {
+          ${Hash on Fixed Disk} = (Get-FileHash -Path "${DSC Resource module Save Path}\$(${DSC Resource Module Name}).zip" -Algorithm 'SHA256').Hash
+          ${Hash on External Media} = (Get-FileHash -Path "$folder\$(${DSC Resource Module Name}).zip" -Algorithm 'SHA256').Hash
+          ${Is matched-hash File on External Media?} = ${Hash on Fixed Disk} -eq ${Hash on External Media}
+          if (${Is matched-hash File on External Media?}) {
+            Write-Host -Object "    ZIP file of DSC Resource module '${DSC Resource Module Name}' confirmed present on external removable storage." -ForegroundColor $(rFc)
+          } else {
+            Remove-Item -Path "$folder\$(${DSC Resource Module Name}).zip"
+            Copy-Item -Path "${DSC Resource module Save Path}\$(${DSC Resource Module Name}).zip" -Destination "$folder"
+          }
+        } else {
+          Copy-Item -Path "${DSC Resource module Save Path}\$(${DSC Resource Module Name}).zip" -Destination "$folder"
+        }
+      } else {
+        Copy-Item -Path "${DSC Resource module Save Path}\$(${DSC Resource Module Name}).zip" -Destination "$folder"
+      }
+
+    } else {Write-Host -Object "`n  Re-launch '.\Start.ps1' to ensure that the '${DSC Resource Module Name}' DSC Resource module has downloaded.`n" -ForegroundColor $(rFc)}
+  }
   #endregion
 }
 #endregion
