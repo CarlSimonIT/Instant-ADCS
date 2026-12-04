@@ -52,9 +52,10 @@ ${startnet.cmd File Contents} = $(
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v2-x2cCopyOps.ps1$([System.Char]39)$([System.Char]34)`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\99-MachineRecon.ps1$([System.Char]39)$([System.Char]34)`n"
   "`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\28-Firmware-Level-Settings.ps1$([System.Char]39)$([System.Char]34)`n"
+  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\28-Firmware-Level-Settings.ps1$([System.Char]39)$([System.Char]34)`n"
+  "bcdedit.exe /set {default} device partition=D:`n"
   "wpeutil.exe reboot`n"
-  "REM powershell.exe`n"
+  "powershell.exe`n"
   "`t`t"
   #endregion
 
@@ -76,9 +77,10 @@ ${startnet.cmd File Contents} = $(
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v2-x2cCopyOps.ps1'"
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\99-MachineRecon.ps1'"
 
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\28-Firmware-Level-Settings.ps1'"
+    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\28-Firmware-Level-Settings.ps1'"
+    bcdedit.exe /set {default} device partition=D:
     wpeutil.exe reboot
-    REM powershell.exe
+    powershell.exe
   } | Out-Null
   #########################################-BOUNDARY-#########################################
 ) -join ''
@@ -3108,7 +3110,7 @@ ${28-Firmware-Level-Settings Command Here-String Precursor} = $(
   "  `${FAT32 Volume on EFI System Partition OS Disk CIM Instance} = Get-Volume -FileSystemLabel $([System.Char]39)System$([System.Char]39)`n"
   "  `${EFI System Partition Volume Letter} = [System.String]`${FAT32 Volume on EFI System Partition OS Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
   "`n"
-  "  . $([System.Char]39)X:\Windows\System32\bcdedit.exe$([System.Char]39) /store $([System.Char]34)`${EFI System Partition Volume Letter}\EFI\Microsoft\Boot\BCD$([System.Char]34) /set $([System.Char]34){default}$([System.Char]34) device partition=`${EFI System Partition Volume Letter}`n"
+  "  .\bcdedit.exe /store $([System.Char]34)`${EFI System Partition Volume Letter}\EFI\Microsoft\Boot\BCD$([System.Char]34) /set $([System.Char]34){default}$([System.Char]34) device $([System.Char]34)partition=`${LocalOS Volume Letter}$([System.Char]34)`n"
   "}`n"
   "`t`t"
   #endregion
@@ -3121,7 +3123,7 @@ ${28-Firmware-Level-Settings Command Here-String Precursor} = $(
       ${FAT32 Volume on EFI System Partition OS Disk CIM Instance} = Get-Volume -FileSystemLabel 'System'
       ${EFI System Partition Volume Letter} = [System.String]${FAT32 Volume on EFI System Partition OS Disk CIM Instance}.DriveLetter + ':'
 
-      . 'X:\Windows\System32\bcdedit.exe' /store "${EFI System Partition Volume Letter}\EFI\Microsoft\Boot\BCD" /set "{default}" device partition=${EFI System Partition Volume Letter}
+      .\bcdedit.exe /store "${EFI System Partition Volume Letter}\EFI\Microsoft\Boot\BCD" /set "{default}" device "partition=${LocalOS Volume Letter}"
     }
   } | Out-Null
   #########################################-BOUNDARY-#########################################
