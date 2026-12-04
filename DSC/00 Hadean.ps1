@@ -434,6 +434,25 @@ Configuration $InstanceName {
                     Ensure       = [System.String]'Present'
                     DependsOn    = ${Dependency PrePKIGlobalCertificateSignerSequence0}
                   }
+
+
+                  ${vSwitch UUID .txt File FullName} = "$Statics\vHW\sw\External vSwitch SET-enabled External vSwitch on ${DSC Authoring Station Mgmt Cname}.txt"
+                  ${Is vSwitch UUID Already Defined} = Test-Path -Path ${vSwitch UUID .txt File FullName}
+                  if (-not ${Is vSwitch UUID Already Defined}) {
+                    File "External vSwitch SET-enabled External vSwitch on ${DSC Authoring Station Mgmt Cname}" {
+                      DestinationPath        =  [System.String]${vSwitch UUID .txt File FullName}
+                      Type                   =  [System.String]'File'
+                      Attributes             =  [System.String[]]@('ReadOnly')
+                      Contents               =  [System.String]$(
+                        [System.Guid]::NewGuid() | Select-Object -ExpandProperty 'Guid'
+                      )
+                      Force                  =  [System.Boolean]$true
+                      Ensure                 =  [System.String]'Present'
+                      DependsOn              =  [System.String[]]@(
+                        '[xPendingReboot]New Random ComputerName with xComputer resource for primordial Unclustered Hyper-V Host'
+                      )
+                    }
+                  }
                 }
                 #endregion
               }
