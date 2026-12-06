@@ -26,19 +26,19 @@ param (
     Mandatory = $true
   )]
   [System.String]
-  ${usb1 FriendlyName},
+  ${usbDscInstructions FriendlyName},
 
   [Parameter(
     Mandatory = $true
   )]
   [System.String]
-  ${usb1 UniqueId Raw},
+  ${usbDscInstructions UniqueId Raw},
 
   [Parameter(
     Mandatory = $true
   )]
   [System.String]
-  ${usb1 SerialNumber},
+  ${usbDscInstructions SerialNumber},
 
   [Parameter(
     Mandatory = $true
@@ -614,9 +614,9 @@ ${External Storage + Bootable Media Drive Letters} = ${External Storage + Bootab
   -replace '%_usbImagesApps FriendlyName_%',${usbImagesApps FriendlyName} `
   -replace '%_usbImagesApps UniqueId Raw_%',${usbImagesApps UniqueId Raw} `
   -replace '%_usbImagesApps SerialNumber_%',${usbImagesApps SerialNumber} `
-  -replace '%_usb1 FriendlyName_%',${usb1 FriendlyName} `
-  -replace '%_usb1 UniqueId Raw_%',${usb1 UniqueId Raw} `
-  -replace '%_usb1 SerialNumber_%',${usb1 SerialNumber} `
+  -replace '%_usbDscInstructions FriendlyName_%',${usbDscInstructions FriendlyName} `
+  -replace '%_usbDscInstructions UniqueId Raw_%',${usbDscInstructions UniqueId Raw} `
+  -replace '%_usbDscInstructions SerialNumber_%',${usbDscInstructions SerialNumber} `
   -replace '%_usbDeployOS FriendlyName_%',${usbDeployOS FriendlyName} `
   -replace '%_usbDeployOS UniqueId Raw_%',${usbDeployOS UniqueId Raw} `
   -replace '%_usbDeployOS SerialNumber_%',${usbDeployOS SerialNumber}
@@ -811,12 +811,12 @@ ${Constructed Profile} = -join $(
   Get-Content -Raw -Path "$PSScriptRoot\Static\Final Set-Location.ps1"
 )
 
-#region | Copy supporting scripts into Base directory of usb1 prep directory for Windows PowerShell |
+#region | Copy supporting scripts into Base directory of usbDscInstructions prep directory for Windows PowerShell |
 Copy-Item -Path "$PSScriptRoot\Class Definitions" -Destination "$PSScriptRoot\..\..\${New Windows PowerShell Base Folder PARTIAL Path}" -Recurse
 Get-ChildItem -Path "$PSScriptRoot\Static" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$PSScriptRoot\..\..\${New Windows PowerShell Base Folder PARTIAL Path}"}
 #endregion
 
-#region | Generate finished profile.ps1 file in Base directory of usb1 prep directory for Windows PowerShell |
+#region | Generate finished profile.ps1 file in Base directory of usbDscInstructions prep directory for Windows PowerShell |
 ${Constructed profile.ps1 File Path} = Join-Path -Path "$PSScriptRoot\..\..\${New Windows PowerShell Base Folder PARTIAL Path}" -ChildPath 'profile.ps1'
 Set-Content -Path ${Constructed profile.ps1 File Path} -Value (${Constructed Profile})
 #endregion
