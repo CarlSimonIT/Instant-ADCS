@@ -41,9 +41,9 @@ function ConvertTo-HereStringPrecursor {
     '`${usb1 FriendlyName}'
     '`${usb1 UniqueId Raw}'
     '`${usb1 SerialNumber}'
-    '`${OSDeploy FriendlyName}'
-    '`${OSDeploy UniqueId Raw}'
-    '`${OSDeploy SerialNumber}'
+    '`${usbDeployOS FriendlyName}'
+    '`${usbDeployOS UniqueId Raw}'
+    '`${usbDeployOS SerialNumber}'
     '`${Windows ADK 2026-09 Installer Folder Name}' # <---- Used by 'Download-Install-Compress ADK + WinPE' section within './Start.ps1'
     '`${Windows ADK 2026-09 Installer Folder Path}' # <---- Used by 'Download-Install-Compress ADK + WinPE' section within './Start.ps1'
     '`${WinPE 2026-09 Installer Folder Name}'       # <---- Used by 'Download-Install-Compress ADK + WinPE' section within './Start.ps1'
@@ -164,9 +164,9 @@ function ConvertTo-HereStringCompatible {
     '`${usb1 FriendlyName}'
     '`${usb1 UniqueId Raw}'
     '`${usb1 SerialNumber}'
-    '`${OSDeploy FriendlyName}'
-    '`${OSDeploy UniqueId Raw}'
-    '`${OSDeploy SerialNumber}'
+    '`${usbDeployOS FriendlyName}'
+    '`${usbDeployOS UniqueId Raw}'
+    '`${usbDeployOS SerialNumber}'
   )
 
   # Process each line 
@@ -267,9 +267,9 @@ function ConvertTo-NoTabsHereStringCompatible {
     '${usb1 FriendlyName}'
     '${usb1 UniqueId Raw}'
     '${usb1 SerialNumber}'
-    '${OSDeploy FriendlyName}'
-    '${OSDeploy UniqueId Raw}'
-    '${OSDeploy SerialNumber}'
+    '${usbDeployOS FriendlyName}'
+    '${usbDeployOS UniqueId Raw}'
+    '${usbDeployOS SerialNumber}'
     '`$([System.Char]96)'
   )
 
