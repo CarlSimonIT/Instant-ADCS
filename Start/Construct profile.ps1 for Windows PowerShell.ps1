@@ -47,9 +47,9 @@ ${Registered Organization} = "registered-organization.info"
 #region | Generate Windows PowerShell-compatible profile.ps1 file for Instant-ADCS | Copy supporting scripts into prep directory for usb1 |
 #region | Import strings for uniquely identifying external media and prompt user if corresponding .clixml hasn't yet been generated |
 $BaseNames = @(
-  'usb0 FriendlyName'
-  'usb0 UniqueId Raw'
-  'usb0 SerialNumber'
+  'usbImagesApps FriendlyName'
+  'usbImagesApps UniqueId Raw'
+  'usbImagesApps SerialNumber'
   'usb1 FriendlyName'
   'usb1 UniqueId Raw'
   'usb1 SerialNumber'
@@ -86,9 +86,9 @@ foreach ($BaseName in $BaseNames) {
 }
 #endregion
 #region | Sanitize the user's input by eliminating single & double quotation marks |
-${usb0 FriendlyName} = ${usb0 FriendlyName} -replace $([System.Char]39),'' -replace $([System.Char]34),''
-${usb0 UniqueId Raw} = ${usb0 UniqueId Raw} -replace $([System.Char]39),'' -replace $([System.Char]34),''
-${usb0 SerialNumber} = ${usb0 SerialNumber} -replace $([System.Char]39),'' -replace $([System.Char]34),''
+${usbImagesApps FriendlyName} = ${usbImagesApps FriendlyName} -replace $([System.Char]39),'' -replace $([System.Char]34),''
+${usbImagesApps UniqueId Raw} = ${usbImagesApps UniqueId Raw} -replace $([System.Char]39),'' -replace $([System.Char]34),''
+${usbImagesApps SerialNumber} = ${usbImagesApps SerialNumber} -replace $([System.Char]39),'' -replace $([System.Char]34),''
 ${usb1 FriendlyName} = ${usb1 FriendlyName} -replace $([System.Char]39),'' -replace $([System.Char]34),''
 ${usb1 UniqueId Raw} = ${usb1 UniqueId Raw} -replace $([System.Char]39),'' -replace $([System.Char]34),''
 ${usb1 SerialNumber} = ${usb1 SerialNumber} -replace $([System.Char]39),'' -replace $([System.Char]34),''
@@ -99,9 +99,9 @@ ${usbDeployOS SerialNumber} = ${usbDeployOS SerialNumber} -replace $([System.Cha
 
 $InputHT = @{
   #region | External Storage Media |
-  'usb0 FriendlyName'     = ${usb0 FriendlyName}
-  'usb0 UniqueId Raw'     = ${usb0 UniqueId Raw}
-  'usb0 SerialNumber'     = ${usb0 SerialNumber}
+  'usbImagesApps FriendlyName'     = ${usbImagesApps FriendlyName}
+  'usbImagesApps UniqueId Raw'     = ${usbImagesApps UniqueId Raw}
+  'usbImagesApps SerialNumber'     = ${usbImagesApps SerialNumber}
   'usb1 FriendlyName'     = ${usb1 FriendlyName}
   'usb1 UniqueId Raw'     = ${usb1 UniqueId Raw}
   'usb1 SerialNumber'     = ${usb1 SerialNumber}
