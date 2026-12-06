@@ -50,10 +50,10 @@ pause
 
 ${External Storage Media Note Preamble Here-String} = -join $(
   "`n"
-  "  * usb0 will hold application installation files + OS images in .iso format.`n"
+  "  * usbImagesApps will hold application installation files + OS images in .iso format.`n"
   "  * usb1 will hold DSC data and Windows PowerShell scripts.`n"
   "`n"
-  "  Decide which external removable non-bootable storage drive will be 'usb0' and which`n"
+  "  Decide which external removable non-bootable storage drive will be 'usbImagesApps' and which`n"
   "  will be 'usb1' before pressing Enter to continue.`n"
   "`n"
 )
@@ -65,8 +65,8 @@ ${External Storage Media Note Here-String} = -join $(
   "  Copy + paste the corresponding strings written into Notepad. `n"
   "  Be sure to include the entire displayed value, including single quotes and space characters. `n"
   "  For example: `n"
-  "    PS> usb0 FriendlyName: $([System.Char]39)WD My Passport 259F$([System.Char]39)`n"
-  "    PS> usb0 SerialNumber: $([System.Char]39)WXV1E651JMYD    $([System.Char]39)`n"
+  "    PS> usbImagesApps FriendlyName: $([System.Char]39)WD My Passport 259F$([System.Char]39)`n"
+  "    PS> usbImagesApps SerialNumber: $([System.Char]39)WXV1E651JMYD    $([System.Char]39)`n"
   "    PS> usb1 UniqueId Raw: $([System.Char]39) USB$([System.Char]39)`n"
   "`n"
 )
