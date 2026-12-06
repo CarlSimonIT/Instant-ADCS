@@ -239,7 +239,7 @@ Get these devices. Sign up for these accounts.
 
 1. Three (3) NTFS-formatted USB flash drives: Two for data storage and 1 for bootable media. Source USB flash drives from different manufacturers to distinguish in UEFI/BIOS boot menu. 
     * **usbImagesApps** will contain multiple .iso image files, VHDX files, and application installation files. 
-    * **usb1** delivers 2-3 MB of scripts in as part of bare-metal OS deployment.
+    * **usbDscInstructions** delivers 2-3 MB of scripts in as part of bare-metal OS deployment.
     * Bootable media USB will deploy an instance of Windows Server 2025 to bare-metal of desktop computer.
     * Perhaps a table is better suited to communicate this and other  requirements
 2. Device capable of sending keystrokes to the computer via hardware macros/built-in software. Examples include the Retikal Pro Gaming Mouse from IOGear and the Rubber Ducky from Hak5. The device must not rely on an app installed within the OS. 
@@ -291,7 +291,7 @@ Small multi-colored lanyards for the USBs.
 <details>
 
 <summary>START HERE</summary>
-  Tasks below are directed towards preparing **usbImagesApps**, **usb1**, and your bootable media. The "All Users All Hosts" Windows PowerShell profile (`%SystemRoot%\System32\WindowsPowerShell\v1.0\profile.ps1`) defines variables and functions necessary for the configuration of our external storage and the construction of our 3-tier AD-integrated PKI. 
+  Tasks below are directed towards preparing **usbImagesApps**, **usbDscInstructions**, and your bootable media. The "All Users All Hosts" Windows PowerShell profile (`%SystemRoot%\System32\WindowsPowerShell\v1.0\profile.ps1`) defines variables and functions necessary for the configuration of our external storage and the construction of our 3-tier AD-integrated PKI. 
 
   Rename your current profile.ps1: 
   ```powershell
