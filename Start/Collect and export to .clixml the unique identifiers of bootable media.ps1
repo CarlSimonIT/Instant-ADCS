@@ -5,9 +5,9 @@ ${usbImagesApps FriendlyName} = Import-CliXml -Path "$PSScriptRoot\..\..\.Common
 ${usbImagesApps SerialNumber} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbImagesApps SerialNumber.clixml"
 ${usbImagesApps UniqueId Raw} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbImagesApps UniqueId Raw.clixml"
 
-${usb1 FriendlyName} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb1 FriendlyName.clixml"
-${usb1 SerialNumber} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb1 SerialNumber.clixml"
-${usb1 UniqueId Raw} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb1 UniqueId Raw.clixml"
+${usbDscInstructions FriendlyName} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbDscInstructions FriendlyName.clixml"
+${usbDscInstructions SerialNumber} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbDscInstructions SerialNumber.clixml"
+${usbDscInstructions UniqueId Raw} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbDscInstructions UniqueId Raw.clixml"
 
 ${External Media Eligible for OS Deployment Here-String} = @"
   Read all subsequent steps before pressing Enter to continue: 
@@ -23,15 +23,15 @@ ${External Media Eligible for OS Deployment Here-String} = @"
         `$_.HealthStatus      -eq 'Healthy' -and `
         (
           `$_.FriendlyName -ne ${usbImagesApps FriendlyName} -or `
-          `$_.FriendlyName -ne ${usb1 FriendlyName}
+          `$_.FriendlyName -ne ${usbDscInstructions FriendlyName}
         ) -and `
         (
           `$_.SerialNumber -ne ${usbImagesApps SerialNumber} -or `
-          `$_.SerialNumber -ne ${usb1 SerialNumber}
+          `$_.SerialNumber -ne ${usbDscInstructions SerialNumber}
         ) -and `
         (
           `$_.UniqueId -ne ${usbImagesApps UniqueId Raw} -or `
-          `$_.UniqueId -ne ${usb1 UniqueId Raw}
+          `$_.UniqueId -ne ${usbDscInstructions UniqueId Raw}
         )
       } | ForEach-Object -Process {
         `$DiskFriendlyName = $([System.Char]36)Disk.FriendlyName
