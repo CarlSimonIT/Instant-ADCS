@@ -356,14 +356,14 @@
     #endregion
     #region | Detect External Storage Media |
     <#
-      ${usb0 Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
-        $_.FriendlyName -eq    ${usb0 FriendlyName}              -and `
-        $_.UniqueId     -match [Regex]::Escape(${usb0 UniqueId}) -and `
-        $_.SerialNumber -eq    ${usb0 SerialNumber}
+      ${usbImagesApps Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
+        $_.FriendlyName -eq    ${usbImagesApps FriendlyName}              -and `
+        $_.UniqueId     -match [Regex]::Escape(${usbImagesApps UniqueId}) -and `
+        $_.SerialNumber -eq    ${usbImagesApps SerialNumber}
       }
-      if (-not ($null -eq ${usb0 Disk CIM Instance})) {
-        ${usb0 Partition CIM Instance} = Get-Partition -DiskNumber ${usb0 Disk CIM Instance}.Number | Select-Object -First 1
-        $usb0 = [System.String]${usb0 Partition CIM Instance}.DriveLetter + ":"
+      if (-not ($null -eq ${usbImagesApps Disk CIM Instance})) {
+        ${usbImagesApps Partition CIM Instance} = Get-Partition -DiskNumber ${usbImagesApps Disk CIM Instance}.Number | Select-Object -First 1
+        $usbImagesApps = [System.String]${usbImagesApps Partition CIM Instance}.DriveLetter + ":"
       }
     #>
     #endregion
