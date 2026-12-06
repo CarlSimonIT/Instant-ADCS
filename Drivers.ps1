@@ -420,13 +420,13 @@ $ProjectTitle = Import-CliXml -Path "${env:.CommonItems}\ProjectTitle.clixml"
       Show usage screen.
 #>
 
-${OSDeploy Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
-  $_.FriendlyName -eq    ${OSDeploy FriendlyName}                                             -and `
-  $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${OSDeploy UniqueId}) -and `
-  $_.SerialNumber -eq    ${OSDeploy SerialNumber}
+${usbDeployOS Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
+  $_.FriendlyName -eq    ${usbDeployOS FriendlyName}                                             -and `
+  $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${usbDeployOS UniqueId}) -and `
+  $_.SerialNumber -eq    ${usbDeployOS SerialNumber}
 }
-${WinPE Volume} = ${OSDeploy Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'FAT32 XINT13'} | Get-Volume
-${Server25 Volume} = ${OSDeploy Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
+${WinPE Volume} = ${usbDeployOS Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'FAT32 XINT13'} | Get-Volume
+${Server25 Volume} = ${usbDeployOS Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
 ${WinPE Volume Root} = [System.String]${WinPE Volume}.DriveLetter + ':'
 ${Server25 Volume Root} = [System.String]${Server25 Volume}.DriveLetter + ':'
 
