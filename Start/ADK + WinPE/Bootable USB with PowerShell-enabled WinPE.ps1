@@ -540,25 +540,25 @@ ${16v1-DismLoad-ApplyImage Command Here-String Precursor} = $(
   "  `${Pattern UniqueId Raw} = $([System.Char]39)^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?`$$([System.Char]39)`n"
   "`n"
   "  # Yes, we need these underscores left of $([System.Char]39)FriendlyName$([System.Char]39), $([System.Char]39)SerialNumber$([System.Char]39), and $([System.Char]39)UniqueId Raw$([System.Char]39) in the variable name`n"
-  "  `${OSDeploy_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${OSDeploy_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${OSDeploy_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${OSDeploy_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
-  "  `${OSDeploy_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "  `${usbDeployOS_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDeployOS FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDeployOS_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDeployOS SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDeployOS_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDeployOS UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDeployOS_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${usbDeployOS_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
   "`n"
-  "  `$OSDeployDisk = Get-Disk | Where-Object -FilterScript {`n"
-  "    `$_.FriendlyName -eq    `${OSDeploy_FriendlyName}                                             -and $([System.Char]96)`n"
-  "    `$_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(`${OSDeploy_UniqueId}) -and $([System.Char]96)`n"
-  "    `$_.SerialNumber -eq    `${OSDeploy_SerialNumber}`n"
+  "  `$usbDeployOSDisk = Get-Disk | Where-Object -FilterScript {`n"
+  "    `$_.FriendlyName -eq    `${usbDeployOS_FriendlyName}                                             -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(`${usbDeployOS_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${usbDeployOS_SerialNumber}`n"
   "  }`n"
   "`n"
-  "  if (`$null -ne `$OSDeployDisk) {`n"
-  "    `${Volume DriveLetters Precursor} = Get-Partition -DiskNumber `$OSDeployDisk.Number | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)`n"
+  "  if (`$null -ne `$usbDeployOSDisk) {`n"
+  "    `${Volume DriveLetters Precursor} = Get-Partition -DiskNumber `$usbDeployOSDisk.Number | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)`n"
   "    foreach (`${Volume DriveLetter Precursor} in `${Volume DriveLetters Precursor}) {`n"
   "      `${Volume DriveLetter} = [System.String]`${Volume DriveLetter Precursor} + $([System.Char]39):$([System.Char]39)`n"
   "      `$IsWindowsOS = Test-Path -Path $([System.Char]34)`${Volume DriveLetter}\setup.exe$([System.Char]34)`n"
   "      if (`$IsWindowsOS) {`n"
-  "        `$OSDeploy = `${Volume DriveLetter}`n"
+  "        `$usbDeployOS = `${Volume DriveLetter}`n"
   "      }`n"
   "    }`n"
   "  }`n"
@@ -610,8 +610,8 @@ ${16v1-DismLoad-ApplyImage Command Here-String Precursor} = $(
   "  . $([System.Char]39)X:\DISM\WimMountAdkSetupAmd64.exe$([System.Char]39) /Install /q`n"
   "  #endregion`n"
   "  #region | Apply ImageIndex 4 |`n"
-  "  #. $([System.Char]39)X:\DISM\dism.exe$([System.Char]39) /Apply-Image /ImageFile:$([System.Char]34)`$OSDeploy\sources\install.wim$([System.Char]34) /Index:2 /ApplyDir:`${LocalOS Volume Letter} /CheckIntegrity /Verify`n"
-  "  . $([System.Char]39)X:\DISM\dism.exe$([System.Char]39) /Apply-Image /ImageFile:$([System.Char]34)`$OSDeploy\sources\install.wim$([System.Char]34) /Index:4 /ApplyDir:`${LocalOS Volume Letter} /Compact`n"
+  "  #. $([System.Char]39)X:\DISM\dism.exe$([System.Char]39) /Apply-Image /ImageFile:$([System.Char]34)`$usbDeployOS\sources\install.wim$([System.Char]34) /Index:2 /ApplyDir:`${LocalOS Volume Letter} /CheckIntegrity /Verify`n"
+  "  . $([System.Char]39)X:\DISM\dism.exe$([System.Char]39) /Apply-Image /ImageFile:$([System.Char]34)`$usbDeployOS\sources\install.wim$([System.Char]34) /Index:4 /ApplyDir:`${LocalOS Volume Letter} /Compact`n"
   "  #endregion`n"
   "  #region | Make the EFI System Partition (the EFS) bootable |`n"
   "  . $([System.Char]39)X:\Windows\System32\bcdboot.exe$([System.Char]39) $([System.Char]34)`${LocalOS Volume Letter}\Windows$([System.Char]34) /l $([System.Char]34)en-us$([System.Char]34) /s $([System.Char]34)`${EFI System Partition Volume Letter}$([System.Char]34) /f $([System.Char]34)UEFI$([System.Char]34)`n"
@@ -638,25 +638,25 @@ ${16v1-DismLoad-ApplyImage Command Here-String Precursor} = $(
       ${Pattern UniqueId Raw} = '^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?$'
 
       # Yes, we need these underscores left of 'FriendlyName', 'SerialNumber', and 'UniqueId Raw' in the variable name
-      ${OSDeploy_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy FriendlyName.clixml') -replace "'",""
-      ${OSDeploy_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy SerialNumber.clixml') -replace "'",""
-      ${OSDeploy_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy UniqueId Raw.clixml') -replace "'",""
-      ${OSDeploy_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
-      ${OSDeploy_UniqueId} = $Matches['Unique_ID']
+      ${usbDeployOS_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usbDeployOS FriendlyName.clixml') -replace "'",""
+      ${usbDeployOS_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usbDeployOS SerialNumber.clixml') -replace "'",""
+      ${usbDeployOS_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usbDeployOS UniqueId Raw.clixml') -replace "'",""
+      ${usbDeployOS_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${usbDeployOS_UniqueId} = $Matches['Unique_ID']
 
-      $OSDeployDisk = Get-Disk | Where-Object -FilterScript {
-        $_.FriendlyName -eq    ${OSDeploy_FriendlyName}                                             -and `
-        $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${OSDeploy_UniqueId}) -and `
-        $_.SerialNumber -eq    ${OSDeploy_SerialNumber}
+      $usbDeployOSDisk = Get-Disk | Where-Object -FilterScript {
+        $_.FriendlyName -eq    ${usbDeployOS_FriendlyName}                                             -and `
+        $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${usbDeployOS_UniqueId}) -and `
+        $_.SerialNumber -eq    ${usbDeployOS_SerialNumber}
       }
 
-      if ($null -ne $OSDeployDisk) {
-        ${Volume DriveLetters Precursor} = Get-Partition -DiskNumber $OSDeployDisk.Number | Get-Volume | Select-Object -ExpandProperty 'DriveLetter'
+      if ($null -ne $usbDeployOSDisk) {
+        ${Volume DriveLetters Precursor} = Get-Partition -DiskNumber $usbDeployOSDisk.Number | Get-Volume | Select-Object -ExpandProperty 'DriveLetter'
         foreach (${Volume DriveLetter Precursor} in ${Volume DriveLetters Precursor}) {
           ${Volume DriveLetter} = [System.String]${Volume DriveLetter Precursor} + ':'
           $IsWindowsOS = Test-Path -Path "${Volume DriveLetter}\setup.exe"
           if ($IsWindowsOS) {
-            $OSDeploy = ${Volume DriveLetter}
+            $usbDeployOS = ${Volume DriveLetter}
           }
         }
       }
@@ -708,8 +708,8 @@ ${16v1-DismLoad-ApplyImage Command Here-String Precursor} = $(
       . 'X:\DISM\WimMountAdkSetupAmd64.exe' /Install /q
       #endregion
       #region | Apply ImageIndex 4 |
-      #. 'X:\DISM\dism.exe' /Apply-Image /ImageFile:"$OSDeploy\sources\install.wim" /Index:2 /ApplyDir:${LocalOS Volume Letter} /CheckIntegrity /Verify
-      . 'X:\DISM\dism.exe' /Apply-Image /ImageFile:"$OSDeploy\sources\install.wim" /Index:4 /ApplyDir:${LocalOS Volume Letter} /Compact
+      #. 'X:\DISM\dism.exe' /Apply-Image /ImageFile:"$usbDeployOS\sources\install.wim" /Index:2 /ApplyDir:${LocalOS Volume Letter} /CheckIntegrity /Verify
+      . 'X:\DISM\dism.exe' /Apply-Image /ImageFile:"$usbDeployOS\sources\install.wim" /Index:4 /ApplyDir:${LocalOS Volume Letter} /Compact
       #endregion
       #region | Make the EFI System Partition (the EFS) bootable |
       . 'X:\Windows\System32\bcdboot.exe' "${LocalOS Volume Letter}\Windows" /l "en-us" /s "${EFI System Partition Volume Letter}" /f "UEFI"
@@ -740,25 +740,25 @@ ${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
   "  `${Pattern UniqueId Raw} = $([System.Char]39)^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?`$$([System.Char]39)`n"
   "`n"
   "  # Yes, we need these underscores left of $([System.Char]39)FriendlyName$([System.Char]39), $([System.Char]39)SerialNumber$([System.Char]39), and $([System.Char]39)UniqueId Raw$([System.Char]39) in the variable name`n"
-  "  `${OSDeploy_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${OSDeploy_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${OSDeploy_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${OSDeploy_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
-  "  `${OSDeploy_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "  `${usbDeployOS_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDeployOS FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDeployOS_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDeployOS SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDeployOS_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDeployOS UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDeployOS_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${usbDeployOS_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
   "`n"
-  "  `$OSDeployDisk = Get-Disk | Where-Object -FilterScript {`n"
-  "    `$_.FriendlyName -eq    `${OSDeploy_FriendlyName}                                             -and $([System.Char]96)`n"
-  "    `$_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(`${OSDeploy_UniqueId}) -and $([System.Char]96)`n"
-  "    `$_.SerialNumber -eq    `${OSDeploy_SerialNumber}`n"
+  "  `$usbDeployOSDisk = Get-Disk | Where-Object -FilterScript {`n"
+  "    `$_.FriendlyName -eq    `${usbDeployOS_FriendlyName}                                             -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(`${usbDeployOS_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${usbDeployOS_SerialNumber}`n"
   "  }`n"
   "`n"
-  "  if (`$null -ne `$OSDeployDisk) {`n"
-  "    `${Volume DriveLetters Precursor} = Get-Partition -DiskNumber `$OSDeployDisk.Number | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)`n"
+  "  if (`$null -ne `$usbDeployOSDisk) {`n"
+  "    `${Volume DriveLetters Precursor} = Get-Partition -DiskNumber `$usbDeployOSDisk.Number | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)`n"
   "    foreach (`${Volume DriveLetter Precursor} in `${Volume DriveLetters Precursor}) {`n"
   "      `${Volume DriveLetter} = [System.String]`${Volume DriveLetter Precursor} + $([System.Char]39):$([System.Char]39)`n"
   "      `$IsWindowsOS = Test-Path -Path $([System.Char]34)`${Volume DriveLetter}\setup.exe$([System.Char]34)`n"
   "      if (`$IsWindowsOS) {`n"
-  "        `$OSDeploy = `${Volume DriveLetter}`n"
+  "        `$usbDeployOS = `${Volume DriveLetter}`n"
   "      }`n"
   "    }`n"
   "  }`n"
@@ -911,25 +911,25 @@ ${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
       ${Pattern UniqueId Raw} = '^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?$'
 
       # Yes, we need these underscores left of 'FriendlyName', 'SerialNumber', and 'UniqueId Raw' in the variable name
-      ${OSDeploy_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy FriendlyName.clixml') -replace "'",""
-      ${OSDeploy_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy SerialNumber.clixml') -replace "'",""
-      ${OSDeploy_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy UniqueId Raw.clixml') -replace "'",""
-      ${OSDeploy_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
-      ${OSDeploy_UniqueId} = $Matches['Unique_ID']
+      ${usbDeployOS_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usbDeployOS FriendlyName.clixml') -replace "'",""
+      ${usbDeployOS_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usbDeployOS SerialNumber.clixml') -replace "'",""
+      ${usbDeployOS_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usbDeployOS UniqueId Raw.clixml') -replace "'",""
+      ${usbDeployOS_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${usbDeployOS_UniqueId} = $Matches['Unique_ID']
 
-      $OSDeployDisk = Get-Disk | Where-Object -FilterScript {
-        $_.FriendlyName -eq    ${OSDeploy_FriendlyName}                                             -and `
-        $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${OSDeploy_UniqueId}) -and `
-        $_.SerialNumber -eq    ${OSDeploy_SerialNumber}
+      $usbDeployOSDisk = Get-Disk | Where-Object -FilterScript {
+        $_.FriendlyName -eq    ${usbDeployOS_FriendlyName}                                             -and `
+        $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${usbDeployOS_UniqueId}) -and `
+        $_.SerialNumber -eq    ${usbDeployOS_SerialNumber}
       }
 
-      if ($null -ne $OSDeployDisk) {
-        ${Volume DriveLetters Precursor} = Get-Partition -DiskNumber $OSDeployDisk.Number | Get-Volume | Select-Object -ExpandProperty 'DriveLetter'
+      if ($null -ne $usbDeployOSDisk) {
+        ${Volume DriveLetters Precursor} = Get-Partition -DiskNumber $usbDeployOSDisk.Number | Get-Volume | Select-Object -ExpandProperty 'DriveLetter'
         foreach (${Volume DriveLetter Precursor} in ${Volume DriveLetters Precursor}) {
           ${Volume DriveLetter} = [System.String]${Volume DriveLetter Precursor} + ':'
           $IsWindowsOS = Test-Path -Path "${Volume DriveLetter}\setup.exe"
           if ($IsWindowsOS) {
-            $OSDeploy = ${Volume DriveLetter}
+            $usbDeployOS = ${Volume DriveLetter}
           }
         }
       }
@@ -1087,25 +1087,25 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "  `${Pattern UniqueId Raw} = $([System.Char]39)^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?`$$([System.Char]39)`n"
   "`n"
   "  # Yes, we need these underscores left of $([System.Char]39)FriendlyName$([System.Char]39), $([System.Char]39)SerialNumber$([System.Char]39), and $([System.Char]39)UniqueId Raw$([System.Char]39) in the variable name`n"
-  "  `${OSDeploy_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${OSDeploy_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${OSDeploy_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${OSDeploy_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
-  "  `${OSDeploy_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "  `${usbDeployOS_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDeployOS FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDeployOS_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDeployOS SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDeployOS_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDeployOS UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDeployOS_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${usbDeployOS_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
   "`n"
-  "  `$OSDeployDisk = Get-Disk | Where-Object -FilterScript {`n"
-  "    `$_.FriendlyName -eq    `${OSDeploy_FriendlyName}                                             -and $([System.Char]96)`n"
-  "    `$_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(`${OSDeploy_UniqueId}) -and $([System.Char]96)`n"
-  "    `$_.SerialNumber -eq    `${OSDeploy_SerialNumber}`n"
+  "  `$usbDeployOSDisk = Get-Disk | Where-Object -FilterScript {`n"
+  "    `$_.FriendlyName -eq    `${usbDeployOS_FriendlyName}                                             -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(`${usbDeployOS_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${usbDeployOS_SerialNumber}`n"
   "  }`n"
   "`n"
-  "  if (`$null -ne `$OSDeployDisk) {`n"
-  "    `${Volume DriveLetters Precursor} = Get-Partition -DiskNumber `$OSDeployDisk.Number | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)`n"
+  "  if (`$null -ne `$usbDeployOSDisk) {`n"
+  "    `${Volume DriveLetters Precursor} = Get-Partition -DiskNumber `$usbDeployOSDisk.Number | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)`n"
   "    foreach (`${Volume DriveLetter Precursor} in `${Volume DriveLetters Precursor}) {`n"
   "      `${Volume DriveLetter} = [System.String]`${Volume DriveLetter Precursor} + $([System.Char]39):$([System.Char]39)`n"
   "      `$IsWindowsOS = Test-Path -Path $([System.Char]34)`${Volume DriveLetter}\setup.exe$([System.Char]34)`n"
   "      if (`$IsWindowsOS) {`n"
-  "        `$OSDeploy = `${Volume DriveLetter}`n"
+  "        `$usbDeployOS = `${Volume DriveLetter}`n"
   "      }`n"
   "    }`n"
   "  }`n"
@@ -1459,25 +1459,25 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
       ${Pattern UniqueId Raw} = '^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?$'
 
       # Yes, we need these underscores left of 'FriendlyName', 'SerialNumber', and 'UniqueId Raw' in the variable name
-      ${OSDeploy_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy FriendlyName.clixml') -replace "'",""
-      ${OSDeploy_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy SerialNumber.clixml') -replace "'",""
-      ${OSDeploy_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy UniqueId Raw.clixml') -replace "'",""
-      ${OSDeploy_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
-      ${OSDeploy_UniqueId} = $Matches['Unique_ID']
+      ${usbDeployOS_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usbDeployOS FriendlyName.clixml') -replace "'",""
+      ${usbDeployOS_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usbDeployOS SerialNumber.clixml') -replace "'",""
+      ${usbDeployOS_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usbDeployOS UniqueId Raw.clixml') -replace "'",""
+      ${usbDeployOS_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${usbDeployOS_UniqueId} = $Matches['Unique_ID']
 
-      $OSDeployDisk = Get-Disk | Where-Object -FilterScript {
-        $_.FriendlyName -eq    ${OSDeploy_FriendlyName}                                             -and `
-        $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${OSDeploy_UniqueId}) -and `
-        $_.SerialNumber -eq    ${OSDeploy_SerialNumber}
+      $usbDeployOSDisk = Get-Disk | Where-Object -FilterScript {
+        $_.FriendlyName -eq    ${usbDeployOS_FriendlyName}                                             -and `
+        $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${usbDeployOS_UniqueId}) -and `
+        $_.SerialNumber -eq    ${usbDeployOS_SerialNumber}
       }
 
-      if ($null -ne $OSDeployDisk) {
-        ${Volume DriveLetters Precursor} = Get-Partition -DiskNumber $OSDeployDisk.Number | Get-Volume | Select-Object -ExpandProperty 'DriveLetter'
+      if ($null -ne $usbDeployOSDisk) {
+        ${Volume DriveLetters Precursor} = Get-Partition -DiskNumber $usbDeployOSDisk.Number | Get-Volume | Select-Object -ExpandProperty 'DriveLetter'
         foreach (${Volume DriveLetter Precursor} in ${Volume DriveLetters Precursor}) {
           ${Volume DriveLetter} = [System.String]${Volume DriveLetter Precursor} + ':'
           $IsWindowsOS = Test-Path -Path "${Volume DriveLetter}\setup.exe"
           if ($IsWindowsOS) {
-            $OSDeploy = ${Volume DriveLetter}
+            $usbDeployOS = ${Volume DriveLetter}
           }
         }
       }
@@ -2203,25 +2203,25 @@ ${16v2-DismLoad-ApplyImage Command Here-String Precursor} = $(
   "  `${Pattern UniqueId Raw} = $([System.Char]39)^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?`$$([System.Char]39)`n"
   "  #region | External Removable Media |`n"
   "  # YES WE NEED THESE underscores left of $([System.Char]39)FriendlyName$([System.Char]39), $([System.Char]39)SerialNumber$([System.Char]39), and $([System.Char]39)UniqueId Raw$([System.Char]39) in the variable name! `n"
-  "  `${OSDeploy_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${OSDeploy_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${OSDeploy_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${OSDeploy_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
-  "  `${OSDeploy_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "  `${usbDeployOS_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDeployOS FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDeployOS_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDeployOS SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDeployOS_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDeployOS UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDeployOS_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${usbDeployOS_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
   "`n"
-  "  `$OSDeployDisk = Get-Disk | Where-Object -FilterScript {`n"
-  "    `$_.FriendlyName -eq    `${OSDeploy_FriendlyName}                                             -and $([System.Char]96)`n"
-  "    `$_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(`${OSDeploy_UniqueId}) -and $([System.Char]96)`n"
-  "    `$_.SerialNumber -eq    `${OSDeploy_SerialNumber}`n"
+  "  `$usbDeployOSDisk = Get-Disk | Where-Object -FilterScript {`n"
+  "    `$_.FriendlyName -eq    `${usbDeployOS_FriendlyName}                                             -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(`${usbDeployOS_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${usbDeployOS_SerialNumber}`n"
   "  }`n"
   "`n"
-  "  if (`$null -ne `$OSDeployDisk) {`n"
-  "    `${Volume DriveLetters Precursor} = Get-Partition -DiskNumber `$OSDeployDisk.Number | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)`n"
+  "  if (`$null -ne `$usbDeployOSDisk) {`n"
+  "    `${Volume DriveLetters Precursor} = Get-Partition -DiskNumber `$usbDeployOSDisk.Number | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)`n"
   "    foreach (`${Volume DriveLetter Precursor} in `${Volume DriveLetters Precursor}) {`n"
   "      `${Volume DriveLetter} = [System.String]`${Volume DriveLetter Precursor} + $([System.Char]39):$([System.Char]39)`n"
   "      `$IsWindowsOS = Test-Path -Path $([System.Char]34)`${Volume DriveLetter}\setup.exe$([System.Char]34)`n"
   "      if (`$IsWindowsOS) {`n"
-  "        `$OSDeploy = `${Volume DriveLetter}`n"
+  "        `$usbDeployOS = `${Volume DriveLetter}`n"
   "      }`n"
   "    }`n"
   "  }`n"
@@ -2270,8 +2270,8 @@ ${16v2-DismLoad-ApplyImage Command Here-String Precursor} = $(
   "  . $([System.Char]39)X:\DISM\WimMountAdkSetupAmd64.exe$([System.Char]39) /Install /q`n"
   "  #endregion`n"
   "  #region | Apply ImageIndex 4 |`n"
-  "  #. $([System.Char]39)X:\DISM\dism.exe$([System.Char]39) /Apply-Image /ImageFile:$([System.Char]34)`$OSDeploy\sources\install.wim$([System.Char]34) /Index:4 /ApplyDir:`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} /CheckIntegrity /Verify`n"
-  "  . $([System.Char]39)X:\DISM\dism.exe$([System.Char]39) /Apply-Image /ImageFile:$([System.Char]34)`$OSDeploy\sources\install.wim$([System.Char]34) /Index:4 /ApplyDir:`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} /Compact`n"
+  "  #. $([System.Char]39)X:\DISM\dism.exe$([System.Char]39) /Apply-Image /ImageFile:$([System.Char]34)`$usbDeployOS\sources\install.wim$([System.Char]34) /Index:4 /ApplyDir:`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} /CheckIntegrity /Verify`n"
+  "  . $([System.Char]39)X:\DISM\dism.exe$([System.Char]39) /Apply-Image /ImageFile:$([System.Char]34)`$usbDeployOS\sources\install.wim$([System.Char]34) /Index:4 /ApplyDir:`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} /Compact`n"
   "  #endregion`n"
   "  #region | Make the EFI System Partition (the EFS) bootable |`n"
   "  . $([System.Char]39)X:\Windows\System32\bcdboot.exe$([System.Char]39) $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows$([System.Char]34) /l $([System.Char]34)en-us$([System.Char]34) /s $([System.Char]34)`${Volume Letter EFI System Partition Virtual Disk CIM Instance}$([System.Char]34) /f $([System.Char]34)UEFI$([System.Char]34)`n"
@@ -2289,25 +2289,25 @@ ${16v2-DismLoad-ApplyImage Command Here-String Precursor} = $(
       ${Pattern UniqueId Raw} = '^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?$'
       #region | External Removable Media |
       # YES WE NEED THESE underscores left of 'FriendlyName', 'SerialNumber', and 'UniqueId Raw' in the variable name! 
-      ${OSDeploy_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy FriendlyName.clixml') -replace "'",""
-      ${OSDeploy_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy SerialNumber.clixml') -replace "'",""
-      ${OSDeploy_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy UniqueId Raw.clixml') -replace "'",""
-      ${OSDeploy_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
-      ${OSDeploy_UniqueId} = $Matches['Unique_ID']
+      ${usbDeployOS_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usbDeployOS FriendlyName.clixml') -replace "'",""
+      ${usbDeployOS_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usbDeployOS SerialNumber.clixml') -replace "'",""
+      ${usbDeployOS_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usbDeployOS UniqueId Raw.clixml') -replace "'",""
+      ${usbDeployOS_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${usbDeployOS_UniqueId} = $Matches['Unique_ID']
 
-      $OSDeployDisk = Get-Disk | Where-Object -FilterScript {
-        $_.FriendlyName -eq    ${OSDeploy_FriendlyName}                                             -and `
-        $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${OSDeploy_UniqueId}) -and `
-        $_.SerialNumber -eq    ${OSDeploy_SerialNumber}
+      $usbDeployOSDisk = Get-Disk | Where-Object -FilterScript {
+        $_.FriendlyName -eq    ${usbDeployOS_FriendlyName}                                             -and `
+        $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${usbDeployOS_UniqueId}) -and `
+        $_.SerialNumber -eq    ${usbDeployOS_SerialNumber}
       }
 
-      if ($null -ne $OSDeployDisk) {
-        ${Volume DriveLetters Precursor} = Get-Partition -DiskNumber $OSDeployDisk.Number | Get-Volume | Select-Object -ExpandProperty 'DriveLetter'
+      if ($null -ne $usbDeployOSDisk) {
+        ${Volume DriveLetters Precursor} = Get-Partition -DiskNumber $usbDeployOSDisk.Number | Get-Volume | Select-Object -ExpandProperty 'DriveLetter'
         foreach (${Volume DriveLetter Precursor} in ${Volume DriveLetters Precursor}) {
           ${Volume DriveLetter} = [System.String]${Volume DriveLetter Precursor} + ':'
           $IsWindowsOS = Test-Path -Path "${Volume DriveLetter}\setup.exe"
           if ($IsWindowsOS) {
-            $OSDeploy = ${Volume DriveLetter}
+            $usbDeployOS = ${Volume DriveLetter}
           }
         }
       }
@@ -2356,8 +2356,8 @@ ${16v2-DismLoad-ApplyImage Command Here-String Precursor} = $(
       . 'X:\DISM\WimMountAdkSetupAmd64.exe' /Install /q
       #endregion
       #region | Apply ImageIndex 4 |
-      #. 'X:\DISM\dism.exe' /Apply-Image /ImageFile:"$OSDeploy\sources\install.wim" /Index:4 /ApplyDir:${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} /CheckIntegrity /Verify
-      . 'X:\DISM\dism.exe' /Apply-Image /ImageFile:"$OSDeploy\sources\install.wim" /Index:4 /ApplyDir:${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} /Compact
+      #. 'X:\DISM\dism.exe' /Apply-Image /ImageFile:"$usbDeployOS\sources\install.wim" /Index:4 /ApplyDir:${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} /CheckIntegrity /Verify
+      . 'X:\DISM\dism.exe' /Apply-Image /ImageFile:"$usbDeployOS\sources\install.wim" /Index:4 /ApplyDir:${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance} /Compact
       #endregion
       #region | Make the EFI System Partition (the EFS) bootable |
       . 'X:\Windows\System32\bcdboot.exe' "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows" /l "en-us" /s "${Volume Letter EFI System Partition Virtual Disk CIM Instance}" /f "UEFI"
@@ -2384,25 +2384,25 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
   "  `${Pattern UniqueId Raw} = $([System.Char]39)^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?`$$([System.Char]39)`n"
   "  #region | External Removable Media |`n"
   "  # YES WE NEED THESE underscores left of $([System.Char]39)FriendlyName$([System.Char]39), $([System.Char]39)SerialNumber$([System.Char]39), and $([System.Char]39)UniqueId Raw$([System.Char]39) in the variable name! `n"
-  "  `${OSDeploy_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${OSDeploy_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${OSDeploy_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\OSDeploy UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${OSDeploy_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
-  "  `${OSDeploy_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "  `${usbDeployOS_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDeployOS FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDeployOS_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDeployOS SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDeployOS_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDeployOS UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDeployOS_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${usbDeployOS_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
   "`n"
-  "  `$OSDeployDisk = Get-Disk | Where-Object -FilterScript {`n"
-  "    `$_.FriendlyName -eq    `${OSDeploy_FriendlyName}                                             -and $([System.Char]96)`n"
-  "    `$_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(`${OSDeploy_UniqueId}) -and $([System.Char]96)`n"
-  "    `$_.SerialNumber -eq    `${OSDeploy_SerialNumber}`n"
+  "  `$usbDeployOSDisk = Get-Disk | Where-Object -FilterScript {`n"
+  "    `$_.FriendlyName -eq    `${usbDeployOS_FriendlyName}                                             -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(`${usbDeployOS_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${usbDeployOS_SerialNumber}`n"
   "  }`n"
   "`n"
-  "  if (`$null -ne `$OSDeployDisk) {`n"
-  "    `${Volume DriveLetters Precursor} = Get-Partition -DiskNumber `$OSDeployDisk.Number | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)`n"
+  "  if (`$null -ne `$usbDeployOSDisk) {`n"
+  "    `${Volume DriveLetters Precursor} = Get-Partition -DiskNumber `$usbDeployOSDisk.Number | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)`n"
   "    foreach (`${Volume DriveLetter Precursor} in `${Volume DriveLetters Precursor}) {`n"
   "      `${Volume DriveLetter} = [System.String]`${Volume DriveLetter Precursor} + $([System.Char]39):$([System.Char]39)`n"
   "      `$IsWindowsOS = Test-Path -Path $([System.Char]34)`${Volume DriveLetter}\setup.exe$([System.Char]34)`n"
   "      if (`$IsWindowsOS) {`n"
-  "        `$OSDeploy = `${Volume DriveLetter}`n"
+  "        `$usbDeployOS = `${Volume DriveLetter}`n"
   "      }`n"
   "    }`n"
   "  }`n"
@@ -2742,25 +2742,25 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
       ${Pattern UniqueId Raw} = '^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?$'
       #region | External Removable Media |
       # YES WE NEED THESE underscores left of 'FriendlyName', 'SerialNumber', and 'UniqueId Raw' in the variable name! 
-      ${OSDeploy_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy FriendlyName.clixml') -replace "'",""
-      ${OSDeploy_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy SerialNumber.clixml') -replace "'",""
-      ${OSDeploy_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\OSDeploy UniqueId Raw.clixml') -replace "'",""
-      ${OSDeploy_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
-      ${OSDeploy_UniqueId} = $Matches['Unique_ID']
+      ${usbDeployOS_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usbDeployOS FriendlyName.clixml') -replace "'",""
+      ${usbDeployOS_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usbDeployOS SerialNumber.clixml') -replace "'",""
+      ${usbDeployOS_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usbDeployOS UniqueId Raw.clixml') -replace "'",""
+      ${usbDeployOS_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${usbDeployOS_UniqueId} = $Matches['Unique_ID']
 
-      $OSDeployDisk = Get-Disk | Where-Object -FilterScript {
-        $_.FriendlyName -eq    ${OSDeploy_FriendlyName}                                             -and `
-        $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${OSDeploy_UniqueId}) -and `
-        $_.SerialNumber -eq    ${OSDeploy_SerialNumber}
+      $usbDeployOSDisk = Get-Disk | Where-Object -FilterScript {
+        $_.FriendlyName -eq    ${usbDeployOS_FriendlyName}                                             -and `
+        $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${usbDeployOS_UniqueId}) -and `
+        $_.SerialNumber -eq    ${usbDeployOS_SerialNumber}
       }
 
-      if ($null -ne $OSDeployDisk) {
-        ${Volume DriveLetters Precursor} = Get-Partition -DiskNumber $OSDeployDisk.Number | Get-Volume | Select-Object -ExpandProperty 'DriveLetter'
+      if ($null -ne $usbDeployOSDisk) {
+        ${Volume DriveLetters Precursor} = Get-Partition -DiskNumber $usbDeployOSDisk.Number | Get-Volume | Select-Object -ExpandProperty 'DriveLetter'
         foreach (${Volume DriveLetter Precursor} in ${Volume DriveLetters Precursor}) {
           ${Volume DriveLetter} = [System.String]${Volume DriveLetter Precursor} + ':'
           $IsWindowsOS = Test-Path -Path "${Volume DriveLetter}\setup.exe"
           if ($IsWindowsOS) {
-            $OSDeploy = ${Volume DriveLetter}
+            $usbDeployOS = ${Volume DriveLetter}
           }
         }
       }
@@ -3207,14 +3207,14 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "#endregion`n"
   "& {`n"
   "  #region | New Precursor Volume for eventual WinPE |`n"
-  "  `${Uncleared OSDeploy Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {`n"
-  "    `$_.FriendlyName -eq $([System.Char]34)${OSDeploy FriendlyName}$([System.Char]34) -and $([System.Char]96)`n"
-  "    `$_.SerialNumber -eq $([System.Char]34)${OSDeploy SerialNumber}$([System.Char]34) -and $([System.Char]96)`n"
-  "    `$_.UniqueId     -eq $([System.Char]34)${OSDeploy UniqueId Raw}$([System.Char]34)`n"
+  "  `${Uncleared usbDeployOS Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {`n"
+  "    `$_.FriendlyName -eq $([System.Char]34)${usbDeployOS FriendlyName}$([System.Char]34) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq $([System.Char]34)${usbDeployOS SerialNumber}$([System.Char]34) -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -eq $([System.Char]34)${usbDeployOS UniqueId Raw}$([System.Char]34)`n"
   "  }`n"
   "`n"
-  "  #`${OSDeploy Disk CIM Instance} = `${Uncleared OSDeploy Disk CIM Instance} | Clear-Disk -RemoveData -RemoveOEM -Confirm:`$false -Verbose:`$true -PassThru`n"
-  "  `${Uncleared OSDeploy Disk CIM Instance} | ForEach-Object -Process {`n"
+  "  #`${usbDeployOS Disk CIM Instance} = `${Uncleared usbDeployOS Disk CIM Instance} | Clear-Disk -RemoveData -RemoveOEM -Confirm:`$false -Verbose:`$true -PassThru`n"
+  "  `${Uncleared usbDeployOS Disk CIM Instance} | ForEach-Object -Process {`n"
   "    `$DiskNumber = `$_.Number`n"
   "    try {`n"
   "      `$InputHT = @{`n"
@@ -3226,8 +3226,8 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "        PassThru    = `$true`n"
   "        ErrorAction = $([System.Char]39)Stop$([System.Char]39)`n"
   "      }`n"
-  "      `${Cleared OSDeploy Disk CIM Instance} = Clear-Disk @InputHT`n"
-  "      Set-Disk -Number `${Cleared OSDeploy Disk CIM Instance}.Number -PartitionStyle $([System.Char]39)MBR$([System.Char]39) -Verbose:`$true -ErrorAction $([System.Char]39)Stop$([System.Char]39)`n"
+  "      `${Cleared usbDeployOS Disk CIM Instance} = Clear-Disk @InputHT`n"
+  "      Set-Disk -Number `${Cleared usbDeployOS Disk CIM Instance}.Number -PartitionStyle $([System.Char]39)MBR$([System.Char]39) -Verbose:`$true -ErrorAction $([System.Char]39)Stop$([System.Char]39)`n"
   "    } catch {`n"
   "      `$InputHT = @{`n"
   "        Number         = `$DiskNumber`n"
@@ -3237,31 +3237,31 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "        PassThru       = `$true`n"
   "        ErrorAction    = $([System.Char]39)Stop$([System.Char]39)`n"
   "      }`n"
-  "      `${Cleared OSDeploy Disk CIM Instance} = Initialize-Disk @InputHT`n"
+  "      `${Cleared usbDeployOS Disk CIM Instance} = Initialize-Disk @InputHT`n"
   "    }`n"
   "  }`n"
-  "  `${OSDeploy Disk CIM Instance} = Get-Disk -Number `${Cleared OSDeploy Disk CIM Instance}.Number`n"
+  "  `${usbDeployOS Disk CIM Instance} = Get-Disk -Number `${Cleared usbDeployOS Disk CIM Instance}.Number`n"
   "`n"
-  "  #`${OSDeploy Disk CIM Instance} | Set-Disk -PartitionStyle $([System.Char]39)MBR$([System.Char]39) -Verbose:`$true`n"
+  "  #`${usbDeployOS Disk CIM Instance} | Set-Disk -PartitionStyle $([System.Char]39)MBR$([System.Char]39) -Verbose:`$true`n"
   "  `${WinPE Partition Size} = 1GB`n"
-  "  `${MBR Partition 1 on OSDeploy Disk CIM Instance} = `${OSDeploy Disk CIM Instance} | New-Partition -Size (`${WinPE Partition Size}) -AssignDriveLetter -MbrType $([System.Char]39)FAT32$([System.Char]39) -Verbose:`$true`n"
+  "  `${MBR Partition 1 on usbDeployOS Disk CIM Instance} = `${usbDeployOS Disk CIM Instance} | New-Partition -Size (`${WinPE Partition Size}) -AssignDriveLetter -MbrType $([System.Char]39)FAT32$([System.Char]39) -Verbose:`$true`n"
   "`n"
   "  # The volume on the WinPE partition must be FAT32-formatted: `n"
   "  `$NewFileSystemLabel = $([System.Char]39)PRE_WINPE$([System.Char]39)`n"
-  "  `${WinPE Volume on MBR Partition 1 on OSDeploy Disk CIM Instance} = Format-Volume -FileSystem $([System.Char]39)FAT32$([System.Char]39) -DriveLetter `${MBR Partition 1 on OSDeploy Disk CIM Instance}.DriveLetter -NewFileSystemLabel `$NewFileSystemLabel -Verbose:`$true`n"
-  "  `${WinPE Volume Drive Letter} = [System.String]`${WinPE Volume on MBR Partition 1 on OSDeploy Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
+  "  `${WinPE Volume on MBR Partition 1 on usbDeployOS Disk CIM Instance} = Format-Volume -FileSystem $([System.Char]39)FAT32$([System.Char]39) -DriveLetter `${MBR Partition 1 on usbDeployOS Disk CIM Instance}.DriveLetter -NewFileSystemLabel `$NewFileSystemLabel -Verbose:`$true`n"
+  "  `${WinPE Volume Drive Letter} = [System.String]`${WinPE Volume on MBR Partition 1 on usbDeployOS Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
   "  <# NOTE! |`n"
   "    # The indented code directly below does not resolve any volume letters because at this point $([System.Char]39)PRE_WINPE$([System.Char]39) is a partition, and not a volume: `n"
   "      `${WinPE Volume} = Get-Volume -FriendlyName `$NewFileSystemLabel -Verbose:`$true; `n"
-  "      `${WinPE Bootable USB Volume Letter} = `${WinPE Volume on MBR Partition 1 on OSDeploy Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
+  "      `${WinPE Bootable USB Volume Letter} = `${WinPE Volume on MBR Partition 1 on usbDeployOS Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
   "  #>`n"
   "  #endregion`n"
   "  #region | New volume for eventual Server25 |`n"
   "  # The remaining space can be NTFS. It will hold an extracted iso with setup.exe at the root. `n"
-  "  `${MBR Partition 2 on OSDeploy Disk CIM Instance} = `${OSDeploy Disk CIM Instance} | New-Partition -Size 14GB -AssignDriveLetter -MbrType $([System.Char]39)IFS$([System.Char]39) -Verbose:`$true`n"
+  "  `${MBR Partition 2 on usbDeployOS Disk CIM Instance} = `${usbDeployOS Disk CIM Instance} | New-Partition -Size 14GB -AssignDriveLetter -MbrType $([System.Char]39)IFS$([System.Char]39) -Verbose:`$true`n"
   "  `$NewFileSystemLabel = $([System.Char]39)Server25$([System.Char]39)`n"
-  "  `${Server25 Volume on MBR Partition 2 on OSDeploy Disk CIM Instance} = Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -DriveLetter `${MBR Partition 2 on OSDeploy Disk CIM Instance}.DriveLetter -NewFileSystemLabel `$NewFileSystemLabel -Verbose:`$true`n"
-  "  `${OSDeploy Volume Drive Letter} = [System.String]`${Server25 Volume on MBR Partition 2 on OSDeploy Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
+  "  `${Server25 Volume on MBR Partition 2 on usbDeployOS Disk CIM Instance} = Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -DriveLetter `${MBR Partition 2 on usbDeployOS Disk CIM Instance}.DriveLetter -NewFileSystemLabel `$NewFileSystemLabel -Verbose:`$true`n"
+  "  `${usbDeployOS Volume Drive Letter} = [System.String]`${Server25 Volume on MBR Partition 2 on usbDeployOS Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
   "  #endregion`n"
   "  #region | Unmodified WinPE |`n"
   "  `${WinPE x64 Tools Path} = $([System.Char]34)`${env:ProgramFiles(x86)}\Windows Kits\10\Assessment and Deployment Kit\Windows Preinstallation Environment\amd64$([System.Char]34)`n"
@@ -3485,9 +3485,9 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "    .\amd64\DISM\dism.exe /Unmount-Image /MountDir:$([System.Char]34)`${Mount Directory Path}$([System.Char]34) /Commit`n"
   "`n"
   "    # `${Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {`n"
-  "    #   `$_.FriendlyName -eq $([System.Char]34)${OSDeploy FriendlyName}$([System.Char]34) -and $([System.Char]96)`n"
-  "    #   `$_.SerialNumber -eq $([System.Char]34)${OSDeploy SerialNumber}$([System.Char]34) -and $([System.Char]96)`n"
-  "    #   `$_.UniqueId     -eq $([System.Char]34)${OSDeploy UniqueId Raw}$([System.Char]34)`n"
+  "    #   `$_.FriendlyName -eq $([System.Char]34)${usbDeployOS FriendlyName}$([System.Char]34) -and $([System.Char]96)`n"
+  "    #   `$_.SerialNumber -eq $([System.Char]34)${usbDeployOS SerialNumber}$([System.Char]34) -and $([System.Char]96)`n"
+  "    #   `$_.UniqueId     -eq $([System.Char]34)${usbDeployOS UniqueId Raw}$([System.Char]34)`n"
   "    # }`n"
   "    #`${WinPE Partition Drive Letter Precursor} = `${Disk CIM Instance} | Get-Partition | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)`n"
   "    #`${WinPE Volume Drive Letter} = [System.String]`${WinPE Partition Drive Letter Precursor} + $([System.Char]39):$([System.Char]39)`n"
@@ -3525,14 +3525,14 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
     #endregion
     & {
       #region | New Precursor Volume for eventual WinPE |
-      ${Uncleared OSDeploy Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
-        $_.FriendlyName -eq "${OSDeploy FriendlyName}" -and `
-        $_.SerialNumber -eq "${OSDeploy SerialNumber}" -and `
-        $_.UniqueId     -eq "${OSDeploy UniqueId Raw}"
+      ${Uncleared usbDeployOS Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
+        $_.FriendlyName -eq "${usbDeployOS FriendlyName}" -and `
+        $_.SerialNumber -eq "${usbDeployOS SerialNumber}" -and `
+        $_.UniqueId     -eq "${usbDeployOS UniqueId Raw}"
       }
 
-      #${OSDeploy Disk CIM Instance} = ${Uncleared OSDeploy Disk CIM Instance} | Clear-Disk -RemoveData -RemoveOEM -Confirm:$false -Verbose:$true -PassThru
-      ${Uncleared OSDeploy Disk CIM Instance} | ForEach-Object -Process {
+      #${usbDeployOS Disk CIM Instance} = ${Uncleared usbDeployOS Disk CIM Instance} | Clear-Disk -RemoveData -RemoveOEM -Confirm:$false -Verbose:$true -PassThru
+      ${Uncleared usbDeployOS Disk CIM Instance} | ForEach-Object -Process {
         $DiskNumber = $_.Number
         try {
           $InputHT = @{
@@ -3544,8 +3544,8 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
             PassThru    = $true
             ErrorAction = 'Stop'
           }
-          ${Cleared OSDeploy Disk CIM Instance} = Clear-Disk @InputHT
-          Set-Disk -Number ${Cleared OSDeploy Disk CIM Instance}.Number -PartitionStyle 'MBR' -Verbose:$true -ErrorAction 'Stop'
+          ${Cleared usbDeployOS Disk CIM Instance} = Clear-Disk @InputHT
+          Set-Disk -Number ${Cleared usbDeployOS Disk CIM Instance}.Number -PartitionStyle 'MBR' -Verbose:$true -ErrorAction 'Stop'
         } catch {
           $InputHT = @{
             Number         = $DiskNumber
@@ -3555,31 +3555,31 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
             PassThru       = $true
             ErrorAction    = 'Stop'
           }
-          ${Cleared OSDeploy Disk CIM Instance} = Initialize-Disk @InputHT
+          ${Cleared usbDeployOS Disk CIM Instance} = Initialize-Disk @InputHT
         }
       }
-      ${OSDeploy Disk CIM Instance} = Get-Disk -Number ${Cleared OSDeploy Disk CIM Instance}.Number
+      ${usbDeployOS Disk CIM Instance} = Get-Disk -Number ${Cleared usbDeployOS Disk CIM Instance}.Number
 
-      #${OSDeploy Disk CIM Instance} | Set-Disk -PartitionStyle 'MBR' -Verbose:$true
+      #${usbDeployOS Disk CIM Instance} | Set-Disk -PartitionStyle 'MBR' -Verbose:$true
       ${WinPE Partition Size} = 1GB
-      ${MBR Partition 1 on OSDeploy Disk CIM Instance} = ${OSDeploy Disk CIM Instance} | New-Partition -Size (${WinPE Partition Size}) -AssignDriveLetter -MbrType 'FAT32' -Verbose:$true
+      ${MBR Partition 1 on usbDeployOS Disk CIM Instance} = ${usbDeployOS Disk CIM Instance} | New-Partition -Size (${WinPE Partition Size}) -AssignDriveLetter -MbrType 'FAT32' -Verbose:$true
 
       # The volume on the WinPE partition must be FAT32-formatted: 
       $NewFileSystemLabel = 'PRE_WINPE'
-      ${WinPE Volume on MBR Partition 1 on OSDeploy Disk CIM Instance} = Format-Volume -FileSystem 'FAT32' -DriveLetter ${MBR Partition 1 on OSDeploy Disk CIM Instance}.DriveLetter -NewFileSystemLabel $NewFileSystemLabel -Verbose:$true
-      ${WinPE Volume Drive Letter} = [System.String]${WinPE Volume on MBR Partition 1 on OSDeploy Disk CIM Instance}.DriveLetter + ':'
+      ${WinPE Volume on MBR Partition 1 on usbDeployOS Disk CIM Instance} = Format-Volume -FileSystem 'FAT32' -DriveLetter ${MBR Partition 1 on usbDeployOS Disk CIM Instance}.DriveLetter -NewFileSystemLabel $NewFileSystemLabel -Verbose:$true
+      ${WinPE Volume Drive Letter} = [System.String]${WinPE Volume on MBR Partition 1 on usbDeployOS Disk CIM Instance}.DriveLetter + ':'
       <# NOTE! |
         # The indented code directly below does not resolve any volume letters because at this point 'PRE_WINPE' is a partition, and not a volume: 
           ${WinPE Volume} = Get-Volume -FriendlyName $NewFileSystemLabel -Verbose:$true; 
-          ${WinPE Bootable USB Volume Letter} = ${WinPE Volume on MBR Partition 1 on OSDeploy Disk CIM Instance}.DriveLetter + ':'
+          ${WinPE Bootable USB Volume Letter} = ${WinPE Volume on MBR Partition 1 on usbDeployOS Disk CIM Instance}.DriveLetter + ':'
       #>
       #endregion
       #region | New volume for eventual Server25 |
       # The remaining space can be NTFS. It will hold an extracted iso with setup.exe at the root. 
-      ${MBR Partition 2 on OSDeploy Disk CIM Instance} = ${OSDeploy Disk CIM Instance} | New-Partition -Size 14GB -AssignDriveLetter -MbrType 'IFS' -Verbose:$true
+      ${MBR Partition 2 on usbDeployOS Disk CIM Instance} = ${usbDeployOS Disk CIM Instance} | New-Partition -Size 14GB -AssignDriveLetter -MbrType 'IFS' -Verbose:$true
       $NewFileSystemLabel = 'Server25'
-      ${Server25 Volume on MBR Partition 2 on OSDeploy Disk CIM Instance} = Format-Volume -FileSystem 'NTFS' -DriveLetter ${MBR Partition 2 on OSDeploy Disk CIM Instance}.DriveLetter -NewFileSystemLabel $NewFileSystemLabel -Verbose:$true
-      ${OSDeploy Volume Drive Letter} = [System.String]${Server25 Volume on MBR Partition 2 on OSDeploy Disk CIM Instance}.DriveLetter + ':'
+      ${Server25 Volume on MBR Partition 2 on usbDeployOS Disk CIM Instance} = Format-Volume -FileSystem 'NTFS' -DriveLetter ${MBR Partition 2 on usbDeployOS Disk CIM Instance}.DriveLetter -NewFileSystemLabel $NewFileSystemLabel -Verbose:$true
+      ${usbDeployOS Volume Drive Letter} = [System.String]${Server25 Volume on MBR Partition 2 on usbDeployOS Disk CIM Instance}.DriveLetter + ':'
       #endregion
       #region | Unmodified WinPE |
       ${WinPE x64 Tools Path} = "${env:ProgramFiles(x86)}\Windows Kits\10\Assessment and Deployment Kit\Windows Preinstallation Environment\amd64"
@@ -3803,9 +3803,9 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
         .\amd64\DISM\dism.exe /Unmount-Image /MountDir:"${Mount Directory Path}" /Commit
 
         # ${Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
-        #   $_.FriendlyName -eq "${OSDeploy FriendlyName}" -and `
-        #   $_.SerialNumber -eq "${OSDeploy SerialNumber}" -and `
-        #   $_.UniqueId     -eq "${OSDeploy UniqueId Raw}"
+        #   $_.FriendlyName -eq "${usbDeployOS FriendlyName}" -and `
+        #   $_.SerialNumber -eq "${usbDeployOS SerialNumber}" -and `
+        #   $_.UniqueId     -eq "${usbDeployOS UniqueId Raw}"
         # }
         #${WinPE Partition Drive Letter Precursor} = ${Disk CIM Instance} | Get-Partition | Select-Object -ExpandProperty 'DriveLetter'
         #${WinPE Volume Drive Letter} = [System.String]${WinPE Partition Drive Letter Precursor} + ':'
