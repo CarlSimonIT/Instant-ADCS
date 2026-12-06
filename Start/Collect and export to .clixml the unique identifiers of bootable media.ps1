@@ -1,9 +1,9 @@
 #Requires -Version 5.1
 #Requires -PSEdition Desktop
 
-${usb0 FriendlyName} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb0 FriendlyName.clixml"
-${usb0 SerialNumber} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb0 SerialNumber.clixml"
-${usb0 UniqueId Raw} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb0 UniqueId Raw.clixml"
+${usbImagesApps FriendlyName} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbImagesApps FriendlyName.clixml"
+${usbImagesApps SerialNumber} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbImagesApps SerialNumber.clixml"
+${usbImagesApps UniqueId Raw} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbImagesApps UniqueId Raw.clixml"
 
 ${usb1 FriendlyName} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb1 FriendlyName.clixml"
 ${usb1 SerialNumber} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb1 SerialNumber.clixml"
@@ -22,15 +22,15 @@ ${External Media Eligible for OS Deployment Here-String} = @"
         `$_.OperationalStatus -eq 'Online'  -and `
         `$_.HealthStatus      -eq 'Healthy' -and `
         (
-          `$_.FriendlyName -ne ${usb0 FriendlyName} -or `
+          `$_.FriendlyName -ne ${usbImagesApps FriendlyName} -or `
           `$_.FriendlyName -ne ${usb1 FriendlyName}
         ) -and `
         (
-          `$_.SerialNumber -ne ${usb0 SerialNumber} -or `
+          `$_.SerialNumber -ne ${usbImagesApps SerialNumber} -or `
           `$_.SerialNumber -ne ${usb1 SerialNumber}
         ) -and `
         (
-          `$_.UniqueId -ne ${usb0 UniqueId Raw} -or `
+          `$_.UniqueId -ne ${usbImagesApps UniqueId Raw} -or `
           `$_.UniqueId -ne ${usb1 UniqueId Raw}
         )
       } | ForEach-Object -Process {
