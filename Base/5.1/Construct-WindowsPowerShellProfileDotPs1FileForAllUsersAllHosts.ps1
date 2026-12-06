@@ -44,19 +44,19 @@ param (
     Mandatory = $true
   )]
   [System.String]
-  ${OSDeploy FriendlyName},
+  ${usbDeployOS FriendlyName},
 
   [Parameter(
     Mandatory = $true
   )]
   [System.String]
-  ${OSDeploy UniqueId Raw},
+  ${usbDeployOS UniqueId Raw},
 
   [Parameter(
     Mandatory = $true
   )]
   [System.String]
-  ${OSDeploy SerialNumber},
+  ${usbDeployOS SerialNumber},
   #endregion
 
   #region | PATH Environment Variable | Updated user-scope %path% variable |
@@ -617,9 +617,9 @@ ${External Storage + Bootable Media Drive Letters} = ${External Storage + Bootab
   -replace '%_usb1 FriendlyName_%',${usb1 FriendlyName} `
   -replace '%_usb1 UniqueId Raw_%',${usb1 UniqueId Raw} `
   -replace '%_usb1 SerialNumber_%',${usb1 SerialNumber} `
-  -replace '%_OSDeploy FriendlyName_%',${OSDeploy FriendlyName} `
-  -replace '%_OSDeploy UniqueId Raw_%',${OSDeploy UniqueId Raw} `
-  -replace '%_OSDeploy SerialNumber_%',${OSDeploy SerialNumber}
+  -replace '%_usbDeployOS FriendlyName_%',${usbDeployOS FriendlyName} `
+  -replace '%_usbDeployOS UniqueId Raw_%',${usbDeployOS UniqueId Raw} `
+  -replace '%_usbDeployOS SerialNumber_%',${usbDeployOS SerialNumber}
 Set-Content -Path "$PSScriptRoot\..\..\${New Windows PowerShell Base Folder PARTIAL Path}\External Storage + Bootable Media Drive Letters.ps1" -Value (${External Storage + Bootable Media Drive Letters})
 #endregion
 
