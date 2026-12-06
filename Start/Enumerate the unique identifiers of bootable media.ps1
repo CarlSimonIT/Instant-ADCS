@@ -7,14 +7,14 @@
   ${usbImagesApps SerialNumber} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbImagesApps SerialNumber.clixml"
   ${usbImagesApps UniqueId Raw} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbImagesApps UniqueId Raw.clixml"
 
-  ${usb1 FriendlyName} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb1 FriendlyName.clixml"
-  ${usb1 SerialNumber} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb1 SerialNumber.clixml"
-  ${usb1 UniqueId Raw} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb1 UniqueId Raw.clixml"
+  ${usbDscInstructions FriendlyName} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbDscInstructions FriendlyName.clixml"
+  ${usbDscInstructions SerialNumber} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbDscInstructions SerialNumber.clixml"
+  ${usbDscInstructions UniqueId Raw} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbDscInstructions UniqueId Raw.clixml"
 #>
 
 $ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\ProjectTitle.clixml"
 
-. "$PSScriptRoot\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Storage Media Drive Letters.ps1"
+. "$PSScriptRoot\..\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\External Storage Media Drive Letters.ps1"
 
 ${External Media Eligible for OS Deployment Here-String} = @"
   Read all subsequent steps BEFORE pressing Enter to continue: 
@@ -37,9 +37,9 @@ ${External Media Eligible for OS Deployment Here-String} = @"
         ) -and $([System.Char]96)
         (
           -not (
-            `$_.FriendlyName -eq '${usb1 FriendlyName}' -and $([System.Char]96)
-            `$_.SerialNumber -eq '${usb1 SerialNumber}' -and $([System.Char]96)
-            `$_.UniqueId     -eq '${usb1 UniqueId Raw}'
+            `$_.FriendlyName -eq '${usbDscInstructions FriendlyName}' -and $([System.Char]96)
+            `$_.SerialNumber -eq '${usbDscInstructions SerialNumber}' -and $([System.Char]96)
+            `$_.UniqueId     -eq '${usbDscInstructions UniqueId Raw}'
           )
         )
       } | ForEach-Object -Process {
