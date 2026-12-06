@@ -15,12 +15,12 @@
 $error.Clear()
 
 $ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\ProjectTitle.clixml"
-. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
-. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Storage Media Drive Letters.ps1"
-. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Computer Info Lite.ps1"
-. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Location - Culture - Geography.ps1"
-. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Class Definitions\Windows Server Image Index.ps1"
-. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Constants for Organization Naming that are not directly related to IT operations.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\External Storage Media Drive Letters.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Computer Info Lite.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Location - Culture - Geography.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Class Definitions\Windows Server Image Index.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Constants for Organization Naming that are not directly related to IT operations.ps1"
 $__DirectoryForDscConfigs = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\__DirectoryForDscConfigs.clixml"
 #endregion
 
@@ -997,7 +997,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t} catch {`n"
       "`t`t`t  New-Item -Path $([System.Char]34)`$env:SystemDrive\$__DirectoryForDscConfigs$([System.Char]34) -ItemType $([System.Char]39)Directory$([System.Char]39) -Force`n"
       "`t`t`t}`n"
-      "`t`t`tCopy-Item -Path $([System.Char]34)`$usb1\Instant-ADCS$([System.Char]34) -Destination `$folder.FullName -Recurse`n"
+      "`t`t`tCopy-Item -Path $([System.Char]34)`$usbDscInstructions\Instant-ADCS$([System.Char]34) -Destination `$folder.FullName -Recurse`n"
       "`t`t"
       { # Created with ConvertTo-HereStringCompatible |
         # Copy files of DSC structural and environmental data from external storage to local drive
@@ -1006,7 +1006,7 @@ $XmlWriter.WriteStartDocument()
         } catch {
           New-Item -Path "$env:SystemDrive\$__DirectoryForDscConfigs" -ItemType 'Directory' -Force
         }
-        Copy-Item -Path "$usb1\Instant-ADCS" -Destination $folder.FullName -Recurse
+        Copy-Item -Path "$usbDscInstructions\Instant-ADCS" -Destination $folder.FullName -Recurse
       } | Out-Null
     ) -join ''
       $XmlWriter.WriteStartElement('File')
@@ -6127,16 +6127,16 @@ $XmlDocument.ChildNodes[0].Encoding = $null
 
 <#
 #>
-# autounattend.xml belongs on $usbDeployOS but will put in 'output\$ProjectTitle\usb1' for the moment
+# autounattend.xml belongs on $usbDeployOS but will put in 'output\$ProjectTitle\usbDscInstructions' for the moment
 # Rename current autounattend.xml, if present |
-if (Test-Path -Path "$usb1\autounattend.xml") {
-  Rename-Item -Path "$usb1\autounattend.xml" -NewName "autounattend-$(Call-DateVar).xml"
+if (Test-Path -Path "$usbDscInstructions\autounattend.xml") {
+  Rename-Item -Path "$usbDscInstructions\autounattend.xml" -NewName "autounattend-$(Call-DateVar).xml"
 }
 # # Save XML file to bootable media
 # #$XmlDocument.Save("$usbDeployOS\autounattend.xml")
-if ($null -ne $usb1) {
-  $XmlDocument.Save("$usb1\autounattend.xml")
-  $XmlDocument.Save("$PSScriptRoot\..\..\output\$ProjectTitle\usb1\autounattend.xml")
+if ($null -ne $usbDscInstructions) {
+  $XmlDocument.Save("$usbDscInstructions\autounattend.xml")
+  $XmlDocument.Save("$PSScriptRoot\..\..\output\$ProjectTitle\usbDscInstructions\autounattend.xml")
 }
 if ($null -ne $usbImagesApps) {
   if (Test-Path -Path "$usbImagesApps\autounattend.xml") {Rename-Item -Path "$usbImagesApps\autounattend.xml" -NewName "autounattend-$(Call-DateVar).xml"}
