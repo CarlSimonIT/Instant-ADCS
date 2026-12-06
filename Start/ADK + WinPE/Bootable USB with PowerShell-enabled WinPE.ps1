@@ -26,7 +26,7 @@ ${WinPE Image Creation Parent Folder} = try {
 ${Cultures Defined} = Import-CliXml -Path "${env:.CommonItems}\Cultures Defined.clixml"
 
 # Import into memory the unique identifiers for the disk holding the external removable bootable media: 
-. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
 
 $__DirectoryForDscConfigs = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\__DirectoryForDscConfigs.clixml"
 #endregion
@@ -578,19 +578,19 @@ ${16v1-DismLoad-ApplyImage Command Here-String Precursor} = $(
   "    `$usbImagesApps = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
   "  }`n"
   "`n"
-  "  `${usb1_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${usb1_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${usb1_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${usb1_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
-  "  `${usb1_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "  `${usbDscInstructions_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDscInstructions FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDscInstructions_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDscInstructions SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDscInstructions_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDscInstructions UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDscInstructions_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${usbDscInstructions_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
   "  `${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {`n"
-  "    `$_.FriendlyName -eq    `${usb1_FriendlyName}              -and $([System.Char]96)`n"
-  "    `$_.UniqueId     -match [Regex]::Escape(`${usb1_UniqueId}) -and $([System.Char]96)`n"
-  "    `$_.SerialNumber -eq    `${usb1_SerialNumber}`n"
+  "    `$_.FriendlyName -eq    `${usbDscInstructions_FriendlyName}              -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [Regex]::Escape(`${usbDscInstructions_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${usbDscInstructions_SerialNumber}`n"
   "  }`n"
   "  if (`$null -ne `${Removable External Storage Media Disk CIM Instance}) {`n"
   "    `${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber `${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1`n"
-  "    `$usb1 = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
+  "    `$usbDscInstructions = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
   "  }`n"
   "`n"
   "  `${OS Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\OS Disk CIM Instance.clixml$([System.Char]34)`n"
@@ -676,19 +676,19 @@ ${16v1-DismLoad-ApplyImage Command Here-String Precursor} = $(
         $usbImagesApps = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
       }
 
-      ${usb1_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usb1 FriendlyName.clixml') -replace "'",""
-      ${usb1_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usb1 SerialNumber.clixml') -replace "'",""
-      ${usb1_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usb1 UniqueId Raw.clixml') -replace "'",""
-      ${usb1_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
-      ${usb1_UniqueId} = $Matches['Unique_ID']
+      ${usbDscInstructions_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usbDscInstructions FriendlyName.clixml') -replace "'",""
+      ${usbDscInstructions_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usbDscInstructions SerialNumber.clixml') -replace "'",""
+      ${usbDscInstructions_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usbDscInstructions UniqueId Raw.clixml') -replace "'",""
+      ${usbDscInstructions_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${usbDscInstructions_UniqueId} = $Matches['Unique_ID']
       ${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
-        $_.FriendlyName -eq    ${usb1_FriendlyName}              -and `
-        $_.UniqueId     -match [Regex]::Escape(${usb1_UniqueId}) -and `
-        $_.SerialNumber -eq    ${usb1_SerialNumber}
+        $_.FriendlyName -eq    ${usbDscInstructions_FriendlyName}              -and `
+        $_.UniqueId     -match [Regex]::Escape(${usbDscInstructions_UniqueId}) -and `
+        $_.SerialNumber -eq    ${usbDscInstructions_SerialNumber}
       }
       if ($null -ne ${Removable External Storage Media Disk CIM Instance}) {
         ${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber ${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1
-        $usb1 = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
+        $usbDscInstructions = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
       }
 
       ${OS Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\OS Disk CIM Instance.clixml"
@@ -778,19 +778,19 @@ ${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
   "    `$usbImagesApps = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
   "  }`n"
   "`n"
-  "  `${usb1_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${usb1_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${usb1_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${usb1_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
-  "  `${usb1_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "  `${usbDscInstructions_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDscInstructions FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDscInstructions_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDscInstructions SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDscInstructions_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDscInstructions UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDscInstructions_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${usbDscInstructions_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
   "  `${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {`n"
-  "    `$_.FriendlyName -eq    `${usb1_FriendlyName}              -and $([System.Char]96)`n"
-  "    `$_.UniqueId     -match [Regex]::Escape(`${usb1_UniqueId}) -and $([System.Char]96)`n"
-  "    `$_.SerialNumber -eq    `${usb1_SerialNumber}`n"
+  "    `$_.FriendlyName -eq    `${usbDscInstructions_FriendlyName}              -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [Regex]::Escape(`${usbDscInstructions_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${usbDscInstructions_SerialNumber}`n"
   "  }`n"
   "  if (`$null -ne `${Removable External Storage Media Disk CIM Instance}) {`n"
   "    `${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber `${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1`n"
-  "    `$usb1 = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
+  "    `$usbDscInstructions = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
   "  }`n"
   "  #endregion`n"
   "  #region | Fixed Disks |`n"
@@ -949,19 +949,19 @@ ${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
         $usbImagesApps = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
       }
 
-      ${usb1_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usb1 FriendlyName.clixml') -replace "'",""
-      ${usb1_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usb1 SerialNumber.clixml') -replace "'",""
-      ${usb1_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usb1 UniqueId Raw.clixml') -replace "'",""
-      ${usb1_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
-      ${usb1_UniqueId} = $Matches['Unique_ID']
+      ${usbDscInstructions_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usbDscInstructions FriendlyName.clixml') -replace "'",""
+      ${usbDscInstructions_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usbDscInstructions SerialNumber.clixml') -replace "'",""
+      ${usbDscInstructions_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usbDscInstructions UniqueId Raw.clixml') -replace "'",""
+      ${usbDscInstructions_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${usbDscInstructions_UniqueId} = $Matches['Unique_ID']
       ${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
-        $_.FriendlyName -eq    ${usb1_FriendlyName}              -and `
-        $_.UniqueId     -match [Regex]::Escape(${usb1_UniqueId}) -and `
-        $_.SerialNumber -eq    ${usb1_SerialNumber}
+        $_.FriendlyName -eq    ${usbDscInstructions_FriendlyName}              -and `
+        $_.UniqueId     -match [Regex]::Escape(${usbDscInstructions_UniqueId}) -and `
+        $_.SerialNumber -eq    ${usbDscInstructions_SerialNumber}
       }
       if ($null -ne ${Removable External Storage Media Disk CIM Instance}) {
         ${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber ${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1
-        $usb1 = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
+        $usbDscInstructions = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
       }
       #endregion
       #region | Fixed Disks |
@@ -1125,19 +1125,19 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "    `$usbImagesApps = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
   "  }`n"
   "`n"
-  "  `${usb1_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${usb1_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${usb1_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${usb1_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
-  "  `${usb1_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "  `${usbDscInstructions_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDscInstructions FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDscInstructions_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDscInstructions SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDscInstructions_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDscInstructions UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDscInstructions_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${usbDscInstructions_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
   "  `${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {`n"
-  "    `$_.FriendlyName -eq    `${usb1_FriendlyName}              -and $([System.Char]96)`n"
-  "    `$_.UniqueId     -match [Regex]::Escape(`${usb1_UniqueId}) -and $([System.Char]96)`n"
-  "    `$_.SerialNumber -eq    `${usb1_SerialNumber}`n"
+  "    `$_.FriendlyName -eq    `${usbDscInstructions_FriendlyName}              -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [Regex]::Escape(`${usbDscInstructions_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${usbDscInstructions_SerialNumber}`n"
   "  }`n"
   "  if (`$null -ne `${Removable External Storage Media Disk CIM Instance}) {`n"
   "    `${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber `${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1`n"
-  "    `$usb1 = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
+  "    `$usbDscInstructions = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
   "  }`n"
   "  #endregion`n"
   "  #region | Fixed Disks |`n"
@@ -1168,7 +1168,7 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "  #endregion`n"
   "  #region | Copy Operations |`n"
   "  #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local OS volume. |`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -File | ForEach-Object -Process {`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\Base\5.1$([System.Char]34) -File | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
   "      Destination = $([System.Char]34)`${LocalOS Volume Letter}\Windows\System32\WindowsPowerShell\v1.0$([System.Char]34)`n"
@@ -1178,7 +1178,7 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "    Copy-Item @HT`n"
   "  }`n"
   "`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -Directory | ForEach-Object -Process {`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\Base\5.1$([System.Char]34) -Directory | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
   "      Destination = $([System.Char]34)`${LocalOS Volume Letter}\Windows\System32\WindowsPowerShell\v1.0$([System.Char]34)`n"
@@ -1196,7 +1196,7 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | $([System.Char]39).\ProfileAlt.ps1$([System.Char]39) experiment |`n"
   "  `$path = $([System.Char]34)`${LocalOS Volume Letter}\Windows\System32\WindowsPowerShell\v1.0\ProfileAlt$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -File | ForEach-Object -Process {`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\Base\5.1$([System.Char]34) -File | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
   "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
@@ -1206,7 +1206,7 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "    Copy-Item @HT`n"
   "  }`n"
   "`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -Directory | ForEach-Object -Process {`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\Base\5.1$([System.Char]34) -Directory | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
   "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
@@ -1395,7 +1395,7 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | Copy .clixml Files into local DSC volume |`n"
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\CliXmls$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\clixmls$([System.Char]34) -Filter $([System.Char]34)*.clixml$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\clixmls$([System.Char]34) -Filter $([System.Char]34)*.clixml$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
   "`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
@@ -1405,14 +1405,14 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | Copy the A0 tools into local DSC volume |`n"
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\`$ProjectTitle$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\A0$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Recurse -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\A0$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Recurse -Verbose:`$true`n"
   "  #endregion`n"
   "  #region | Copy Instant-ADSC environmental data & structural data |`n"
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs\`$ProjectTitle$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle$([System.Char]34) -Filter $([System.Char]34)*.ps1$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
-  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\Dot-Sourced Structural Data$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true -Recurse`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle$([System.Char]34) -Filter $([System.Char]34)*.ps1$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
+  "  Copy-Item -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\Dot-Sourced Structural Data$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true -Recurse`n"
   "  #endregion`n"
   "  #region | Credential Manager backup file |`n"
   "  #`$path = $([System.Char]34)`${LocalOS Volume Letter}\`$__DirectoryForDscConfigs\`$ProjectTitle\sec$([System.Char]34); `n"
@@ -1435,7 +1435,7 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local DSC volume. |`n"
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Recurse -Verbose`n"
+  "  Copy-Item -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\Base$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Recurse -Verbose`n"
   "  #endregion`n"
   "  #endregion`n"
   "  #region | Copy into root of local OS volume the .clixml files that help resolve `$env:DSC_CFG_ROOT and `${env:VM Folder Path} & `${env:VHD Folder Path} |`n"
@@ -1497,19 +1497,19 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
         $usbImagesApps = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
       }
 
-      ${usb1_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usb1 FriendlyName.clixml') -replace "'",""
-      ${usb1_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usb1 SerialNumber.clixml') -replace "'",""
-      ${usb1_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usb1 UniqueId Raw.clixml') -replace "'",""
-      ${usb1_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
-      ${usb1_UniqueId} = $Matches['Unique_ID']
+      ${usbDscInstructions_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usbDscInstructions FriendlyName.clixml') -replace "'",""
+      ${usbDscInstructions_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usbDscInstructions SerialNumber.clixml') -replace "'",""
+      ${usbDscInstructions_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usbDscInstructions UniqueId Raw.clixml') -replace "'",""
+      ${usbDscInstructions_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${usbDscInstructions_UniqueId} = $Matches['Unique_ID']
       ${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
-        $_.FriendlyName -eq    ${usb1_FriendlyName}              -and `
-        $_.UniqueId     -match [Regex]::Escape(${usb1_UniqueId}) -and `
-        $_.SerialNumber -eq    ${usb1_SerialNumber}
+        $_.FriendlyName -eq    ${usbDscInstructions_FriendlyName}              -and `
+        $_.UniqueId     -match [Regex]::Escape(${usbDscInstructions_UniqueId}) -and `
+        $_.SerialNumber -eq    ${usbDscInstructions_SerialNumber}
       }
       if ($null -ne ${Removable External Storage Media Disk CIM Instance}) {
         ${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber ${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1
-        $usb1 = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
+        $usbDscInstructions = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
       }
       #endregion
       #region | Fixed Disks |
@@ -1540,7 +1540,7 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
       #endregion
       #region | Copy Operations |
       #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local OS volume. |
-      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -File | ForEach-Object -Process {
+      Get-ChildItem -Path "$usbDscInstructions\$ProjectTitle\Base\5.1" -File | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
           Destination = "${LocalOS Volume Letter}\Windows\System32\WindowsPowerShell\v1.0"
@@ -1550,7 +1550,7 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
         Copy-Item @HT
       }
 
-      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -Directory | ForEach-Object -Process {
+      Get-ChildItem -Path "$usbDscInstructions\$ProjectTitle\Base\5.1" -Directory | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
           Destination = "${LocalOS Volume Letter}\Windows\System32\WindowsPowerShell\v1.0"
@@ -1568,7 +1568,7 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
       #region | '.\ProfileAlt.ps1' experiment |
       $path = "${LocalOS Volume Letter}\Windows\System32\WindowsPowerShell\v1.0\ProfileAlt"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -File | ForEach-Object -Process {
+      Get-ChildItem -Path "$usbDscInstructions\$ProjectTitle\Base\5.1" -File | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
           Destination = "$folder"
@@ -1578,7 +1578,7 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
         Copy-Item @HT
       }
 
-      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -Directory | ForEach-Object -Process {
+      Get-ChildItem -Path "$usbDscInstructions\$ProjectTitle\Base\5.1" -Directory | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
           Destination = "$folder"
@@ -1767,7 +1767,7 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
       #region | Copy .clixml Files into local DSC volume |
       $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\CliXmls"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Get-ChildItem -Path "$usb1\$ProjectTitle\clixmls" -Filter "*.clixml" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
+      Get-ChildItem -Path "$usbDscInstructions\$ProjectTitle\clixmls" -Filter "*.clixml" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
 
       Copy-Item -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
       Copy-Item -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
@@ -1777,14 +1777,14 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
       #region | Copy the A0 tools into local DSC volume |
       $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\$ProjectTitle"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Copy-Item -Path "$usb1\$ProjectTitle\A0" -Destination "$folder" -Recurse -Verbose:$true
+      Copy-Item -Path "$usbDscInstructions\$ProjectTitle\A0" -Destination "$folder" -Recurse -Verbose:$true
       #endregion
       #region | Copy Instant-ADSC environmental data & structural data |
       $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs\$ProjectTitle"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 
-      Get-ChildItem -Path "$usb1\$ProjectTitle" -Filter "*.ps1" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
-      Copy-Item -Path "$usb1\$ProjectTitle\Dot-Sourced Structural Data" -Destination "$folder" -Verbose:$true -Recurse
+      Get-ChildItem -Path "$usbDscInstructions\$ProjectTitle" -Filter "*.ps1" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
+      Copy-Item -Path "$usbDscInstructions\$ProjectTitle\Dot-Sourced Structural Data" -Destination "$folder" -Verbose:$true -Recurse
       #endregion
       #region | Credential Manager backup file |
       #$path = "${LocalOS Volume Letter}\$__DirectoryForDscConfigs\$ProjectTitle\sec"; 
@@ -1807,7 +1807,7 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
       #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local DSC volume. |
       $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Copy-Item -Path "$usb1\$ProjectTitle\Base" -Destination "$folder" -Recurse -Verbose
+      Copy-Item -Path "$usbDscInstructions\$ProjectTitle\Base" -Destination "$folder" -Recurse -Verbose
       #endregion
       #endregion
       #region | Copy into root of local OS volume the .clixml files that help resolve $env:DSC_CFG_ROOT and ${env:VM Folder Path} & ${env:VHD Folder Path} |
@@ -2241,19 +2241,19 @@ ${16v2-DismLoad-ApplyImage Command Here-String Precursor} = $(
   "    `$usbImagesApps = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
   "  }`n"
   "`n"
-  "  `${usb1_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${usb1_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${usb1_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${usb1_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
-  "  `${usb1_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "  `${usbDscInstructions_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDscInstructions FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDscInstructions_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDscInstructions SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDscInstructions_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDscInstructions UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDscInstructions_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${usbDscInstructions_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
   "  `${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {`n"
-  "    `$_.FriendlyName -eq    `${usb1_FriendlyName}              -and $([System.Char]96)`n"
-  "    `$_.UniqueId     -match [Regex]::Escape(`${usb1_UniqueId}) -and $([System.Char]96)`n"
-  "    `$_.SerialNumber -eq    `${usb1_SerialNumber}`n"
+  "    `$_.FriendlyName -eq    `${usbDscInstructions_FriendlyName}              -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [Regex]::Escape(`${usbDscInstructions_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${usbDscInstructions_SerialNumber}`n"
   "  }`n"
   "  if (`$null -ne `${Removable External Storage Media Disk CIM Instance}) {`n"
   "    `${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber `${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1`n"
-  "    `$usb1 = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
+  "    `$usbDscInstructions = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
   "  }`n"
   "  #endregion`n"
   "  #region | Local Virtual Disk |`n"
@@ -2327,19 +2327,19 @@ ${16v2-DismLoad-ApplyImage Command Here-String Precursor} = $(
         $usbImagesApps = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
       }
 
-      ${usb1_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usb1 FriendlyName.clixml') -replace "'",""
-      ${usb1_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usb1 SerialNumber.clixml') -replace "'",""
-      ${usb1_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usb1 UniqueId Raw.clixml') -replace "'",""
-      ${usb1_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
-      ${usb1_UniqueId} = $Matches['Unique_ID']
+      ${usbDscInstructions_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usbDscInstructions FriendlyName.clixml') -replace "'",""
+      ${usbDscInstructions_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usbDscInstructions SerialNumber.clixml') -replace "'",""
+      ${usbDscInstructions_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usbDscInstructions UniqueId Raw.clixml') -replace "'",""
+      ${usbDscInstructions_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${usbDscInstructions_UniqueId} = $Matches['Unique_ID']
       ${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
-        $_.FriendlyName -eq    ${usb1_FriendlyName}              -and `
-        $_.UniqueId     -match [Regex]::Escape(${usb1_UniqueId}) -and `
-        $_.SerialNumber -eq    ${usb1_SerialNumber}
+        $_.FriendlyName -eq    ${usbDscInstructions_FriendlyName}              -and `
+        $_.UniqueId     -match [Regex]::Escape(${usbDscInstructions_UniqueId}) -and `
+        $_.SerialNumber -eq    ${usbDscInstructions_SerialNumber}
       }
       if ($null -ne ${Removable External Storage Media Disk CIM Instance}) {
         ${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber ${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1
-        $usb1 = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
+        $usbDscInstructions = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
       }
       #endregion
       #region | Local Virtual Disk |
@@ -2422,19 +2422,19 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
   "    `$usbImagesApps = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
   "  }`n"
   "`n"
-  "  `${usb1_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${usb1_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${usb1_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usb1 UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
-  "  `${usb1_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
-  "  `${usb1_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
+  "  `${usbDscInstructions_FriendlyName} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDscInstructions FriendlyName.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDscInstructions_SerialNumber} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDscInstructions SerialNumber.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDscInstructions_UniqueId Raw} = (Import-CliXml -Path $([System.Char]39)X:\Scriptoids\usbDscInstructions UniqueId Raw.clixml$([System.Char]39)) -replace $([System.Char]34)$([System.Char]39)$([System.Char]34),$([System.Char]34)$([System.Char]34)`n"
+  "  `${usbDscInstructions_UniqueId Raw} -match `${Pattern UniqueId Raw} | Out-Null`n"
+  "  `${usbDscInstructions_UniqueId} = `$Matches[$([System.Char]39)Unique_ID$([System.Char]39)]`n"
   "  `${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {`n"
-  "    `$_.FriendlyName -eq    `${usb1_FriendlyName}              -and $([System.Char]96)`n"
-  "    `$_.UniqueId     -match [Regex]::Escape(`${usb1_UniqueId}) -and $([System.Char]96)`n"
-  "    `$_.SerialNumber -eq    `${usb1_SerialNumber}`n"
+  "    `$_.FriendlyName -eq    `${usbDscInstructions_FriendlyName}              -and $([System.Char]96)`n"
+  "    `$_.UniqueId     -match [Regex]::Escape(`${usbDscInstructions_UniqueId}) -and $([System.Char]96)`n"
+  "    `$_.SerialNumber -eq    `${usbDscInstructions_SerialNumber}`n"
   "  }`n"
   "  if (`$null -ne `${Removable External Storage Media Disk CIM Instance}) {`n"
   "    `${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber `${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1`n"
-  "    `$usb1 = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
+  "    `$usbDscInstructions = [System.String]`${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + $([System.Char]34):$([System.Char]34)`n"
   "  }`n"
   "  #endregion`n"
   "  `$__DirectoryForDscConfigs = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\__DirectoryForDscConfigs.clixml$([System.Char]34)`n"
@@ -2462,7 +2462,7 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
   "  #endregion`n"
   "  #region | Copy Operations |`n"
   "  #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local OS volume. |`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -File | ForEach-Object -Process {`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\Base\5.1$([System.Char]34) -File | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
   "      Destination = $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows\System32\WindowsPowerShell\v1.0$([System.Char]34)`n"
@@ -2472,7 +2472,7 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
   "    Copy-Item @HT`n"
   "  }`n"
   "`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -Directory | ForEach-Object -Process {`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\Base\5.1$([System.Char]34) -Directory | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
   "      Destination = $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows\System32\WindowsPowerShell\v1.0$([System.Char]34)`n"
@@ -2486,7 +2486,7 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | $([System.Char]39).\ProfileAlt.ps1$([System.Char]39) experiment |`n"
   "  `$path = $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows\System32\WindowsPowerShell\v1.0\ProfileAlt$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -File | ForEach-Object -Process {`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\Base\5.1$([System.Char]34) -File | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
   "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
@@ -2496,7 +2496,7 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
   "    Copy-Item @HT`n"
   "  }`n"
   "`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base\5.1$([System.Char]34) -Directory | ForEach-Object -Process {`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\Base\5.1$([System.Char]34) -Directory | ForEach-Object -Process {`n"
   "    `$HT = @{`n"
   "      Path        = `$_.FullName`n"
   "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
@@ -2682,7 +2682,7 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | Copy .clixml Files into local DSC volume |`n"
   "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\CliXmls$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle\clixmls$([System.Char]34) -Filter $([System.Char]34)*.clixml$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\clixmls$([System.Char]34) -Filter $([System.Char]34)*.clixml$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
   "`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
@@ -2692,14 +2692,14 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | Copy the A0 tools into local DSC volume |`n"
   "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\`$ProjectTitle$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\A0$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Recurse -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\A0$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Recurse -Verbose:`$true`n"
   "  #endregion`n"
   "  #region | Copy Instant-ADSC environmental data & structural data |`n"
   "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\`$ProjectTitle$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "`n"
-  "  Get-ChildItem -Path $([System.Char]34)`$usb1\`$ProjectTitle$([System.Char]34) -Filter $([System.Char]34)*.ps1$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
-  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\Dot-Sourced Structural Data$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true -Recurse`n"
+  "  Get-ChildItem -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle$([System.Char]34) -Filter $([System.Char]34)*.ps1$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
+  "  Copy-Item -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\Dot-Sourced Structural Data$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true -Recurse`n"
   "  #endregion`n"
   "  #region | Credential Manager backup file |`n"
   "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs\sec$([System.Char]34); `n"
@@ -2720,7 +2720,7 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local DSC volume. |`n"
   "  `$path = $([System.Char]34)`${Volume Letter DSC Partition Virtual Disk CIM Instance}\`$__DirectoryForDscConfigs$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "  Copy-Item -Path $([System.Char]34)`$usb1\`$ProjectTitle\Base$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Recurse -Verbose`n"
+  "  Copy-Item -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\Base$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Recurse -Verbose`n"
   "  #endregion`n"
   "  #endregion`n"
   "  #region | Copy into root of local OS volume the .clixml files that help resolve `$env:DSC_CFG_ROOT and `${env:VM Folder Path} & `${env:VHD Folder Path} |`n"
@@ -2780,19 +2780,19 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
         $usbImagesApps = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
       }
 
-      ${usb1_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usb1 FriendlyName.clixml') -replace "'",""
-      ${usb1_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usb1 SerialNumber.clixml') -replace "'",""
-      ${usb1_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usb1 UniqueId Raw.clixml') -replace "'",""
-      ${usb1_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
-      ${usb1_UniqueId} = $Matches['Unique_ID']
+      ${usbDscInstructions_FriendlyName} = (Import-CliXml -Path 'X:\Scriptoids\usbDscInstructions FriendlyName.clixml') -replace "'",""
+      ${usbDscInstructions_SerialNumber} = (Import-CliXml -Path 'X:\Scriptoids\usbDscInstructions SerialNumber.clixml') -replace "'",""
+      ${usbDscInstructions_UniqueId Raw} = (Import-CliXml -Path 'X:\Scriptoids\usbDscInstructions UniqueId Raw.clixml') -replace "'",""
+      ${usbDscInstructions_UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+      ${usbDscInstructions_UniqueId} = $Matches['Unique_ID']
       ${Removable External Storage Media Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
-        $_.FriendlyName -eq    ${usb1_FriendlyName}              -and `
-        $_.UniqueId     -match [Regex]::Escape(${usb1_UniqueId}) -and `
-        $_.SerialNumber -eq    ${usb1_SerialNumber}
+        $_.FriendlyName -eq    ${usbDscInstructions_FriendlyName}              -and `
+        $_.UniqueId     -match [Regex]::Escape(${usbDscInstructions_UniqueId}) -and `
+        $_.SerialNumber -eq    ${usbDscInstructions_SerialNumber}
       }
       if ($null -ne ${Removable External Storage Media Disk CIM Instance}) {
         ${Partition on Removable External Storage Media Disk CIM Instance} = Get-Partition -DiskNumber ${Removable External Storage Media Disk CIM Instance}.Number | Select-Object -First 1
-        $usb1 = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
+        $usbDscInstructions = [System.String]${Partition on Removable External Storage Media Disk CIM Instance}.DriveLetter + ":"
       }
       #endregion
       $__DirectoryForDscConfigs = Import-CliXml -Path "X:\Scriptoids\__DirectoryForDscConfigs.clixml"
@@ -2820,7 +2820,7 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
       #endregion
       #region | Copy Operations |
       #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local OS volume. |
-      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -File | ForEach-Object -Process {
+      Get-ChildItem -Path "$usbDscInstructions\$ProjectTitle\Base\5.1" -File | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
           Destination = "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows\System32\WindowsPowerShell\v1.0"
@@ -2830,7 +2830,7 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
         Copy-Item @HT
       }
 
-      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -Directory | ForEach-Object -Process {
+      Get-ChildItem -Path "$usbDscInstructions\$ProjectTitle\Base\5.1" -Directory | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
           Destination = "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows\System32\WindowsPowerShell\v1.0"
@@ -2844,7 +2844,7 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
       #region | '.\ProfileAlt.ps1' experiment |
       $path = "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\Windows\System32\WindowsPowerShell\v1.0\ProfileAlt"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -File | ForEach-Object -Process {
+      Get-ChildItem -Path "$usbDscInstructions\$ProjectTitle\Base\5.1" -File | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
           Destination = "$folder"
@@ -2854,7 +2854,7 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
         Copy-Item @HT
       }
 
-      Get-ChildItem -Path "$usb1\$ProjectTitle\Base\5.1" -Directory | ForEach-Object -Process {
+      Get-ChildItem -Path "$usbDscInstructions\$ProjectTitle\Base\5.1" -Directory | ForEach-Object -Process {
         $HT = @{
           Path        = $_.FullName
           Destination = "$folder"
@@ -3040,7 +3040,7 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
       #region | Copy .clixml Files into local DSC volume |
       $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\CliXmls"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Get-ChildItem -Path "$usb1\$ProjectTitle\clixmls" -Filter "*.clixml" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
+      Get-ChildItem -Path "$usbDscInstructions\$ProjectTitle\clixmls" -Filter "*.clixml" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
 
       Copy-Item -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
       Copy-Item -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
@@ -3050,14 +3050,14 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
       #region | Copy the A0 tools into local DSC volume |
       $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\$ProjectTitle"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Copy-Item -Path "$usb1\$ProjectTitle\A0" -Destination "$folder" -Recurse -Verbose:$true
+      Copy-Item -Path "$usbDscInstructions\$ProjectTitle\A0" -Destination "$folder" -Recurse -Verbose:$true
       #endregion
       #region | Copy Instant-ADSC environmental data & structural data |
       $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\$ProjectTitle"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 
-      Get-ChildItem -Path "$usb1\$ProjectTitle" -Filter "*.ps1" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
-      Copy-Item -Path "$usb1\$ProjectTitle\Dot-Sourced Structural Data" -Destination "$folder" -Verbose:$true -Recurse
+      Get-ChildItem -Path "$usbDscInstructions\$ProjectTitle" -Filter "*.ps1" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
+      Copy-Item -Path "$usbDscInstructions\$ProjectTitle\Dot-Sourced Structural Data" -Destination "$folder" -Verbose:$true -Recurse
       #endregion
       #region | Credential Manager backup file |
       $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs\sec"; 
@@ -3078,7 +3078,7 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
       #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local DSC volume. |
       $path = "${Volume Letter DSC Partition Virtual Disk CIM Instance}\$__DirectoryForDscConfigs"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-      Copy-Item -Path "$usb1\$ProjectTitle\Base" -Destination "$folder" -Recurse -Verbose
+      Copy-Item -Path "$usbDscInstructions\$ProjectTitle\Base" -Destination "$folder" -Recurse -Verbose
       #endregion
       #endregion
       #region | Copy into root of local OS volume the .clixml files that help resolve $env:DSC_CFG_ROOT and ${env:VM Folder Path} & ${env:VHD Folder Path} |
@@ -3200,8 +3200,8 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "`${.CommonItems}                     = $([System.Char]39)%_.CommonItems_%$([System.Char]39)`n"
   "`n"
   "Set-ExecutionPolicy -ExecutionPolicy $([System.Char]39)RemoteSigned$([System.Char]39) -Scope $([System.Char]39)Process$([System.Char]39) -Force`n"
-  ". $([System.Char]34)`${.CommonItems}\..\`$ProjectTitle\output\`$ProjectTitle\usb1\`$ProjectTitle\Base\5.1\Computer Info Lite.ps1$([System.Char]34)`n"
-  ". $([System.Char]34)`${.CommonItems}\..\`$ProjectTitle\output\`$ProjectTitle\usb1\`$ProjectTitle\Base\5.1\Location - Culture - Geography.ps1$([System.Char]34)`n"
+  ". $([System.Char]34)`${.CommonItems}\..\`$ProjectTitle\output\`$ProjectTitle\usbDscInstructions\`$ProjectTitle\Base\5.1\Computer Info Lite.ps1$([System.Char]34)`n"
+  ". $([System.Char]34)`${.CommonItems}\..\`$ProjectTitle\output\`$ProjectTitle\usbDscInstructions\`$ProjectTitle\Base\5.1\Location - Culture - Geography.ps1$([System.Char]34)`n"
   "`${Cultures Defined} = Import-CliXml -Path $([System.Char]34)`${.CommonItems}\Cultures Defined.clixml$([System.Char]34)`n"
   "`${Cultures Excluded} = `${Cultures Defined}.Where({`$_ -ne `${UserLocale}})`n"
   "#endregion`n"
@@ -3433,7 +3433,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "    `$path = $([System.Char]34)`${Mount Directory Path}\Scriptoids\5.1$([System.Char]34)`n"
   "    `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "    `$InputHT = @{`n"
-  "      Path        = $([System.Char]34)`${WinPE Image Creation Parent Folder}\..\..\`$ProjectTitle\output\`$ProjectTitle\usb1\`$ProjectTitle\Base\5.1\profile.ps1$([System.Char]34)`n"
+  "      Path        = $([System.Char]34)`${WinPE Image Creation Parent Folder}\..\..\`$ProjectTitle\output\`$ProjectTitle\usbDscInstructions\`$ProjectTitle\Base\5.1\profile.ps1$([System.Char]34)`n"
   "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
   "      Force       = `$false`n"
   "    }`n"
@@ -3442,7 +3442,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "    `$path = $([System.Char]34)`${Mount Directory Path}\Scriptoids$([System.Char]34)`n"
   "    `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "    `$InputHT = @{`n"
-  "      Path        = $([System.Char]34)`${WinPE Image Creation Parent Folder}\..\..\`$ProjectTitle\output\`$ProjectTitle\usb1\autounattend.xml$([System.Char]34)`n"
+  "      Path        = $([System.Char]34)`${WinPE Image Creation Parent Folder}\..\..\`$ProjectTitle\output\`$ProjectTitle\usbDscInstructions\autounattend.xml$([System.Char]34)`n"
   "      Destination = $([System.Char]34)`$folder$([System.Char]34)`n"
   "      Force       = `$false`n"
   "    }`n"
@@ -3518,8 +3518,8 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
     ${.CommonItems}                     = '%_.CommonItems_%'
 
     Set-ExecutionPolicy -ExecutionPolicy 'RemoteSigned' -Scope 'Process' -Force
-    . "${.CommonItems}\..\$ProjectTitle\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Computer Info Lite.ps1"
-    . "${.CommonItems}\..\$ProjectTitle\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Location - Culture - Geography.ps1"
+    . "${.CommonItems}\..\$ProjectTitle\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Computer Info Lite.ps1"
+    . "${.CommonItems}\..\$ProjectTitle\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Location - Culture - Geography.ps1"
     ${Cultures Defined} = Import-CliXml -Path "${.CommonItems}\Cultures Defined.clixml"
     ${Cultures Excluded} = ${Cultures Defined}.Where({$_ -ne ${UserLocale}})
     #endregion
@@ -3751,7 +3751,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
         $path = "${Mount Directory Path}\Scriptoids\5.1"
         $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
         $InputHT = @{
-          Path        = "${WinPE Image Creation Parent Folder}\..\..\$ProjectTitle\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\profile.ps1"
+          Path        = "${WinPE Image Creation Parent Folder}\..\..\$ProjectTitle\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\profile.ps1"
           Destination = "$folder"
           Force       = $false
         }
@@ -3760,7 +3760,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
         $path = "${Mount Directory Path}\Scriptoids"
         $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
         $InputHT = @{
-          Path        = "${WinPE Image Creation Parent Folder}\..\..\$ProjectTitle\output\$ProjectTitle\usb1\autounattend.xml"
+          Path        = "${WinPE Image Creation Parent Folder}\..\..\$ProjectTitle\output\$ProjectTitle\usbDscInstructions\autounattend.xml"
           Destination = "$folder"
           Force       = $false
         }
