@@ -186,9 +186,9 @@ if (
 
 if (
   -not (
-    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\OSDeploy FriendlyName.clixml") -and `
-    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\OSDeploy UniqueId Raw.clixml") -and `
-    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\OSDeploy SerialNumber.clixml")
+    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usbDeployOS FriendlyName.clixml") -and `
+    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usbDeployOS UniqueId Raw.clixml") -and `
+    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usbDeployOS SerialNumber.clixml")
   )
 ) { # Collect and export to .clixml the unique identifiers of bootable media |
   . powershell.exe -NoProfile -File "$PSScriptRoot\Start\Enumerate the unique identifiers of bootable media.ps1"
@@ -879,7 +879,7 @@ $usb0folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Pa
 & "$PSScriptRoot\Start\ADK + WinPE\XML Answer File Writer.ps1"
 #endregion
 #region | PowerShell-enabled Removable External Bootable Media for WinPE Deployment |
-if ($null -ne ${OSDeploy Disk CIM Instance}) { # If the USB isn't detected/connected, then don't attempt work on that USB!
+if ($null -ne ${usbDeployOS Disk CIM Instance}) { # If the USB isn't detected/connected, then don't attempt work on that USB!
   ${WinPE Workspace Folder Name} = 'PowerShell-Infused'
   $InputHT = @{
     'WinPE Workspace Folder Name' = ${WinPE Workspace Folder Name}
@@ -1223,12 +1223,12 @@ if ($null -ne "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso
 }
 #endregion
 #endregion
-#region | Write install.swm files to OSDeploy |
+#region | Write install.swm files to usbDeployOS |
 $path = "$PSScriptRoot\..\.CommonItems\Offline WU\Server 25\Split"
 ${Offline WU-Split Wim Server 2025 Folder} = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 ${Windows Server 2025 Split Wim File} = [System.IO.FileInfo]"${Offline WU-Split Wim Server 2025 Folder}\install.swm"
 $IsPresent = Test-Path -Path ${Windows Server 2025 Split Wim File}
-if ($IsPresent) { # If the .swm is present, then format the other 80% of the $OSDeploy USB drive |
+if ($IsPresent) { # If the .swm is present, then format the other 80% of the $usbDeployOS USB drive |
   # Check if the  |
   $JobName = "WU s25 Part 03-Dismount ISO, Apply Updates, Package into Patched ISO at IL-High"
   $RunningJob = Get-Job | Where-Object -FilterScript {
@@ -1239,7 +1239,7 @@ if ($IsPresent) { # If the .swm is present, then format the other 80% of the $OS
     Get-Job -Name $RunningJob | Wait-Job    
   }
 
-  # Format the other 80% of the $OSDeploy USB drive. It's a simple Robocopy. 
+  # Format the other 80% of the $usbDeployOS USB drive. It's a simple Robocopy. 
   # Oh fuck, but then how would the goddamn autounattend.xml work!? 
   # the .swm is compatible with  autounattend.xml. 
 
@@ -1254,26 +1254,26 @@ if ($IsPresent) { # If the .swm is present, then format the other 80% of the $OS
     ${Pattern UniqueId Raw} = '^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?$'
     #endregion
     #region | Save to variable the volume letter of the external bootable media |
-    ${OSDeploy FriendlyName} = 'Samsung Flash Drive'
-    ${OSDeploy UniqueId Raw} = 'USBSTOR\DISK&VEN_SAMSUNG&PROD_FLASH_DRIVE&REV_1100\0373515120000331&0:DESKTOP-6OM9723'
-    ${OSDeploy UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
-    ${OSDeploy UniqueId} = $Matches['Unique_ID']
-    ${OSDeploy SerialNumber} = 'AA00000000000489'
+    ${usbDeployOS FriendlyName} = 'Samsung Flash Drive'
+    ${usbDeployOS UniqueId Raw} = 'USBSTOR\DISK&VEN_SAMSUNG&PROD_FLASH_DRIVE&REV_1100\0373515120000331&0:DESKTOP-6OM9723'
+    ${usbDeployOS UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+    ${usbDeployOS UniqueId} = $Matches['Unique_ID']
+    ${usbDeployOS SerialNumber} = 'AA00000000000489'
 
     $disk = Get-Disk | Where-Object -FilterScript {
-      $_.FriendlyName -eq    ${OSDeploy FriendlyName}                                             -and `
-      $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${OSDeploy UniqueId}) -and `
-      $_.SerialNumber -eq    ${OSDeploy SerialNumber}
+      $_.FriendlyName -eq    ${usbDeployOS FriendlyName}                                             -and `
+      $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${usbDeployOS UniqueId}) -and `
+      $_.SerialNumber -eq    ${usbDeployOS SerialNumber}
     }
     if ($null -ne $disk) {
       #$partition = Get-Partition -DiskNumber $disk.Number | Select-Object -First 1
       ${Volume DriveLetters Precursor} = Get-Partition -DiskNumber $disk.Number | Get-Volume | Select-Object -ExpandProperty 'DriveLetter'
-      #$OSDeploy = [System.String]$partition.DriveLetter + ":"
+      #$usbDeployOS = [System.String]$partition.DriveLetter + ":"
       foreach (${Volume DriveLetter Precursor} in ${Volume DriveLetters Precursor}) {
         ${Volume DriveLetter} = [System.String]${Volume DriveLetter Precursor} + ':'
         $IsWindowsOS = Test-Path -Path "${Volume DriveLetter}\setup.exe"
         if ($IsWindowsOS) {
-          $OSDeploy = ${Volume DriveLetter}
+          $usbDeployOS = ${Volume DriveLetter}
         }
       }
     }
@@ -1732,24 +1732,24 @@ $InputHT = @{
 #endregion
 #region | Copy of Extracted ISO to UFD |
 . "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
-${OSDeploy Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
-  $_.FriendlyName -eq    ${OSDeploy FriendlyName}                                             -and `
-  $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${OSDeploy UniqueId}) -and `
-  $_.SerialNumber -eq    ${OSDeploy SerialNumber}
+${usbDeployOS Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
+  $_.FriendlyName -eq    ${usbDeployOS FriendlyName}                                             -and `
+  $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${usbDeployOS UniqueId}) -and `
+  $_.SerialNumber -eq    ${usbDeployOS SerialNumber}
 }
 
 ${Seconds to Wait for Server25 Volume} = 16
-${Server25 Volume} = ${OSDeploy Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
+${Server25 Volume} = ${usbDeployOS Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
 ${Is Volume holding Server25 defined} = $null -ne ${Server25 Volume}
 if (-not ${Is Volume holding Server25 defined}) {
   Write-Host -Object "`n  Waiting ${Seconds to Wait for Server25 Volume} seconds for the volume with label 'Server25' to be created + detected...`n"
   Start-Sleep ${Seconds to Wait for Server25 Volume}
-  ${Server25 Volume} = ${OSDeploy Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
+  ${Server25 Volume} = ${usbDeployOS Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
   ${Is Volume holding Server25 defined} = $null -ne ${Server25 Volume}
   if ($null -ne ${Server25 Volume}) {
     Write-Host -Object "`n  Waiting ${Seconds to Wait for Server25 Volume} more seconds because the 'Server25' volume still hasn't been detected!`n"
     Start-Sleep ${Seconds to Wait for Server25 Volume}
-    ${Server25 Volume} = ${OSDeploy Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
+    ${Server25 Volume} = ${usbDeployOS Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
     ${Is Volume holding Server25 defined} = $null -ne ${Server25 Volume}
   }
 }
