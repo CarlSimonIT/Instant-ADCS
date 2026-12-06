@@ -44,20 +44,20 @@ if ($null -ne $disk) {
 }
 #endregion
 #region | Save to variable the volume letter of the external bootable media  |
-${OSDeploy FriendlyName} = '%_OSDeploy FriendlyName_%'
-${OSDeploy UniqueId Raw} = '%_OSDeploy UniqueId Raw_%'
-${OSDeploy UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
-${OSDeploy UniqueId} = $Matches['Unique_ID']
-${OSDeploy SerialNumber} = '%_OSDeploy SerialNumber_%'
+${usbDeployOS FriendlyName} = '%_usbDeployOS FriendlyName_%'
+${usbDeployOS UniqueId Raw} = '%_usbDeployOS UniqueId Raw_%'
+${usbDeployOS UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+${usbDeployOS UniqueId} = $Matches['Unique_ID']
+${usbDeployOS SerialNumber} = '%_usbDeployOS SerialNumber_%'
 
 $disk                = Get-Disk | Where-Object -FilterScript {
-  $_.FriendlyName -eq    ${OSDeploy FriendlyName}                                             -and `
-  $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${OSDeploy UniqueId}) -and `
-  $_.SerialNumber -eq    ${OSDeploy SerialNumber}
+  $_.FriendlyName -eq    ${usbDeployOS FriendlyName}                                             -and `
+  $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${usbDeployOS UniqueId}) -and `
+  $_.SerialNumber -eq    ${usbDeployOS SerialNumber}
 }
 if ($null -ne $disk) {
   $partition = Get-Partition -DiskNumber $disk.Number | Select-Object -First 1
-  $OSDeploy = [System.String]$partition.DriveLetter + ":"
+  $usbDeployOS = [System.String]$partition.DriveLetter + ":"
 }
 #endregion
 #endregion
