@@ -15,7 +15,7 @@ Export-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\FolderId.clixml" -Input
 
 #region | Confirm that current value of FolderId.clixml is indeed a GUID |
 # Import regular expression patterns
-. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Regular Expression Patterns.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Regular Expression Patterns.ps1"
 
 $FolderIdImportedFromFile = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\FolderId.clixml"
 ${Is FolderId a GUID} = $FolderIdImportedFromFile -match ${regex literal GUID}
