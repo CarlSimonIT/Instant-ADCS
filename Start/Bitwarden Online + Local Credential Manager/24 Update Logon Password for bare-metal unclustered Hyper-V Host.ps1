@@ -4,9 +4,9 @@
 Unlock-BwCli -Verbose
 $ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\ProjectTitle.clixml"
 
-. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Node Mgmt NetIPInterface CNAMEs.ps1"
-. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Type Accelerator Instance.ps1"
-. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Class Definitions\Quick Management Cname Conversions.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Node Mgmt NetIPInterface CNAMEs.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Type Accelerator Instance.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Class Definitions\Quick Management Cname Conversions.ps1"
 
 ${Bitwarden Vault Item-Login.Username In Clear-Text} = [QuickMgmtCnameConversion]::Un(${DSC Authoring Station Mgmt Cname})
 ${Bitwarden Vault Item-Login.Password In Clear-Text} = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\BadPassword.clixml"
