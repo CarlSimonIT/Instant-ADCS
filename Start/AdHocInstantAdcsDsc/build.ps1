@@ -38,7 +38,7 @@ ${DSC Resource Module Vers} = Get-Variable -Name "${DSC Resource Module Name} Ve
 $path = "$PSScriptRoot\..\..\..\.CommonItems\Authored\${DSC Resource Module Name}\${DSC Resource Module Vers}\DSCClassResources"
 ${DSCClassResources Folder} = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 
-#   "$PSScriptRoot\..\..\..\.CommonItems\usb0\$ProjectTitle\cfg\DSC Resources\Authored for $ProjectTitle"
+#   "$PSScriptRoot\..\..\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\DSC Resources\Authored for $ProjectTitle"
 
 #region | Test() Set() Get() Explained |
 ${Get Explained Here-String Precursor} = $(
@@ -973,12 +973,12 @@ New-ModuleManifest @InputHT
 Test-ModuleManifest -Path $InputHT['Path'] | Format-List -Property '*'
 
 . "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Storage Media Drive Letters.ps1"
-$path = [System.IO.FileInfo]"$PSScriptRoot\..\..\..\.CommonItems\usb0\$ProjectTitle\cfg\DSC Resources\Authored for $ProjectTitle\${DSC Resource Module Name}.zip"
+$path = [System.IO.FileInfo]"$PSScriptRoot\..\..\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\DSC Resources\Authored for $ProjectTitle\${DSC Resource Module Name}.zip"
 $IsPresent = Test-Path -Path $path.FullName
 if ($IsPresent) {Remove-Item -Path $path.FullName}
 Compress-Archive -Path "$PSScriptRoot\..\..\..\.CommonItems\Authored\${DSC Resource Module Name}" -Destination $path.FullName -Force -Verbose
 
-Copy-Item -Path $path.FullName -Destination "$usb0\$ProjectTitle\cfg\DSC Resources\Authored for $ProjectTitle\${DSC Resource Module Name}.zip" -Force
+Copy-Item -Path $path.FullName -Destination "$usbImagesApps\$ProjectTitle\cfg\DSC Resources\Authored for $ProjectTitle\${DSC Resource Module Name}.zip" -Force
 
 
 
