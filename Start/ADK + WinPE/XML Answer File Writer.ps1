@@ -6127,13 +6127,13 @@ $XmlDocument.ChildNodes[0].Encoding = $null
 
 <#
 #>
-# autounattend.xml belongs on $OSDeploy but will put in 'output\$ProjectTitle\usb1' for the moment
+# autounattend.xml belongs on $usbDeployOS but will put in 'output\$ProjectTitle\usb1' for the moment
 # Rename current autounattend.xml, if present |
 if (Test-Path -Path "$usb1\autounattend.xml") {
   Rename-Item -Path "$usb1\autounattend.xml" -NewName "autounattend-$(Call-DateVar).xml"
 }
 # # Save XML file to bootable media
-# #$XmlDocument.Save("$OSDeploy\autounattend.xml")
+# #$XmlDocument.Save("$usbDeployOS\autounattend.xml")
 if ($null -ne $usb1) {
   $XmlDocument.Save("$usb1\autounattend.xml")
   $XmlDocument.Save("$PSScriptRoot\..\..\output\$ProjectTitle\usb1\autounattend.xml")
