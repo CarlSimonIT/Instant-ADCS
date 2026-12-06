@@ -10,20 +10,20 @@ ${Pattern UniqueId Raw} = '^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?$'
 
 
 #region | Save to variable the volume letter of the external storage containing application installation files, VHDX files, and OS images. |
-${usb0 FriendlyName} = '%_usb0 FriendlyName_%'
-${usb0 UniqueId Raw} = '%_usb0 UniqueId Raw_%'
-${usb0 UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
-${usb0 UniqueId} = $Matches['Unique_ID']
-${usb0 SerialNumber} = '%_usb0 SerialNumber_%'
+${usbImagesApps FriendlyName} = '%_usbImagesApps FriendlyName_%'
+${usbImagesApps UniqueId Raw} = '%_usbImagesApps UniqueId Raw_%'
+${usbImagesApps UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+${usbImagesApps UniqueId} = $Matches['Unique_ID']
+${usbImagesApps SerialNumber} = '%_usbImagesApps SerialNumber_%'
 
 $disk = Get-Disk | Where-Object -FilterScript {
-  $_.FriendlyName -eq    ${usb0 FriendlyName}                                             -and `
-  $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${usb0 UniqueId}) -and `
-  $_.SerialNumber -eq    ${usb0 SerialNumber}
+  $_.FriendlyName -eq    ${usbImagesApps FriendlyName}                                             -and `
+  $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${usbImagesApps UniqueId}) -and `
+  $_.SerialNumber -eq    ${usbImagesApps SerialNumber}
 }
 if ($null -ne $disk) {
   $partition = Get-Partition -DiskNumber $disk.Number | Select-Object -First 1
-  $usb0 = [System.String]$partition.DriveLetter + ":"
+  $usbImagesApps = [System.String]$partition.DriveLetter + ":"
 }
 #endregion
 #region | Save to variable the volume letter of the external storage containing DSC files. |
