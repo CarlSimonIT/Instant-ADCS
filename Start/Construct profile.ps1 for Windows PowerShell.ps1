@@ -68,9 +68,9 @@ foreach ($BaseName in $BaseNames) {
 }
 
 $BaseNames = @(
-  'OSDeploy FriendlyName'
-  'OSDeploy UniqueId Raw'
-  'OSDeploy SerialNumber'
+  'usbDeployOS FriendlyName'
+  'usbDeployOS UniqueId Raw'
+  'usbDeployOS SerialNumber'
 )
 foreach ($BaseName in $BaseNames) {
   $IsPresent = Test-Path -Path "$PSScriptRoot\..\..\.CommonItems\$BaseName.clixml"
@@ -92,9 +92,9 @@ ${usb0 SerialNumber} = ${usb0 SerialNumber} -replace $([System.Char]39),'' -repl
 ${usb1 FriendlyName} = ${usb1 FriendlyName} -replace $([System.Char]39),'' -replace $([System.Char]34),''
 ${usb1 UniqueId Raw} = ${usb1 UniqueId Raw} -replace $([System.Char]39),'' -replace $([System.Char]34),''
 ${usb1 SerialNumber} = ${usb1 SerialNumber} -replace $([System.Char]39),'' -replace $([System.Char]34),''
-${OSDeploy FriendlyName} = ${OSDeploy FriendlyName} -replace $([System.Char]39),'' -replace $([System.Char]34),''
-${OSDeploy UniqueId Raw} = ${OSDeploy UniqueId Raw} -replace $([System.Char]39),'' -replace $([System.Char]34),''
-${OSDeploy SerialNumber} = ${OSDeploy SerialNumber} -replace $([System.Char]39),'' -replace $([System.Char]34),''
+${usbDeployOS FriendlyName} = ${usbDeployOS FriendlyName} -replace $([System.Char]39),'' -replace $([System.Char]34),''
+${usbDeployOS UniqueId Raw} = ${usbDeployOS UniqueId Raw} -replace $([System.Char]39),'' -replace $([System.Char]34),''
+${usbDeployOS SerialNumber} = ${usbDeployOS SerialNumber} -replace $([System.Char]39),'' -replace $([System.Char]34),''
 #endregion
 
 $InputHT = @{
@@ -105,9 +105,9 @@ $InputHT = @{
   'usb1 FriendlyName'     = ${usb1 FriendlyName}
   'usb1 UniqueId Raw'     = ${usb1 UniqueId Raw}
   'usb1 SerialNumber'     = ${usb1 SerialNumber}
-  'OSDeploy FriendlyName' = ${OSDeploy FriendlyName}
-  'OSDeploy UniqueId Raw' = ${OSDeploy UniqueId Raw}
-  'OSDeploy SerialNumber' = ${OSDeploy SerialNumber}
+  'usbDeployOS FriendlyName' = ${usbDeployOS FriendlyName}
+  'usbDeployOS UniqueId Raw' = ${usbDeployOS UniqueId Raw}
+  'usbDeployOS SerialNumber' = ${usbDeployOS SerialNumber}
   #endregion
 
   #region | Updated user-scope %path% variable |
