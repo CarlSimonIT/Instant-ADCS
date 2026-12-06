@@ -7,7 +7,7 @@ param (
   )]
   [ValidateNotNullOrEmpty()]
   [System.String]
-  ${OSDeploy UniqueId Raw}
+  ${usbDeployOS UniqueId Raw}
 )
 
 $BaseName = ([System.IO.FileInfo]$($MyInvocation.MyCommand.Definition)).BaseName -replace '^Obtain ',''
