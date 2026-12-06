@@ -3,9 +3,9 @@
 
 
 <#
-  ${usb0 FriendlyName} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb0 FriendlyName.clixml"
-  ${usb0 SerialNumber} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb0 SerialNumber.clixml"
-  ${usb0 UniqueId Raw} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb0 UniqueId Raw.clixml"
+  ${usbImagesApps FriendlyName} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbImagesApps FriendlyName.clixml"
+  ${usbImagesApps SerialNumber} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbImagesApps SerialNumber.clixml"
+  ${usbImagesApps UniqueId Raw} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbImagesApps UniqueId Raw.clixml"
 
   ${usb1 FriendlyName} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb1 FriendlyName.clixml"
   ${usb1 SerialNumber} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usb1 SerialNumber.clixml"
@@ -30,9 +30,9 @@ ${External Media Eligible for OS Deployment Here-String} = @"
         `$_.HealthStatus      -eq 'Healthy' -and $([System.Char]96)
         (
           -not (
-            `$_.FriendlyName -eq '${usb0 FriendlyName}' -and $([System.Char]96)
-            `$_.SerialNumber -eq '${usb0 SerialNumber}' -and $([System.Char]96)
-            `$_.UniqueId     -eq '${usb0 UniqueId Raw}'
+            `$_.FriendlyName -eq '${usbImagesApps FriendlyName}' -and $([System.Char]96)
+            `$_.SerialNumber -eq '${usbImagesApps SerialNumber}' -and $([System.Char]96)
+            `$_.UniqueId     -eq '${usbImagesApps UniqueId Raw}'
           )
         ) -and $([System.Char]96)
         (
