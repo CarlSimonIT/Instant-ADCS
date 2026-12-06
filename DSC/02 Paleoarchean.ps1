@@ -1364,7 +1364,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`t} catch {`n"
         "`t`t`t  New-Item -Path $([System.Char]34)`$env:SystemDrive\$__DirectoryForDscConfigs$([System.Char]34) -ItemType $([System.Char]39)Directory$([System.Char]39) -Force`n"
         "`t`t`t}`n"
-        "`t`t`tCopy-Item -Path $([System.Char]34)`$usb1\Instant-ADCS$([System.Char]34) -Destination `$folder.FullName -Recurse`n"
+        "`t`t`tCopy-Item -Path $([System.Char]34)`$usbDscInstructions\Instant-ADCS$([System.Char]34) -Destination `$folder.FullName -Recurse`n"
         "`t`t"
         {
           # Copy files of DSC structural and environmental data from external storage to local drive
@@ -1373,7 +1373,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
           } catch {
             New-Item -Path "$env:SystemDrive\$__DirectoryForDscConfigs" -ItemType 'Directory' -Force
           }
-          Copy-Item -Path "$usb1\Instant-ADCS" -Destination $folder.FullName -Recurse
+          Copy-Item -Path "$usbDscInstructions\Instant-ADCS" -Destination $folder.FullName -Recurse
         } | Out-Null
       ) -join ''
 
