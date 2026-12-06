@@ -7,7 +7,7 @@ param (
   )]
   [ValidateNotNullOrEmpty()]
   [System.String]
-  ${usb1 SerialNumber}
+  ${usbDscInstructions SerialNumber}
 )
 
 $BaseName = ([System.IO.FileInfo]$($MyInvocation.MyCommand.Definition)).BaseName -replace '^Obtain ',''
