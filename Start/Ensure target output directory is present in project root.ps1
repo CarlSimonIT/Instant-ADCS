@@ -13,8 +13,8 @@ if ($IsPresent) {
   Get-Item -Path $NewFolderPath | Rename-Item -NewName "$ProjectTitle $DateVar"
 }
 
-${New Windows PowerShell Base Folder Path} = Join-Path -Path "$NewFolderPath" -ChildPath "usb1\$ProjectTitle\Base\5.1"
-${New Windows PowerShell Base Folder PARTIAL Path} = Join-Path -Path "output\$ProjectTitle" -ChildPath "usb1\$ProjectTitle\Base\5.1"
+${New Windows PowerShell Base Folder Path} = Join-Path -Path "$NewFolderPath" -ChildPath "usbDscInstructions\$ProjectTitle\Base\5.1"
+${New Windows PowerShell Base Folder PARTIAL Path} = Join-Path -Path "output\$ProjectTitle" -ChildPath "usbDscInstructions\$ProjectTitle\Base\5.1"
 
 ${New Windows PowerShell Base Folder} = try {
   Get-Item -Path ${New Windows PowerShell Base Folder Path} -ErrorAction 'Stop'
