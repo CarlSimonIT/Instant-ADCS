@@ -3,9 +3,9 @@
 
 #region | Import strings for uniquely identifying external media and prompt user if corresponding .clixml hasn't yet been generated |
 $BaseNames = @(
-  'OSDeploy FriendlyName'
-  'OSDeploy UniqueId Raw'
-  'OSDeploy SerialNumber'
+  'usbDeployOS FriendlyName'
+  'usbDeployOS UniqueId Raw'
+  'usbDeployOS SerialNumber'
 )
 foreach ($BaseName in $BaseNames) {
   $IsPresent = Test-Path -Path "$PSScriptRoot\..\..\.CommonItems\$BaseName.clixml"
@@ -37,17 +37,17 @@ ${New Windows PowerShell Base Folder PARTIAL Path} = Join-Path -Path "output\$Pr
 
 
 #region | Sanitize the user's input by eliminating single & double quotation marks |
-${OSDeploy FriendlyName} = ${OSDeploy FriendlyName} -replace $([System.Char]39),'' -replace $([System.Char]34),''
-${OSDeploy UniqueId Raw} = ${OSDeploy UniqueId Raw} -replace $([System.Char]39),'' -replace $([System.Char]34),''
-${OSDeploy SerialNumber} = ${OSDeploy SerialNumber} -replace $([System.Char]39),'' -replace $([System.Char]34),''
+${usbDeployOS FriendlyName} = ${usbDeployOS FriendlyName} -replace $([System.Char]39),'' -replace $([System.Char]34),''
+${usbDeployOS UniqueId Raw} = ${usbDeployOS UniqueId Raw} -replace $([System.Char]39),'' -replace $([System.Char]34),''
+${usbDeployOS SerialNumber} = ${usbDeployOS SerialNumber} -replace $([System.Char]39),'' -replace $([System.Char]34),''
 #endregion
 
 
 $HT = @{
   #region | External Storage Media |
-  'OSDeploy FriendlyName'                           = ${OSDeploy FriendlyName}
-  'OSDeploy UniqueId Raw'                           = ${OSDeploy UniqueId Raw}
-  'OSDeploy SerialNumber'                           = ${OSDeploy SerialNumber}
+  'usbDeployOS FriendlyName'                           = ${usbDeployOS FriendlyName}
+  'usbDeployOS UniqueId Raw'                           = ${usbDeployOS UniqueId Raw}
+  'usbDeployOS SerialNumber'                           = ${usbDeployOS SerialNumber}
   'New Windows PowerShell Base Folder PARTIAL Path' = ${New Windows PowerShell Base Folder PARTIAL Path}
   #endregion
 }
