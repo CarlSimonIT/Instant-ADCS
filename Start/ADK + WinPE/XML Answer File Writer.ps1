@@ -4993,7 +4993,7 @@ $XmlWriter.WriteStartDocument()
       #region |  |
       "`n"
       "`t`t`t# Restore Credential Manager data |`n"
-      "`t`t`t#$([System.Char]34)`$usb0\$ProjectTitle\sec\$ProjectTitle.crd$([System.Char]34) | Set-Clipboard`n"
+      "`t`t`t#$([System.Char]34)`$usbImagesApps\$ProjectTitle\sec\$ProjectTitle.crd$([System.Char]34) | Set-Clipboard`n"
       "`t`t`t#$([System.Char]34)`$env:DSC_CFG_ROOT\$ProjectTitle\sec\$ProjectTitle.crd$([System.Char]34) | Set-Clipboard`n"
       "`t`t`t$([System.Char]34)`$env:DSC_CFG_ROOT\sec\$ProjectTitle.crd$([System.Char]34) | Set-Clipboard`n"
       "`t`t`tcontrol.exe /Name Microsoft.CredentialManager`n"
@@ -5003,7 +5003,7 @@ $XmlWriter.WriteStartDocument()
       #endregion
       { # Created with ConvertTo-HereStringCompatible |
         # Restore Credential Manager data |
-        #"$usb0\$ProjectTitle\sec\$ProjectTitle.crd" | Set-Clipboard
+        #"$usbImagesApps\$ProjectTitle\sec\$ProjectTitle.crd" | Set-Clipboard
         #"$env:DSC_CFG_ROOT\$ProjectTitle\sec\$ProjectTitle.crd" | Set-Clipboard
         "$env:DSC_CFG_ROOT\sec\$ProjectTitle.crd" | Set-Clipboard
         control.exe /Name Microsoft.CredentialManager
@@ -6138,15 +6138,15 @@ if ($null -ne $usb1) {
   $XmlDocument.Save("$usb1\autounattend.xml")
   $XmlDocument.Save("$PSScriptRoot\..\..\output\$ProjectTitle\usb1\autounattend.xml")
 }
-if ($null -ne $usb0) {
-  if (Test-Path -Path "$usb0\autounattend.xml") {Rename-Item -Path "$usb0\autounattend.xml" -NewName "autounattend-$(Call-DateVar).xml"}
-  $XmlDocument.Save("$usb0\autounattend.xml")
+if ($null -ne $usbImagesApps) {
+  if (Test-Path -Path "$usbImagesApps\autounattend.xml") {Rename-Item -Path "$usbImagesApps\autounattend.xml" -NewName "autounattend-$(Call-DateVar).xml"}
+  $XmlDocument.Save("$usbImagesApps\autounattend.xml")
 }
-$IsPresent = Test-Path -Path "$PSScriptRoot\..\..\..\.CommonItems\usb0\autounattend.xml"
+$IsPresent = Test-Path -Path "$PSScriptRoot\..\..\..\.CommonItems\usbImagesApps\autounattend.xml"
 if (-not $IsPresent) {
-  $XmlDocument.Save("$PSScriptRoot\..\..\..\.CommonItems\usb0\autounattend.xml")
+  $XmlDocument.Save("$PSScriptRoot\..\..\..\.CommonItems\usbImagesApps\autounattend.xml")
 } else {
-  Rename-Item -Path "$PSScriptRoot\..\..\..\.CommonItems\usb0\autounattend.xml" -NewName "autounattend-$(Call-DateVar).xml"
-  $XmlDocument.Save("$PSScriptRoot\..\..\..\.CommonItems\usb0\autounattend.xml")
+  Rename-Item -Path "$PSScriptRoot\..\..\..\.CommonItems\usbImagesApps\autounattend.xml" -NewName "autounattend-$(Call-DateVar).xml"
+  $XmlDocument.Save("$PSScriptRoot\..\..\..\.CommonItems\usbImagesApps\autounattend.xml")
 }
 #endregion
