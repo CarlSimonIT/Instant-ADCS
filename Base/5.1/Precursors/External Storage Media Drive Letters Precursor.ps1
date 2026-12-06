@@ -27,20 +27,20 @@ if ($null -ne $disk) {
 }
 #endregion
 #region | Save to variable the volume letter of the external storage containing DSC files. |
-${usb1 FriendlyName} = '%_usb1 FriendlyName_%'
-${usb1 UniqueId Raw} = '%_usb1 UniqueId Raw_%'
-${usb1 UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
-${usb1 UniqueId} = $Matches['Unique_ID']
-${usb1 SerialNumber} = '%_usb1 SerialNumber_%'
+${usbDscInstructions FriendlyName} = '%_usbDscInstructions FriendlyName_%'
+${usbDscInstructions UniqueId Raw} = '%_usbDscInstructions UniqueId Raw_%'
+${usbDscInstructions UniqueId Raw} -match ${Pattern UniqueId Raw} | Out-Null
+${usbDscInstructions UniqueId} = $Matches['Unique_ID']
+${usbDscInstructions SerialNumber} = '%_usbDscInstructions SerialNumber_%'
 
 $disk                = Get-Disk | Where-Object -FilterScript {
-  $_.FriendlyName -eq    ${usb1 FriendlyName}                                             -and `
-  $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${usb1 UniqueId}) -and `
-  $_.SerialNumber -eq    ${usb1 SerialNumber}
+  $_.FriendlyName -eq    ${usbDscInstructions FriendlyName}                                             -and `
+  $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${usbDscInstructions UniqueId}) -and `
+  $_.SerialNumber -eq    ${usbDscInstructions SerialNumber}
 }
 if ($null -ne $disk) {
   $partition = Get-Partition -DiskNumber $disk.Number | Select-Object -First 1
-  $usb1 = [System.String]$partition.DriveLetter + ":"
+  $usbDscInstructions = [System.String]$partition.DriveLetter + ":"
 }
 #endregion
 #endregion
