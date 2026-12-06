@@ -21,12 +21,12 @@ ${Requires Module xDscDiagnostics 2.8.0 Here-String} = "$([System.Char]35)Requir
   code "$env:OneDrive\Synth\PowerShellGet\PSModule.psm1"
   Microsoft.PowerShell.Management\Join-Path
 #>
-#. "C:\Users\lowpr\GitHub\InterM3d\mc3\CarlSimonIT\Instant-ADCS\output\Instant-ADCS\usb1\Instant-ADCS\Base\5.1\Certification Authority CommonNames.ps1"
-# code "C:\Users\lowpr\GitHub\InterM3d\mc3\CarlSimonIT\Instant-ADCS\output\Instant-ADCS\usb1\Instant-ADCS\Base\5.1\profile.ps1"
+#. "C:\Users\lowpr\GitHub\InterM3d\mc3\CarlSimonIT\Instant-ADCS\output\Instant-ADCS\usbDscInstructions\Instant-ADCS\Base\5.1\Certification Authority CommonNames.ps1"
+# code "C:\Users\lowpr\GitHub\InterM3d\mc3\CarlSimonIT\Instant-ADCS\output\Instant-ADCS\usbDscInstructions\Instant-ADCS\Base\5.1\profile.ps1"
 
 $ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\..\.CommonItems\ProjectTitle.clixml"
-. "$PSScriptRoot\..\..\..\$ProjectTitle\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\PKI Misc.ps1"
-. "$PSScriptRoot\..\..\..\$ProjectTitle\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Variables of Importance.ps1"
+. "$PSScriptRoot\..\..\..\$ProjectTitle\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\PKI Misc.ps1"
+. "$PSScriptRoot\..\..\..\$ProjectTitle\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Variables of Importance.ps1"
 
 
 #"C:\Users\lowpr\GitHub\InterM3d\mc3\CarlSimonIT\Instant-ADCS\Base\5.1\Static\Type Accelerator Instance.ps1"
@@ -113,7 +113,7 @@ ${Set Explained Here-String Precursor} = $(
 ) -join "`n"
 #endregion
 
-#     . "C:\Users\lowpr\GitHub\InterM3d\mc3\CarlSimonIT\Instant-ADCS\output\Instant-ADCS\usb1\Instant-ADCS\Base\5.1\Lightweight Functions.ps1"
+#     . "C:\Users\lowpr\GitHub\InterM3d\mc3\CarlSimonIT\Instant-ADCS\output\Instant-ADCS\usbDscInstructions\Instant-ADCS\Base\5.1\Lightweight Functions.ps1"
 #     [System.String]$(Call-VersVar) | Set-Clipboard
 #     $(Call-DateVar) | Set-Clipboard
 
@@ -122,9 +122,9 @@ try {Clear-Variable -Name $_Var_Name -ErrorAction 'Stop'} catch {New-Variable -N
 $_Var_Name = 'DscResourcesToExport'
 try {Clear-Variable -Name $_Var_Name -ErrorAction 'Stop'} catch {New-Variable -Name $_Var_Name -Value $null}
 
-${Node Mgmt NetIPInterface CNAMEs Here-String} = Get-Content -Path "$PSScriptRoot\..\..\..\$ProjectTitle\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Node Mgmt NetIPInterface CNAMEs.ps1" -Raw
-${Type Accelerator Instance Here-String} = Get-Content -Path "$PSScriptRoot\..\..\..\$ProjectTitle\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Type Accelerator Instance.ps1" -Raw
-${Quick Management Cname Conversions Here-String} = Get-Content -Path "$PSScriptRoot\..\..\..\$ProjectTitle\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Class Definitions\Quick Management Cname Conversions.ps1" -Raw
+${Node Mgmt NetIPInterface CNAMEs Here-String} = Get-Content -Path "$PSScriptRoot\..\..\..\$ProjectTitle\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Node Mgmt NetIPInterface CNAMEs.ps1" -Raw
+${Type Accelerator Instance Here-String} = Get-Content -Path "$PSScriptRoot\..\..\..\$ProjectTitle\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Type Accelerator Instance.ps1" -Raw
+${Quick Management Cname Conversions Here-String} = Get-Content -Path "$PSScriptRoot\..\..\..\$ProjectTitle\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Class Definitions\Quick Management Cname Conversions.ps1" -Raw
 
 $(${Authored DSC Resource Name} = 'PrePKIGlobalCertificateSignerSequence0'; $IndividualDscResourceVersion = '2026.10.25.1652';
   $Path = "$PSScriptRoot\${Authored DSC Resource Name} Here-String Unrefined Precursor.ps1"
@@ -972,7 +972,7 @@ $InputHT = @{
 New-ModuleManifest @InputHT
 Test-ModuleManifest -Path $InputHT['Path'] | Format-List -Property '*'
 
-. "$PSScriptRoot\..\..\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Storage Media Drive Letters.ps1"
+. "$PSScriptRoot\..\..\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\External Storage Media Drive Letters.ps1"
 $path = [System.IO.FileInfo]"$PSScriptRoot\..\..\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\DSC Resources\Authored for $ProjectTitle\${DSC Resource Module Name}.zip"
 $IsPresent = Test-Path -Path $path.FullName
 if ($IsPresent) {Remove-Item -Path $path.FullName}
