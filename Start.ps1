@@ -172,9 +172,9 @@ ${Patch Tuesday Of This Month} = $OutputHT['Patch Tuesday Of This Month']
 # collect those unique identifiers. 
 if (
   -not (
-    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usb0 FriendlyName.clixml") -and `
-    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usb0 UniqueId Raw.clixml") -and `
-    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usb0 SerialNumber.clixml") -and `
+    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usbImagesApps FriendlyName.clixml") -and `
+    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usbImagesApps UniqueId Raw.clixml") -and `
+    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usbImagesApps SerialNumber.clixml") -and `
     (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usb1 FriendlyName.clixml") -and `
     (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usb1 UniqueId Raw.clixml") -and `
     (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usb1 SerialNumber.clixml")
@@ -874,8 +874,8 @@ if (${Dell WinPE Driver Pack A11 File} -eq $null) {
 #endregion
 
 #region | XML Files |
-$path = "$PSScriptRoot\..\.CommonItems\usb0"
-$usb0folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+$path = "$PSScriptRoot\..\.CommonItems\usbImagesApps"
+$usbImagesAppsfolder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 & "$PSScriptRoot\Start\ADK + WinPE\XML Answer File Writer.ps1"
 #endregion
 #region | PowerShell-enabled Removable External Bootable Media for WinPE Deployment |
@@ -1288,8 +1288,8 @@ if ($IsPresent) { # If the .swm is present, then format the other 80% of the $us
 
 #region | Download Tasks |
 #region | Download, but do not install, DSC Resource modules |
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\DSC Resources\PowerShell Gallery"
-#            $path = 'C:\Users\lowpr\GitHub\CarlSimonIT\.CommonItems\usb0\Instant-ADCS\cfg\DSC Resources\PowerShell Gallery'
+$path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\DSC Resources\PowerShell Gallery"
+#            $path = 'C:\Users\lowpr\GitHub\CarlSimonIT\.CommonItems\usbImagesApps\Instant-ADCS\cfg\DSC Resources\PowerShell Gallery'
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 ${DSC Resource module Save Path} = "$folder"
 Export-CliXml -Path "$PSScriptRoot\..\.CommonItems\DSC Resource module Save Path.clixml" -InputObject (${DSC Resource module Save Path})
@@ -1335,11 +1335,11 @@ if ($DetectionSet -gt 0) {
   . powershell.exe -NoProfile -File "$PSScriptRoot\Start\Download Jobs\DSC Resource Module Downloads from PSGallery.ps1"
 }
 
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\DSC Resources\Authored for $ProjectTitle"
+$path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\DSC Resources\Authored for $ProjectTitle"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 #endregion
 #region | Download, but do not install, Windows PowerShell Modules |
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\Modules\5.1"
+$path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\installs\Modules\5.1"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 ${Windows PowerShell module Save Path} = "$folder"
 Export-CliXml -Path "$PSScriptRoot\..\.CommonItems\Windows PowerShell module Save Path.clixml" -InputObject (${Windows PowerShell module Save Path})
@@ -1386,7 +1386,7 @@ if ($DetectionSet -gt 0) {
 $Minor = 4
 $Patch = 22
 
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.$Minor"
+$path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\installs\PowerShell 7\7.$Minor"
 $WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.msi"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $FilePath = "$folder\PowerShell-7.$Minor.$Patch-win-x64.msi"
@@ -1422,7 +1422,7 @@ if (-not $IsPresent) {
 $Minor = 5
 $Patch = 13
 
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.$Minor"
+$path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\installs\PowerShell 7\7.$Minor"
 $WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.msi"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $FilePath = "$folder\PowerShell-7.$Minor.$Patch-win-x64.msi"
@@ -1458,7 +1458,7 @@ if (-not $IsPresent) {
 $Minor = 6
 $Patch = 10
 
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.$Minor"
+$path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\installs\PowerShell 7\7.$Minor"
 $WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.msi"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $FilePath = "$folder\PowerShell-7.$Minor.$Patch-win-x64.msi"
@@ -1499,7 +1499,7 @@ if (-not $IsPresent) {
 $Minor = 7
 $Patch = 0
 'https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/PowerShell-7.7.0-win-x64.zip'
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.$Minor"
+$path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\installs\PowerShell 7\7.$Minor"
 $WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.zip"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $FilePath = "$folder\PowerShell-7.$Minor.$Patch-win-x64.zip"
@@ -1533,7 +1533,7 @@ if (-not $IsPresent) {
 #endregion
 #endregion
 #region | Download, but do not install, PowerShell 7 modules |
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\Modules\7"
+$path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\installs\Modules\7"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 ${PowerShell 7 module Save Path} = "$folder"
 Export-CliXml -Path "$PSScriptRoot\..\.CommonItems\PowerShell 7 module Save Path.clixml" -InputObject (${PowerShell 7 module Save Path})
@@ -1582,7 +1582,7 @@ if ($DetectionSet -gt 0) {
 #endregion
 #region | Download latest version of Visual Studio Code | Download OneDriveSetup.exe |
 #region | Download system installer file for x64 Visual Studio Code |
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\Visual Studio Code\##"
+$path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\installs\Visual Studio Code\##"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 
 $FilesInFolder = Get-ChildItem -Path "$folder" -Filter "VSCodeSetup-x64-*.exe" -Recurse
@@ -1609,7 +1609,7 @@ if ($null -ne $FilesInFolder) {
 }
 #endregion
 #region | Download OneDriveSetup.exe |
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\OneDrive\##"
+$path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\installs\OneDrive\##"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 
 $FilesInFolder = Get-ChildItem -Path "$folder" -Filter "OneDriveSetup*.exe" -Recurse
@@ -1640,7 +1640,7 @@ if (${Is OneDriveSetup.exe Present on Fixed Disk?}) {
 #region | Download latest version of the Windows Sysinternals Suites |
 #region | Sysinternals tools for Client and Server versions of Windows |
 $ZipFileBaseName = 'SysinternalsSuite'
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName"
+$path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\installs\$ZipFileBaseName"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $IsPresent = Test-Path -Path "$folder\$ZipFileBaseName.zip"
 if (-not $IsPresent) {
@@ -1670,7 +1670,7 @@ if (-not $IsPresent) {
 #endregion
 #region | Sysinternals tools for NanoServer |
 $ZipFileBaseName = 'SysinternalsSuite-Nano'
-$path = "$PSScriptRoot\..\.CommonItems\usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName"
+$path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\installs\$ZipFileBaseName"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 $IsPresent = Test-Path -Path "$folder\$ZipFileBaseName.zip"
 if (-not $IsPresent) {
@@ -1703,9 +1703,9 @@ if (-not $IsPresent) {
 #region | Misc. |
 #region | lockscreen.png |
 $IsPresent = Test-Path -Path "$PSScriptRoot\Start\lockscreen.png"
-$IsPresent = Test-Path -Path "$PSScriptRoot\..\.CommonItems\usb0\lockscreen.png"
+$IsPresent = Test-Path -Path "$PSScriptRoot\..\.CommonItems\usbImagesApps\lockscreen.png"
 if (-not $IsPresent) {
-  Copy-Item -Path "$PSScriptRoot\Start\lockscreen.png" -Destination "$PSScriptRoot\..\.CommonItems\usb0"
+  Copy-Item -Path "$PSScriptRoot\Start\lockscreen.png" -Destination "$PSScriptRoot\..\.CommonItems\usbImagesApps"
 }
 #endregion
 #endregion
@@ -1855,12 +1855,12 @@ if ($null -ne $usb1) {
 #Write-Host -Object "Copy usb1 directory into `$usb1-FINISH" -ForegroundColor $(rFc)
 #endregion
 
-#region | Ensure presence of installation files within $usb0 | IDEA: Provide the option of comparing file size or calculated SHA-256 hash for verification. |
-if ($null -ne $usb0) {
+#region | Ensure presence of installation files within $usbImagesApps | IDEA: Provide the option of comparing file size or calculated SHA-256 hash for verification. |
+if ($null -ne $usbImagesApps) {
   #region | Original ISO File |
   ${Is Original ISO File Present on Fixed Disk} = Test-Path -Path "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso"
   if (${Is Original ISO File Present on Fixed Disk}) {
-    $path = "$usb0\$ProjectTitle\Microsoft\OS\Server 25\Original"; 
+    $path = "$usbImagesApps\$ProjectTitle\Microsoft\OS\Server 25\Original"; 
     $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
     ${Is Original ISO File Present on External Media} = Test-Path -Path "$folder\Windows Server 2025.iso"
     if (-not ${Is Original ISO File Present on External Media}) {
@@ -1868,12 +1868,12 @@ if ($null -ne $usb0) {
     } else {
       ${Size of Original ISO File on Fixed Disk} = Get-Item -Path "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso" | Select-Object -ExpandProperty 'Length'
       ${Size of Original ISO File on External Media} = Get-Item -Path "$folder\Windows Server 2025.iso" | Select-Object -ExpandProperty 'Length'
-      Write-Host -Object "`nComparing sizes of Original 'Windows Server 2025.iso' in local fixed disk vs `$usb0 external media:" -ForegroundColor $(rFc)
+      Write-Host -Object "`nComparing sizes of Original 'Windows Server 2025.iso' in local fixed disk vs `$usbImagesApps external media:" -ForegroundColor $(rFc)
       Write-Host -Object "  `${Size of Original ISO File on Fixed Disk}     = ${Size of Original ISO File on Fixed Disk}" -ForegroundColor $(rFc)
       Write-Host -Object "  `${Size of Original ISO File on External Media} = ${Size of Original ISO File on External Media}" -ForegroundColor $(rFc)
       if (${Size of Original ISO File on Fixed Disk} -ne ${Size of Original ISO File on External Media}) {
         Remove-Item -Path "$folder\Windows Server 2025.iso"
-        Write-Host -Object "`nCopying Original ISO file into `$usb0 external media...`n" -ForegroundColor $(rFc)
+        Write-Host -Object "`nCopying Original ISO file into `$usbImagesApps external media...`n" -ForegroundColor $(rFc)
         Copy-Item -Path "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso" -Destination "$folder"
       }
     }
@@ -1882,7 +1882,7 @@ if ($null -ne $usb0) {
   #region | Patched ISO File |
   ${Is Patched ISO File Present on Fixed Disk} = Test-Path -Path "${Offline WU-Patched Server 2025 Folder}\Windows Server 2025.iso"
   if (${Is Patched ISO File Present on Fixed Disk}) {
-    $path = "$usb0\$ProjectTitle\Microsoft\OS\Server 25\Patched"; 
+    $path = "$usbImagesApps\$ProjectTitle\Microsoft\OS\Server 25\Patched"; 
     $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
     ${Is Patched ISO File Present on External Media} = Test-Path -Path "$folder\Windows Server 2025.iso"
     if (-not ${Is Patched ISO File Present on External Media}) {
@@ -1890,12 +1890,12 @@ if ($null -ne $usb0) {
     } else {
       ${Size of Patched ISO File on Fixed Disk} = Get-Item -Path "${Offline WU-Patched Server 2025 Folder}\Windows Server 2025.iso" | Select-Object -ExpandProperty 'Length'
       ${Size of Patched ISO File on External Media} = Get-Item -Path "$folder\Windows Server 2025.iso" | Select-Object -ExpandProperty 'Length'
-      Write-Host -Object "`nComparing sizes of Patched 'Windows Server 2025.iso' in local fixed disk vs `$usb0 external media:" -ForegroundColor $(rFc)
+      Write-Host -Object "`nComparing sizes of Patched 'Windows Server 2025.iso' in local fixed disk vs `$usbImagesApps external media:" -ForegroundColor $(rFc)
       Write-Host -Object "  `${Size of Patched ISO File on Fixed Disk}     = ${Size of Patched ISO File on Fixed Disk}" -ForegroundColor $(rFc)
       Write-Host -Object "  `${Size of Patched ISO File on External Media} = ${Size of Patched ISO File on External Media}" -ForegroundColor $(rFc)
       if (${Size of Patched ISO File on Fixed Disk} -ne ${Size of Patched ISO File on External Media}) {
         Remove-Item -Path "$folder\Windows Server 2025.iso"
-        Write-Host -Object "`nCopying Patched ISO file into `$usb0 external media...`n" -ForegroundColor $(rFc)
+        Write-Host -Object "`nCopying Patched ISO file into `$usbImagesApps external media...`n" -ForegroundColor $(rFc)
         Copy-Item -Path "${Offline WU-Patched Server 2025 Folder}\Windows Server 2025.iso" -Destination "$folder"
       }
     }
@@ -1909,7 +1909,7 @@ if ($null -ne $usb0) {
     $_.State -eq 'Running'
   }
   if (${Running-Job} -eq $null) {
-    $path = "$usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName"
+    $path = "$usbImagesApps\$ProjectTitle\cfg\installs\$ZipFileBaseName"
     $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
     ${Windows ADK 2026-09 Extracted Folder Parent Path} = Resolve-Path -Path "${Windows ADK 2026-09 Extracted Folder Path}\.." | Select-Object -ExpandProperty 'Path'
 
@@ -1932,13 +1932,13 @@ if ($null -ne $usb0) {
     } else {
       ${Size of ADK .zip on Fixed Disk} = (Get-Item -Path "${Windows ADK 2026-09 Extracted Folder Parent Path}\$ZipFileBaseName.zip").Length
       ${Size in ADK .zip on External Media} = (Get-Item -Path "$folder\$ZipFileBaseName.zip").Length
-      Write-Host -Object "`nComparing sizes of ADK .zip file in local fixed disk vs `$usb0 external media:" -ForegroundColor $(rFc)
+      Write-Host -Object "`nComparing sizes of ADK .zip file in local fixed disk vs `$usbImagesApps external media:" -ForegroundColor $(rFc)
       Write-Host -Object "  `${Size of ADK .zip on Fixed Disk}     = ${Size of ADK .zip on Fixed Disk}" -ForegroundColor $(rFc)
       Write-Host -Object "  `${Size in ADK .zip on External Media} = ${Size in ADK .zip on External Media}" -ForegroundColor $(rFc)
 
       if (${Size of ADK .zip on Fixed Disk} -ne ${Size in ADK .zip on External Media}) {
         Remove-Item -Path "$folder\$ZipFileBaseName.zip"
-        Write-Host -Object "`nCopying ADK .zip file into `$usb0 external media...`n" -ForegroundColor $(rFc)
+        Write-Host -Object "`nCopying ADK .zip file into `$usbImagesApps external media...`n" -ForegroundColor $(rFc)
         $ArgumentList = @(
           ${Windows ADK 2026-09 Extracted Folder Parent Path}
           $ZipFileBaseName
@@ -1961,7 +1961,7 @@ if ($null -ne $usb0) {
     $_.State -eq 'Running'
   }
   if (${Job\Name} -eq $null) {
-    $path = "$usb0\$ProjectTitle\cfg\installs\$ZipFileBaseName"
+    $path = "$usbImagesApps\$ProjectTitle\cfg\installs\$ZipFileBaseName"
     $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
     ${WinPE 2026-09 Extracted Folder Parent Path} = Resolve-Path -Path "${WinPE 2026-09 Extracted Folder Path}\.." | Select-Object -ExpandProperty 'Path'
     $IsPresent = Test-Path -Path "$folder\$ZipFileBaseName.zip"
@@ -1983,13 +1983,13 @@ if ($null -ne $usb0) {
     } else {
       ${Size of WinPE .zip on Fixed Disk} = (Get-Item -Path "${WinPE 2026-09 Extracted Folder Parent Path}\$ZipFileBaseName.zip").Length
       ${Size in WinPE .zip on External Media} = (Get-Item -Path "$folder\$ZipFileBaseName.zip").Length
-      Write-Host -Object "`nComparing sizes of WinPE .zip file in local fixed disk vs `$usb0 external media:" -ForegroundColor $(rFc)
+      Write-Host -Object "`nComparing sizes of WinPE .zip file in local fixed disk vs `$usbImagesApps external media:" -ForegroundColor $(rFc)
       Write-Host -Object "  `${Size of WinPE .zip on Fixed Disk}     = ${Size of WinPE .zip on Fixed Disk}" -ForegroundColor $(rFc)
       Write-Host -Object "  `${Size in WinPE .zip on External Media} = ${Size in WinPE .zip on External Media}" -ForegroundColor $(rFc)
 
       if (${Size of WinPE .zip on Fixed Disk} -ne ${Size in WinPE .zip on External Media}) {
         Remove-Item -Path "$folder\$ZipFileBaseName.zip"
-        Write-Host -Object "`nCopying WinPE .zip file into `$usb0 external media...`n" -ForegroundColor $(rFc)
+        Write-Host -Object "`nCopying WinPE .zip file into `$usbImagesApps external media...`n" -ForegroundColor $(rFc)
         $ArgumentList = @(
           ${WinPE 2026-09 Extracted Folder Parent Path}
           $ZipFileBaseName
@@ -2008,7 +2008,7 @@ if ($null -ne $usb0) {
   #region | MikroTik WinBox |
   #endregion
   #region | Visual Studio Code |
-  $path = "$usb0\$ProjectTitle\cfg\installs\Visual Studio Code\##"; 
+  $path = "$usbImagesApps\$ProjectTitle\cfg\installs\Visual Studio Code\##"; 
   $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 
   ${VSCode Installer on External Media} = Get-ChildItem -Path "$folder" -Filter "VSCodeSetup-x64-*.exe" -Recurse | Sort-Object LastWriteTime | Select-Object -Last 1
@@ -2023,12 +2023,12 @@ if ($null -ne $usb0) {
   }
   #endregion
   #region | OneDrive |
-  $path = "$usb0\$ProjectTitle\cfg\installs\OneDrive\##"; 
+  $path = "$usbImagesApps\$ProjectTitle\cfg\installs\OneDrive\##"; 
   $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 
-  ${Is OneDriveSetup.exe Present on External Media?} = Test-Path -Path "$usb0\$ProjectTitle\cfg\installs\OneDrive\##\OneDriveSetup.exe"
+  ${Is OneDriveSetup.exe Present on External Media?} = Test-Path -Path "$usbImagesApps\$ProjectTitle\cfg\installs\OneDrive\##\OneDriveSetup.exe"
   if (${Is OneDriveSetup.exe Present on External Media?}) {
-    ${OneDrive Installer on External Media} = Get-Item -Path "$usb0\$ProjectTitle\cfg\installs\OneDrive\##\OneDriveSetup.exe"
+    ${OneDrive Installer on External Media} = Get-Item -Path "$usbImagesApps\$ProjectTitle\cfg\installs\OneDrive\##\OneDriveSetup.exe"
     ${OneDrive ProductVersion on External Media} = ${OneDrive Installer on External Media} | Select-Object -ExpandProperty 'VersionInfo' | Select-Object -ExpandProperty 'ProductVersion'
     ${Is there mismatch between installer on external media vs fixed disk?} = ${OneDrive ProductVersion on External Media} -ne ${OneDrive ProductVersion on Fixed Disk}
     if (${Is there mismatch between installer on external media vs fixed disk?}) {
@@ -2043,7 +2043,7 @@ if ($null -ne $usb0) {
   #region | 7.4 |
   ${Present on Fixed Disk?} = Test-Path -Path ${PowerShell 7.4 Fixed Disk Install File}.FullName
   if (${Present on Fixed Disk?}) {
-    $path = "$usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.4"; 
+    $path = "$usbImagesApps\$ProjectTitle\cfg\installs\PowerShell 7\7.4"; 
     $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
     ${External Media Folder Contents} = Get-ChildItem -Path "$folder" -File -Recurse
     if (${External Media Folder Contents} -eq $null) {
@@ -2069,7 +2069,7 @@ if ($null -ne $usb0) {
   #region | 7.5 |
   ${Present on Fixed Disk?} = Test-Path -Path ${PowerShell 7.5 Fixed Disk Install File}.FullName
   if (${Present on Fixed Disk?}) {
-    $path = "$usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.5"; 
+    $path = "$usbImagesApps\$ProjectTitle\cfg\installs\PowerShell 7\7.5"; 
     $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
     ${External Media Folder Contents} = Get-ChildItem -Path "$folder" -File -Recurse
     if (${External Media Folder Contents} -eq $null) {
@@ -2095,7 +2095,7 @@ if ($null -ne $usb0) {
   #region | 7.6 |
   ${Present on Fixed Disk?} = Test-Path -Path ${PowerShell 7.6 Fixed Disk Install File}.FullName
   if (${Present on Fixed Disk?}) {
-    $path = "$usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.6"; 
+    $path = "$usbImagesApps\$ProjectTitle\cfg\installs\PowerShell 7\7.6"; 
     $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
     ${External Media Folder Contents} = Get-ChildItem -Path "$folder" -File -Recurse
     if (${External Media Folder Contents} -eq $null) {
@@ -2121,7 +2121,7 @@ if ($null -ne $usb0) {
   #region | 7.7 |
   ${Present on Fixed Disk?} = Test-Path -Path ${PowerShell 7.7 Fixed Disk Install File}.FullName
   if (${Present on Fixed Disk?}) {
-    $path = "$usb0\$ProjectTitle\cfg\installs\PowerShell 7\7.7"; 
+    $path = "$usbImagesApps\$ProjectTitle\cfg\installs\PowerShell 7\7.7"; 
     $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
     ${External Media Folder Contents} = Get-ChildItem -Path "$folder" -File -Recurse
     if (${External Media Folder Contents} -eq $null) {
@@ -2146,7 +2146,7 @@ if ($null -ne $usb0) {
   #endregion
   #endregion
   #region | DSC Resource Modules from PowerShell Gallery |
-  $path = "$usb0\$ProjectTitle\cfg\DSC Resources\PowerShell Gallery"
+  $path = "$usbImagesApps\$ProjectTitle\cfg\DSC Resources\PowerShell Gallery"
   $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
   
   foreach (${DSC Resource Module Name} in ${DSC Resource Module Names}) {
