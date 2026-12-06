@@ -8,19 +8,19 @@ param (
     Mandatory = $true
   )]
   [System.String]
-  ${usb0 FriendlyName},
+  ${usbImagesApps FriendlyName},
 
   [Parameter(
     Mandatory = $true
   )]
   [System.String]
-  ${usb0 UniqueId Raw},
+  ${usbImagesApps UniqueId Raw},
 
   [Parameter(
     Mandatory = $true
   )]
   [System.String]
-  ${usb0 SerialNumber},
+  ${usbImagesApps SerialNumber},
 
   [Parameter(
     Mandatory = $true
@@ -611,9 +611,9 @@ param (
 #region | External Storage + Bootable Media Drive Letters |
 ${External Storage + Bootable Media Drive Letters Precursor} = Get-Content -Path "$PSScriptRoot\Precursors\External Storage + Bootable Media Drive Letters Precursor.ps1"
 ${External Storage + Bootable Media Drive Letters} = ${External Storage + Bootable Media Drive Letters Precursor} `
-  -replace '%_usb0 FriendlyName_%',${usb0 FriendlyName} `
-  -replace '%_usb0 UniqueId Raw_%',${usb0 UniqueId Raw} `
-  -replace '%_usb0 SerialNumber_%',${usb0 SerialNumber} `
+  -replace '%_usbImagesApps FriendlyName_%',${usbImagesApps FriendlyName} `
+  -replace '%_usbImagesApps UniqueId Raw_%',${usbImagesApps UniqueId Raw} `
+  -replace '%_usbImagesApps SerialNumber_%',${usbImagesApps SerialNumber} `
   -replace '%_usb1 FriendlyName_%',${usb1 FriendlyName} `
   -replace '%_usb1 UniqueId Raw_%',${usb1 UniqueId Raw} `
   -replace '%_usb1 SerialNumber_%',${usb1 SerialNumber} `
