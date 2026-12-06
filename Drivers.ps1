@@ -134,7 +134,7 @@ $CloningRepoFolder = Get-Item -Path "$env:SystemDrive\Users\${explorer.exe Owner
 [System.Environment]::SetEnvironmentVariable('.CommonItems',"$CloningRepoFolder\.CommonItems")
 $ProjectTitle = Import-CliXml -Path "${env:.CommonItems}\ProjectTitle.clixml"
 # & ".\$ProjectTitle\Drivers.ps1"
-. "$CloningRepoFolder\$ProjectTitle\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
+. "$CloningRepoFolder\$ProjectTitle\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
 
 <# pnputil.exe /? |
   PNPUTIL [
@@ -478,14 +478,14 @@ ${WinPE Volume Root}
 #endregion
 
 #region | Download and execute 'Extract-MSUAndCAB.ps1' script to expand .msu/.cab files |
-${Extract-MSUAndCAB.ps1 File} = [System.IO.FileInfo]"$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Extract-MSUAndCAB.ps1"
+${Extract-MSUAndCAB.ps1 File} = [System.IO.FileInfo]"$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Extract-MSUAndCAB.ps1"
 . "${Extract-MSUAndCAB.ps1 File}"
 
 $InputHT = @{
   FilePath        = "${WinPE .cab File}"
   DestinationPath = "${Extracted CAB folder}"
 }
-& "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Extract-MSUAndCAB.ps1" @InputHT
+& "$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Extract-MSUAndCAB.ps1" @InputHT
 #endregion
 
 
