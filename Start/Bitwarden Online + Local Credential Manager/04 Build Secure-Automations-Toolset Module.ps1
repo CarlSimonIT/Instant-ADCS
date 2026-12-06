@@ -35,7 +35,7 @@ ${SAT Was Already Built} = Test-Path -Path ".\output\builtModule\$ModuleName"
 if (${SAT Was Already Built}) {
   Write-Verbose -Message "Import functions defined in $([System.Char]34)Lightweight Functions.ps1$([System.Char]34) to use 'Call-ISO8601TimeDate'"
   $ParentPath = Resolve-Path -Path "$((Get-Location).Path)\.." | Select-Object -ExpandProperty 'Path'
-  ${Lightweight Functions Path} = Join-Path -Path $ParentPath -ChildPath "$ProjectTitle\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Lightweight Functions.ps1"
+  ${Lightweight Functions Path} = Join-Path -Path $ParentPath -ChildPath "$ProjectTitle\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Lightweight Functions.ps1"
   . ${Lightweight Functions Path}
   $TimeDate = Call-ISO8601TimeDate
 
