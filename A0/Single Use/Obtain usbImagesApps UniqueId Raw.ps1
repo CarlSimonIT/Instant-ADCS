@@ -7,7 +7,7 @@ param (
   )]
   [ValidateNotNullOrEmpty()]
   [System.String]
-  ${usb0 UniqueId Raw}
+  ${usbImagesApps UniqueId Raw}
 )
 
 $BaseName = ([System.IO.FileInfo]$($MyInvocation.MyCommand.Definition)).BaseName -replace '^Obtain ',''
