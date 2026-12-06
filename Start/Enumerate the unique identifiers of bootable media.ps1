@@ -62,9 +62,9 @@ ${External Media Eligible for OS Deployment Here-String} = @"
 Write-Host -Object ${External Media Eligible for OS Deployment Here-String} -ForegroundColor ([System.ConsoleColor]::Blue)
 
 ${Do any remaining unique identifiers of removable external bootable media require exportation to clixml} = -not (
-  (Test-Path -Path "$PSScriptRoot\..\..\.CommonItems\OSDeploy FriendlyName.clixml") -and `
-  (Test-Path -Path "$PSScriptRoot\..\..\.CommonItems\OSDeploy SerialNumber.clixml") -and `
-  (Test-Path -Path "$PSScriptRoot\..\..\.CommonItems\OSDeploy UniqueId Raw.clixml")
+  (Test-Path -Path "$PSScriptRoot\..\..\.CommonItems\usbDeployOS FriendlyName.clixml") -and `
+  (Test-Path -Path "$PSScriptRoot\..\..\.CommonItems\usbDeployOS SerialNumber.clixml") -and `
+  (Test-Path -Path "$PSScriptRoot\..\..\.CommonItems\usbDeployOS UniqueId Raw.clixml")
 )
 if (${Do any remaining unique identifiers of removable external bootable media require exportation to clixml}) {
   pause
@@ -73,17 +73,17 @@ if (${Do any remaining unique identifiers of removable external bootable media r
 
 ${External Storage Media Note Preamble Here-String} = -join $(
   "`n"
-  "  * OSDeploy will deploy an instance of WinPE to the RAM of the bare metal computer and the scripts will take it from there.`n"
+  "  * usbDeployOS will deploy an instance of WinPE to the RAM of the bare metal computer and the scripts will take it from there.`n"
   "`n"
-  "  Decide which external removable drive will be 'OSDeploy' before pressing Enter to continue.`n"
+  "  Decide which external removable drive will be 'usbDeployOS' before pressing Enter to continue.`n"
   "`n"
 )
 Write-Host -Object ${External Storage Media Note Preamble Here-String} -ForegroundColor ([System.ConsoleColor]::Cyan)
 
 ${Do any remaining unique identifiers of removable external bootable media require exportation to clixml} = -not (
-  (Test-Path -Path "$PSScriptRoot\..\..\.CommonItems\OSDeploy FriendlyName.clixml") -and `
-  (Test-Path -Path "$PSScriptRoot\..\..\.CommonItems\OSDeploy SerialNumber.clixml") -and `
-  (Test-Path -Path "$PSScriptRoot\..\..\.CommonItems\OSDeploy UniqueId Raw.clixml")
+  (Test-Path -Path "$PSScriptRoot\..\..\.CommonItems\usbDeployOS FriendlyName.clixml") -and `
+  (Test-Path -Path "$PSScriptRoot\..\..\.CommonItems\usbDeployOS SerialNumber.clixml") -and `
+  (Test-Path -Path "$PSScriptRoot\..\..\.CommonItems\usbDeployOS UniqueId Raw.clixml")
 )
 if (${Do any remaining unique identifiers of removable external bootable media require exportation to clixml}) {
   pause
@@ -95,9 +95,9 @@ ${External Storage Media Note Here-String} = -join $(
   "  Copy + paste the corresponding strings written into Notepad. `n"
   "  Be sure to include the entire displayed value, including single quotes and space characters. `n"
   "  For example: `n"
-  "    PS> OSDeploy FriendlyName: $([System.Char]39)Innostor Innostor$([System.Char]39)`n"
-  "    PS> OSDeploy SerialNumber: $([System.Char]39)197198247114293$([System.Char]39)`n"
-  "    PS> OSDeploy UniqueId Raw: $([System.Char]39)USBSTOR\DISK&VEN_INNOSTOR&PROD_INNOSTOR&REV_1.00\197198247114293&0:DESKTOP-RDASIMT$([System.Char]39)`n"
+  "    PS> usbDeployOS FriendlyName: $([System.Char]39)Innostor Innostor$([System.Char]39)`n"
+  "    PS> usbDeployOS SerialNumber: $([System.Char]39)197198247114293$([System.Char]39)`n"
+  "    PS> usbDeployOS UniqueId Raw: $([System.Char]39)USBSTOR\DISK&VEN_INNOSTOR&PROD_INNOSTOR&REV_1.00\197198247114293&0:DESKTOP-RDASIMT$([System.Char]39)`n"
   "`n"
 )
 Write-Host -Object ${External Storage Media Note Here-String} -ForegroundColor ([System.ConsoleColor]::Cyan)
