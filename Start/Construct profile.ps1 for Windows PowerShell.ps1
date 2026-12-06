@@ -33,8 +33,8 @@ $ParentPath = Resolve-Path -Path "$PSScriptRoot\.." | Select-Object -ExpandPrope
 $NewPath = Join-Path -Path $ParentPath -ChildPath "output\$ProjectTitle"
 $NewFolderPath = [System.IO.DirectoryInfo]$NewPath
 
-${New Windows PowerShell Base Folder Path} = Join-Path -Path "$NewFolderPath" -ChildPath "usb1\$ProjectTitle\Base\5.1"
-${New Windows PowerShell Base Folder PARTIAL Path} = Join-Path -Path "output\$ProjectTitle" -ChildPath "usb1\$ProjectTitle\Base\5.1"
+${New Windows PowerShell Base Folder Path} = Join-Path -Path "$NewFolderPath" -ChildPath "usbDscInstructions\$ProjectTitle\Base\5.1"
+${New Windows PowerShell Base Folder PARTIAL Path} = Join-Path -Path "output\$ProjectTitle" -ChildPath "usbDscInstructions\$ProjectTitle\Base\5.1"
 #endregion
 
 #region | Set variable values and construct profile.ps1 for Windows PowerShell |
@@ -44,15 +44,15 @@ ${Organization Name}       = "Organization Name"
 ${Organization Legal Name} = "Organization Legal Name, LLC"
 ${Registered Organization} = "registered-organization.info"
 #endregion
-#region | Generate Windows PowerShell-compatible profile.ps1 file for Instant-ADCS | Copy supporting scripts into prep directory for usb1 |
+#region | Generate Windows PowerShell-compatible profile.ps1 file for Instant-ADCS | Copy supporting scripts into prep directory for usbDscInstructions |
 #region | Import strings for uniquely identifying external media and prompt user if corresponding .clixml hasn't yet been generated |
 $BaseNames = @(
   'usbImagesApps FriendlyName'
   'usbImagesApps UniqueId Raw'
   'usbImagesApps SerialNumber'
-  'usb1 FriendlyName'
-  'usb1 UniqueId Raw'
-  'usb1 SerialNumber'
+  'usbDscInstructions FriendlyName'
+  'usbDscInstructions UniqueId Raw'
+  'usbDscInstructions SerialNumber'
 )
 foreach ($BaseName in $BaseNames) {
   $IsPresent = Test-Path -Path "$PSScriptRoot\..\..\.CommonItems\$BaseName.clixml"
@@ -89,9 +89,9 @@ foreach ($BaseName in $BaseNames) {
 ${usbImagesApps FriendlyName} = ${usbImagesApps FriendlyName} -replace $([System.Char]39),'' -replace $([System.Char]34),''
 ${usbImagesApps UniqueId Raw} = ${usbImagesApps UniqueId Raw} -replace $([System.Char]39),'' -replace $([System.Char]34),''
 ${usbImagesApps SerialNumber} = ${usbImagesApps SerialNumber} -replace $([System.Char]39),'' -replace $([System.Char]34),''
-${usb1 FriendlyName} = ${usb1 FriendlyName} -replace $([System.Char]39),'' -replace $([System.Char]34),''
-${usb1 UniqueId Raw} = ${usb1 UniqueId Raw} -replace $([System.Char]39),'' -replace $([System.Char]34),''
-${usb1 SerialNumber} = ${usb1 SerialNumber} -replace $([System.Char]39),'' -replace $([System.Char]34),''
+${usbDscInstructions FriendlyName} = ${usbDscInstructions FriendlyName} -replace $([System.Char]39),'' -replace $([System.Char]34),''
+${usbDscInstructions UniqueId Raw} = ${usbDscInstructions UniqueId Raw} -replace $([System.Char]39),'' -replace $([System.Char]34),''
+${usbDscInstructions SerialNumber} = ${usbDscInstructions SerialNumber} -replace $([System.Char]39),'' -replace $([System.Char]34),''
 ${usbDeployOS FriendlyName} = ${usbDeployOS FriendlyName} -replace $([System.Char]39),'' -replace $([System.Char]34),''
 ${usbDeployOS UniqueId Raw} = ${usbDeployOS UniqueId Raw} -replace $([System.Char]39),'' -replace $([System.Char]34),''
 ${usbDeployOS SerialNumber} = ${usbDeployOS SerialNumber} -replace $([System.Char]39),'' -replace $([System.Char]34),''
@@ -102,9 +102,9 @@ $InputHT = @{
   'usbImagesApps FriendlyName'     = ${usbImagesApps FriendlyName}
   'usbImagesApps UniqueId Raw'     = ${usbImagesApps UniqueId Raw}
   'usbImagesApps SerialNumber'     = ${usbImagesApps SerialNumber}
-  'usb1 FriendlyName'     = ${usb1 FriendlyName}
-  'usb1 UniqueId Raw'     = ${usb1 UniqueId Raw}
-  'usb1 SerialNumber'     = ${usb1 SerialNumber}
+  'usbDscInstructions FriendlyName'     = ${usbDscInstructions FriendlyName}
+  'usbDscInstructions UniqueId Raw'     = ${usbDscInstructions UniqueId Raw}
+  'usbDscInstructions SerialNumber'     = ${usbDscInstructions SerialNumber}
   'usbDeployOS FriendlyName' = ${usbDeployOS FriendlyName}
   'usbDeployOS UniqueId Raw' = ${usbDeployOS UniqueId Raw}
   'usbDeployOS SerialNumber' = ${usbDeployOS SerialNumber}
