@@ -160,7 +160,7 @@ if (${1 or more sensitive strings providing access to online Bitwarden Vault nee
 #region | Calculate Patch Tuesday date for this month |
 ${SHA256 of Get-XDayOfMonth.ps1 File} = '3601BA876957FBCF3B6E0A9A448B5177A952954F951D1441AF8F5720F9D6A820'
 $InputHT = @{
-  'Target Get-XDayOfMonth.ps1 File Path' = "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Get-XDayOfMonth.ps1"
+  'Target Get-XDayOfMonth.ps1 File Path' = "$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Get-XDayOfMonth.ps1"
   'SHA256 of Get-XDayOfMonth.ps1 File'   = ${SHA256 of Get-XDayOfMonth.ps1 File}
 }
 $OutputHT = & "$PSScriptRoot\Start\Calculate Patch Tuesday date for this month.ps1" @InputHT
@@ -175,9 +175,9 @@ if (
     (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usbImagesApps FriendlyName.clixml") -and `
     (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usbImagesApps UniqueId Raw.clixml") -and `
     (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usbImagesApps SerialNumber.clixml") -and `
-    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usb1 FriendlyName.clixml") -and `
-    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usb1 UniqueId Raw.clixml") -and `
-    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usb1 SerialNumber.clixml")
+    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usbDscInstructions FriendlyName.clixml") -and `
+    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usbDscInstructions UniqueId Raw.clixml") -and `
+    (Test-Path -Path "$PSScriptRoot\..\.CommonItems\usbDscInstructions SerialNumber.clixml")
   )
 ) { # Collect and export to .clixml the unique identifiers of removable external storage media |
   . powershell.exe -NoProfile -File "$PSScriptRoot\Start\Enumerate the unique identifiers of removable external storage media.ps1"
@@ -203,9 +203,9 @@ $HT = @{
 & "$PSScriptRoot\Start\Construct profile.ps1 for Windows PowerShell.ps1" @HT
 
 # Import '.\Lightweight Functions.ps1' for later use
-. "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Lightweight Functions.ps1"
+. "$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Lightweight Functions.ps1"
 # Import '.\Regular Expression Patterns.ps1' for later use
-. "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Regular Expression Patterns.ps1"
+. "$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Regular Expression Patterns.ps1"
 #endregion
 #region | Install machine-scope PowerShell 7 and register Event Logging Manifest |
 ${Win32_Product Name} = Get-ChildItem -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall' `
@@ -693,7 +693,7 @@ ${Apps for OS Image Prep Folder} = $OutputHT['Apps for OS Image Prep Folder']
 #$path = "$InstallsPath\ADK + WinPE (2026-09)"
 #$AppFolder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 
-. "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Variables of Importance.ps1"
+. "$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Variables of Importance.ps1"
 #endregion
 #region | Main logic for offline install of ADK + WinPE |
 $AppName = 'Windows ADK 2026-09'
@@ -870,7 +870,7 @@ if (${Dell WinPE Driver Pack A11 File} -eq $null) {
 
 #endregion
 #region | External Removable Bootable Media > Clear Disk > EFS (EFI System Partition) |
-. "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
+. "$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
 #endregion
 
 #region | XML Files |
@@ -1167,7 +1167,7 @@ if ($null -ne "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso
     #region | Patching Mounted Server 2025 .iso File-Part 3 |
     #region | Define the 'Windows Server Image Index Set' variable |
     # Import custom class to enumerate the Windows Server Image Index collection
-    . "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\Class Definitions\Windows Server Image Index.ps1"
+    . "$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\Class Definitions\Windows Server Image Index.ps1"
     # Comment/Un-comment your desired images. 
     # VMs use both the Desktop Experience and Server Core versions of Windows Server Standard. 
     # Bare-metal deployments implement Windows Server Datacenter with Desktop Experience
@@ -1731,7 +1731,7 @@ $InputHT = @{
 & "$PSScriptRoot\Start\AdHocInstantAdcsDsc\build.ps1" @InputHT
 #endregion
 #region | Copy of Extracted ISO to UFD |
-. "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
+. "$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
 ${usbDeployOS Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
   $_.FriendlyName -eq    ${usbDeployOS FriendlyName}                                             -and `
   $_.UniqueId     -match [System.Text.RegularExpressions.Regex]::Escape(${usbDeployOS UniqueId}) -and `
@@ -1799,17 +1799,17 @@ if (${Is Extracted ISO ready for copy to UFD}) {
   }
 }
 #endregion
-#region | Copy clixml files into usb1 directory |
-Write-Host -Object "Copy clixml files into usb1 directory-START" -ForegroundColor $(rFc)
-$path = "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\clixmls"; 
+#region | Copy clixml files into usbDscInstructions directory |
+Write-Host -Object "Copy clixml files into usbDscInstructions directory-START" -ForegroundColor $(rFc)
+$path = "$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\clixmls"; 
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 Get-ChildItem -Path "$PSScriptRoot\..\.CommonItems" -Filter '*.clixml' | ForEach-Object -Process {
   Copy-Item -Path $_.FullName -Destination "$folder"
 }
-Write-Host -Object "Copy clixml files into usb1 directory-FINISH" -ForegroundColor $(rFc)
+Write-Host -Object "Copy clixml files into usbDscInstructions directory-FINISH" -ForegroundColor $(rFc)
 #endregion
-#region | Copy DSC files into usb1 directory |
-$path = "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle"; 
+#region | Copy DSC files into usbDscInstructions directory |
+$path = "$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle"; 
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 
 Get-ChildItem -Path "$PSScriptRoot\DSC\Dot-Sourced Structural Data" -recurse
@@ -1819,30 +1819,30 @@ Get-ChildItem -Path "$PSScriptRoot\DSC" -Filter '*.ps1' | ForEach-Object -Proces
   Copy-Item -Path $_.FullName -Destination "$folder"
 }
 
-$path = "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\A0"; 
+$path = "$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\A0"; 
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 Get-ChildItem -Path "$PSScriptRoot\A0" -Filter ('*.ps1') | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder"}
 Get-ChildItem -Path "$PSScriptRoot\A0" -Filter ('*.psm1') | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder"}
 
 #endregion
-#region | Copy usb1 directory into $usb1 |
-#Write-Host -Object "Copy usb1 directory into `$usb1-START" -ForegroundColor $(rFc)
-. "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle\Base\5.1\External Storage Media Drive Letters.ps1"
-if ($null -ne $usb1) {
-  $IsPresent = Test-Path -Path "$usb1\$ProjectTitle"
+#region | Copy usbDscInstructions directory into $usbDscInstructions |
+#Write-Host -Object "Copy usbDscInstructions directory into `$usbDscInstructions-START" -ForegroundColor $(rFc)
+. "$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\External Storage Media Drive Letters.ps1"
+if ($null -ne $usbDscInstructions) {
+  $IsPresent = Test-Path -Path "$usbDscInstructions\$ProjectTitle"
   if (-not $IsPresent) {
-    Copy-Item -Path "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle" -Destination "$usb1" -Recurse
+    Copy-Item -Path "$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle" -Destination "$usbDscInstructions" -Recurse
   } else {
-    Get-Item -Path "$usb1\$ProjectTitle" | Rename-Item -NewName "$ProjectTitle-$(Call-DateVAr)"
-    $JobName = "Copy usb1 directory into `$usb1"
+    Get-Item -Path "$usbDscInstructions\$ProjectTitle" | Rename-Item -NewName "$ProjectTitle-$(Call-DateVAr)"
+    $JobName = "Copy usbDscInstructions directory into `$usbDscInstructions"
     $RunningJob = Get-Job | Where-Object -FilterScript {
       $_.Name  -eq $JobName  -and `
       $_.State -eq 'Running'
     }
     if ($RunningJob -eq $null) {
       $ArgumentList = @(
-        "$PSScriptRoot\output\$ProjectTitle\usb1\$ProjectTitle"
-        "$usb1"
+        "$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle"
+        "$usbDscInstructions"
       )
       Start-Job -Name $JobName -ArgumentList $ArgumentList -ScriptBlock {
         $path = $args[0]
@@ -1852,7 +1852,7 @@ if ($null -ne $usb1) {
     }
   }
 }
-#Write-Host -Object "Copy usb1 directory into `$usb1-FINISH" -ForegroundColor $(rFc)
+#Write-Host -Object "Copy usbDscInstructions directory into `$usbDscInstructions-FINISH" -ForegroundColor $(rFc)
 #endregion
 
 #region | Ensure presence of installation files within $usbImagesApps | IDEA: Provide the option of comparing file size or calculated SHA-256 hash for verification. |
