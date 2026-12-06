@@ -51,10 +51,10 @@ pause
 ${External Storage Media Note Preamble Here-String} = -join $(
   "`n"
   "  * usbImagesApps will hold application installation files + OS images in .iso format.`n"
-  "  * usb1 will hold DSC data and Windows PowerShell scripts.`n"
+  "  * usbDscInstructions will hold DSC data and Windows PowerShell scripts.`n"
   "`n"
   "  Decide which external removable non-bootable storage drive will be 'usbImagesApps' and which`n"
-  "  will be 'usb1' before pressing Enter to continue.`n"
+  "  will be 'usbDscInstructions' before pressing Enter to continue.`n"
   "`n"
 )
 Write-Host -Object ${External Storage Media Note Preamble Here-String} -ForegroundColor ([System.ConsoleColor]::Cyan)
@@ -67,7 +67,7 @@ ${External Storage Media Note Here-String} = -join $(
   "  For example: `n"
   "    PS> usbImagesApps FriendlyName: $([System.Char]39)WD My Passport 259F$([System.Char]39)`n"
   "    PS> usbImagesApps SerialNumber: $([System.Char]39)WXV1E651JMYD    $([System.Char]39)`n"
-  "    PS> usb1 UniqueId Raw: $([System.Char]39) USB$([System.Char]39)`n"
+  "    PS> usbDscInstructions UniqueId Raw: $([System.Char]39) USB$([System.Char]39)`n"
   "`n"
 )
 Write-Host -Object ${External Storage Media Note Here-String} -ForegroundColor ([System.ConsoleColor]::Cyan)
