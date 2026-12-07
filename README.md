@@ -3,15 +3,18 @@ Quickly and securely build an Active Directory-integrated 3-tier PKI with Desire
 
 ### Requirements
 <details>
-  <summary>Three (3) External Storage Devices</summary>
+<summary>Three (3) External Storage Devices</summary>
 
-  To distinguish between the disk drives, all three external storage devices are advised to originate from different OEMs. Minimum size of `usbDscInstructions` is 1GB while `usbImagesApps` should hold at least 32GB. Neither disk will be reformatted. Disk `usbDeployOS` serves as bootable media for the bare-metal installation of Windows Server 2025, so a 16GB drive should be sufficient. 
+To distinguish between the disk drives, all three external storage devices are advised to originate from different OEMs. Minimum size of `usbDscInstructions` is 1GB while `usbImagesApps` should hold at least 32GB. Neither disk will be reformatted. Disk `usbDeployOS` serves as bootable media for the bare-metal installation of Windows Server 2025, so a 16GB drive should be sufficient. 
 
-  ![Three (3) External Storage Devices](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Three%20(3)%20External%20Storage%20Devices.png?raw=true)
-</details>
+![Three (3) External Storage Devices](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Three%20(3)%20External%20Storage%20Devices.png?raw=true)
 
 > [!CAUTION]
 > All data on `usbDeployOS` will be permanently deleted. Transplant any contents you do not want destroyed to another device. 
+
+</details>
+
+
 
 <details>
   <summary>Technician PC running Windows 11</summary>
