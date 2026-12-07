@@ -32,7 +32,7 @@ Log off this current session, authenticate back into Windows with the newly crea
 ### Three (3) External Storage Devices
 Test. Test. Test. 
 
-![Three (3) External Storage Devices](Start/Visuals/Three (3) External Storage Devices.png)
+![Three (3) External Storage Devices]('./Start/Visuals/Three (3) External Storage Devices.png')
 
 Hello, World!
 
