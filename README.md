@@ -23,7 +23,16 @@ Quickly and securely build an Active Directory-integrated 3-tier PKI with Desire
 <details>
   <summary>Hyper-V Host Computer</summary>
 
-  ![Computer for Windows Server 2025 Deployment](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Hyper-V%20Host%20for%20Windows%20Server%202025%20Datacenter%20Edition.png?raw=true)
+  DSC configurations in this project detect total physical memory, fixed SATA/NVMe devices, and total storage. RAM is allocated to virtual machines in proportion to in-code weights. Storage Spaces Virtual Disks are implemented if 4 or more fixed disks are detected. 
+
+  ![Hyper-V Host Front](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Hyper-V%20Host%20Obverse.png?raw=true)
+
+  ![Hyper-V Host Side](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Hyper-V%20Host%20Side.png?raw=true)
+
+  Multiple network adapters are optional. DSC configurations dedicate interfaces to a single purpose (e.g., OS instance management or services) if corresponding hardware is detected. 
+
+  ![Hyper-V Host Back](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Hyper-V%20Host%20Reverse.png?raw=true)
+
 </details>
 
 <details>
@@ -33,8 +42,6 @@ Quickly and securely build an Active Directory-integrated 3-tier PKI with Desire
   
   Review the README.md of [Secure-Automations-Toolset](https://github.com/CarlSimonIT/Secure-Automations-Toolset) for details. 
 </details>
-
-
 
 
 ### New Local Standard Account
