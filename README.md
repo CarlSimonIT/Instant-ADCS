@@ -16,8 +16,13 @@ Quickly and securely build an Active Directory-integrated 3-tier PKI with Desire
 <details>
   <summary>Technician PC running Windows 11</summary>
 
+  <h1 style="border:2px solid Tomato;">
+  
   ![Technician PC running Windows 11 Obverse](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Technician%20PC%20running%20Windows%2011%20Obverse.png?raw=true)
+
   ![Technician PC running Windows 11 Reverse](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Technician%20PC%20running%20Windows%2011%20Reverse.png?raw=true)
+  
+  </h1>
 </details>
 
 <details>
@@ -25,14 +30,21 @@ Quickly and securely build an Active Directory-integrated 3-tier PKI with Desire
 
   DSC configurations in this project detect total physical memory, fixed SATA/NVMe devices, and total storage. RAM is allocated to virtual machines in proportion to in-code weights. Storage Spaces Virtual Disks are implemented if 4 or more fixed disks are detected. 
 
+  <h1 style="border:2px solid DodgerBlue;">
+
   ![Hyper-V Host Front](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Hyper-V%20Host%20Obverse.png?raw=true)
 
   ![Hyper-V Host Side](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Hyper-V%20Host%20Side.png?raw=true)
 
+  </h1>
+
   Multiple network adapters are optional. DSC configurations dedicate interfaces to a single purpose (e.g., OS instance management or services) if corresponding hardware is detected. 
 
+  <h1 style="border:2px solid Violet;">
+  
   ![Hyper-V Host Back](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Hyper-V%20Host%20Reverse.png?raw=true)
 
+  </h1>
 </details>
 
 <details>
