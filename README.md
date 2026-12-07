@@ -1,6 +1,46 @@
 # Instant-ADCS
 Quickly and securely build an Active Directory-integrated 3-tier PKI with Desired State Configuration v1.1.
 
+### Hardware Requirements
+<details>
+  <summary>Three (3) External Storage Devices</summary>
+
+  To distinguish between the disk drives, all three external storage devices are advised to originate from different OEMs. Minimum size of `usbDscInstructions` is 1GB while `usbImagesApps` should hold at least 32GB. Neither disk will be reformatted. Disk `usbDeployOS` serves as bootable media for the bare-metal installation of Windows Server 2025, so a 16GB drive should be sufficient. 
+
+  > [!CAUTION]
+  > All data on `usbDeployOS` will be permanently deleted. Transplant any contents you do not want destroyed to another device. 
+
+  ![Three (3) External Storage Devices](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Three%20(3)%20External%20Storage%20Devices.png?raw=true)
+</details>
+
+<details>
+  <summary>Technician PC running Windows 11</summary>
+
+  
+
+  ![Technician PC running Windows 11 Obverse]()
+
+
+  ![Technician PC running Windows 11 Reverse]()
+
+</details>
+
+
+
+<details>
+  <summary>Hyper-V Host Computer</summary>
+
+  Each virtual machine 
+
+  ![Computer for Windows Server 2025 Deployment]()
+
+
+
+</details>
+
+
+
+
 ### New Local Standard Account
 Exporting the contents of the Windows Credential Manager is the critical final step in this workflow. Using a new non-administrative local account is advised to ensure that only secure strings directly relevant to Instant-ADCS are exported. 
 
@@ -28,13 +68,6 @@ Launch Windows PowerShell in an elevated security context and execute the lines 
 </details>
 
 Log off this current session, authenticate back into Windows with the newly created local account, and return to these instructions. 
-
-### Three (3) External Storage Devices
-Test. Test. Test. 
-
-![Three (3) External Storage Devices](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Three%20(3)%20External%20Storage%20Devices.png?raw=true)
-
-Hello, World!
 
 ### Build External Media
 Launch Windows PowerShell in a non-elevated security context. 
