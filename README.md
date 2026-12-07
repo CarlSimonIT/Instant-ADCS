@@ -1,10 +1,7 @@
 # Instant-ADCS
 Quickly and securely build an Active Directory-integrated 3-tier PKI with Desired State Configuration v1.1.
 
-### Hardware Requirements
-> [!CAUTION]
-> All data on `usbDeployOS` will be permanently deleted. Transplant any contents you do not want destroyed to another device. 
-
+### Requirements
 <details>
   <summary>Three (3) External Storage Devices</summary>
 
@@ -13,15 +10,17 @@ Quickly and securely build an Active Directory-integrated 3-tier PKI with Desire
   ![Three (3) External Storage Devices](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Three%20(3)%20External%20Storage%20Devices.png?raw=true)
 </details>
 
+> [!CAUTION]
+> All data on `usbDeployOS` will be permanently deleted. Transplant any contents you do not want destroyed to another device. 
+
 <details>
   <summary>Technician PC running Windows 11</summary>
 
   
+  ![Technician PC running Windows 11 Obverse](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Technician%20PC%20running%20Windows%2011%20Obverse.png?raw=true)
 
-  ![Technician PC running Windows 11 Obverse]()
 
-
-  ![Technician PC running Windows 11 Reverse]()
+  ![Technician PC running Windows 11 Reverse](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Technician%20PC%20running%20Windows%2011%20Reverse.png?raw=true)
 
 </details>
 
@@ -31,6 +30,20 @@ Quickly and securely build an Active Directory-integrated 3-tier PKI with Desire
   <summary>Hyper-V Host Computer</summary>
 
   Each virtual machine 
+
+  ![Computer for Windows Server 2025 Deployment](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Hyper-V%20Host%20for%20Windows%20Server%202025%20Datacenter%20Edition.png?raw=true)
+
+
+
+</details>
+
+
+
+
+<details>
+  <summary>Bitwarden Account</summary>
+
+  Create a .gif for this and upload to Secure-Automations-Toolset. 
 
   ![Computer for Windows Server 2025 Deployment]()
 
