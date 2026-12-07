@@ -29,7 +29,9 @@ Quickly and securely build an Active Directory-integrated 3-tier PKI with Desire
 <details>
   <summary>Bitwarden Account</summary>
 
-  Create a Bitwarden account and generate a <u>Client ID</u> and <u>Client Secret</u>. Review the README.md of [Secure-Automations-Toolset](https://github.com/CarlSimonIT/Secure-Automations-Toolset) for details. 
+  Create a Bitwarden account and generate a <u>Client ID</u> and <u>Client Secret</u>. 
+  
+  Review the README.md of [Secure-Automations-Toolset](https://github.com/CarlSimonIT/Secure-Automations-Toolset) for details. 
 </details>
 
 
