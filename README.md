@@ -16,39 +16,20 @@ Quickly and securely build an Active Directory-integrated 3-tier PKI with Desire
 <details>
   <summary>Technician PC running Windows 11</summary>
 
-  
   ![Technician PC running Windows 11 Obverse](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Technician%20PC%20running%20Windows%2011%20Obverse.png?raw=true)
-
-
   ![Technician PC running Windows 11 Reverse](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Technician%20PC%20running%20Windows%2011%20Reverse.png?raw=true)
-
 </details>
-
-
 
 <details>
   <summary>Hyper-V Host Computer</summary>
 
-  Each virtual machine 
-
   ![Computer for Windows Server 2025 Deployment](https://github.com/CarlSimonIT/Instant-ADCS/blob/main/Start/Visuals/Hyper-V%20Host%20for%20Windows%20Server%202025%20Datacenter%20Edition.png?raw=true)
-
-
-
 </details>
-
-
-
 
 <details>
   <summary>Bitwarden Account</summary>
 
-  Create a .gif for this and upload to Secure-Automations-Toolset. 
-
-  ![Computer for Windows Server 2025 Deployment]()
-
-
-
+  Create a Bitwarden account and generate a <u>Client ID</u> and <u>Client Secret</u>. Review the README.md of [Secure-Automations-Toolset](https://github.com/CarlSimonIT/Secure-Automations-Toolset) for details. 
 </details>
 
 
