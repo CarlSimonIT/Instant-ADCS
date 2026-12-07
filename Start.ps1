@@ -1620,10 +1620,10 @@ if (-not $IsPresent) {
 #endregion
 #region | Misc. |
 #region | lockscreen.png |
-$IsPresent = Test-Path -Path "$PSScriptRoot\Start\lockscreen.png"
+$IsPresent = Test-Path -Path "$PSScriptRoot\Start\Visuals\lockscreen.png"
 $IsPresent = Test-Path -Path "$PSScriptRoot\..\.CommonItems\usbImagesApps\lockscreen.png"
 if (-not $IsPresent) {
-  Copy-Item -Path "$PSScriptRoot\Start\lockscreen.png" -Destination "$PSScriptRoot\..\.CommonItems\usbImagesApps"
+  Copy-Item -Path "$PSScriptRoot\Start\Visuals\lockscreen.png" -Destination "$PSScriptRoot\..\.CommonItems\usbImagesApps"
 }
 #endregion
 #endregion
