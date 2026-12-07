@@ -860,14 +860,6 @@ if (${Dell WinPE Driver Pack A11 File} -eq $null) {
     } | Out-Null
   }
 }
-
-
-
-# 'https://ftp.ext.hp.com/pub/softpaq/sp173001-173500/sp173204.exe'
-# 'https://ftp.ext.hp.com/pub/caps-softpaq/cmit/HP_WinPE_DriverPack.html'
-# 'https://ftp.ext.hp.com/pub/caps-softpaq/cmit/softpaq/WinPE11.html'
-
-
 #endregion
 #region | External Removable Bootable Media > Clear Disk > EFS (EFI System Partition) |
 . "$PSScriptRoot\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\External Bootable Media Drive Letters.ps1"
@@ -987,80 +979,6 @@ $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $
 $path = "$PSScriptRoot\..\.CommonItems\Offline WU\Drivers"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 Write-Host -Object "`n  Prepare your Drivers folder. Press Enter when ready to proceed.`n" -ForegroundColor $(rFc)
-<#
-  $drivers128 = 'I:'
-  $destination = "$env:UserProfile\GitHub\CarlSimonIT\.CommonItems\Offline WU\Drivers"
-
-  $HT = @{
-    Path        = "$drivers128\drivers\realtek\RTL8168E\Install_PCIE_WinServer2025"
-    Destination = $destination
-    Recurse     = $true
-    Force       = $true
-  }
-  Copy-Item @HT
-
-  $HT = @{
-    Path        = "$drivers128\drivers\dell\Dell Precision 3460\Intel Graphics Driver (2026-08-10)\ext"
-    Destination = "$destination"
-    Recurse     = $true
-    Force       = $true
-  }
-  Copy-Item @HT
-  Get-Item -Path "$destination\ext" | Rename-Item -NewName 'Intel Graphics Driver (2026-08-10)'
-
-  $HT = @{
-    Path        = "$drivers128\drivers\dell\Dell Precision 3460\Intel HID Event Filter Driver (2026-02-05)\ext"
-    Destination = "$destination"
-    Recurse     = $true
-    Force       = $true
-  }
-  Copy-Item @HT
-  Get-Item -Path "$destination\ext" | Rename-Item -NewName 'Intel HID Event Filter Driver (2026-02-05)'
-
-  ## Temporary Halt
-  # $HT = @{
-  #   Path        = "$drivers128\drivers\dell\Dell Precision 3460\Intel Innovation Platform Framework and Provider Package Driver (2026-07-26)\ext"
-  #   Destination = "$destination"
-  #   Recurse     = $true
-  #   Force       = $true
-  # }
-  # Copy-Item @HT
-  # Get-Item -Path "$destination\ext" | Rename-Item -NewName 'Intel Innovation Platform Framework and Provider Package Driver (2026-07-26)'
-
-  $HT = @{
-    Path        = "$drivers128\drivers\dell\Dell Precision 3460\Intel ME Components Installer"
-    Destination = "$destination"
-    Recurse     = $true
-    Force       = $true
-  }
-  Copy-Item @HT
-
-  $HT = @{
-    Path        = "$drivers128\drivers\dell\Dell Precision 3460\Intel PCIe Ethernet Controller Driver (2026-06-03)\ext"
-    Destination = "$destination"
-    Recurse     = $true
-    Force       = $true
-  }
-  Copy-Item @HT
-  Get-Item -Path "$destination\ext" | Rename-Item -NewName 'Intel PCIe Ethernet Controller Driver (2026-06-03)'
-
-  $HT = @{
-    Path        = "$drivers128\drivers\dell\Dell Precision 3460\Intel RST"
-    Destination = "$destination"
-    Recurse     = $true
-    Force       = $true
-  }
-  Copy-Item @HT
-  
-  $HT = @{
-    Path        = "$drivers128\drivers\dell\Dell Precision 3460\Intel Serial IO Driver (2026-02-12)\ext"
-    Destination = "$destination"
-    Recurse     = $true
-    Force       = $true
-  }
-  Copy-Item @HT
-  Get-Item -Path "$destination\ext" | Rename-Item -NewName 'Intel Serial IO Driver (2026-02-12)'
-#>
 pause
 Write-Host -Object "`n  Are you sure you've got all the drivers you want installed into the offline image sitting within '.\..\.CommonItems\Offline WU\Drivers' and extracted? This is your last chance.`n" -ForegroundColor $(rFc)
 pause
