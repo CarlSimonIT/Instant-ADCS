@@ -29,6 +29,13 @@ Launch Windows PowerShell in an elevated security context and execute the lines 
 
 Log off this current session, authenticate back into Windows with the newly created local account, and return to these instructions. 
 
+### Three (3) External Storage Devices
+Test. Test. Test. 
+
+![Three (3) External Storage Devices](Start/Visuals/Three (3) External Storage Devices.png)
+
+Hello, World!
+
 ### Build External Media
 Launch Windows PowerShell in a non-elevated security context. 
 
