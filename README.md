@@ -159,7 +159,7 @@ Launch Windows PowerShell in a non-elevated security context.
   } catch {
     New-Item -Path $path -ItemType 'Directory' -Force
   }
-  ($folder).Attributes += 'Hidden'
+  attrib.exe +h "$folder"
   ```
 </details>
 
