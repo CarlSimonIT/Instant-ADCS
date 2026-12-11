@@ -132,8 +132,10 @@ $InputHT = @{
   'SHA256 of Dell WinPE Driver Pack A11'   = ${SHA256 of Dell WinPE Driver Pack A11}
   'SHA256 of Windows ADK 2026-09 EXE File' = ${SHA256 of Windows ADK 2026-09 EXE File}
   'Bitwarden Account Email Address'        = ${Bitwarden Account Email Address}
+  'IfDesc of Mobo-Integrated NIC'          = ${IfDesc of Mobo-Integrated NIC}
+  'BIOS SerialNo. of HvH'                  = ${BIOS SerialNo. of HvH}
   BadPassword                              = $BadPassword
-  ProjectTitle                                = $ProjectTitle
+  ProjectTitle                             = $ProjectTitle
   __DirectoryForDscConfigs                 = $__DirectoryForDscConfigs
 }
 & "$PSScriptRoot\Start\Export non-senstive strings to .clixml for later import by other applications.ps1" @InputHT
