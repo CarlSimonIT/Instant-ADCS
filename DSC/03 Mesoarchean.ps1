@@ -139,16 +139,6 @@ Remove-Variable -Name 'Here-String Precursor','Here-String'
   Remove-Variable -Name 'Here-String Precursor','Here-String'
 #>
 #endregion
-#region | "Hyper-V VM + Components (Version 1).ps1" |
-${Here-String Precursor} = Get-Content -Path "${.s}\IL-System\Hyper-V VM + Components (Version 1) with System account.ps1"
-${Here-String} = ${Here-String Precursor} `
-  -replace '\s#PsDscRunAsCredential',' PsDscRunAsCredential' `
-  -replace '\s#Credential',' Credential'
-$path = "${.s}\Hyper-V VM + Components (Version 1).ps1"
-Set-Content -Path $path -ErrorAction 'SilentlyContinue' -Value ${Here-String}
-Set-ItemProperty -Path $path -Name 'IsReadOnly' -Value $true
-Remove-Variable -Name 'Here-String Precursor','Here-String'
-#endregion
 #endregion
 
 #region | Configuration |
@@ -281,14 +271,6 @@ Configuration $InstanceName {
     $_.Kingdom       -eq 'Non-HA'             -and `
     $_.Species       -eq 'Primordial Hyper-V Host'
   }).NodeName {
-    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #  ${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #  ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = $RootCAServerCname;         . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${Policy CA1 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${Leaf CA1 Server Cname};   . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${Web PKI m0qap5 Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${Policy CA2 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
   }
 
   Node $AllNodes.Where({
