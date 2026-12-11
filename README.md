@@ -179,16 +179,24 @@ Launch Windows PowerShell in a non-elevated security context.
 
 <details>
   <summary>
-  Establish the Three Mandatory Variables.
+  Establish the Five Mandatory Variables.
   </summary>
 
-  Most variable values are pre-selected but all variables are still user-configurable. The three variables requiring specification are:  
+  Most variable values are pre-selected but all variables are still user-configurable. The five (and counting) variables requiring specification are:  
 
   > 1. Email address of the online Bitwarden Account.  
   > 
   > 2. Pre-Windows 2000 NetBIOS name of your Active Directory domain. See [naming constraints](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/naming-conventions-for-computer-domain-site-ou#netbios-domain-names) for allowed values.   
   > 
-  > 3. Character sequence representing a DNS namespace. This project wraps the user-supplied DNS namespace between `ad.` and `.INTERNAL` to produce the DNS domain name of the root domain in the AD forest.
+  > 3. Character sequence representing a DNS namespace. This project wraps the user-supplied DNS namespace between `ad.` and `.INTERNAL` to produce the DNS domain name of the root domain in the AD forest.  
+  > 
+  > 4. The BIOS serial number of Hyper-V Host, and _not_ the Technician PC. Uncover the value by executing the line below on the Hyper-V Host: 
+  > 
+  > ```powershell
+  > Get-CimInstance -ClassName 'Win32_BIOS' | Select-Object -ExpandProperty 'SerialNumber'
+  > ```
+  > 
+  > 5. The `InterfaceDescription` of the network adapter integrated into the motherboard of the Hyper-V Host, and _not_ the Technician PC. 
 
   To demonstrate: 
   
@@ -196,6 +204,8 @@ Launch Windows PowerShell in a non-elevated security context.
   ${Bitwarden Account Email Address} = 'pwdsec3@gmail.com'
   ${NetBIOS Name of Root Domain in AD Forest} = 'NET-W0RK'
   ${Substring from DNS Namespace of Root Domain in AD Forest} = -join((0..24)|%{'-.'})+'-'
+  ${IfDesc of Mobo-Integrated NIC} = 'Intel(R) Ethernet Connection (17) I219-LM'
+  ${BIOS SerialNo. of HvH} = '7F91704'
   ```
 </details>
 
@@ -209,6 +219,8 @@ Launch Windows PowerShell in a non-elevated security context.
     'Bitwarden Account Email Address'                          = ${Bitwarden Account Email Address}
     'NetBIOS Name of Root Domain in AD Forest'                 = ${NetBIOS Name of Root Domain in AD Forest}
     'Substring from DNS Namespace of Root Domain in AD Forest' = ${Substring from DNS Namespace of Root Domain in AD Forest}
+    'IfDesc of Mobo-Integrated NIC'                            = ${IfDesc of Mobo-Integrated NIC}
+    'BIOS SerialNo. of HvH'                                    = ${BIOS SerialNo. of HvH}
   }
   & '.\Instant-ADCS\Start.ps1' @InputHT
   ```
