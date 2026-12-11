@@ -35,6 +35,18 @@ param (
   ${Substring from DNS Namespace of Root Domain in AD Forest},
 
   [Parameter(
+    Mandatory = $true
+  )]
+  [System.String]
+  ${IfDesc of Mobo-Integrated NIC},
+
+  [Parameter(
+    Mandatory = $true
+  )]
+  [System.String]
+  ${BIOS SerialNo. of HvH},
+
+  [Parameter(
     Mandatory = $false,
     HelpMessage = "The SHA256 hash you download might not match the default value in the Start.ps1 script. `r`nSome websites for reference on hash verification of an iso:`r`n  'https://woshub.com/check-file-hash-windows/'`r`n  'https://files.rg-adguard.net/?dark=1'`r`n  'https://my.visualstudio.com/Downloads' "
   )]
