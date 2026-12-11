@@ -272,8 +272,8 @@ Configuration $InstanceName {
     ${Dependency MaxIP Directory} = [System.String[]]@(
       "[File]MaxIP Directory"
     )
-    ${Is Physical Non-Removable PCIe Adapter MACs child Directory present at time of MOF compilation} = Test-Path -Path "$Statics\MAC Address Space\Physical Non-Removable PCIe Adapter MACs"
-    if (-not ${Is Physical Non-Removable PCIe Adapter MACs child Directory present at time of MOF compilation}) {
+    ${Is Physical Non-Removable PCIe Adapter MACs child Directory present at time of MOF compilation?} = Test-Path -Path "$Statics\MAC Address Space\Physical Non-Removable PCIe Adapter MACs"
+    if (-not ${Is Physical Non-Removable PCIe Adapter MACs child Directory present at time of MOF compilation?}) {
       Get-CimInstance -ClassName 'Win32_NetworkAdapter' `
       | Where-Object -FilterScript {
         ($_.PNPDeviceID -cmatch '^PCI\\') -and ($_.Name -cmatch '^Realtek PCIe GbE Family Controller')
@@ -295,15 +295,17 @@ Configuration $InstanceName {
         }
       }
     }
-    if (${Is Physical Non-Removable PCIe Adapter MACs child Directory present at time of MOF compilation}) {
+    if (${Is Physical Non-Removable PCIe Adapter MACs child Directory present at time of MOF compilation?}) {
       $files = Get-ChildItem -Path "$Statics\MAC Address Space\Physical Non-Removable PCIe Adapter MACs" -Filter "*.txt" -File | Sort-Object -Property 'BaseName'
-      File "$($files[0].BaseName)" {
-        DestinationPath = "$Statics\MAC Address Space\${DSC Authoring Station Mgmt Cname} Virtualized Workloads 0.txt"
-        SourcePath = $files[0].FullName
-      }
-      File "$($files[1].BaseName)" {
-        DestinationPath = "$Statics\MAC Address Space\${DSC Authoring Station Mgmt Cname} iSCSI Storage 0.txt"
-        SourcePath = $files[1].FullName
+      if ($null -ne $files) {
+        File "$($files[0].BaseName)" {
+          DestinationPath = "$Statics\MAC Address Space\${DSC Authoring Station Mgmt Cname} Virtualized Workloads 0.txt"
+          SourcePath = $files[0].FullName
+        }
+        File "$($files[1].BaseName)" {
+          DestinationPath = "$Statics\MAC Address Space\${DSC Authoring Station Mgmt Cname} iSCSI Storage 0.txt"
+          SourcePath = $files[1].FullName
+        }
       }
 
       Get-CimInstance -ClassName 'Win32_NetworkAdapter' `
@@ -407,25 +409,6 @@ Configuration $InstanceName {
                 #region | SIGNAL | Has the 'Hyper-V' Windows Feature been installed at time of MOF compilation? |
                 ${Install State of Hyper-V Feature} = Get-WindowsFeature -Name 'Hyper-V' | Select-Object -ExpandProperty 'InstallState'
                 if (${Install State of Hyper-V Feature} -eq [Microsoft.Windows.ServerManager.Commands.InstallState]::Installed) {
-                  xComputer 'New Random ComputerName with xComputer resource for primordial Unclustered Hyper-V Host' {
-                    Name                        =       [System.String]$(Get-Content -Path "$Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt")
-                    Description                 =       [System.String]$([QuickMgmtCnameConversion]::ComputerDescriptionBeforeDomainJoin(${DSC Authoring Station Mgmt Cname}))
-                    WorkGroupName               =       [System.String]'NETW0RK'
-                    DependsOn                   =       ${Dependency Installation-HyperV}
-                  }
-                  ${Dependency %xComputerName% Update} = [System.String[]]@(
-                    '[xComputer]New Random ComputerName with xComputer resource for primordial Unclustered Hyper-V Host'
-                  )
-                  xPendingReboot 'New Random ComputerName with xComputer resource for primordial Unclustered Hyper-V Host' {
-                    Name                        = "Hostname change on ${DSC Authoring Station Mgmt Cname} leads to Pending Reboot"
-                    SkipPendingComputerRename   = $false
-                    SkipCcmClientSDK            = $false
-                    SkipComponentBasedServicing = $false
-                    SkipPendingFileRename       = $false
-                    SkipWindowsUpdate           = $false
-                    DependsOn                   = ${Dependency %xComputerName% Update}
-                  }
-
                   # Define Server Auth cert here to avoid the workaround created in the region titled
                   # 'This unusual order is INTENTIONAL' within '.\01 Eoarchean.ps1' and onward
                   PrePKIServerAuthenticationCertificateSequence0 'New Server Authentication cert for Mutual Authentication' {
@@ -435,11 +418,14 @@ Configuration $InstanceName {
                     DependsOn    = ${Dependency PrePKIGlobalCertificateSignerSequence0}
                   }
 
+                  <#
+                  #>
 
-                  ${vSwitch UUID .txt File FullName} = "$Statics\vHW\sw\External vSwitch SET-enabled External vSwitch on ${DSC Authoring Station Mgmt Cname}.txt"
+                  #${vSwitch UUID .txt File FullName} = "$Statics\vHW\sw\External vSwitch SET-enabled External vSwitch on ${DSC Authoring Station Mgmt Cname}.txt"
+                  ${vSwitch UUID .txt File FullName} = "$Statics\vHW\sw\Internal vSwitch MonoVLAN vSwitch on ${DSC Authoring Station Mgmt Cname}.txt"
                   ${Is vSwitch UUID Already Defined} = Test-Path -Path ${vSwitch UUID .txt File FullName}
                   if (-not ${Is vSwitch UUID Already Defined}) {
-                    File "External vSwitch SET-enabled External vSwitch on ${DSC Authoring Station Mgmt Cname}" {
+                    File "Internal vSwitch MonoVLAN vSwitch on ${DSC Authoring Station Mgmt Cname}" {
                       DestinationPath        =  [System.String]${vSwitch UUID .txt File FullName}
                       Type                   =  [System.String]'File'
                       Attributes             =  [System.String[]]@('ReadOnly')
@@ -449,10 +435,33 @@ Configuration $InstanceName {
                       Force                  =  [System.Boolean]$true
                       Ensure                 =  [System.String]'Present'
                       DependsOn              =  [System.String[]]@(
-                        '[xPendingReboot]New Random ComputerName with xComputer resource for primordial Unclustered Hyper-V Host'
+                        '[PrePKIServerAuthenticationCertificateSequence0]New Server Authentication cert for Mutual Authentication'
                       )
                     }
                   }
+                  
+                  <#
+                    xComputer 'New Random ComputerName with xComputer resource for primordial Unclustered Hyper-V Host' {
+                      Name                        =       [System.String]$(Get-Content -Path "$Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt")
+                      Description                 =       [System.String]$([QuickMgmtCnameConversion]::ComputerDescriptionBeforeDomainJoin(${DSC Authoring Station Mgmt Cname}))
+                      WorkGroupName               =       [System.String]'NETW0RK'
+                      DependsOn                   =       ${Dependency Installation-HyperV}
+                    }
+                    ${Dependency %xComputerName% Update} = [System.String[]]@(
+                      '[xComputer]New Random ComputerName with xComputer resource for primordial Unclustered Hyper-V Host'
+                    )
+                    xPendingReboot 'New Random ComputerName with xComputer resource for primordial Unclustered Hyper-V Host' {
+                      Name                        = "Hostname change on ${DSC Authoring Station Mgmt Cname} leads to Pending Reboot"
+                      SkipPendingComputerRename   = $false
+                      SkipCcmClientSDK            = $false
+                      SkipComponentBasedServicing = $false
+                      SkipPendingFileRename       = $false
+                      SkipWindowsUpdate           = $false
+                      DependsOn                   = ${Dependency %xComputerName% Update}
+                    }
+
+                  #>
+
                 }
                 #endregion
               }
