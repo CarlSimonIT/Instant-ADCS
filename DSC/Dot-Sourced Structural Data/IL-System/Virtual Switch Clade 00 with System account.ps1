@@ -27,7 +27,9 @@ if ($null -ne ${Virtual Switch Clade 00---Abstraction-based NetAdapter from Moth
         Name                      True      True String          {}
         Type                      True      True String          {External | Internal | Private}
 
+        # For Internal or Private switch type, NetAdapterName should not be specified
         NetAdapterName           False     False StringArray     {}
+
         AllowManagementOS        False     False Boolean         {}
         BandwidthReservationMode False     False String          {Default | Weight | Absolute | None | Weight}
         EnableEmbeddedTeaming    False     False Boolean         {}
@@ -42,7 +44,7 @@ if ($null -ne ${Virtual Switch Clade 00---Abstraction-based NetAdapter from Moth
       VMSwitch ${Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC}.Resource_Title {
         Name                            =        [System.String]${Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC}.Name
         Type                            =        [System.String]${Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC}.Type
-        NetAdapterName                  =        [System.String[]]${Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC}.NetAdapterName
+        #NetAdapterName                  =        [System.String[]]${Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC}.NetAdapterName
         AllowManagementOS               =        [System.Boolean]${Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC}.AllowManagementOS
         Id                              =        [System.String]${Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC}.Id
         BandwidthReservationMode        =        [System.String]${Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC}.BandwidthReservationMode
