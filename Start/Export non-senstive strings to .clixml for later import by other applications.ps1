@@ -36,6 +36,18 @@ param (
     Mandatory = $true
   )]
   [System.String]
+  ${IfDesc of Mobo-Integrated NIC},
+
+  [Parameter(
+    Mandatory = $true
+  )]
+  [System.String]
+  ${BIOS SerialNo. of HvH},
+
+  [Parameter(
+    Mandatory = $true
+  )]
+  [System.String]
   $BadPassword = 'BadPassword!',
 
   [Parameter(
@@ -56,6 +68,8 @@ Export-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\SHA256 of WinPE 2026-09 EX
 Export-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\SHA256 of Dell WinPE Driver Pack A11.clixml" -InputObject (${SHA256 of Dell WinPE Driver Pack A11})
 Export-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\SHA256 of Windows ADK 2026-09 EXE File.clixml" -InputObject (${SHA256 of Windows ADK 2026-09 EXE File})
 Export-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\EmailAddressOfBitwardenAccount.clixml" -InputObject (${Bitwarden Account Email Address})
+Export-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\IfDesc of Mobo-Integrated NIC.clixml" -InputObject (${IfDesc of Mobo-Integrated NIC})
+Export-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\BIOS SerialNo. of HvH.clixml" -InputObject (${BIOS SerialNo. of HvH})
 <# Note |
   Fully Qualified Name (FQN) of the Folder object in the Bitwarden 
   Vault that contains the secure strings for this project follows 
