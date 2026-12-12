@@ -72,8 +72,8 @@ $XmlWriter.WriteStartDocument()
         $XmlWriter.WriteAttributeString('publicKeyToken','31bf3856ad364e35')
         $XmlWriter.WriteAttributeString('language','neutral')
         $XmlWriter.WriteAttributeString('versionScope','nonSxS')
-        $XmlWriter.WriteAttributeString("xmlns","wcm", $null,"http://schemas.microsoft.com/WMIConfig/2002/State")
-        $XmlWriter.WriteAttributeString("xmlns","xsi", $null,"http://www.w3.org/2001/XMLSchema-instance")
+        $XmlWriter.WriteAttributeString('xmlns','wcm', $null,'http://schemas.microsoft.com/WMIConfig/2002/State')
+        $XmlWriter.WriteAttributeString('xmlns','xsi', $null,'http://www.w3.org/2001/XMLSchema-instance')
         $XmlWriter.WriteStartElement('RunSynchronous')
 
           $XmlWriter.WriteStartElement('RunSynchronousCommand') # set machine-wide execution policy. Why cant this go inside the ExtractScript here-string? Because not every OS instance makes use of ExtractScript!
@@ -215,8 +215,8 @@ $XmlWriter.WriteStartDocument()
         $XmlWriter.WriteAttributeString('publicKeyToken','31bf3856ad364e35')
         $XmlWriter.WriteAttributeString('language','neutral')
         $XmlWriter.WriteAttributeString('versionScope','nonSxS')
-        $XmlWriter.WriteAttributeString("xmlns","xsi", $null,"http://www.w3.org/2001/XMLSchema-instance")
-        $XmlWriter.WriteAttributeString("xmlns","wcm", $null,"http://schemas.microsoft.com/WMIConfig/2002/State")
+        $XmlWriter.WriteAttributeString('xmlns','xsi', $null,'http://www.w3.org/2001/XMLSchema-instance')
+        $XmlWriter.WriteAttributeString('xmlns','wcm', $null,'http://schemas.microsoft.com/WMIConfig/2002/State')
         $XmlWriter.WriteElementString('DoNotOpenServerManagerAtLogon','true')
       $XmlWriter.WriteEndElement()
       #endregion
@@ -228,8 +228,8 @@ $XmlWriter.WriteStartDocument()
         $XmlWriter.WriteAttributeString('publicKeyToken','31bf3856ad364e35')
         $XmlWriter.WriteAttributeString('language','neutral')
         $XmlWriter.WriteAttributeString('versionScope','nonSxS')
-        $XmlWriter.WriteAttributeString("xmlns","wcm", $null,"http://schemas.microsoft.com/WMIConfig/2002/State")
-        $XmlWriter.WriteAttributeString("xmlns","xsi", $null,"http://www.w3.org/2001/XMLSchema-instance")
+        $XmlWriter.WriteAttributeString('xmlns','wcm', $null,'http://schemas.microsoft.com/WMIConfig/2002/State')
+        $XmlWriter.WriteAttributeString('xmlns','xsi', $null,'http://www.w3.org/2001/XMLSchema-instance')
         $XmlWriter.WriteElementString('RegisteredOrganization',${Registered Organization})
         $XmlWriter.WriteElementString('RegisteredOwner',${Registered Owner})
         $XmlWriter.WriteElementString('TimeZone',$([System.String](Get-TimeZone | % 'StandardName')))
@@ -244,8 +244,8 @@ $XmlWriter.WriteStartDocument()
         $XmlWriter.WriteAttributeString('publicKeyToken','31bf3856ad364e35')
         $XmlWriter.WriteAttributeString('language','neutral')
         $XmlWriter.WriteAttributeString('versionScope','nonSxS')
-        $XmlWriter.WriteAttributeString("xmlns","wcm", $null,"http://schemas.microsoft.com/WMIConfig/2002/State")
-        $XmlWriter.WriteAttributeString("xmlns","xsi", $null,"http://www.w3.org/2001/XMLSchema-instance")
+        $XmlWriter.WriteAttributeString('xmlns','wcm', $null,'http://schemas.microsoft.com/WMIConfig/2002/State')
+        $XmlWriter.WriteAttributeString('xmlns','xsi', $null,'http://www.w3.org/2001/XMLSchema-instance')
         $XmlWriter.WriteElementString('Home_Page','about:blank')
         $XmlWriter.WriteElementString('DisableFirstRunWizard','true')
         $XmlWriter.WriteElementString('DisableOOBAccelerators','true')
@@ -268,8 +268,8 @@ $XmlWriter.WriteStartDocument()
         $XmlWriter.WriteAttributeString('publicKeyToken','31bf3856ad364e35')
         $XmlWriter.WriteAttributeString('language','neutral')
         $XmlWriter.WriteAttributeString('versionScope','nonSxS')
-        $XmlWriter.WriteAttributeString("xmlns","wcm", $null,"http://schemas.microsoft.com/WMIConfig/2002/State")
-        $XmlWriter.WriteAttributeString("xmlns","xsi", $null,"http://www.w3.org/2001/XMLSchema-instance")
+        $XmlWriter.WriteAttributeString('xmlns','wcm', $null,'http://schemas.microsoft.com/WMIConfig/2002/State')
+        $XmlWriter.WriteAttributeString('xmlns','xsi', $null,'http://www.w3.org/2001/XMLSchema-instance')
         $XmlWriter.WriteElementString('InputLocale',${InputLocale})
         $XmlWriter.WriteElementString('SystemLocale',${SystemLocale})
         $XmlWriter.WriteElementString('UILanguage',${UILanguage})
@@ -292,8 +292,8 @@ $XmlWriter.WriteStartDocument()
         $XmlWriter.WriteAttributeString('publicKeyToken','31bf3856ad364e35')
         $XmlWriter.WriteAttributeString('language','neutral')
         $XmlWriter.WriteAttributeString('versionScope','nonSxS')
-        $XmlWriter.WriteAttributeString("xmlns","wcm", $null,"http://schemas.microsoft.com/WMIConfig/2002/State")
-        $XmlWriter.WriteAttributeString("xmlns","xsi", $null,"http://www.w3.org/2001/XMLSchema-instance")
+        $XmlWriter.WriteAttributeString('xmlns','wcm', $null,'http://schemas.microsoft.com/WMIConfig/2002/State')
+        $XmlWriter.WriteAttributeString('xmlns','xsi', $null,'http://www.w3.org/2001/XMLSchema-instance')
         $XmlWriter.WriteElementString('InputLocale',${InputLocale})
         $XmlWriter.WriteElementString('SystemLocale',${SystemLocale})
         $XmlWriter.WriteElementString('UILanguage',${UILanguage})
@@ -309,8 +309,8 @@ $XmlWriter.WriteStartDocument()
         $XmlWriter.WriteAttributeString('publicKeyToken','31bf3856ad364e35')
         $XmlWriter.WriteAttributeString('language','neutral')
         $XmlWriter.WriteAttributeString('versionScope','nonSxS')
-        $XmlWriter.WriteAttributeString("xmlns","wcm", $null,"http://schemas.microsoft.com/WMIConfig/2002/State")
-        $XmlWriter.WriteAttributeString("xmlns","xsi", $null,"http://www.w3.org/2001/XMLSchema-instance")
+        $XmlWriter.WriteAttributeString('xmlns','wcm', $null,'http://schemas.microsoft.com/WMIConfig/2002/State')
+        $XmlWriter.WriteAttributeString('xmlns','xsi', $null,'http://www.w3.org/2001/XMLSchema-instance')
 
         #region | FirstLogonCommands |
         $XmlWriter.WriteStartElement('FirstLogonCommands')
@@ -480,41 +480,41 @@ $XmlWriter.WriteStartDocument()
           #endregion
 
           #region | Eoarchean |
-          $XmlWriter.WriteStartElement('SynchronousCommand')
-            $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-            $XmlWriter.WriteElementString('Description',"Round #1 of '.\01 Eoarchean.ps1'")
-            $XmlWriter.WriteElementString('RequiresUserInput',"false")
-            $XmlWriter.WriteElementString('CommandLine',$(
-              -join @(
-                "powershell.exe "
-                "-NoProfile "
-                "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                "-Command "
-                $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
-                $([System.Char]34)
-              )
-            ))
-          $XmlWriter.WriteEndElement()
-
-          $XmlWriter.WriteStartElement('SynchronousCommand')
-            $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-            $XmlWriter.WriteElementString('Description',"Round #2 of '.\01 Eoarchean.ps1'")
-            $XmlWriter.WriteElementString('RequiresUserInput',"false")
-            $XmlWriter.WriteElementString('CommandLine',$(
-              -join @(
-                "powershell.exe "
-                "-NoProfile "
-                "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
-                "-Command "
-                $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
-                $([System.Char]34)
-              )
-            ))
-          $XmlWriter.WriteEndElement()
-
           <#
+            $XmlWriter.WriteStartElement('SynchronousCommand')
+              $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
+              $XmlWriter.WriteElementString('Description',"Round #1 of '.\01 Eoarchean.ps1'")
+              $XmlWriter.WriteElementString('RequiresUserInput',"false")
+              $XmlWriter.WriteElementString('CommandLine',$(
+                -join @(
+                  "powershell.exe "
+                  "-NoProfile "
+                  "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
+                  "-Command "
+                  $([System.Char]34)
+                  "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                  $([System.Char]34)
+                )
+              ))
+            $XmlWriter.WriteEndElement()
+
+            $XmlWriter.WriteStartElement('SynchronousCommand')
+              $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
+              $XmlWriter.WriteElementString('Description',"Round #2 of '.\01 Eoarchean.ps1'")
+              $XmlWriter.WriteElementString('RequiresUserInput',"false")
+              $XmlWriter.WriteElementString('CommandLine',$(
+                -join @(
+                  "powershell.exe "
+                  "-NoProfile "
+                  "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
+                  "-Command "
+                  $([System.Char]34)
+                  "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                  $([System.Char]34)
+                )
+              ))
+            $XmlWriter.WriteEndElement()
+
             $XmlWriter.WriteStartElement('SynchronousCommand')
               $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
               $XmlWriter.WriteElementString('Description',"Round #3 of '.\01 Eoarchean.ps1'")
@@ -1752,9 +1752,9 @@ $XmlWriter.WriteStartDocument()
 
     ${XmlWriter TaskbarLayoutModification.xml}.WriteStartDocument()
       ${XmlWriter TaskbarLayoutModification.xml}.WriteStartElement('LayoutModificationTemplate','http://schemas.microsoft.com/Start/2014/LayoutModification')
-        ${XmlWriter TaskbarLayoutModification.xml}.WriteAttributeString("xmlns",'defaultlayout',$null,'http://schemas.microsoft.com/Start/2014/FullDefaultLayout')
-        ${XmlWriter TaskbarLayoutModification.xml}.WriteAttributeString("xmlns",'start',$null,'http://schemas.microsoft.com/Start/2014/StartLayout')
-        ${XmlWriter TaskbarLayoutModification.xml}.WriteAttributeString("xmlns",'taskbar',$null,'http://schemas.microsoft.com/Start/2014/TaskbarLayout')
+        ${XmlWriter TaskbarLayoutModification.xml}.WriteAttributeString('xmlns','defaultlayout',$null,'http://schemas.microsoft.com/Start/2014/FullDefaultLayout')
+        ${XmlWriter TaskbarLayoutModification.xml}.WriteAttributeString('xmlns','start',$null,'http://schemas.microsoft.com/Start/2014/StartLayout')
+        ${XmlWriter TaskbarLayoutModification.xml}.WriteAttributeString('xmlns','taskbar',$null,'http://schemas.microsoft.com/Start/2014/TaskbarLayout')
         ${XmlWriter TaskbarLayoutModification.xml}.WriteAttributeString('Version','1')
         ${XmlWriter TaskbarLayoutModification.xml}.WriteStartElement('CustomTaskbarLayoutCollection')
           ${XmlWriter TaskbarLayoutModification.xml}.WriteAttributeString('PinListPlacement','Replace')
