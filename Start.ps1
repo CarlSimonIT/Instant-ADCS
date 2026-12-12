@@ -1090,9 +1090,9 @@ if ($null -ne "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso
     # Bare-metal deployments implement Windows Server Datacenter with Desktop Experience
     # I usually don't use Server Core version of Windows Server Datacenter edition. 
     ${Windows Server Image Index Set} = [System.UInt32[]]@(
-      #[System.UInt32][WindowsServerImageIndex]::StandardServerCore
-      #[System.UInt32][WindowsServerImageIndex]::StandardDesktopExperience
-      #[System.UInt32][WindowsServerImageIndex]::DatacenterServerCore
+      [System.UInt32][WindowsServerImageIndex]::StandardServerCore
+      [System.UInt32][WindowsServerImageIndex]::StandardDesktopExperience
+      [System.UInt32][WindowsServerImageIndex]::DatacenterServerCore
       [System.UInt32][WindowsServerImageIndex]::DatacenterDesktopExperience
     )
     #endregion
@@ -1125,13 +1125,13 @@ if ($null -ne "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso
       # Perform this check once again to be extremely sure that the patched .iso file is not present: 
       ${Is the Downloaded .ISO of Windows Server 2025 Patched and Available?} = Test-Path -Path "$PSScriptRoot\..\.CommonItems\Offline WU\Server 25\Patched\Windows Server 2025.iso"
       if (-not ${Is the Downloaded .ISO of Windows Server 2025 Patched and Available?}) {
-        Write-Host -Object "`n  Patching the ($(${Windows Server Image Index Set}.Count)) images of Windows Server 2025 will take quite some time.`n" -ForegroundColor $(rFc)
+        Write-Host -Object "`n  Patching the ($(${Windows Server Image Index Set}.Count)) images of Windows Server 2025 will take a really, really long time.`n" -ForegroundColor $(rFc)
         pause
         Write-Host -Object "`n  Press Enter when ready to proceed.`n" -ForegroundColor $(rFc)
         pause
         Start-Job -Name ${Windows Updates on Offline Server 2025 Images-Part 03 Job Name} -ArgumentList $ArgumentListJob -ScriptBlock {
           $ArgumentListProcess = $args[0]
-          Start-Process -FilePath powershell.exe -ArgumentList $ArgumentListProcess -Verb 'RunAs' -WindowStyle 'Maximized' -Wait
+          Start-Process -FilePath powershell.exe -ArgumentList $ArgumentListProcess -Verb 'RunAs' -WindowStyle 'Hidden' -Wait
         } | Out-Null
       }
     }
@@ -1708,8 +1708,6 @@ if (${Is Extracted ISO ready for copy to UFD}) {
         ${Extracted ISO Folder Path} = $args[0]
         ${Server25 Volume Root}      = $args[1]
 
-        #robocopy.exe /e ${Extracted ISO Folder Path} ${Server25 Volume Root} *
-        #robocopy.exe ${Extracted ISO Folder Path} ${Server25 Volume Root} /E
         robocopy.exe ${Extracted ISO Folder Path} ${Server25 Volume Root} /E /J # /LEV:2
       } | Out-Null
     }
