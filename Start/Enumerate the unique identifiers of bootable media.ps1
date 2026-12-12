@@ -1,17 +1,6 @@
 #Requires -Version 5.1
 #Requires -PSEdition Desktop
 
-
-<#
-  ${usbImagesApps FriendlyName} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbImagesApps FriendlyName.clixml"
-  ${usbImagesApps SerialNumber} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbImagesApps SerialNumber.clixml"
-  ${usbImagesApps UniqueId Raw} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbImagesApps UniqueId Raw.clixml"
-
-  ${usbDscInstructions FriendlyName} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbDscInstructions FriendlyName.clixml"
-  ${usbDscInstructions SerialNumber} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbDscInstructions SerialNumber.clixml"
-  ${usbDscInstructions UniqueId Raw} = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\usbDscInstructions UniqueId Raw.clixml"
-#>
-
 $ProjectTitle = Import-CliXml -Path "$PSScriptRoot\..\..\.CommonItems\ProjectTitle.clixml"
 
 . "$PSScriptRoot\..\output\$ProjectTitle\usbDscInstructions\$ProjectTitle\Base\5.1\External Storage Media Drive Letters.ps1"
@@ -95,9 +84,9 @@ ${External Storage Media Note Here-String} = -join $(
   "  Copy + paste the corresponding strings written into Notepad. `n"
   "  Be sure to include the entire displayed value, including single quotes and space characters. `n"
   "  For example: `n"
-  "    PS> usbDeployOS FriendlyName: $([System.Char]39)Innostor Innostor$([System.Char]39)`n"
-  "    PS> usbDeployOS SerialNumber: $([System.Char]39)197198247114293$([System.Char]39)`n"
-  "    PS> usbDeployOS UniqueId Raw: $([System.Char]39)USBSTOR\DISK&VEN_INNOSTOR&PROD_INNOSTOR&REV_1.00\197198247114293&0:DESKTOP-RDASIMT$([System.Char]39)`n"
+  "    PS > usbDeployOS FriendlyName: $([System.Char]39)Innostor Innostor$([System.Char]39)`n"
+  "    PS > usbDeployOS SerialNumber: $([System.Char]39)197198247114293$([System.Char]39)`n"
+  "    PS > usbDeployOS UniqueId Raw: $([System.Char]39)USBSTOR\DISK&VEN_INNOSTOR&PROD_INNOSTOR&REV_1.00\197198247114293&0:DESKTOP-RDASIMT$([System.Char]39)`n"
   "`n"
 )
 Write-Host -Object ${External Storage Media Note Here-String} -ForegroundColor ([System.ConsoleColor]::Cyan)
