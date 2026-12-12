@@ -31,7 +31,7 @@ ${External Storage Media Here-String} = @'
            } `
            | ForEach-Object -Process {
              if (-not (Test-Path -Path "$($Volume.DriveLetter):\setup.exe")) {
-               Write-Host -Object "DriveLetter = $($Volume.DriveLetter)"
+               Write-Host -Object "DriveLetter = $($Volume.DriveLetter); Disk Size = $([System.String][System.Math]::Round($($Disk.Size/1GB),0) + 'GB')"
                Write-Host -Object "  Disk FriendlyName = '$($Disk.FriendlyName)'"
                Write-Host -Object "  Disk UniqueId Raw = '$($Disk.UniqueId)'"
                Write-Host -Object "  Disk SerialNumber = '$($Disk.SerialNumber)'`n"
@@ -65,9 +65,9 @@ ${External Storage Media Note Here-String} = -join $(
   "  Copy + paste the corresponding strings written into Notepad. `n"
   "  Be sure to include the entire displayed value, including single quotes and space characters. `n"
   "  For example: `n"
-  "    PS> usbImagesApps FriendlyName: $([System.Char]39)WD My Passport 259F$([System.Char]39)`n"
-  "    PS> usbImagesApps SerialNumber: $([System.Char]39)WXV1E651JMYD    $([System.Char]39)`n"
-  "    PS> usbDscInstructions UniqueId Raw: $([System.Char]39) USB$([System.Char]39)`n"
+  "    PS > usbImagesApps FriendlyName: $([System.Char]39)WD My Passport 259F$([System.Char]39)`n"
+  "    PS > usbImagesApps SerialNumber: $([System.Char]39)WXV1E651JMYD    $([System.Char]39)`n"
+  "    PS > usbDscInstructions UniqueId Raw: $([System.Char]39) USB$([System.Char]39)`n"
   "`n"
 )
 Write-Host -Object ${External Storage Media Note Here-String} -ForegroundColor ([System.ConsoleColor]::Cyan)
