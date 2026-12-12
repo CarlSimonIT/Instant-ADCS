@@ -475,16 +475,10 @@ $InputHT = @{
 $OutputHT = & "$PSScriptRoot\Start\New directory set via script with returned objects.ps1" @InputHT
 ${Apps for OS Image Prep Folder} = $OutputHT['Apps for OS Image Prep Folder']
 
-#$InstallsPath = "$PSScriptRoot\..\.CommonItems\WinPE"
-#$path = "$InstallsPath\ADK + WinPE (2026-09)"
-#$AppFolder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-
 ${Windows ADK 2026-09 Installer Folder Name} = 'Windows ADK 2026-09 Installer'
-#${Windows ADK 2026-09 Installer Folder Path} = "$AppFolder\${Windows ADK 2026-09 Installer Folder Name}"
 ${Windows ADK 2026-09 Installer Folder Path} = "${Apps for OS Image Prep Folder}\${Windows ADK 2026-09 Installer Folder Name}"
 
 ${WinPE 2026-09 Installer Folder Name} = 'WinPE 2026-09 Installer'
-#${WinPE 2026-09 Installer Folder Path} = "$AppFolder\${WinPE 2026-09 Installer Folder Name}"
 ${WinPE 2026-09 Installer Folder Path} = "${Apps for OS Image Prep Folder}\${WinPE 2026-09 Installer Folder Name}"
 
 ${Bring ADK + WinPE Offline Installation Files into a %UserProfile% Container Here-String} = $(
@@ -590,8 +584,8 @@ ${Bring ADK + WinPE Offline Installation Files into a %UserProfile% Container He
   { # Created with ConvertTo-HereStringPrecursor |
     & {
       #region | Bring ADK + WinPE Offline Installation Files into a %UserProfile% Container |
-      $path1 = "$env:ProgramData\ADK + WinPE\$env:UserName"
-      $folder1 = try {Get-Item -Path $path1 -ErrorAction 'Stop'} catch {New-Item -Path $path1 -ItemType 'Directory' -Force}
+      # Can We Delete? # $path1 = "$env:ProgramData\ADK + WinPE\$env:UserName"
+      # Can We Delete? # $folder1 = try {Get-Item -Path $path1 -ErrorAction 'Stop'} catch {New-Item -Path $path1 -ItemType 'Directory' -Force}
       $path = "$env:ProgramData\ADK + WinPE"
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
       $IsPresent = Test-Path -Path "$folder\${Windows ADK 2026-09 Installer Folder Name}\adksetup.exe"
@@ -718,7 +712,6 @@ $InstallerArgumentList = @(
   '/features OptionId.DeploymentTools'
 )
 
-#$IsZipPresent = Test-Path -Path "$AppFolder\$AppName.zip"
 $IsZipPresent = Test-Path -Path "${Apps for OS Image Prep Folder}\$AppName.zip"
 $IsInstalled = Test-Path -Path "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{$UninstallGuid}"
 switch ($true) {
@@ -727,12 +720,10 @@ switch ($true) {
   } {
     Write-Verbose -Message "    Zip is NOT present + App is NOT installed --->  Install + Compress."
     #region | Install Windows ADK or WinPE from offline files |
-    #$WorkingDirectory = "$AppFolder\$AppName Extracted"
     $WorkingDirectory = "${Apps for OS Image Prep Folder}\$AppName Extracted"
     Start-Process -FilePath '.\adksetup.exe' -WorkingDirectory $WorkingDirectory -ArgumentList $InstallerArgumentList -Wait -Verb 'RunAs'
     #endregion
     #region | Compress Installation Files to .zip Flie |
-    #Compress-Archive -Path "$AppFolder\$AppName Extracted" -DestinationPath "$AppFolder\$AppName.zip"
     Compress-Archive -Path "${Apps for OS Image Prep Folder}\$AppName Extracted" -DestinationPath "${Apps for OS Image Prep Folder}\$AppName.zip"
     #endregion
     break
@@ -742,7 +733,6 @@ switch ($true) {
   } {
     Write-Verbose -Message "    Zip IS present + App is NOT installed     --->  Install."
     #region | Install Windows ADK or WinPE from offline files |
-    #$WorkingDirectory = "$AppFolder\$AppName Extracted"
     $WorkingDirectory = "${Apps for OS Image Prep Folder}\$AppName Extracted"
     Start-Process -FilePath '.\adksetup.exe' -WorkingDirectory $WorkingDirectory -ArgumentList $InstallerArgumentList -Wait -Verb 'RunAs'
     #endregion
@@ -753,7 +743,6 @@ switch ($true) {
   } {
     Write-Verbose -Message "    Zip is NOT present + App IS installed     --->  Shouldn't happen. Compress."
     #region | Compress Installation Files to .zip Flie |
-    #Compress-Archive -Path "$AppFolder\$AppName Extracted" -DestinationPath "$AppFolder\$AppName.zip"
     Compress-Archive -Path "${Apps for OS Image Prep Folder}\$AppName Extracted" -DestinationPath "${Apps for OS Image Prep Folder}\$AppName.zip"
     #endregion
     break
@@ -783,12 +772,10 @@ switch ($true) {
   } {
     Write-Verbose -Message "    Zip is NOT present + App is NOT installed --->  Install + Compress."
     #region | Install Windows ADK or WinPE from offline files |
-    #$WorkingDirectory = "$AppFolder\$AppName Extracted"
     $WorkingDirectory = "${Apps for OS Image Prep Folder}\$AppName Extracted"
     Start-Process -FilePath '.\adkwinpesetup.exe' -WorkingDirectory $WorkingDirectory -ArgumentList $InstallerArgumentList -Wait -Verb 'RunAs'
     #endregion
     #region | Compress Installation Files to .zip Flie |
-    #Compress-Archive -Path "$AppFolder\$AppName Extracted" -DestinationPath "$AppFolder\$AppName.zip"
     Compress-Archive -Path "${Apps for OS Image Prep Folder}\$AppName Extracted" -DestinationPath "${Apps for OS Image Prep Folder}\$AppName.zip"
     #endregion
     break
@@ -798,7 +785,6 @@ switch ($true) {
   } {
     Write-Verbose -Message "    Zip IS present + App is NOT installed     --->  Install."
     #region | Install Windows ADK or WinPE from offline files |
-    #$WorkingDirectory = "$AppFolder\$AppName Extracted"
     $WorkingDirectory = "${Apps for OS Image Prep Folder}\$AppName Extracted"
     Start-Process -FilePath '.\adkwinpesetup.exe' -WorkingDirectory $WorkingDirectory -ArgumentList $InstallerArgumentList -Wait -Verb 'RunAs'
     #endregion
@@ -809,7 +795,6 @@ switch ($true) {
   } {
     Write-Verbose -Message "    Zip is NOT present + App IS installed     --->  Shouldn't happen. Compress."
     #region | Compress Installation Files to .zip Flie |
-    #Compress-Archive -Path "$AppFolder\$AppName Extracted" -DestinationPath "$AppFolder\$AppName.zip"
     Compress-Archive -Path "${Apps for OS Image Prep Folder}\$AppName Extracted" -DestinationPath "${Apps for OS Image Prep Folder}\$AppName.zip"
     #endregion
     break
@@ -994,7 +979,7 @@ $path = "$PSScriptRoot\..\.CommonItems\Offline WU\Drivers"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 Write-Host -Object "`n  Prepare your Drivers folder. Press Enter when ready to proceed.`n" -ForegroundColor $(rFc)
 pause
-Write-Host -Object "`n  Are you sure you've got all the drivers you want installed into the offline image sitting within '.\..\.CommonItems\Offline WU\Drivers' and extracted? This is your last chance.`n" -ForegroundColor $(rFc)
+Write-Host -Object "`n  Are you sure you've got all the drivers you want installed into the offline image sitting within '.\..\.CommonItems\Offline WU\Drivers' and extracted? `n  This is your last chance.`n" -ForegroundColor $(rFc)
 pause
 #endregion
 #region | Download Latest Windows Updates for Server 2025 |
@@ -1546,7 +1531,7 @@ $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $
 
 $FilesInFolder = Get-ChildItem -Path "$folder" -Filter "OneDriveSetup*.exe" -Recurse
 if ($FilesInFolder -eq $null) {
-  Write-Host -Object "`nNo system installation file for OneDrive detected in this directory" -ForegroundColor $(rFc)
+  Write-Host -Object "`nNo installation file for OneDrive detected in this directory" -ForegroundColor $(rFc)
   Write-Host -Object "`n  '$folder'`n" -ForegroundColor $(rFc)
   pause
   Write-Host -Object "`nMicrosoft Edge will now launch and download the latest version of OneDrive from:" -ForegroundColor $(rFc)
