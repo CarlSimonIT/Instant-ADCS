@@ -147,10 +147,10 @@ Launch Windows PowerShell in a non-elevated security context.
 
 <details>
   <summary>
-  Define New Hidden Directory for Temporary Objects.
+  Define New Directory for Temporary Objects.
   </summary>
 
-  Deploy a new hidden folder for downloads, information exchange between PowerShell process instances/versions, image creation, etc.: 
+  Deploy a new folder for downloads, information exchange between PowerShell process instances/versions, image creation, etc.: 
 
   ```powershell
   $path = ".\.CommonItems"
@@ -159,7 +159,6 @@ Launch Windows PowerShell in a non-elevated security context.
   } catch {
     New-Item -Path $path -ItemType 'Directory' -Force
   }
-  attrib.exe +h "$folder"
   ```
 </details>
 
