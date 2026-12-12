@@ -1105,9 +1105,9 @@ if ($null -ne "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso
     # Bare-metal deployments implement Windows Server Datacenter with Desktop Experience
     # I usually don't use Server Core version of Windows Server Datacenter edition. 
     ${Windows Server Image Index Set} = [System.UInt32[]]@(
-      [System.UInt32][WindowsServerImageIndex]::StandardServerCore
-      [System.UInt32][WindowsServerImageIndex]::StandardDesktopExperience
-      [System.UInt32][WindowsServerImageIndex]::DatacenterServerCore
+      #[System.UInt32][WindowsServerImageIndex]::StandardServerCore
+      #[System.UInt32][WindowsServerImageIndex]::StandardDesktopExperience
+      #[System.UInt32][WindowsServerImageIndex]::DatacenterServerCore
       [System.UInt32][WindowsServerImageIndex]::DatacenterDesktopExperience
     )
     #endregion
