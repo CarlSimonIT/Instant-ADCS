@@ -3850,7 +3850,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "  #endregion`n"
   "  #region | New volume for eventual Server25 |`n"
   "  # The remaining space can be NTFS. It will hold an extracted iso with setup.exe at the root. `n"
-  "  `${MBR Partition 2 on usbDeployOS Disk CIM Instance} = `${usbDeployOS Disk CIM Instance} | New-Partition -Size 14GB -AssignDriveLetter -MbrType $([System.Char]39)IFS$([System.Char]39) -Verbose:`$true`n"
+  "  `${MBR Partition 2 on usbDeployOS Disk CIM Instance} = `${usbDeployOS Disk CIM Instance} | New-Partition -Size 17GB -AssignDriveLetter -MbrType $([System.Char]39)IFS$([System.Char]39) -Verbose:`$true`n"
   "  `$NewFileSystemLabel = $([System.Char]39)Server25$([System.Char]39)`n"
   "  `${Server25 Volume on MBR Partition 2 on usbDeployOS Disk CIM Instance} = Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -DriveLetter `${MBR Partition 2 on usbDeployOS Disk CIM Instance}.DriveLetter -NewFileSystemLabel `$NewFileSystemLabel -Verbose:`$true`n"
   "  `${usbDeployOS Volume Drive Letter} = [System.String]`${Server25 Volume on MBR Partition 2 on usbDeployOS Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
@@ -3950,21 +3950,6 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "  `$IsPresent = Test-Path -Path `${WinPE Updated boot.wim Extracted Folder Path}`n"
   "  if (-not `$IsPresent) {`n"
   "    copype.cmd .\amd64\ `${WinPE Updated boot.wim Extracted Folder Path}`n"
-  "    <#`n"
-  "      foreach (`${Culture Excluded} in `${Cultures Excluded}) {`n"
-  "        Get-ChildItem -Depth 0 -Path `${WinPE Updated boot.wim Extracted Folder Path} -Directory $([System.Char]96)`n"
-  "        | Where-Object -FilterScript {`$_.BaseName -eq `${Culture Excluded}} $([System.Char]96)`n"
-  "        | Remove-Item -Recurse -Force`n"
-  "`n"
-  "        Get-ChildItem -Depth 1 -Path `${WinPE Updated boot.wim Extracted Folder Path} -Directory $([System.Char]96)`n"
-  "        | Where-Object -FilterScript {`$_.BaseName -eq `${Culture Excluded}} $([System.Char]96)`n"
-  "        | Remove-Item -Recurse -Force`n"
-  "`n"
-  "        Get-ChildItem -Depth 2 -Path `${WinPE Updated boot.wim Extracted Folder Path} -Directory $([System.Char]96)`n"
-  "        | Where-Object -FilterScript {`$_.BaseName -eq `${Culture Excluded}} $([System.Char]96)`n"
-  "        | Remove-Item -Recurse -Force`n"
-  "      }`n"
-  "    #>`n"
   "    `${Mount Directory Path} = $([System.Char]34)`${WinPE Image Creation Parent Folder}\`${WinPE Workspace Folder Name}\Outside Mount$([System.Char]34)`n"
   "    `$path = `${Mount Directory Path}; `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "    `$lang = $([System.Char]34)`${UserLocale}$([System.Char]34)`n"
@@ -4003,9 +3988,6 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "    #region | Scriptoids |`n"
   "    `$path = $([System.Char]34)`${Mount Directory Path}\Scriptoids$([System.Char]34)`n"
   "    `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
-  "    # Get-ChildItem -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\..\* FriendlyName.clixml$([System.Char]34) | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34)}`n"
-  "    # Get-ChildItem -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\..\* SerialNumber.clixml$([System.Char]34) | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34)}`n"
-  "    # Get-ChildItem -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\..\* UniqueId Raw.clixml$([System.Char]34) | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34)}`n"
   "    Get-ChildItem -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\..\*.clixml$([System.Char]34) | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34)}`n"
   "`n"
   "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\00-Confirm-Correct-Hardware.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
@@ -4168,7 +4150,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
       #endregion
       #region | New volume for eventual Server25 |
       # The remaining space can be NTFS. It will hold an extracted iso with setup.exe at the root. 
-      ${MBR Partition 2 on usbDeployOS Disk CIM Instance} = ${usbDeployOS Disk CIM Instance} | New-Partition -Size 14GB -AssignDriveLetter -MbrType 'IFS' -Verbose:$true
+      ${MBR Partition 2 on usbDeployOS Disk CIM Instance} = ${usbDeployOS Disk CIM Instance} | New-Partition -Size 17GB -AssignDriveLetter -MbrType 'IFS' -Verbose:$true
       $NewFileSystemLabel = 'Server25'
       ${Server25 Volume on MBR Partition 2 on usbDeployOS Disk CIM Instance} = Format-Volume -FileSystem 'NTFS' -DriveLetter ${MBR Partition 2 on usbDeployOS Disk CIM Instance}.DriveLetter -NewFileSystemLabel $NewFileSystemLabel -Verbose:$true
       ${usbDeployOS Volume Drive Letter} = [System.String]${Server25 Volume on MBR Partition 2 on usbDeployOS Disk CIM Instance}.DriveLetter + ':'
@@ -4268,21 +4250,6 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
       $IsPresent = Test-Path -Path ${WinPE Updated boot.wim Extracted Folder Path}
       if (-not $IsPresent) {
         copype.cmd .\amd64\ ${WinPE Updated boot.wim Extracted Folder Path}
-        <#
-          foreach (${Culture Excluded} in ${Cultures Excluded}) {
-            Get-ChildItem -Depth 0 -Path ${WinPE Updated boot.wim Extracted Folder Path} -Directory `
-            | Where-Object -FilterScript {$_.BaseName -eq ${Culture Excluded}} `
-            | Remove-Item -Recurse -Force
-
-            Get-ChildItem -Depth 1 -Path ${WinPE Updated boot.wim Extracted Folder Path} -Directory `
-            | Where-Object -FilterScript {$_.BaseName -eq ${Culture Excluded}} `
-            | Remove-Item -Recurse -Force
-
-            Get-ChildItem -Depth 2 -Path ${WinPE Updated boot.wim Extracted Folder Path} -Directory `
-            | Where-Object -FilterScript {$_.BaseName -eq ${Culture Excluded}} `
-            | Remove-Item -Recurse -Force
-          }
-        #>
         ${Mount Directory Path} = "${WinPE Image Creation Parent Folder}\${WinPE Workspace Folder Name}\Outside Mount"
         $path = ${Mount Directory Path}; $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
         $lang = "${UserLocale}"
@@ -4321,9 +4288,6 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
         #region | Scriptoids |
         $path = "${Mount Directory Path}\Scriptoids"
         $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
-        # Get-ChildItem -Path "${WinPE Image Creation Parent Folder}\..\* FriendlyName.clixml" | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder"}
-        # Get-ChildItem -Path "${WinPE Image Creation Parent Folder}\..\* SerialNumber.clixml" | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder"}
-        # Get-ChildItem -Path "${WinPE Image Creation Parent Folder}\..\* UniqueId Raw.clixml" | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder"}
         Get-ChildItem -Path "${WinPE Image Creation Parent Folder}\..\*.clixml" | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder"}
 
         Move-Item -Path "${WinPE Image Creation Parent Folder}\00-Confirm-Correct-Hardware.ps1" -Destination "$folder"
