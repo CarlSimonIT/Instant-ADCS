@@ -37,24 +37,27 @@ ${startnet.cmd File Contents} = $(
   #region |  |
   "`n"
   "wpeinit.exe`n"
-  "powercfg.exe /SetActive $([System.Char]39)8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c$([System.Char]39)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-Confirm-Correct-Hardware.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)& X:\Scriptoids\04v1-DiskPartClean.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)& X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)& X:\Scriptoids\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)& X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)& X:\Scriptoids\20v1-MultiDrive-Prep.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)& X:\Scriptoids\24v1-x2cCopyOps.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powercfg.exe /SetActive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c`n"
+  "`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; cd X:\Scriptoids; & .\00-Confirm-Correct-Hardware.ps1; & .\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1$([System.Char]39)$([System.Char]34)`n"
+  "`n"
+  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-Confirm-Correct-Hardware.ps1$([System.Char]39)$([System.Char]34)`n"
+  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1$([System.Char]39)$([System.Char]34)`n"
+  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v1-DiskPartClean.ps1$([System.Char]39)$([System.Char]34)`n"
+  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1$([System.Char]39)$([System.Char]34)`n"
+  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1$([System.Char]39)$([System.Char]34)`n"
+  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1$([System.Char]39)$([System.Char]34)`n"
+  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\20v1-MultiDrive-Prep.ps1$([System.Char]39)$([System.Char]34)`n"
+  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v1-x2cCopyOps.ps1$([System.Char]39)$([System.Char]34)`n"
   "`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v2-DiskPartClean.ps1$([System.Char]39)$([System.Char]34)`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v2-OsDisk.ps1$([System.Char]39)$([System.Char]34)`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v2-DismLoad-ApplyImage.ps1$([System.Char]39)$([System.Char]34)`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v2-x2cCopyOps.ps1$([System.Char]39)$([System.Char]34)`n"
   "`n"
-  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)& X:\Scriptoids\28-Firmware-Level-Settings.ps1$([System.Char]39)$([System.Char]34)`n"
-  "bcdedit.exe /set {default} device partition=D:`n"
-  "wpeutil.exe reboot`n"
+  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; iex $([System.Char]39)& X:\Scriptoids\28-Firmware-Level-Settings.ps1$([System.Char]39)$([System.Char]34)`n"
+  "REM bcdedit.exe /set {default} device partition=D:`n"
+  "REM wpeutil.exe reboot`n"
   "REM powershell.exe`n"
   "`t`t"
   #endregion
@@ -62,24 +65,27 @@ ${startnet.cmd File Contents} = $(
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     wpeinit.exe
-    powercfg.exe /SetActive '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c'
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-Confirm-Correct-Hardware.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex '& X:\Scriptoids\04v1-DiskPartClean.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex '& X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex '& X:\Scriptoids\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex '& X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex '& X:\Scriptoids\20v1-MultiDrive-Prep.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex '& X:\Scriptoids\24v1-x2cCopyOps.ps1'"
+    powercfg.exe /SetActive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
+
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; cd X:\Scriptoids; & .\00-Confirm-Correct-Hardware.ps1; & .\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1'"
+
+    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-Confirm-Correct-Hardware.ps1'"
+    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1'"
+    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v1-DiskPartClean.ps1'"
+    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1'"
+    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1'"
+    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1'"
+    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\20v1-MultiDrive-Prep.ps1'"
+    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v1-x2cCopyOps.ps1'"
 
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v2-DiskPartClean.ps1'"
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v2-OsDisk.ps1'"
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v2-DismLoad-ApplyImage.ps1'"
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v2-x2cCopyOps.ps1'"
 
-    REM powershell.exe -WindowStyle "Maximized" -Command "iex '& X:\Scriptoids\28-Firmware-Level-Settings.ps1'"
-    bcdedit.exe /set {default} device partition=D:
-    wpeutil.exe reboot
+    REM powershell.exe -WindowStyle "Maximized" -Command "Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; iex '& X:\Scriptoids\28-Firmware-Level-Settings.ps1'"
+    REM bcdedit.exe /set {default} device partition=D:
+    REM wpeutil.exe reboot
     REM powershell.exe
   } | Out-Null
   #########################################-BOUNDARY-#########################################
@@ -94,12 +100,32 @@ ${00-Confirm-Correct-Hardware Command Here-String Precursor} = $(
 
 
   #region |  |
-
+  "`n"
+  "& {`n"
+  "  Write-Host -Object $([System.Char]34)`n  Detecting value of BIOS serial number...$([System.Char]34)`n"
+  "  `${EXPECTED BIOS SerialNo. of HvH} = Import-CliXml -Path $([System.Char]39)X:\Scriptoids\BIOS SerialNo. of HvH.clixml$([System.Char]39)`n"
+  "  Write-Host -Object $([System.Char]34)`n  EXPECTED BIOS serial number = $([System.Char]39)`${EXPECTED BIOS SerialNo. of HvH}$([System.Char]39)$([System.Char]34)`n"
+  "  `${DETECTED BIOS SerialNo. of HvH} = Get-CimInstance -ClassName $([System.Char]39)Win32_BIOS$([System.Char]39) | Select-Object -ExpandProperty $([System.Char]39)SerialNumber$([System.Char]39)`n"
+  "  Write-Host -Object $([System.Char]34)`n  DETECTED BIOS serial number = $([System.Char]39)`${DETECTED BIOS SerialNo. of HvH}$([System.Char]39)$([System.Char]34)`n"
+  "  `${DANGER-THIS IS THE WRONG MACHINE} = `$true`n"
+  "  if (`${EXPECTED BIOS SerialNo. of HvH} -ne `${DETECTED BIOS SerialNo. of HvH}) {`n"
+  "    Write-Host -Object $([System.Char]34)`n  WARNING!`n  Did you intend to install Windows Server on this machine?`n  Verify whether the deployment USB is connected to the correct computer.$([System.Char]34)`n"
+  "    Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]34) -InputObject (`${DANGER-THIS IS THE WRONG MACHINE})`n"
+  "    pause`n"
+  "    Write-Host -Object $([System.Char]34)`n  Reattempt on the correct device.`n  Disconnect the 3 USB drives and press the ENTER key to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    pause`n"
+  "    Stop-Computer`n"
+  "  } else {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = `$false`n"
+  "    Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]34) -InputObject (`${DANGER-THIS IS THE WRONG MACHINE})`n"
+  "  }`n"
+  "}`n"
+  "`t`t"
   #endregion
 
 
   #########################################-BOUNDARY-#########################################
-  { # Create with ConvertTo-HereStringPrecurs0r |
+  { # Create with ConvertTo-HereStringPrecursor |
     & {
       Write-Host -Object "`n  Detecting value of BIOS serial number..."
       ${EXPECTED BIOS SerialNo. of HvH} = Import-CliXml -Path 'X:\Scriptoids\BIOS SerialNo. of HvH.clixml'
