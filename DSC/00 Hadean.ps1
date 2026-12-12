@@ -308,9 +308,13 @@ Configuration $InstanceName {
         }
       }
 
+      ${IfDesc of Mobo-Integrated NIC} = Import-CliXml -Path "$env:DSC_CFG_ROOT\CliXmls\IfDesc of Mobo-Integrated NIC.clixml"
+      ${Regex Literal of IfDesc of Mobo-Integrated NIC (Anchorless)} = [regex]::Escape(${IfDesc of Mobo-Integrated NIC})
+
       Get-CimInstance -ClassName 'Win32_NetworkAdapter' `
       | Where-Object -FilterScript {
-        ($_.PNPDeviceID -cmatch '^PCI\\') -and ($_.Name -notmatch '^Realtek PCIe GbE Family Controller')
+        #($_.PNPDeviceID -cmatch '^PCI\\') -and ($_.Name -notmatch '^Realtek PCIe GbE Family Controller')
+        ($_.PNPDeviceID -cmatch '^PCI\\') -and ($_.Name -match ${Regex Literal of IfDesc of Mobo-Integrated NIC (Anchorless)})
       } `
       | ForEach-Object -Process {Get-NetAdapter -InterfaceDescription $_.Name} `
       | Select-Object -ExpandProperty 'MacAddress' -PipelineVariable 'MacAddress' `
@@ -417,9 +421,6 @@ Configuration $InstanceName {
                     Ensure       = [System.String]'Present'
                     DependsOn    = ${Dependency PrePKIGlobalCertificateSignerSequence0}
                   }
-
-                  <#
-                  #>
 
                   #${vSwitch UUID .txt File FullName} = "$Statics\vHW\sw\External vSwitch SET-enabled External vSwitch on ${DSC Authoring Station Mgmt Cname}.txt"
                   ${vSwitch UUID .txt File FullName} = "$Statics\vHW\sw\Internal vSwitch MonoVLAN vSwitch on ${DSC Authoring Station Mgmt Cname}.txt"
