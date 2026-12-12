@@ -37,50 +37,50 @@ ${startnet.cmd File Contents} = $(
   #region |  |
   "`n"
   "wpeinit.exe`n"
-  "powercfg.exe /SetActive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-ExecPol-FwCheck-PreDiskOps.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v1-DiskPartClean.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\20v1-MultiDrive-Prep.ps1$([System.Char]39)$([System.Char]34)`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v1-x2cCopyOps.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powercfg.exe /SetActive $([System.Char]39)8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c$([System.Char]39)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-Confirm-Correct-Hardware.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)& X:\Scriptoids\04v1-DiskPartClean.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)& X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)& X:\Scriptoids\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)& X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)& X:\Scriptoids\20v1-MultiDrive-Prep.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)& X:\Scriptoids\24v1-x2cCopyOps.ps1$([System.Char]39)$([System.Char]34)`n"
   "`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v2-DiskPartClean.ps1$([System.Char]39)$([System.Char]34)`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v2-OsDisk.ps1$([System.Char]39)$([System.Char]34)`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v2-DismLoad-ApplyImage.ps1$([System.Char]39)$([System.Char]34)`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v2-x2cCopyOps.ps1$([System.Char]39)$([System.Char]34)`n"
-  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\99-MachineRecon.ps1$([System.Char]39)$([System.Char]34)`n"
   "`n"
-  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\28-Firmware-Level-Settings.ps1$([System.Char]39)$([System.Char]34)`n"
+  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)& X:\Scriptoids\28-Firmware-Level-Settings.ps1$([System.Char]39)$([System.Char]34)`n"
   "bcdedit.exe /set {default} device partition=D:`n"
   "wpeutil.exe reboot`n"
-  "powershell.exe`n"
+  "REM powershell.exe`n"
   "`t`t"
   #endregion
 
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     wpeinit.exe
-    powercfg.exe /SetActive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-ExecPol-FwCheck-PreDiskOps.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v1-DiskPartClean.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\20v1-MultiDrive-Prep.ps1'"
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v1-x2cCopyOps.ps1'"
+    powercfg.exe /SetActive '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c'
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-Confirm-Correct-Hardware.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex '& X:\Scriptoids\04v1-DiskPartClean.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex '& X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex '& X:\Scriptoids\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex '& X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex '& X:\Scriptoids\20v1-MultiDrive-Prep.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex '& X:\Scriptoids\24v1-x2cCopyOps.ps1'"
 
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v2-DiskPartClean.ps1'"
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v2-OsDisk.ps1'"
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v2-DismLoad-ApplyImage.ps1'"
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v2-x2cCopyOps.ps1'"
-    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\99-MachineRecon.ps1'"
 
-    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\28-Firmware-Level-Settings.ps1'"
+    REM powershell.exe -WindowStyle "Maximized" -Command "iex '& X:\Scriptoids\28-Firmware-Level-Settings.ps1'"
     bcdedit.exe /set {default} device partition=D:
     wpeutil.exe reboot
-    powershell.exe
+    REM powershell.exe
   } | Out-Null
   #########################################-BOUNDARY-#########################################
 ) -join ''
@@ -89,13 +89,82 @@ ${startnet.cmd File Path} = "${WinPE Image Creation Parent Folder}\startnet.cmd"
 Set-Content -Path ${startnet.cmd File Path} -Value (${startnet.cmd File Contents})
 #endregion
 
-#region | Write "${env:.CommonItems}\WinPE\00-ExecPol-FwCheck-PreDiskOps.ps1" to the file system of the technician PC |
-${00-ExecPol-FwCheck-PreDiskOps Command Here-String Precursor} = $(
+#region | Write "${env:.CommonItems}\WinPE\00-Confirm-Correct-Hardware.ps1" to the file system of the technician PC |
+${00-Confirm-Correct-Hardware Command Here-String Precursor} = $(
 
+
+  #region |  |
+
+  #endregion
+
+
+  #########################################-BOUNDARY-#########################################
+  { # Create with ConvertTo-HereStringPrecurs0r |
+    & {
+      Write-Host -Object "`n  Detecting value of BIOS serial number..."
+      ${EXPECTED BIOS SerialNo. of HvH} = Import-CliXml -Path 'X:\Scriptoids\BIOS SerialNo. of HvH.clixml'
+      Write-Host -Object "`n  EXPECTED BIOS serial number = '${EXPECTED BIOS SerialNo. of HvH}'"
+      ${DETECTED BIOS SerialNo. of HvH} = Get-CimInstance -ClassName 'Win32_BIOS' | Select-Object -ExpandProperty 'SerialNumber'
+      Write-Host -Object "`n  DETECTED BIOS serial number = '${DETECTED BIOS SerialNo. of HvH}'"
+      ${DANGER-THIS IS THE WRONG MACHINE} = $true
+      if (${EXPECTED BIOS SerialNo. of HvH} -ne ${DETECTED BIOS SerialNo. of HvH}) {
+        Write-Host -Object "`n  WARNING!`n  Did you intend to install Windows Server on this machine?`n  Verify whether the deployment USB is connected to the correct computer."
+        Export-CliXml -Path "X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml" -InputObject (${DANGER-THIS IS THE WRONG MACHINE})
+        pause
+        Write-Host -Object "`n  Reattempt on the correct device.`n  Disconnect the 3 USB drives and press the ENTER key to execute 'Stop-Computer'."
+        pause
+        Stop-Computer
+      } else {
+        ${DANGER-THIS IS THE WRONG MACHINE} = $false
+        Export-CliXml -Path "X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml" -InputObject (${DANGER-THIS IS THE WRONG MACHINE})
+      }
+    }
+  } | Out-Null
+  #########################################-BOUNDARY-#########################################
+) -join ''
+
+${00-Confirm-Correct-Hardware Command Here-String} = ${00-Confirm-Correct-Hardware Command Here-String Precursor}
+${00-Confirm-Correct-Hardware Command} = [ScriptBlock]::Create(${00-Confirm-Correct-Hardware Command Here-String})
+${00-Confirm-Correct-Hardware Script Path} = "${WinPE Image Creation Parent Folder}\00-Confirm-Correct-Hardware.ps1"
+Set-Content -Path ${00-Confirm-Correct-Hardware Script Path} -Value (${00-Confirm-Correct-Hardware Command Here-String})
+#endregion
+#region | Write "${env:.CommonItems}\WinPE\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1" to the file system of the technician PC |
+${02-MachineScopeExecPol-FwCheck-PreDiskOps Command Here-String Precursor} = $(
 
   #region |  |
   "`n"
   "& {`n"
+  "  #region | In-code validation of correct hardware |`n"
+  "  # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)`n"
+  "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
+  "  # (2) .clixml exists but imports to a non-Boolean value`n"
+  "  # (3) .clixml exists, but imports a boolean `$true`n"
+  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `$IsPresent = Test-Path -Path `$path`n"
+  "  if (-not `$IsPresent) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
+  "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
+  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        pause`n"
+  "        Stop-Computer`n"
+  "      } else {`n"
+  "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
+  "      }`n"
+  "    } else {`n"
+  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      pause`n"
+  "      Stop-Computer`n"
+  "    }`n"
+  "  } else {`n"
+  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    pause`n"
+  "    Stop-Computer`n"
+  "  }`n"
+  "  # Rationale for inserting above compound conditional statement into code (as `n"
+  "  # opposed to referencing via script) is to avoid writing validations for the `n"
+  "  # existence of that very script! `n"
+  "  #endregion`n"
   "  Write-Host -Object $([System.Char]34)Setting ExecutionPolicy to $([System.Char]39)RemoteSigned$([System.Char]39) for LocalMachine scope...$([System.Char]34)`n"
   "  Set-ExecutionPolicy -ExecutionPolicy $([System.Char]39)RemoteSigned$([System.Char]39) -Scope $([System.Char]39)LocalMachine$([System.Char]39) -Force`n"
   "  `n"
@@ -112,10 +181,40 @@ ${00-ExecPol-FwCheck-PreDiskOps Command Here-String Precursor} = $(
   "`t`t"
   #endregion
 
-
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
+      #region | In-code validation of correct hardware |
+      # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)
+      # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
+      # (2) .clixml exists but imports to a non-Boolean value
+      # (3) .clixml exists, but imports a boolean $true
+      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      $IsPresent = Test-Path -Path $path
+      if (-not $IsPresent) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+        if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
+          if (${DANGER-THIS IS THE WRONG MACHINE}) {
+            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            pause
+            Stop-Computer
+          } else {
+            Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
+          }
+        } else {
+          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          pause
+          Stop-Computer
+        }
+      } else {
+        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        pause
+        Stop-Computer
+      }
+      # Rationale for inserting above compound conditional statement into code (as 
+      # opposed to referencing via script) is to avoid writing validations for the 
+      # existence of that very script! 
+      #endregion
       Write-Host -Object "Setting ExecutionPolicy to 'RemoteSigned' for LocalMachine scope..."
       Set-ExecutionPolicy -ExecutionPolicy 'RemoteSigned' -Scope 'LocalMachine' -Force
       
@@ -133,19 +232,48 @@ ${00-ExecPol-FwCheck-PreDiskOps Command Here-String Precursor} = $(
   #########################################-BOUNDARY-#########################################
 ) -join ''
 
-${00-ExecPol-FwCheck-PreDiskOps Command Here-String} = ${00-ExecPol-FwCheck-PreDiskOps Command Here-String Precursor}
-${00-ExecPol-FwCheck-PreDiskOps Command} = [ScriptBlock]::Create(${00-ExecPol-FwCheck-PreDiskOps Command Here-String})
-
-${00-ExecPol-FwCheck-PreDiskOps Script Path} = "${WinPE Image Creation Parent Folder}\00-ExecPol-FwCheck-PreDiskOps.ps1"
-Set-Content -Path ${00-ExecPol-FwCheck-PreDiskOps Script Path} -Value (${00-ExecPol-FwCheck-PreDiskOps Command Here-String})
+${02-MachineScopeExecPol-FwCheck-PreDiskOps Command Here-String} = ${02-MachineScopeExecPol-FwCheck-PreDiskOps Command Here-String Precursor}
+${02-MachineScopeExecPol-FwCheck-PreDiskOps Command} = [ScriptBlock]::Create(${02-MachineScopeExecPol-FwCheck-PreDiskOps Command Here-String})
+${02-MachineScopeExecPol-FwCheck-PreDiskOps Script Path} = "${WinPE Image Creation Parent Folder}\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1"
+Set-Content -Path ${02-MachineScopeExecPol-FwCheck-PreDiskOps Script Path} -Value (${02-MachineScopeExecPol-FwCheck-PreDiskOps Command Here-String})
 #endregion
-
 #region | Write "${env:.CommonItems}\WinPE\04v1-DiskPartClean.ps1" to the file system of the technician PC |
 ${04v1-DiskPartClean Command Here-String Precursor} = $(
 
   #region |  |
   "`n"
   "& {`n"
+  "  #region | In-code validation of correct hardware |`n"
+  "  # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)`n"
+  "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
+  "  # (2) .clixml exists but imports to a non-Boolean value`n"
+  "  # (3) .clixml exists, but imports a boolean `$true`n"
+  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `$IsPresent = Test-Path -Path `$path`n"
+  "  if (-not `$IsPresent) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
+  "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
+  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        pause`n"
+  "        Stop-Computer`n"
+  "      } else {`n"
+  "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
+  "      }`n"
+  "    } else {`n"
+  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      pause`n"
+  "      Stop-Computer`n"
+  "    }`n"
+  "  } else {`n"
+  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    pause`n"
+  "    Stop-Computer`n"
+  "  }`n"
+  "  # Rationale for inserting above compound conditional statement into code (as `n"
+  "  # opposed to referencing via script) is to avoid writing validations for the `n"
+  "  # existence of that very script! `n"
+  "  #endregion`n"
   "  `$PSModuleInfo = Import-Module $([System.Char]39)Storage$([System.Char]39) -PassThru -Force`n"
   "`n"
   "  `${non-USB disks} = [System.Collections.ArrayList]::New()`n"
@@ -180,6 +308,37 @@ ${04v1-DiskPartClean Command Here-String Precursor} = $(
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
+      #region | In-code validation of correct hardware |
+      # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)
+      # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
+      # (2) .clixml exists but imports to a non-Boolean value
+      # (3) .clixml exists, but imports a boolean $true
+      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      $IsPresent = Test-Path -Path $path
+      if (-not $IsPresent) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+        if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
+          if (${DANGER-THIS IS THE WRONG MACHINE}) {
+            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            pause
+            Stop-Computer
+          } else {
+            Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
+          }
+        } else {
+          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          pause
+          Stop-Computer
+        }
+      } else {
+        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        pause
+        Stop-Computer
+      }
+      # Rationale for inserting above compound conditional statement into code (as 
+      # opposed to referencing via script) is to avoid writing validations for the 
+      # existence of that very script! 
+      #endregion
       $PSModuleInfo = Import-Module 'Storage' -PassThru -Force
 
       ${non-USB disks} = [System.Collections.ArrayList]::New()
@@ -214,7 +373,6 @@ ${04v1-DiskPartClean Command Here-String Precursor} = $(
 
 ${04v1-DiskPartClean Command Here-String} = ${04v1-DiskPartClean Command Here-String Precursor}
 ${04v1-DiskPartClean Command} = [ScriptBlock]::Create(${04v1-DiskPartClean Command Here-String})
-
 ${04v1-DiskPartClean Script Path} = "${WinPE Image Creation Parent Folder}\04v1-DiskPartClean.ps1"
 Set-Content -Path ${04v1-DiskPartClean Script Path} -Value (${04v1-DiskPartClean Command Here-String})
 #endregion
@@ -224,6 +382,37 @@ ${08v1-OsDiskPart1-FourPartitions Command Here-String Precursor} = $(
   #region |  |
   "`n"
   "& {`n"
+  "  #region | In-code validation of correct hardware |`n"
+  "  # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)`n"
+  "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
+  "  # (2) .clixml exists but imports to a non-Boolean value`n"
+  "  # (3) .clixml exists, but imports a boolean `$true`n"
+  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `$IsPresent = Test-Path -Path `$path`n"
+  "  if (-not `$IsPresent) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
+  "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
+  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        pause`n"
+  "        Stop-Computer`n"
+  "      } else {`n"
+  "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
+  "      }`n"
+  "    } else {`n"
+  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      pause`n"
+  "      Stop-Computer`n"
+  "    }`n"
+  "  } else {`n"
+  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    pause`n"
+  "    Stop-Computer`n"
+  "  }`n"
+  "  # Rationale for inserting above compound conditional statement into code (as `n"
+  "  # opposed to referencing via script) is to avoid writing validations for the `n"
+  "  # existence of that very script! `n"
+  "  #endregion`n"
   "  `$PSModuleInfo = Import-Module $([System.Char]39)Storage$([System.Char]39) -PassThru -Force`n"
   "  `${non-USB disks} = [System.Collections.ArrayList]::New()`n"
   "  (Get-Disk).Where({`$_.BusType -match $([System.Char]39)NVMe|SATA$([System.Char]39)}) $([System.Char]96)`n"
@@ -316,6 +505,37 @@ ${08v1-OsDiskPart1-FourPartitions Command Here-String Precursor} = $(
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
+      #region | In-code validation of correct hardware |
+      # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)
+      # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
+      # (2) .clixml exists but imports to a non-Boolean value
+      # (3) .clixml exists, but imports a boolean $true
+      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      $IsPresent = Test-Path -Path $path
+      if (-not $IsPresent) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+        if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
+          if (${DANGER-THIS IS THE WRONG MACHINE}) {
+            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            pause
+            Stop-Computer
+          } else {
+            Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
+          }
+        } else {
+          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          pause
+          Stop-Computer
+        }
+      } else {
+        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        pause
+        Stop-Computer
+      }
+      # Rationale for inserting above compound conditional statement into code (as 
+      # opposed to referencing via script) is to avoid writing validations for the 
+      # existence of that very script! 
+      #endregion
       $PSModuleInfo = Import-Module 'Storage' -PassThru -Force
       ${non-USB disks} = [System.Collections.ArrayList]::New()
       (Get-Disk).Where({$_.BusType -match 'NVMe|SATA'}) `
@@ -417,7 +637,37 @@ ${12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes Command Here-String Precurs
   #region |  |
   "`n"
   "& {`n"
-  "  #`${non-USB disks} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34)`n"
+  "  #region | In-code validation of correct hardware |`n"
+  "  # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)`n"
+  "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
+  "  # (2) .clixml exists but imports to a non-Boolean value`n"
+  "  # (3) .clixml exists, but imports a boolean `$true`n"
+  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `$IsPresent = Test-Path -Path `$path`n"
+  "  if (-not `$IsPresent) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
+  "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
+  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        pause`n"
+  "        Stop-Computer`n"
+  "      } else {`n"
+  "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
+  "      }`n"
+  "    } else {`n"
+  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      pause`n"
+  "      Stop-Computer`n"
+  "    }`n"
+  "  } else {`n"
+  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    pause`n"
+  "    Stop-Computer`n"
+  "  }`n"
+  "  # Rationale for inserting above compound conditional statement into code (as `n"
+  "  # opposed to referencing via script) is to avoid writing validations for the `n"
+  "  # existence of that very script! `n"
+  "  #endregion`n"
   "  `${non-USB disks} = [System.Collections.ArrayList]::New()`n"
   "  (Get-Disk).Where({`$_.BusType -match $([System.Char]39)NVMe|SATA$([System.Char]39)}) $([System.Char]96)`n"
   "  | Sort-Object -Property $([System.Char]39)Size$([System.Char]39) $([System.Char]96)`n"
@@ -453,18 +703,7 @@ ${12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes Command Here-String Precurs
   "  #     $([System.Char]34)&echo FORMAT QUICK FS=NTFS LABEL=`$([System.Char]34)Recovery`$([System.Char]34)$([System.Char]34)`n"
   "  #     $([System.Char]34)&echo SET ID=`$([System.Char]34)DE94BBA4-06D1-4D40-A16A-BFD50179D6AC`$([System.Char]34)$([System.Char]34)`n"
   "  #     $([System.Char]34)&echo GPT ATTRIBUTES=0x8000000000000001$([System.Char]34)`n"
-  "  Remove-Variable -Name $([System.Char]39)non-USB disks$([System.Char]39)`n"
   "  Remove-Item -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34)`n"
-  "`n"
-  "  `${non-USB disks} = [System.Collections.ArrayList]::New()`n"
-  "  (Get-Disk).Where({`$_.BusType -match $([System.Char]39)NVMe|SATA$([System.Char]39)}) $([System.Char]96)`n"
-  "  | Sort-Object -Property $([System.Char]39)Size$([System.Char]39) $([System.Char]96)`n"
-  "  | ForEach-Object -Process {`n"
-  "    `${non-USB disks}.Add(`n"
-  "      `$_`n"
-  "    ) | Out-Null`n"
-  "  }`n"
-  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34) -InputObject (`${non-USB disks})`n"
   "  #endregion`n"
   "}`n"
   "`t`t"
@@ -473,6 +712,37 @@ ${12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes Command Here-String Precurs
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
+      #region | In-code validation of correct hardware |
+      # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)
+      # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
+      # (2) .clixml exists but imports to a non-Boolean value
+      # (3) .clixml exists, but imports a boolean $true
+      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      $IsPresent = Test-Path -Path $path
+      if (-not $IsPresent) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+        if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
+          if (${DANGER-THIS IS THE WRONG MACHINE}) {
+            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            pause
+            Stop-Computer
+          } else {
+            Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
+          }
+        } else {
+          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          pause
+          Stop-Computer
+        }
+      } else {
+        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        pause
+        Stop-Computer
+      }
+      # Rationale for inserting above compound conditional statement into code (as 
+      # opposed to referencing via script) is to avoid writing validations for the 
+      # existence of that very script! 
+      #endregion
       ${non-USB disks} = [System.Collections.ArrayList]::New()
       (Get-Disk).Where({$_.BusType -match 'NVMe|SATA'}) `
       | Sort-Object -Property 'Size' `
@@ -526,6 +796,37 @@ ${16v1-DismLoad-ApplyImage Command Here-String Precursor} = $(
   #region |  |
   "`n"
   "& {`n"
+  "  #region | In-code validation of correct hardware |`n"
+  "  # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)`n"
+  "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
+  "  # (2) .clixml exists but imports to a non-Boolean value`n"
+  "  # (3) .clixml exists, but imports a boolean `$true`n"
+  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `$IsPresent = Test-Path -Path `$path`n"
+  "  if (-not `$IsPresent) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
+  "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
+  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        pause`n"
+  "        Stop-Computer`n"
+  "      } else {`n"
+  "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
+  "      }`n"
+  "    } else {`n"
+  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      pause`n"
+  "      Stop-Computer`n"
+  "    }`n"
+  "  } else {`n"
+  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    pause`n"
+  "    Stop-Computer`n"
+  "  }`n"
+  "  # Rationale for inserting above compound conditional statement into code (as `n"
+  "  # opposed to referencing via script) is to avoid writing validations for the `n"
+  "  # existence of that very script! `n"
+  "  #endregion`n"
   "  `${non-USB disks} = [System.Collections.ArrayList]::New()`n"
   "  (Get-Disk).Where({`$_.BusType -match $([System.Char]39)NVMe|SATA$([System.Char]39)}) $([System.Char]96)`n"
   "  | Sort-Object -Property $([System.Char]39)Size$([System.Char]39) $([System.Char]96)`n"
@@ -624,6 +925,37 @@ ${16v1-DismLoad-ApplyImage Command Here-String Precursor} = $(
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
+      #region | In-code validation of correct hardware |
+      # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)
+      # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
+      # (2) .clixml exists but imports to a non-Boolean value
+      # (3) .clixml exists, but imports a boolean $true
+      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      $IsPresent = Test-Path -Path $path
+      if (-not $IsPresent) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+        if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
+          if (${DANGER-THIS IS THE WRONG MACHINE}) {
+            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            pause
+            Stop-Computer
+          } else {
+            Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
+          }
+        } else {
+          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          pause
+          Stop-Computer
+        }
+      } else {
+        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        pause
+        Stop-Computer
+      }
+      # Rationale for inserting above compound conditional statement into code (as 
+      # opposed to referencing via script) is to avoid writing validations for the 
+      # existence of that very script! 
+      #endregion
       ${non-USB disks} = [System.Collections.ArrayList]::New()
       (Get-Disk).Where({$_.BusType -match 'NVMe|SATA'}) `
       | Sort-Object -Property 'Size' `
@@ -728,12 +1060,40 @@ Set-Content -Path ${16v1-DismLoad-ApplyImage Script Path} -Value (${16v1-DismLoa
 #region | Write "${env:.CommonItems}\WinPE\20v1-MultiDrive-Prep.ps1" to the file system of the technician PC |
 ${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
 
-
-
-
   #region |  |
   "`n"
   "& {`n"
+  "  #region | In-code validation of correct hardware |`n"
+  "  # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)`n"
+  "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
+  "  # (2) .clixml exists but imports to a non-Boolean value`n"
+  "  # (3) .clixml exists, but imports a boolean `$true`n"
+  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `$IsPresent = Test-Path -Path `$path`n"
+  "  if (-not `$IsPresent) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
+  "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
+  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        pause`n"
+  "        Stop-Computer`n"
+  "      } else {`n"
+  "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
+  "      }`n"
+  "    } else {`n"
+  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      pause`n"
+  "      Stop-Computer`n"
+  "    }`n"
+  "  } else {`n"
+  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    pause`n"
+  "    Stop-Computer`n"
+  "  }`n"
+  "  # Rationale for inserting above compound conditional statement into code (as `n"
+  "  # opposed to referencing via script) is to avoid writing validations for the `n"
+  "  # existence of that very script! `n"
+  "  #endregion`n"
   "  `$PSModuleInfo = Import-Module $([System.Char]39)Storage$([System.Char]39) -PassThru -Force`n"
   "  #region | Precursor Variable Series I |`n"
   "  #region | Removable Storage |`n"
@@ -831,11 +1191,11 @@ ${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
   "  #region | switch keyword |`n"
   "  switch (`${non-USB disks}.Count) {`n"
   "    1 {`n"
-  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Disk CIM Instance})`n"
+  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Disk CIM Instance}) # <--- YES, THIS IS CORRECT!`n"
   "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Partition OS Disk CIM Instance})`n"
   "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Volume DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Volume OS Partition OS Disk CIM Instance})`n"
   "`n"
-  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\HvH Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Disk CIM Instance})`n"
+  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\HvH Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Disk CIM Instance}) # <--- YES, THIS IS CORRECT!`n"
   "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Partition OS Disk CIM Instance})`n"
   "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\HvH Volume HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Volume OS Partition OS Disk CIM Instance})`n"
   "    }`n"
@@ -899,12 +1259,40 @@ ${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
   "`t`t"
   #endregion
 
-
-
-
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
+      #region | In-code validation of correct hardware |
+      # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)
+      # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
+      # (2) .clixml exists but imports to a non-Boolean value
+      # (3) .clixml exists, but imports a boolean $true
+      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      $IsPresent = Test-Path -Path $path
+      if (-not $IsPresent) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+        if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
+          if (${DANGER-THIS IS THE WRONG MACHINE}) {
+            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            pause
+            Stop-Computer
+          } else {
+            Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
+          }
+        } else {
+          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          pause
+          Stop-Computer
+        }
+      } else {
+        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        pause
+        Stop-Computer
+      }
+      # Rationale for inserting above compound conditional statement into code (as 
+      # opposed to referencing via script) is to avoid writing validations for the 
+      # existence of that very script! 
+      #endregion
       $PSModuleInfo = Import-Module 'Storage' -PassThru -Force
       #region | Precursor Variable Series I |
       #region | Removable Storage |
@@ -1082,6 +1470,37 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   #region |  |
   "`n"
   "& {`n"
+  "  #region | In-code validation of correct hardware |`n"
+  "  # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)`n"
+  "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
+  "  # (2) .clixml exists but imports to a non-Boolean value`n"
+  "  # (3) .clixml exists, but imports a boolean `$true`n"
+  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `$IsPresent = Test-Path -Path `$path`n"
+  "  if (-not `$IsPresent) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
+  "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
+  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        pause`n"
+  "        Stop-Computer`n"
+  "      } else {`n"
+  "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
+  "      }`n"
+  "    } else {`n"
+  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      pause`n"
+  "      Stop-Computer`n"
+  "    }`n"
+  "  } else {`n"
+  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    pause`n"
+  "    Stop-Computer`n"
+  "  }`n"
+  "  # Rationale for inserting above compound conditional statement into code (as `n"
+  "  # opposed to referencing via script) is to avoid writing validations for the `n"
+  "  # existence of that very script! `n"
+  "  #endregion`n"
   "  #region | Precursor Variable Series II |`n"
   "  #region | Removable Storage |`n"
   "  `${Pattern UniqueId Raw} = $([System.Char]39)^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?`$$([System.Char]39)`n"
@@ -1441,11 +1860,9 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "  #region | Copy into root of local OS volume the .clixml files that help resolve `$env:DSC_CFG_ROOT and `${env:VM Folder Path} & `${env:VHD Folder Path} |`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${LocalOS Volume Letter}\$([System.Char]34) -Verbose:`$true`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${LocalOS Volume Letter}\$([System.Char]34) -Verbose:`$true`n"
-  "  #Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Volume DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${LocalOS Volume Letter}\$([System.Char]34)`n"
   "`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${LocalOS Volume Letter}\$([System.Char]34) -Verbose:`$true`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${LocalOS Volume Letter}\$([System.Char]34) -Verbose:`$true`n"
-  "  #Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Volume HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${LocalOS Volume Letter}\$([System.Char]34)`n"
   "  #endregion`n"
   "}`n"
   "`t`t"
@@ -1454,6 +1871,37 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
+      #region | In-code validation of correct hardware |
+      # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)
+      # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
+      # (2) .clixml exists but imports to a non-Boolean value
+      # (3) .clixml exists, but imports a boolean $true
+      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      $IsPresent = Test-Path -Path $path
+      if (-not $IsPresent) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+        if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
+          if (${DANGER-THIS IS THE WRONG MACHINE}) {
+            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            pause
+            Stop-Computer
+          } else {
+            Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
+          }
+        } else {
+          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          pause
+          Stop-Computer
+        }
+      } else {
+        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        pause
+        Stop-Computer
+      }
+      # Rationale for inserting above compound conditional statement into code (as 
+      # opposed to referencing via script) is to avoid writing validations for the 
+      # existence of that very script! 
+      #endregion
       #region | Precursor Variable Series II |
       #region | Removable Storage |
       ${Pattern UniqueId Raw} = '^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?$'
@@ -1927,6 +2375,37 @@ ${04v2-DiskPartClean Command Here-String Precursor} = $(
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
+      #region | In-code validation of correct hardware |
+      # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)
+      # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
+      # (2) .clixml exists but imports to a non-Boolean value
+      # (3) .clixml exists, but imports a boolean $true
+      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      $IsPresent = Test-Path -Path $path
+      if (-not $IsPresent) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+        if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
+          if (${DANGER-THIS IS THE WRONG MACHINE}) {
+            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            pause
+            Stop-Computer
+          } else {
+            Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
+          }
+        } else {
+          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          pause
+          Stop-Computer
+        }
+      } else {
+        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        pause
+        Stop-Computer
+      }
+      # Rationale for inserting above compound conditional statement into code (as 
+      # opposed to referencing via script) is to avoid writing validations for the 
+      # existence of that very script! 
+      #endregion
       $PSModuleInfo = Import-Module 'Storage' -PassThru -Force
 
       ${non-USB disks} = [System.Collections.ArrayList]::New()
@@ -2013,7 +2492,6 @@ ${04v2-DiskPartClean Command Here-String Precursor} = $(
 
 ${04v2-DiskPartClean Command Here-String} = ${04v2-DiskPartClean Command Here-String Precursor}
 ${04v2-DiskPartClean Command} = [ScriptBlock]::Create(${04v2-DiskPartClean Command Here-String})
-
 ${04v2-DiskPartClean Script Path} = "${WinPE Image Creation Parent Folder}\04v2-DiskPartClean.ps1"
 Set-Content -Path ${04v2-DiskPartClean Script Path} -Value (${04v2-DiskPartClean Command Here-String})
 #endregion
@@ -2107,6 +2585,37 @@ ${08v2-OsDisk Command Here-String Precursor} = $(
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
+      #region | In-code validation of correct hardware |
+      # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)
+      # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
+      # (2) .clixml exists but imports to a non-Boolean value
+      # (3) .clixml exists, but imports a boolean $true
+      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      $IsPresent = Test-Path -Path $path
+      if (-not $IsPresent) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+        if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
+          if (${DANGER-THIS IS THE WRONG MACHINE}) {
+            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            pause
+            Stop-Computer
+          } else {
+            Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
+          }
+        } else {
+          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          pause
+          Stop-Computer
+        }
+      } else {
+        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        pause
+        Stop-Computer
+      }
+      # Rationale for inserting above compound conditional statement into code (as 
+      # opposed to referencing via script) is to avoid writing validations for the 
+      # existence of that very script! 
+      #endregion
       $PSModuleInfo = Import-Module 'Storage' -PassThru -Force
       #region | Initialize/Partition/Format Virtual Disk holding Operating System |
       ${Virtual Disk Friendly Name} = 'Helium'
@@ -2284,6 +2793,37 @@ ${16v2-DismLoad-ApplyImage Command Here-String Precursor} = $(
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
+      #region | In-code validation of correct hardware |
+      # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)
+      # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
+      # (2) .clixml exists but imports to a non-Boolean value
+      # (3) .clixml exists, but imports a boolean $true
+      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      $IsPresent = Test-Path -Path $path
+      if (-not $IsPresent) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+        if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
+          if (${DANGER-THIS IS THE WRONG MACHINE}) {
+            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            pause
+            Stop-Computer
+          } else {
+            Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
+          }
+        } else {
+          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          pause
+          Stop-Computer
+        }
+      } else {
+        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        pause
+        Stop-Computer
+      }
+      # Rationale for inserting above compound conditional statement into code (as 
+      # opposed to referencing via script) is to avoid writing validations for the 
+      # existence of that very script! 
+      #endregion
       $PSModuleInfo = Import-Module 'Storage' -PassThru -Force
       #region | Precursor Variable Series I |
       ${Pattern UniqueId Raw} = '^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?$'
@@ -2737,6 +3277,37 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
+      #region | In-code validation of correct hardware |
+      # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)
+      # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
+      # (2) .clixml exists but imports to a non-Boolean value
+      # (3) .clixml exists, but imports a boolean $true
+      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      $IsPresent = Test-Path -Path $path
+      if (-not $IsPresent) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+        if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
+          if (${DANGER-THIS IS THE WRONG MACHINE}) {
+            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            pause
+            Stop-Computer
+          } else {
+            Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
+          }
+        } else {
+          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          pause
+          Stop-Computer
+        }
+      } else {
+        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        pause
+        Stop-Computer
+      }
+      # Rationale for inserting above compound conditional statement into code (as 
+      # opposed to referencing via script) is to avoid writing validations for the 
+      # existence of that very script! 
+      #endregion
       $PSModuleInfo = Import-Module 'Storage' -PassThru -Force
       #region | Precursor Variable Series I |
       ${Pattern UniqueId Raw} = '^(?<Unique_ID>[^:]+)(?<Discarded>\:.*)?$'
@@ -3105,6 +3676,37 @@ ${28-Firmware-Level-Settings Command Here-String Precursor} = $(
   #region |  |
   "`n"
   "& {`n"
+  "  #region | In-code validation of correct hardware |`n"
+  "  # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)`n"
+  "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
+  "  # (2) .clixml exists but imports to a non-Boolean value`n"
+  "  # (3) .clixml exists, but imports a boolean `$true`n"
+  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `$IsPresent = Test-Path -Path `$path`n"
+  "  if (-not `$IsPresent) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
+  "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
+  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        pause`n"
+  "        Stop-Computer`n"
+  "      } else {`n"
+  "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
+  "      }`n"
+  "    } else {`n"
+  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      pause`n"
+  "      Stop-Computer`n"
+  "    }`n"
+  "  } else {`n"
+  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    pause`n"
+  "    Stop-Computer`n"
+  "  }`n"
+  "  # Rationale for inserting above compound conditional statement into code (as `n"
+  "  # opposed to referencing via script) is to avoid writing validations for the `n"
+  "  # existence of that very script! `n"
+  "  #endregion`n"
   "  `${OS Volume OS Partition OS Disk CIM Instance} = Get-Volume -FileSystemLabel $([System.Char]39)LocalOS$([System.Char]39)`n"
   "  `${LocalOS Volume Letter} = [System.String]`${OS Volume OS Partition OS Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
   "  `${FAT32 Volume on EFI System Partition OS Disk CIM Instance} = Get-Volume -FileSystemLabel $([System.Char]39)System$([System.Char]39)`n"
@@ -3118,6 +3720,37 @@ ${28-Firmware-Level-Settings Command Here-String Precursor} = $(
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
+      #region | In-code validation of correct hardware |
+      # Exit if checks below signal that WinPE is NOT running on Hyper-V Host (aka, the DSC Authoring Station.)
+      # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
+      # (2) .clixml exists but imports to a non-Boolean value
+      # (3) .clixml exists, but imports a boolean $true
+      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      $IsPresent = Test-Path -Path $path
+      if (-not $IsPresent) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+        if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
+          if (${DANGER-THIS IS THE WRONG MACHINE}) {
+            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            pause
+            Stop-Computer
+          } else {
+            Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
+          }
+        } else {
+          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          pause
+          Stop-Computer
+        }
+      } else {
+        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        pause
+        Stop-Computer
+      }
+      # Rationale for inserting above compound conditional statement into code (as 
+      # opposed to referencing via script) is to avoid writing validations for the 
+      # existence of that very script! 
+      #endregion
       ${OS Volume OS Partition OS Disk CIM Instance} = Get-Volume -FileSystemLabel 'LocalOS'
       ${LocalOS Volume Letter} = [System.String]${OS Volume OS Partition OS Disk CIM Instance}.DriveLetter + ':'
       ${FAT32 Volume on EFI System Partition OS Disk CIM Instance} = Get-Volume -FileSystemLabel 'System'
@@ -3128,52 +3761,11 @@ ${28-Firmware-Level-Settings Command Here-String Precursor} = $(
   } | Out-Null
   #########################################-BOUNDARY-#########################################
 ) -join ''
+
 ${28-Firmware-Level-Settings Command Here-String} = ${28-Firmware-Level-Settings Command Here-String Precursor}
 ${28-Firmware-Level-Settings Command} = [ScriptBlock]::Create(${28-Firmware-Level-Settings Command Here-String})
 ${28-Firmware-Level-Settings Script Path} = "${WinPE Image Creation Parent Folder}\28-Firmware-Level-Settings.ps1"
 Set-Content -Path ${28-Firmware-Level-Settings Script Path} -Value (${28-Firmware-Level-Settings Command Here-String})
-#endregion
-
-#region | Write "${env:.CommonItems}\WinPE\99-MachineRecon.ps1" to the file system of the technician PC |
-${99-MachineRecon Command Here-String Precursor} = $(
-  #region | OS Disk | Hyper-V Disk |
-
-
-  #region |  |
-  "`n"
-  "& {`n"
-  "  `${non-USB disks} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\non-USB disks.clixml$([System.Char]34)`n"
-  "  `${OS Volume OS Partition OS Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\OS Volume OS Partition OS Disk CIM Instance.clixml$([System.Char]34)`n"
-  "  `${LocalOS Volume Letter} = [System.String]`${OS Volume OS Partition OS Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
-  "  `$__DirectoryForDscConfigs = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\__DirectoryForDscConfigs.clixml$([System.Char]34)`n"
-  "`n"
-  "  `$FixedDisks = Get-Disk | Where-Object -FilterScript {`$_.BusType -match $([System.Char]39)SATA|NVMe$([System.Char]39)}`n"
-  "  Export-CliXml -Path $([System.Char]34)`${LocalOS Volume Letter}\`$__DirectoryForDscConfigs\CliXmls\FixedDisks.clixml$([System.Char]34) -InputObject (`$FixedDisks)`n"
-  "}`n"
-  "`t`t"
-  #endregion
-
-
-  #endregion
-  #########################################-BOUNDARY-#########################################
-  { # Create with ConvertTo-HereStringPrecursor |
-    & {
-      ${non-USB disks} = Import-CliXml -Path "X:\Scriptoids\non-USB disks.clixml"
-      ${OS Volume OS Partition OS Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\OS Volume OS Partition OS Disk CIM Instance.clixml"
-      ${LocalOS Volume Letter} = [System.String]${OS Volume OS Partition OS Disk CIM Instance}.DriveLetter + ':'
-      $__DirectoryForDscConfigs = Import-CliXml -Path "X:\Scriptoids\__DirectoryForDscConfigs.clixml"
-
-      $FixedDisks = Get-Disk | Where-Object -FilterScript {$_.BusType -match 'SATA|NVMe'}
-      Export-CliXml -Path "${LocalOS Volume Letter}\$__DirectoryForDscConfigs\CliXmls\FixedDisks.clixml" -InputObject ($FixedDisks)
-    }
-  } | Out-Null
-  #########################################-BOUNDARY-#########################################
-) -join ''
-
-${99-MachineRecon Command Here-String} = ${99-MachineRecon Command Here-String Precursor}
-${99-MachineRecon Command} = [ScriptBlock]::Create(${99-MachineRecon Command Here-String})
-${99-MachineRecon Script Path} = "${WinPE Image Creation Parent Folder}\99-MachineRecon.ps1"
-Set-Content -Path ${99-MachineRecon Script Path} -Value (${99-MachineRecon Command Here-String})
 #endregion
 
 #region | Write "${env:.CommonItems}\WinPE\Bootable USB with PowerShell-enabled WinPE Script.ps1" to the file system of the technician PC |
@@ -3416,7 +4008,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "    # Get-ChildItem -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\..\* UniqueId Raw.clixml$([System.Char]34) | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34)}`n"
   "    Get-ChildItem -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\..\*.clixml$([System.Char]34) | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34)}`n"
   "`n"
-  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\00-ExecPol-FwCheck-PreDiskOps.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
+  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
   "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\04v1-DiskPartClean.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
   "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\04v2-DiskPartClean.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
   "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\08v2-OsDisk.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
@@ -3428,7 +4020,6 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\24v1-x2cCopyOps.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
   "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\24v2-x2cCopyOps.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
   "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\28-Firmware-Level-Settings.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
-  "    Move-Item -Path $([System.Char]34)`${WinPE Image Creation Parent Folder}\99-MachineRecon.ps1$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34)`n"
   "`n"
   "    `$path = $([System.Char]34)`${Mount Directory Path}\Scriptoids\5.1$([System.Char]34)`n"
   "    `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
@@ -3734,7 +4325,8 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
         # Get-ChildItem -Path "${WinPE Image Creation Parent Folder}\..\* UniqueId Raw.clixml" | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder"}
         Get-ChildItem -Path "${WinPE Image Creation Parent Folder}\..\*.clixml" | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder"}
 
-        Move-Item -Path "${WinPE Image Creation Parent Folder}\00-ExecPol-FwCheck-PreDiskOps.ps1" -Destination "$folder"
+        Move-Item -Path "${WinPE Image Creation Parent Folder}\00-Confirm-Correct-Hardware.ps1" -Destination "$folder"
+        Move-Item -Path "${WinPE Image Creation Parent Folder}\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1" -Destination "$folder"
         Move-Item -Path "${WinPE Image Creation Parent Folder}\04v1-DiskPartClean.ps1" -Destination "$folder"
         Move-Item -Path "${WinPE Image Creation Parent Folder}\04v2-DiskPartClean.ps1" -Destination "$folder"
         Move-Item -Path "${WinPE Image Creation Parent Folder}\08v2-OsDisk.ps1" -Destination "$folder"
@@ -3746,7 +4338,6 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
         Move-Item -Path "${WinPE Image Creation Parent Folder}\24v1-x2cCopyOps.ps1" -Destination "$folder"
         Move-Item -Path "${WinPE Image Creation Parent Folder}\24v2-x2cCopyOps.ps1" -Destination "$folder"
         Move-Item -Path "${WinPE Image Creation Parent Folder}\28-Firmware-Level-Settings.ps1" -Destination "$folder"
-        Move-Item -Path "${WinPE Image Creation Parent Folder}\99-MachineRecon.ps1" -Destination "$folder"
 
         $path = "${Mount Directory Path}\Scriptoids\5.1"
         $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
@@ -3833,7 +4424,6 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String} = ${Bootable U
   -replace '%___DirectoryForDscConfigs_%',$__DirectoryForDscConfigs `
   -replace '%_\.CommonItems_%',${env:.CommonItems}
 ${Bootable USB with PowerShell-enabled WinPE Command} = [ScriptBlock]::Create(${Bootable USB with PowerShell-enabled WinPE Command Here-String})
-
 ${Bootable USB with PowerShell-enabled WinPE Script Path} = "${WinPE Image Creation Parent Folder}\Bootable USB with PowerShell-enabled WinPE Script.ps1"
 Set-Content -Path ${Bootable USB with PowerShell-enabled WinPE Script Path} -Value (${Bootable USB with PowerShell-enabled WinPE Command Here-String})
 
@@ -3844,7 +4434,3 @@ return @{
   'WinPE Image Creation Parent Folder'                     = ${WinPE Image Creation Parent Folder}
 }
 #endregion
-
-
-
-
