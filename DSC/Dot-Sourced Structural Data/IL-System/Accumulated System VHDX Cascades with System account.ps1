@@ -352,9 +352,9 @@ if ($null -ne ${System VHDX Cascades}) {
                 #Write-Host -Object "`${Is Destination File2 Present at Time of MOF Compilation} = ${Is Destination File2 Present at Time of MOF Compilation}; `$ConfigTargetCname.GetType() = $($ConfigTargetCname.GetType()); `$ConfigTargetCname = $ConfigTargetCname"
                 if (${Is Destination File2 Present at Time of MOF Compilation}) {
                   ${Is Paleoarchean Phase for this Configuration Target Complete at Time of MOF Compilation} = (
-                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\OS-level non-system disks.clixml")                           -and `
+                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\CliXmls\OS-level non-system disks.clixml")                           -and `
                     (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\unattend.xml")                                               -and `
-                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\Abstract Structures of Storage Spaces Virtual Disks.clixml") -and `
+                    (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\CliXmls\Abstract Structures of Storage Spaces Virtual Disks.clixml") -and `
                     (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\localhost.meta.mof")                                         -and `
                     (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\localhost.mof")
                   )
@@ -416,12 +416,44 @@ if ($null -ne ${System VHDX Cascades}) {
                             }
                             #endregion
                             #region | Windows PowerShell AUAH profile.ps1 file |
-                            DSC_FileDirectory { # Use the same Windows PowerShell profile file that's currently present on the Hyper-V host |
-                              DestinationPath = [System.String]".\Windows\System32\WindowsPowerShell\v1.0\profile.ps1"
-                              SourcePath      = [System.String]"$env:WinDir\System32\WindowsPowerShell\v1.0\profile.ps1"
-                              Type            = [System.String]'File'
-                              #~#Force           = [System.Boolean]$true
-                              Ensure          = [System.String]'Present'
+                            <#
+                              DSC_FileDirectory { # Use the same Windows PowerShell profile file that's currently present on the Hyper-V host |
+                                DestinationPath = [System.String]".\Windows\System32\WindowsPowerShell\v1.0\profile.ps1"
+                                SourcePath      = [System.String]"$env:WinDir\System32\WindowsPowerShell\v1.0\profile.ps1"
+                                Type            = [System.String]'File'
+                                #~#Force           = [System.Boolean]$true
+                                Ensure          = [System.String]'Present'
+                              }
+                            #>
+                            Get-ChildItem -Path "$env:DSC_CFG_ROOT\Base\5.1" -File | ForEach-Object -Process {
+                              DSC_FileDirectory {
+                                DestinationPath = [System.String]$(
+                                  #$ProfileComponentFileFullName = $_.FullName
+                                  #$ProfileComponentFileFullName.Replace(([System.IO.DirectoryInfo]$ProfileComponentFileFullName).Root.Name,'.\')
+                                  ".\Windows\System32\WindowsPowerShell\v1.0\$($_.Name)"
+                                )
+                                SourcePath      = [System.String]$_.FullName
+                                Type            = [System.String]'File'
+                                #~#Force           = [System.Boolean]$true
+                                Recurse         = [System.Boolean]$true
+                                Ensure          = [System.String]'Present'
+                              }
+                            }
+
+                            Get-ChildItem -Path "$env:DSC_CFG_ROOT\Base\5.1" -Directory | ForEach-Object -Process {
+                              DSC_FileDirectory {
+                                DestinationPath = [System.String]$(
+                                  #$ProfileComponentFileFullName = $_.FullName
+                                  #$ProfileComponentFileFullName.Replace(([System.IO.DirectoryInfo]$ProfileComponentFileFullName).Root.Name,'.\')
+                                  #".\Windows\System32\WindowsPowerShell\v1.0\$($_.Name)"
+                                  ".\Windows\System32\WindowsPowerShell\v1.0"
+                                )
+                                SourcePath      = [System.String]$_.FullName
+                                Type            = [System.String]'Directory'
+                                #~#Force           = [System.Boolean]$true
+                                Recurse         = [System.Boolean]$true
+                                Ensure          = [System.String]'Present'
+                              }
                             }
                             #endregion
                             #region | unattend.xml file |
@@ -460,7 +492,16 @@ if ($null -ne ${System VHDX Cascades}) {
                               Ensure          = [System.String]'Present'
                             }
                             #endregion
-                            #region | AdHocDsc File-System Objects | Necessary because Pending.mof calls resources defined within the AdHoc DSC Resource modules |
+                            #region | AdHocInstantAdcsDsc File-System Objects | Necessary because Pending.mof calls resources defined within the AdHoc DSC Resource modules |
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
+                              SourcePath      = [System.String]"$env:ProgramModules\AdHocInstantAdcsDsc"
+                              Type            = [System.String]'Directory'
+                              #~#Force           = [System.Boolean]$true
+                              Recurse         = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+
                             <#
                               DSC_FileDirectory {
                                 DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
@@ -564,7 +605,6 @@ if ($null -ne ${System VHDX Cascades}) {
                               }
                             #>
                             #endregion
-
 
                             #region | Pre-PKI Global Certificate Signer .txt & .cer |
                             <#
@@ -732,7 +772,6 @@ if ($null -ne ${System VHDX Cascades}) {
                             }
                             #endregion
 
-
                             #region | Server Authentication .cer for all machines except $ConfigTargetCname |
                             ${Copy Operations on CER File Set of pre-PKI Server Authentication certs into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
                               $_.NodeMgmtCname -ne ${CNAME of Mgmt Interface on Node Config Target}
@@ -828,6 +867,65 @@ if ($null -ne ${System VHDX Cascades}) {
                                 Ensure          = [System.String]'Present'
                               }
                             }
+                            #endregion
+
+                            #region | Child objects within CliXmls directory |
+                            <#
+                              DSC_FileDirectory {
+                                DestinationPath = [System.String]".\$__DirectoryForDscConfigs"
+                                SourcePath      = [System.String]"$env:DSC_CFG_ROOT\CliXmls"
+                                Type            = [System.String]'Directory'
+                                #~#Force           = [System.Boolean]$true
+                                Recurse         = [System.Boolean]$true
+                                Ensure          = [System.String]'Present'
+                              }
+                            #>
+
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]".\$__DirectoryForDscConfigs\CliXmls\Abstract Structures of Storage Spaces Virtual Disks.clixml"
+                              SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\CliXmls\Abstract Structures of Storage Spaces Virtual Disks.clixml"
+                              Type            = [System.String]'File'
+                              Force           = [System.Boolean]$true
+                              Recurse         = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]".\$__DirectoryForDscConfigs\CliXmls\OS-level non-system disks.clixml"
+                              SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\CliXmls\OS-level non-system disks.clixml"
+                              Type            = [System.String]'File'
+                              Force           = [System.Boolean]$true
+                              Recurse         = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]".\$__DirectoryForDscConfigs\CliXmls\SSVD UniqueIDs.clixml"
+                              SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Preboots\${CNAME of Mgmt Interface on Node Config Target}\CliXmls\SSVD UniqueIDs.clixml"
+                              Type            = [System.String]'File'
+                              Force           = [System.Boolean]$true
+                              Recurse         = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
+                            }
+
+                            <#
+                              (Get-ChildItem -Path "$env:DSC_CFG_ROOT\DSC Resource Modules").Where({ # Populate the zipped authored resource modules into the ResMod |
+                                $($env:AuthoredDscResourceModules -split ' ') -contains $_.BaseName -and `
+                                $_.PSIsContainer                              -eq       $false
+                              }).ForEach({
+                                DSC_FileDirectory {
+                                  DestinationPath = [System.String]$(
+                                    $ResModFileFullName = $_.FullName
+                                    $ResModFileFullName.Replace(([System.IO.DirectoryInfo]$ResModFileFullName).Root.Name,'.\')
+                                  )
+                                  SourcePath      = [System.String]$_.FullName
+                                  Type            = [System.String]'File'
+                                  #~#Force           = [System.Boolean]$true
+                                  Recurse         = [System.Boolean]$true
+                                  Ensure          = [System.String]'Present'
+                                }
+                              })
+                            #>
                             #endregion
                           )
                         )
