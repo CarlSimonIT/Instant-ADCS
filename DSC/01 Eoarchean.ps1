@@ -34,6 +34,8 @@ $PSModuleInfo = Import-Module 'NetTCPIP' -PassThru -Force
 . "$PSHOME\Volume Letters on VM Instances.ps1"
 . "$PSHOME\Class Definitions\User Principal Name-to-SAM Account Name.ps1"
 . "$PSHOME\Class Definitions\Chronological Instance Titles.ps1"
+$__DirectoryForDscConfigs = Import-Clixml -Path "$env:DSC_CFG_ROOT\CliXmls\__DirectoryForDscConfigs.clixml";
+ipmo "$env:DSC_CFG_ROOT\$ProjectTitle\A0\HereStringConversionModule.psm1"
 
 $Host.PrivateData.DebugForegroundColor = $(rFc)
 $Host.PrivateData.VerboseForegroundColor = $(rFc)
@@ -89,14 +91,15 @@ $Paths = $(
 $Paths | ForEach-Object -Process {if (Test-Path -Path $_) {Set-FileAsWriteReadAndDelete -Path $_}}
 #endregion
 #region | Trackers |
-$InstanceIndex = '01'; $InstanceChrono = 'Eoarchean'; $InstanceDesc = 'x'
-#$InstanceDesc = 'One-time random variable selection without replacement and 2 of 3 phases for System VHDX gen.'
-$InstanceName = 'x_' + $InstanceIndex + '_' + $InstanceChrono + '__' + $($InstanceDesc -replace '[^\w\.-]','_') # $($InstanceDesc -replace '\W','_') 
+$InstanceIndex = '01'; $InstanceChrono = 'Eoarchean'; #$InstanceDesc = 'x'
+#$InstanceName = 'x_' + $InstanceIndex + '_' + $InstanceChrono + '__' + $($InstanceDesc -replace '[^\w\.-]','_') # $($InstanceDesc -replace '\W','_') 
+$InstanceName = 'x_' + $InstanceIndex + '_' + $InstanceChrono
 $InstanceFolderName = $InstanceIndex + ' ' + $InstanceChrono # + ' ' + $InstanceDesc
 ${DSC ReRun ID} = [System.String]::Format('{0:yyyy}-{0:MMdd}-{0:HH}{0:mm}-{0:ss}',[System.DateTime]::Now)
 
 $Configuration_Document_Instance_Name = $InstanceName + '.' + ${DSC ReRun ID}
-$LCM_InstanceName = 'LCM_' + $InstanceIndex + '_' + $InstanceChrono + '__' + $($InstanceDesc -replace '[^\w\.-]','_') # $($InstanceDesc -replace '\W','_') 
+#$LCM_InstanceName = 'LCM_' + $InstanceIndex + '_' + $InstanceChrono + '__' + $($InstanceDesc -replace '[^\w\.-]','_') # $($InstanceDesc -replace '\W','_') 
+$LCM_InstanceName = 'LCM_' + $InstanceIndex + '_' + $InstanceChrono
 $LCM_Configuration_Document_Instance_Name = "LCM_" + $Configuration_Document_Instance_Name
 
 $path = "$MOFs\$InstanceFolderName"; 
@@ -648,13 +651,13 @@ Configuration $InstanceName {
     . "${.s}\WinRM Part 2-HTTPS-Protected PowerShell Remoting.ps1"
     . "${.s}\Update %ComputerNam3% with the 'xComputer' DSC Resource (provided by xComputerManagement).ps1"
     . "${.s}\Reboot after ComputerName Update.ps1"
+    . "${.s}\Windows ADK 2026-09-Offline Installation.ps1"
     . "${.s}\VLAN Settings on Abstraction-based Network Adapter Connecting Parent Partition to Internal vSwitch.ps1"
     . "${.s}\Network Refined v2-Abstraction-based Network Adapters ONLY.ps1"
     . "${.s}\Hypervisor Config without Live Migration on UnClustered Hyper-V Host.ps1"
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
-    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version Q).ps1"
-    #  ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #  ${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #  ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = $RootCAServerCname;         . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -729,8 +732,6 @@ ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
 $ts = ${time_end Compile-Sign-Publish-Enact} - ${time_begin Compile-Sign-Publish-Enact}; Write-Host -Object "`tCompile-Sign-Publish-Enact $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 #endregion
 #endregion
-
-
 
 #region | Configuration |
 Configuration $InstanceName {
@@ -798,13 +799,13 @@ Configuration $InstanceName {
     . "${.s}\WinRM Part 2-HTTPS-Protected PowerShell Remoting.ps1"
     . "${.s}\Update %ComputerNam3% with the 'xComputer' DSC Resource (provided by xComputerManagement).ps1"
     . "${.s}\Reboot after ComputerName Update.ps1"
+    . "${.s}\Windows ADK 2026-09-Offline Installation.ps1"
     . "${.s}\VLAN Settings on Abstraction-based Network Adapter Connecting Parent Partition to Internal vSwitch.ps1"
     . "${.s}\Network Refined v2-Abstraction-based Network Adapters ONLY.ps1"
     . "${.s}\Hypervisor Config without Live Migration on UnClustered Hyper-V Host.ps1"
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
-    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version Q).ps1"
-    #  ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #  ${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #  ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = $RootCAServerCname;         . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -880,8 +881,6 @@ $ts = ${time_end Compile-Sign-Publish-Enact} - ${time_begin Compile-Sign-Publish
 #endregion
 #endregion
 
-
-
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
 #region | Write unattend.xml/autounattend.xml file to Preboots Directory |
 ${Node Configuration Hashtables} = $ConfigurationData.AllNodes.Where({$_.SubEmpire -eq 'Windows Server'})
@@ -927,19 +926,24 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
   ) {
     ${OS-level non-system disks} = ${Node Configuration Hashtable}.'OS-level non-system disks'
     # Rename current 'OS-level non-system disks.clixml' file, if present |
-    if (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\OS-level non-system disks.clixml") {
-      Rename-Item -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\OS-level non-system disks.clixml" -NewName "OS-level non-system disks $(Call-DateVar).clixml"
+    if (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\CliXmls\OS-level non-system disks.clixml") {
+      Rename-Item -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\CliXmls\OS-level non-system disks.clixml" -NewName "OS-level non-system disks $(Call-DateVar).clixml"
     }
     # save .clixml file to local file system
-    Export-CliXml -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\OS-level non-system disks.clixml" -InputObject (${OS-level non-system disks})
+    Export-CliXml -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\CliXmls\OS-level non-system disks.clixml" -InputObject (${OS-level non-system disks})
+
+    ${OS-level non-system disks in SSVD} = ${OS-level non-system disks} | Where-Object -FilterScript {$_.'Storage Resiliency Reference' -eq [StorageResiliencyReference]::SSVD}
+    ${SSVD UniqueID .txt File Paths} = ${OS-level non-system disks in SSVD}.'Text File with UniqueId'.DestinationPath
+    ${SSVD UniqueIDs} = Get-Content -Path ${SSVD UniqueID .txt File Paths}
+    Export-CliXml -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\CliXmls\SSVD UniqueIDs.clixml" -InputObject (${SSVD UniqueIDs})
 
     ${Abstract Structures of Storage Spaces Virtual Disks} = ${Node Configuration Hashtable}.'Abstract Structures of Storage Spaces Virtual Disks'
     # Rename current 'Abstract Structures of Storage Spaces Virtual Disks.clixml' file, if present |
-    if (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\Abstract Structures of Storage Spaces Virtual Disks.clixml") {
-      Rename-Item -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\Abstract Structures of Storage Spaces Virtual Disks.clixml" -NewName "Abstract Structures of Storage Spaces Virtual Disks $(Call-DateVar).clixml"
+    if (Test-Path -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\CliXmls\Abstract Structures of Storage Spaces Virtual Disks.clixml") {
+      Rename-Item -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\CliXmls\Abstract Structures of Storage Spaces Virtual Disks.clixml" -NewName "Abstract Structures of Storage Spaces Virtual Disks $(Call-DateVar).clixml"
     }
     # save .clixml file to local file system
-    Export-CliXml -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\Abstract Structures of Storage Spaces Virtual Disks.clixml" -InputObject (${Abstract Structures of Storage Spaces Virtual Disks})
+    Export-CliXml -Path "$env:DSC_CFG_ROOT\Preboots\${Config Target Mgmt Cname}\CliXmls\Abstract Structures of Storage Spaces Virtual Disks.clixml" -InputObject (${Abstract Structures of Storage Spaces Virtual Disks})
   }
   #endregion
   
@@ -1101,7 +1105,38 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                     $([System.Char]34)
                   )
                 ))
-              $XmlWriter.WriteEndElement()            
+              $XmlWriter.WriteEndElement()
+
+              if ( # any VM running Windows Server |
+                ${Config Target Mgmt Cname} -in $ConfigurationData.AllNodes.Where({
+                  $_.Life          -eq $true            -and `
+                  $_.SuperEmpire   -eq 'Microsoft'      -and `
+                  $_.Empire        -eq 'VM'             -and `
+                  $_.SubEmpire     -eq 'Windows Server'
+                }).NodeMgmtCname
+              ) {
+                $XmlWriter.WriteStartElement('RunSynchronousCommand')
+                  $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
+                  $XmlWriter.WriteElementString('Description',"lets seee if StorageSpaces1 works.")
+                  $XmlWriter.WriteElementString('Path',$(
+                    -join @(
+                      "powershell.exe "
+                      "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
+                      "-NoProfile "
+                      "-Command "
+                      $([System.Char]34)
+                      "Get-Content "
+                      "-Raw "
+                      "-Path "
+                      "$([System.Char]39)C:\Windows\Setup\Scripts\StorageSpaces1.ps1$([System.Char]39) "
+                      "| "
+                      "Invoke-Expression "
+                      "-Verbose"
+                      $([System.Char]34)
+                    )
+                  ))
+                $XmlWriter.WriteEndElement()
+              }
 
               $XmlWriter.WriteStartElement('RunSynchronousCommand')
                 $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
@@ -1667,9 +1702,10 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
               }).NodeMgmtCname
             ) {}
 
-            if ( # any VM running Windows Server | StorageSpaces1.ps1 | Bootstrap MOF-Run 0 |
+
+            if ( # any VM running Windows Server | StorageSpaces1.ps1 |
               ${Config Target Mgmt Cname} -in $ConfigurationData.AllNodes.Where({
-                $_.Life          -eq $true            -and `
+                $_.Life          -eq $false            -and `
                 $_.SuperEmpire   -eq 'Microsoft'      -and `
                 $_.Empire        -eq 'VM'             -and `
                 $_.SubEmpire     -eq 'Windows Server'
@@ -1696,24 +1732,16 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                   )
                 ))
               $XmlWriter.WriteEndElement()
+            }
 
-              $XmlWriter.WriteStartElement('SynchronousCommand'); $XmlWriter.WriteElementString('Description',"PAUSE")
-                $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-                $XmlWriter.WriteElementString('RequiresUserInput',"true")
-                $XmlWriter.WriteElementString('CommandLine',$(
-                  -join @(
-                    "powershell.exe "
-                    "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                    "-Command "
-                    $([System.Char]34)
-                    "write-host -object 'just wait a fucking second, okay?'"
-                    $([System.Char]34)
-                  )
-                ))
-              $XmlWriter.WriteEndElement()
-
-
-
+            if ( # any VM running Windows Server | StorageSpaces1.ps1 | Bootstrap MOF-Run 0 |
+              ${Config Target Mgmt Cname} -in $ConfigurationData.AllNodes.Where({
+                $_.Life          -eq $true            -and `
+                $_.SuperEmpire   -eq 'Microsoft'      -and `
+                $_.Empire        -eq 'VM'             -and `
+                $_.SubEmpire     -eq 'Windows Server'
+              }).NodeMgmtCname
+            ) {
               $XmlWriter.WriteStartElement('SynchronousCommand'); $XmlWriter.WriteElementString('Description',"Bootstrap MOF-Run 0")
                 $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
                 $XmlWriter.WriteElementString('RequiresUserInput',"false")
@@ -1728,8 +1756,9 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                   )
                 ))
               $XmlWriter.WriteEndElement()
-
             }
+
+
 
           $XmlWriter.WriteEndElement()
           #endregion
@@ -1774,7 +1803,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
               $XmlWriter.WriteEndElement()
             $XmlWriter.WriteEndElement()
           }
-          if ( # any VM running Windows Server | LogonCount = 3 |
+          if ( # any VM running Windows Server | LogonCount = 4 |
             ${Config Target Mgmt Cname} -in $ConfigurationData.AllNodes.Where({
               $_.Life          -eq $true            -and `
               $_.SuperEmpire   -eq 'Microsoft'      -and `
@@ -1785,7 +1814,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             $XmlWriter.WriteStartElement('AutoLogon')
               $XmlWriter.WriteElementString('Username',$UserName)
               $XmlWriter.WriteElementString('Enabled',"true")
-              $XmlWriter.WriteElementString('LogonCount',"3")
+              $XmlWriter.WriteElementString('LogonCount','4')
               $XmlWriter.WriteStartElement('Password')
                 $XmlWriter.WriteElementString('Value',$EncodedPw)
                 $XmlWriter.WriteElementString('PlainText',"false")
@@ -1797,8 +1826,8 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
           #region | OOBE |
           $XmlWriter.WriteStartElement('OOBE')
             $XmlWriter.WriteElementString('HideEULAPage','true')
-            $XmlWriter.WriteElementString('HideWirelessSetupInOOBE','false')
-            $XmlWriter.WriteElementString('HideOnlineAccountScreens','false')
+            $XmlWriter.WriteElementString('HideWirelessSetupInOOBE','true')
+            $XmlWriter.WriteElementString('HideOnlineAccountScreens','true')
           $XmlWriter.WriteEndElement()
           #endregion
 
@@ -1808,7 +1837,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
       #endregion
     #endregion
 
-    #region | Extensions | Import-Module "$env:DSC_CFG_ROOT\$ProjectTitle\A0\HereStringConversionModule.psm1"
+    #region | Extensions |
     $XmlWriter.WriteStartElement('Extensions','https://schneegans.de/windows/unattend-generator/')
       #region | ExtractScript here-string for PowerShell scriptblock |
       ${ExtractScript Here-String} = $( 
@@ -2209,9 +2238,13 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
           ${HvH Volume Letter} = [System.String]${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + ':'
 
           # Extract all Windows PowerShell non-DSC Resource modules
-          Get-ChildItem -Path "${DSC Volume Letter}\$__DirectoryForDscConfigs\Installs\Modules\5.1" -Filter "*.zip" -PipelineVariable 'file' -Recurse | ForEach-Object -Process {Expand-Archive -Path $file.FullName -DestinationPath "$env:ProgramFiles\WindowsPowerShell\Modules" -Verbose -Force}
+          Get-ChildItem -Path "${DSC Volume Letter}\$__DirectoryForDscConfigs\Installs\Modules\5.1" -Filter "*.zip" -PipelineVariable 'file' -Recurse | ForEach-Object -Process {
+            Expand-Archive -Path $file.FullName -DestinationPath "$env:ProgramFiles\WindowsPowerShell\Modules" -Verbose -Force
+          }
           # Extract all DSC Resource modules
-          Get-ChildItem -Path "${DSC Volume Letter}\$__DirectoryForDscConfigs\DSC Resource Modules" -Filter "*.zip" -PipelineVariable 'file' -Recurse | ForEach-Object -Process {Expand-Archive -Path $file.FullName -DestinationPath "$env:ProgramFiles\WindowsPowerShell\Modules" -Verbose -Force}
+          Get-ChildItem -Path "${DSC Volume Letter}\$__DirectoryForDscConfigs\DSC Resource Modules" -Filter "*.zip" -PipelineVariable 'file' -Recurse | ForEach-Object -Process {
+            Expand-Archive -Path $file.FullName -DestinationPath "$env:ProgramFiles\WindowsPowerShell\Modules" -Verbose -Force
+          }
         } | Out-Null
       ) -join ''
 
@@ -2548,7 +2581,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
       $XmlWriter.WriteStartElement('File')
         $XmlWriter.WriteAttributeString('path','C:\Windows\Setup\Scripts\GetLockScreenImage.ps1')
         $XmlWriter.WriteString(${File GetLockScreenImage.ps1 Here-String})
-      $XmlWriter.WriteEndElement()        
+      $XmlWriter.WriteEndElement()
       #endregion
       #region | "Lock Screen Image.ps1" Here-String and XML Element |
       ${File Lock Screen Image.ps1 Here-String} = $(
@@ -2818,7 +2851,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         #region |  |
         "`n"
         "`t`t`t`$SpecializeScriptBlocks = `$(`n"
-        "`t`t`t  {& $([System.Char]39)C:\Windows\Setup\Scripts\Windows Update-PAUSE.ps1$([System.Char]39)}`n"
+        "`t`t`t  #{& $([System.Char]39)C:\Windows\Setup\Scripts\Windows Update-PAUSE.ps1$([System.Char]39)}`n"
         "`t`t`t  {& $([System.Char]39)C:\Windows\Setup\Scripts\No non-GPO audit policy settings.ps1$([System.Char]39)}`n"
         "`t`t`t  {& $([System.Char]39)C:\Windows\Setup\Scripts\WSMan Envelope Size.ps1$([System.Char]39)}`n"
         "`t`t`t  {& $([System.Char]39)C:\Windows\Setup\Scripts\Environment Variables-System Scope.ps1$([System.Char]39)}`n"
@@ -2875,7 +2908,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         #endregion
         { # ConvertTo-HereStringCompatible |
           $SpecializeScriptBlocks = $(
-            {& 'C:\Windows\Setup\Scripts\Windows Update-PAUSE.ps1'}
+            #{& 'C:\Windows\Setup\Scripts\Windows Update-PAUSE.ps1'}
             {& 'C:\Windows\Setup\Scripts\No non-GPO audit policy settings.ps1'}
             {& 'C:\Windows\Setup\Scripts\WSMan Envelope Size.ps1'}
             {& 'C:\Windows\Setup\Scripts\Environment Variables-System Scope.ps1'}
@@ -3782,7 +3815,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         $XmlWriter.WriteStartElement('File')
           $XmlWriter.WriteAttributeString('path','C:\Windows\Setup\Scripts\GetLockScreenImage.ps1')
           $XmlWriter.WriteString(${File GetLockScreenImage.ps1 Here-String})
-        $XmlWriter.WriteEndElement()        
+        $XmlWriter.WriteEndElement()
         #endregion
       }
 
@@ -6764,92 +6797,6 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         $XmlWriter.WriteEndElement()
       #endregion
 
-      #region | StorageSpaces0.ps1 |
-      if ($false) { # any VM running Windows Server |
-        ${Storage Pool Names} = ${Node Configuration Hashtable}.'Abstract Structures of Storage Spaces Virtual Disks'.'StoragePoolFriendlyName' | Sort-Object | Get-Unique
-        ${Abstract Structures of Storage Spaces Virtual Disks} = ${Node Configuration Hashtable}.'Abstract Structures of Storage Spaces Virtual Disks'
-        if ($null -ne ${Abstract Structures of Storage Spaces Virtual Disks}) {
-          ${File StorageSpaces0.ps1 Here-String} = $(
-            #region | KNOWN GOOD |
-            "`n"
-            "`t`t`t`${Physical Disks for Pooling} = Get-PhysicalDisk | Where-Object -FilterScript {`$_.CanPool -eq `$true}`n"
-            "`t`t`tif (`$null -eq `${Physical Disks for Pooling}) {`n"
-            "`t`t`t  break`n"
-            "`t`t`t}`n"
-            "`t`t`t`$HT = @{`n"
-            "`t`t`t  FriendlyName                 = $([System.Char]34)Storage Pool$([System.Char]34)`n"
-            "`t`t`t  StorageSubSystemUniqueId     = `$((Get-StorageSubSystem).UniqueId)`n"
-            "`t`t`t  PhysicalDisks                = `${Physical Disks for Pooling}`n"
-            "`t`t`t  ProvisioningTypeDefault      = $([System.Char]39)Thin$([System.Char]39)`n"
-            "`t`t`t  ResiliencySettingNameDefault = $([System.Char]39)Parity$([System.Char]39)`n"
-            "`t`t`t  Verbose                      = `$true`n"
-            "`t`t`t}`n"
-            "`t`t`t`${Storage Pool} = New-StoragePool @HT`n"
-            #endregion
-            #region |  |
-            #endregion
-            { # ConvertTo-HereStringCompatible -esq 10 |
-              ${Physical Disks for Pooling} = Get-PhysicalDisk | Where-Object -FilterScript {$_.CanPool -eq $true}
-              if ($null -eq ${Physical Disks for Pooling}) {
-                break
-              }
-              $HT = @{
-                FriendlyName                 = "Storage Pool"
-                StorageSubSystemUniqueId     = $((Get-StorageSubSystem).UniqueId)
-                PhysicalDisks                = ${Physical Disks for Pooling}
-                ProvisioningTypeDefault      = 'Thin'
-                ResiliencySettingNameDefault = 'Parity'
-                Verbose                      = $true
-              }
-              ${Storage Pool} = New-StoragePool @HT
-            } | Out-Null
-            foreach (${Abstract Structure of Storage Spaces Virtual Disk} in ${Abstract Structures of Storage Spaces Virtual Disks}) {
-              #region | KNOWN GOOD |
-              "`t`t`t`$HT = @{`n"
-              "`t`t`t  FriendlyName            = $([System.Char]34)$(${Abstract Structure of Storage Spaces Virtual Disk}.FriendlyName)$([System.Char]34)`n"
-              "`t`t`t  ResiliencySettingName   = $([System.Char]34)$(${Abstract Structure of Storage Spaces Virtual Disk}.ResiliencySettingName)$([System.Char]34)`n"
-              "`t`t`t  StoragePoolFriendlyName = $([System.Char]34)$(${Abstract Structure of Storage Spaces Virtual Disk}.StoragePoolFriendlyName)$([System.Char]34)`n"
-              "`t`t`t  ProvisioningType        = $([System.Char]34)$(${Abstract Structure of Storage Spaces Virtual Disk}.ProvisioningType)$([System.Char]34)`n"
-              "`t`t`t  Size                    = $(${Abstract Structure of Storage Spaces Virtual Disk}.Size)`n"
-              "`t`t`t  Verbose                 = `$true`n"
-              "`t`t`t}`n"
-              "`t`t`t`${New Virtual Disk} = New-VirtualDisk @HT`n"
-              "`t`t`tGet-Disk -VirtualDisk `${New Virtual Disk} | Set-Disk -IsOffline `$false -Verbose`n"
-              "`t`t`tGet-Disk -VirtualDisk `${New Virtual Disk} | Initialize-Disk -PartitionStyle $([System.Char]39)GPT$([System.Char]39) -Verbose`n"
-              "`t`t`tGet-Disk -VirtualDisk `${New Virtual Disk} | Set-Disk -IsReadOnly `$false -Verbose`n"
-              "`t`t`t`$Partition = Get-Disk -VirtualDisk `${New Virtual Disk} | New-Partition -UseMaximumSize -DriveLetter $([System.Char]39)$(${Abstract Structure of Storage Spaces Virtual Disk}.'Volume Letter')$([System.Char]39) -Verbose`n"
-              "`t`t`t`$Volumes = `$Partition | Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -NewFileSystemLabel $([System.Char]39)$(${Abstract Structure of Storage Spaces Virtual Disk}.'Volume Label')$([System.Char]39) -Verbose`n"
-              #endregion
-              #region |  |
-              #endregion
-              { # Figure this out some other time... |
-                $HT = @{
-                  FriendlyName            = "$(${Abstract Structure of Storage Spaces Virtual Disk}.FriendlyName)"
-                  ResiliencySettingName   = "$(${Abstract Structure of Storage Spaces Virtual Disk}.ResiliencySettingName)"
-                  StoragePoolFriendlyName = "$(${Abstract Structure of Storage Spaces Virtual Disk}.StoragePoolFriendlyName)"
-                  ProvisioningType        = "$(${Abstract Structure of Storage Spaces Virtual Disk}.ProvisioningType)"
-                  Size                    = $(${Abstract Structure of Storage Spaces Virtual Disk}.Size)
-                  Verbose                 = $true
-                }
-                ${New Virtual Disk} = New-VirtualDisk @HT
-                Get-Disk -VirtualDisk ${New Virtual Disk} | Set-Disk -IsOffline $false -Verbose
-                Get-Disk -VirtualDisk ${New Virtual Disk} | Initialize-Disk -PartitionStyle 'GPT' -Verbose
-                Get-Disk -VirtualDisk ${New Virtual Disk} | Set-Disk -IsReadOnly $false -Verbose
-                $Partition = Get-Disk -VirtualDisk ${New Virtual Disk} | New-Partition -UseMaximumSize -DriveLetter '' -Verbose
-                $Volumes = $Partition | Format-Volume -FileSystem 'NTFS' -NewFileSystemLabel '' -Verbose
-              } | Out-Null
-            }
-            "`t`t"
-          ) -join ''
-
-          $XmlWriter.WriteStartElement('File')
-            $XmlWriter.WriteAttributeString('path','C:\Windows\Setup\Scripts\StorageSpaces0.ps1')
-            $XmlWriter.WriteString(${File StorageSpaces0.ps1 Here-String})
-          $XmlWriter.WriteEndElement()
-        }
-      }
-      #endregion
-
       #region | StorageSpaces1.ps1 |
       if ( # any VM running Windows Server | 
         ${Config Target Mgmt Cname} -in $ConfigurationData.AllNodes.Where({
@@ -6866,10 +6813,14 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             #region |  |
             "`n"
             "`t`t`t& {`n"
-            "`t`t`t  `${OS-level non-system disks} = Import-CliXml -Path $([System.Char]39)C:\Windows\Setup\Scripts\OS-level non-system disks.clixml$([System.Char]39)`n"
-            "`t`t`t  `${OS-level non-system disks in SSVD} = `${OS-level non-system disks} | Where-Object -FilterScript {`$_.$([System.Char]39)Storage Resiliency Reference$([System.Char]39) -eq [StorageResiliencyReference]::SSVD}`n"
-            "`t`t`t  `${SSVD UniqueID .txt File Paths} = `${OS-level non-system disks in SSVD}.$([System.Char]39)Text File with UniqueId$([System.Char]39).DestinationPath`n"
-            "`t`t`t  `${SSVD UniqueIDs} = Get-Content -Path `${SSVD UniqueID .txt File Paths}`n"
+            "`t`t`t  #. $([System.Char]34)`$PSHOME\Class Definitions\Storage Spaces-Pooled Storage and Virtual Physical Disks.ps1$([System.Char]34)`n"
+            "`t`t`t  #`${OS-level non-system disks} = Import-CliXml -Path $([System.Char]39)C:\Windows\Setup\Scripts\CliXmls\OS-level non-system disks.clixml$([System.Char]39)`n"
+            "`t`t`t  #`${OS-level non-system disks} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\$__DirectoryForDscConfigs\CliXmls\OS-level non-system disks.clixml$([System.Char]34)`n"
+            "`t`t`t  #`${OS-level non-system disks in SSVD} = `${OS-level non-system disks} | Where-Object -FilterScript {`$_.$([System.Char]39)Storage Resiliency Reference$([System.Char]39) -eq [StorageResiliencyReference]::SSVD}`n"
+            "`t`t`t  #`${SSVD UniqueID .txt File Paths} = `${OS-level non-system disks in SSVD}.$([System.Char]39)Text File with UniqueId$([System.Char]39).DestinationPath`n"
+            "`t`t`t  #`${SSVD UniqueIDs} = Get-Content -Path `${SSVD UniqueID .txt File Paths}`n"
+            "`t`t`t  `${SSVD UniqueIDs} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\$__DirectoryForDscConfigs\CliXmls\SSVD UniqueIDs.clixml$([System.Char]34)`n"
+            "`t`t`t`n"
             "`t`t`t  `${Physical Disks for Pooling} = Get-PhysicalDisk | Where-Object -FilterScript {`n"
             "`t`t`t    `${SSVD UniqueIDs} -contains `$_.UniqueId -and $([System.Char]96)`n"
             "`t`t`t    `$_.CanPool        -eq       `$true`n"
@@ -6887,7 +6838,8 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             "`t`t`t  }`n"
             "`t`t`t  `${Storage Pool} = New-StoragePool @InputHT`n"
             "`t`t`t`n"
-            "`t`t`t  `${Abstract Structures of Storage Spaces Virtual Disks} = Import-CliXml -Path $([System.Char]39)C:\Windows\Setup\Scripts\Abstract Structures of Storage Spaces Virtual Disks.clixml$([System.Char]39)`n"
+            "`t`t`t  #`${Abstract Structures of Storage Spaces Virtual Disks} = Import-CliXml -Path $([System.Char]39)C:\Windows\Setup\Scripts\Abstract Structures of Storage Spaces Virtual Disks.clixml$([System.Char]39)`n"
+            "`t`t`t  `${Abstract Structures of Storage Spaces Virtual Disks} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\$__DirectoryForDscConfigs\CliXmls\Abstract Structures of Storage Spaces Virtual Disks.clixml$([System.Char]34)`n"
             "`t`t`t  foreach (`${Abstract Structure of Storage Spaces Virtual Disk} in `${Abstract Structures of Storage Spaces Virtual Disks}) {`n"
             "`t`t`t    `$InputHT = @{`n"
             "`t`t`t      FriendlyName            = `${Abstract Structure of Storage Spaces Virtual Disk}.FriendlyName`n"
@@ -6929,16 +6881,21 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             "`t`t`t    }`n"
             "`t`t`t  }`n"
             "`t`t`t`n"
-            "`t`t`t  Restart-Computer`n"
+            "`t`t`t  Copy-Item -Path $([System.Char]34)`$env:SystemDrive\$__DirectoryForDscConfigs$([System.Char]34) -Destination $([System.Char]34)`${DSC Alpha Volume Drive Letter}\$([System.Char]34) -Verbose`n"
             "`t`t`t}`n"
             "`t`t"
             #endregion
+
             { # ConvertTo-HereStringCompatible -esq 12 |
               & {
-                ${OS-level non-system disks} = Import-CliXml -Path 'C:\Windows\Setup\Scripts\OS-level non-system disks.clixml'
-                ${OS-level non-system disks in SSVD} = ${OS-level non-system disks} | Where-Object -FilterScript {$_.'Storage Resiliency Reference' -eq [StorageResiliencyReference]::SSVD}
-                ${SSVD UniqueID .txt File Paths} = ${OS-level non-system disks in SSVD}.'Text File with UniqueId'.DestinationPath
-                ${SSVD UniqueIDs} = Get-Content -Path ${SSVD UniqueID .txt File Paths}
+                #. "$PSHOME\Class Definitions\Storage Spaces-Pooled Storage and Virtual Physical Disks.ps1"
+                #${OS-level non-system disks} = Import-CliXml -Path 'C:\Windows\Setup\Scripts\CliXmls\OS-level non-system disks.clixml'
+                #${OS-level non-system disks} = Import-CliXml -Path "$env:SystemDrive\$__DirectoryForDscConfigs\CliXmls\OS-level non-system disks.clixml"
+                #${OS-level non-system disks in SSVD} = ${OS-level non-system disks} | Where-Object -FilterScript {$_.'Storage Resiliency Reference' -eq [StorageResiliencyReference]::SSVD}
+                #${SSVD UniqueID .txt File Paths} = ${OS-level non-system disks in SSVD}.'Text File with UniqueId'.DestinationPath
+                #${SSVD UniqueIDs} = Get-Content -Path ${SSVD UniqueID .txt File Paths}
+                ${SSVD UniqueIDs} = Import-CliXml -Path "$env:SystemDrive\$__DirectoryForDscConfigs\CliXmls\SSVD UniqueIDs.clixml"
+
                 ${Physical Disks for Pooling} = Get-PhysicalDisk | Where-Object -FilterScript {
                   ${SSVD UniqueIDs} -contains $_.UniqueId -and `
                   $_.CanPool        -eq       $true
@@ -6956,7 +6913,8 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                 }
                 ${Storage Pool} = New-StoragePool @InputHT
 
-                ${Abstract Structures of Storage Spaces Virtual Disks} = Import-CliXml -Path 'C:\Windows\Setup\Scripts\Abstract Structures of Storage Spaces Virtual Disks.clixml'
+                #${Abstract Structures of Storage Spaces Virtual Disks} = Import-CliXml -Path 'C:\Windows\Setup\Scripts\Abstract Structures of Storage Spaces Virtual Disks.clixml'
+                ${Abstract Structures of Storage Spaces Virtual Disks} = Import-CliXml -Path "$env:SystemDrive\$__DirectoryForDscConfigs\CliXmls\Abstract Structures of Storage Spaces Virtual Disks.clixml"
                 foreach (${Abstract Structure of Storage Spaces Virtual Disk} in ${Abstract Structures of Storage Spaces Virtual Disks}) {
                   $InputHT = @{
                     FriendlyName            = ${Abstract Structure of Storage Spaces Virtual Disk}.FriendlyName
@@ -6998,15 +6956,18 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                   }
                 }
 
-                Restart-Computer
+                Copy-Item -Path "$env:SystemDrive\$__DirectoryForDscConfigs" -Destination "${DSC Alpha Volume Drive Letter}\" -Verbose
               }
             } | Out-Null
           ) -join ''
+
+            $XmlWriter.WriteStartElement('File')
+              $XmlWriter.WriteAttributeString('path','C:\Windows\Setup\Scripts\StorageSpaces1.ps1')
+              $XmlWriter.WriteString(${File StorageSpaces1.ps1 Here-String})
+            $XmlWriter.WriteEndElement()
         }
       }
       #endregion
-
-
     $XmlWriter.WriteEndElement()
     #endregion
 
@@ -7494,13 +7455,13 @@ Configuration $InstanceName {
     . "${.s}\WinRM Part 2-HTTPS-Protected PowerShell Remoting.ps1"
     . "${.s}\Update %ComputerNam3% with the 'xComputer' DSC Resource (provided by xComputerManagement).ps1"
     . "${.s}\Reboot after ComputerName Update.ps1"
+    . "${.s}\Windows ADK 2026-09-Offline Installation.ps1"
     . "${.s}\VLAN Settings on Abstraction-based Network Adapter Connecting Parent Partition to Internal vSwitch.ps1"
     . "${.s}\Network Refined v2-Abstraction-based Network Adapters ONLY.ps1"
     . "${.s}\Hypervisor Config without Live Migration on UnClustered Hyper-V Host.ps1"
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
-    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version Q).ps1"
-    #  ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #  ${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #  ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = $RootCAServerCname;         . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -7575,7 +7536,6 @@ ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
 $ts = ${time_end Compile-Sign-Publish-Enact} - ${time_begin Compile-Sign-Publish-Enact}; Write-Host -Object "`tCompile-Sign-Publish-Enact $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 #endregion
 #endregion
-
 
 #region | Configuration |
 Configuration $InstanceName {
@@ -7643,13 +7603,13 @@ Configuration $InstanceName {
     . "${.s}\WinRM Part 2-HTTPS-Protected PowerShell Remoting.ps1"
     . "${.s}\Update %ComputerNam3% with the 'xComputer' DSC Resource (provided by xComputerManagement).ps1"
     . "${.s}\Reboot after ComputerName Update.ps1"
+    . "${.s}\Windows ADK 2026-09-Offline Installation.ps1"
     . "${.s}\VLAN Settings on Abstraction-based Network Adapter Connecting Parent Partition to Internal vSwitch.ps1"
     . "${.s}\Network Refined v2-Abstraction-based Network Adapters ONLY.ps1"
     . "${.s}\Hypervisor Config without Live Migration on UnClustered Hyper-V Host.ps1"
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
-    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version Q).ps1"
-    #  ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #  ${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #  ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = $RootCAServerCname;         . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -7725,10 +7685,153 @@ $ts = ${time_end Compile-Sign-Publish-Enact} - ${time_begin Compile-Sign-Publish
 #endregion
 #endregion
 
-
-
-
-
+#region | Configuration |
+Configuration $InstanceName {
+  #region | Import DSC Resources into the Configuration Document |
+  Import-DscResource -ModuleName 'PSDesiredStateConfiguration'  -ModuleVersion 1.1
+  Import-DscResource -ModuleName 'xPSDesiredStateConfiguration' -ModuleVersion 9.2.2
+  Import-DscResource -ModuleName 'AdHocInstantAdcsDsc'          -ModuleVersion 0.4.0
+  Import-DscResource -ModuleName 'ComputerManagementDsc'        -ModuleVersion 10.0.1
+  Import-DscResource -ModuleName 'CertificateDsc'               -ModuleVersion 6.1.0
+  Import-DscResource -ModuleName 'WSManDsc'                     -ModuleVersion 4.0.0
+  Import-DscResource -ModuleName 'NetworkingDsc'                -ModuleVersion 9.1.1
+  Import-DscResource -ModuleName 'xCIMSecurity'                 -ModuleVersion 1.0.0.1
+  Import-DscResource -ModuleName 'StorageDsc'                   -ModuleVersion 6.1.0
+  Import-DscResource -ModuleName 'xComputerManagement'          -ModuleVersion 4.1.0.0
+  Import-DscResource -ModuleName 'xPendingReboot'               -ModuleVersion 0.4.0.0
+  Import-DscResource -ModuleName 'HyperVDsc'                    -ModuleVersion 4.0.0
+  Import-DscResource -ModuleName 'cHyper-V'                     -ModuleVersion 3.0.0.0
+  #endregion
+  Node $AllNodes.Where({
+    $_.Life          -eq $true                -and `
+    $_.SuperEmpire   -eq 'Microsoft'          -and `
+    $_.Empire        -eq 'PM'                 -and `
+    $_.SubEmpire     -eq 'Windows Server'     -and `
+    $_.SuperDominion -match '^Yes'            -and `
+    $_.Dominion      -eq 'Hyper-V'            -and `
+    $_.Kingdom       -eq 'Non-HA'             -and `
+    $_.Species       -eq 'Primordial Hyper-V Host'
+  }).NodeName {
+    #region | Always Mandatory |
+    . "${.s}\IL-System\Local Accounts and Group Membership with System account.ps1"
+    . "${.s}\Security Logging PowerShell 5.1-Strict.ps1"
+    . "${.s}\Event Logs-Activate Channels of Microsoft-Windows-Dsc Provider.ps1"
+    #endregion
+    #region |  |
+    . "${.s}\Enable BuiltIn Administrator on instances of Desktop Experience.ps1"
+    . "${.s}\Environment Variable Definitions.ps1"
+    . "${.s}\Directory Tree inside DSC_CFG_ROOT.ps1"
+    . "${.s}\Preboots Directory Set on DSC Authoring Station.ps1"
+    . "${.s}\One-time Write of VM Switch UUID.ps1"
+    . "${.s}\One-time Selection of Mac Address Space (8 bits) and New Random %ComputerNames%.ps1"
+    . "${.s}\File-based Predefined non-Random Variables.ps1"
+    . "${.s}\WinRM Part 1-WS-Man Client Config, WinRM Windows Service, WS-Man Service Settings.ps1"
+    . "${.s}\NVMe Native Support on Server 2025-Enable.ps1"
+    . "${.s}\UAC (User Account Control) on instances of Desktop Experience.ps1"
+    . "${.s}\Power Plan on instances of Desktop Experience.ps1"
+    . "${.s}\Time Zone via DSC + System Time via GPO.ps1"
+    . "${.s}\Execution Policy-Multiple Scopes.ps1"
+    . "${.s}\Ransomware Deployment Protocol (RDP).ps1"
+    . "${.s}\IE Enhanced Security Configuration on instances of Desktop Experience.ps1"
+    . "${.s}\Catalog of pre-PKI X.509v3 Certificates.ps1"
+    . "${.s}\One-time Write of VLAN Title and New Random VLAN ID.ps1"
+    . "${.s}\MAC Address Set v3 on Unclustered Hyper-V Host.ps1"
+    #. "${.s}\Immutable IPv4 Reservations.ps1" # ---> For the rare case when a predefined (non-random) IPv4 address is required, like a DNS Forwarder that's on a device not under DSC management.
+    . "${.s}\Sample Without Replacement Random IPv4 Addresses to Ensure Uniqueness Revision 2.ps1"
+    . "${.s}\Firewall-Allow Inbound HTTPS-secured WinRM.ps1"
+    . "${.s}\Permissions Entries of WMI Namespaces on Remote Machines.ps1"
+    . "${.s}\Non-System .vhdx File-System Objects.ps1"
+    . "${.s}\Windows Features, Roles, and Role Services-! Blank DependsOn.ps1"
+    #endregion
+    #region | This unusual order is INTENTIONAL |
+    . "${.s}\Accumulated System VHDX Cascades.ps1"
+    #. "${.s}\VHDX Excluded from Storage Spaces Virtual Disk participation-DSC Configuration Root.ps1" ---> Still need to implement. 
+    . "${.s}\Network Refined v2-Motherboard-connected Network Adapters ONLY.ps1"
+    . "${.s}\Virtual Switch Clade 00.ps1"
+    . "${.s}\WinRM Part 2-HTTPS-Protected PowerShell Remoting.ps1"
+    . "${.s}\Update %ComputerNam3% with the 'xComputer' DSC Resource (provided by xComputerManagement).ps1"
+    . "${.s}\Reboot after ComputerName Update.ps1"
+    . "${.s}\Windows ADK 2026-09-Offline Installation.ps1"
+    . "${.s}\VLAN Settings on Abstraction-based Network Adapter Connecting Parent Partition to Internal vSwitch.ps1"
+    . "${.s}\Network Refined v2-Abstraction-based Network Adapters ONLY.ps1"
+    . "${.s}\Hypervisor Config without Live Migration on UnClustered Hyper-V Host.ps1"
+    #endregion
+    #region | Hypervisor Config | Hyper-V VMs |
+    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #  ${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #  ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #${Cname of Net IP Interface for Managing the VM} = $RootCAServerCname;         . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${Policy CA1 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${Leaf CA1 Server Cname};   . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${Web PKI m0qap5 Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${Policy CA2 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
+    #endregion
+    #region | Integrate if/when reboot of HvH becomes necessary |
+    #. "${.s}\Windows ADK 2026-09-Archive Extraction.ps1"
+    #. "${.s}\Windows ADK 2026-09-Offline Installation.ps1"
+    #. "${.s}\WinPE 2026-09-Archive Extraction.ps1"
+    #. "${.s}\WinPE 2026-09-Offline Installation.ps1"
+    #endregion
+  }
+  Node $AllNodes.Where({
+    $_.Life          -eq $false                -and `
+    $_.SuperEmpire   -eq 'Microsoft'          -and `
+    $_.Empire        -eq 'PM'                 -and `
+    $_.SubEmpire     -eq 'Windows Server'     -and `
+    $_.SuperDominion -match '^Yes'            -and `
+    $_.Dominion      -eq 'Hyper-V'            -and `
+    $_.Kingdom       -eq 'Non-HA'             -and `
+    $_.Species       -eq 'Primordial Hyper-V Host'
+  }).NodeName {}
+}
+#endregion
+#region | Compile-Sign-Publish-Enact |
+#region | Compile |
+${time_begin Compile-Sign-Publish-Enact} = [System.DateTime]::Now
+$HT = @{
+  InstanceName      = $InstanceName
+  OutputPath        = $lcmHT['OutputPath']
+  ConfigurationData = $ConfigurationData
+  Verbose           = $true
+}
+${time_begin Compile} = [System.DateTime]::Now
+Invoke-Expression -Verbose:$true -Command "$InstanceName @HT"
+${time_end Compile} = [System.DateTime]::Now
+$ts = ${time_end Compile} - ${time_begin Compile}; Write-Host -Object "  Compile $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
+#endregion
+#region | Sign |
+$CodeSigningCert = Get-ChildItem -Path 'Cert:\LocalMachine\My\' -Recurse | Where-Object -FilterScript {
+  $_.FriendlyName -eq 'Pre-PKI Global Code Signer'
+}
+$HT = @{
+  Certificate     = $CodeSigningCert
+  FilePath        = $(
+    $ComputerName = Get-Content -Path "$Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt"
+    $lcmHT['OutputPath'] + '\' + "$ComputerName.mof"
+  )
+  IncludeChain    = 'All'
+  Confirm         = $false
+  HashAlgorithm   = ${Global CNG CHA}
+  Verbose         = $false
+}
+# Digitally sign the .MOF with the code signing cert | performed on the DSC Authoring Station |
+$sig = Set-AuthenticodeSignature @HT
+#endregion
+#region | Publish (aka, "Stage") |
+# Stage the Configuration (i.e., convert the configuration into a Pending status): 
+Publish-DscConfiguration -CN $env:ComputerName -Path $lcmHT['OutputPath'] -Force -Verbose:$true
+#endregion
+#region | Enact the Configuration |
+$Host.PrivateData.DebugForegroundColor = $(rFc)
+$Host.PrivateData.VerboseForegroundColor = $(rFc)
+${time_begin Enact} = [System.DateTime]::Now
+Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$true
+${time_end Enact} = [System.DateTime]::Now
+$ts = ${time_end Enact} - ${time_begin Enact}; Write-Host -Object "  Enact $($InstanceName): $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
+${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
+$ts = ${time_end Compile-Sign-Publish-Enact} - ${time_begin Compile-Sign-Publish-Enact}; Write-Host -Object "`tCompile-Sign-Publish-Enact $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
+#endregion
+#endregion
 
 
 
