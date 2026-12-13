@@ -1655,17 +1655,21 @@ ${usbDeployOS Disk CIM Instance} = Get-Disk | Where-Object -FilterScript {
   $_.SerialNumber -eq    ${usbDeployOS SerialNumber}
 }
 
-${Seconds to Wait for Server25 Volume} = 16
+${Mandatory Seconds to Wait for Server25 Volume} = 10
+Write-Host -Object "`n  Mandatory unconditional ${Mandatory Seconds to Wait for Server25 Volume}-second wait to avoid problems with WinPE setup on 'usbDeployOS' disk.`n" -ForegroundColor $(rFc)
+Start-Sleep ${Mandatory Seconds to Wait for Server25 Volume}
+
+${Additional Seconds to Wait for Server25 Volume} = 10
 ${Server25 Volume} = ${usbDeployOS Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
 ${Is Volume holding Server25 defined} = $null -ne ${Server25 Volume}
 if (-not ${Is Volume holding Server25 defined}) {
-  Write-Host -Object "`n  Waiting ${Seconds to Wait for Server25 Volume} seconds for the volume with label 'Server25' to be created + detected...`n"
-  Start-Sleep ${Seconds to Wait for Server25 Volume}
+  Write-Host -Object "`n  Waiting ${Additional Seconds to Wait for Server25 Volume} seconds for the volume with label 'Server25' to be created + detected...`n"
+  Start-Sleep ${Additional Seconds to Wait for Server25 Volume}
   ${Server25 Volume} = ${usbDeployOS Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
   ${Is Volume holding Server25 defined} = $null -ne ${Server25 Volume}
   if ($null -ne ${Server25 Volume}) {
-    Write-Host -Object "`n  Waiting ${Seconds to Wait for Server25 Volume} more seconds because the 'Server25' volume still hasn't been detected!`n"
-    Start-Sleep ${Seconds to Wait for Server25 Volume}
+    Write-Host -Object "`n  Waiting ${Additional Seconds to Wait for Server25 Volume} more seconds because the 'Server25' volume still hasn't been detected!`n"
+    Start-Sleep ${Additional Seconds to Wait for Server25 Volume}
     ${Server25 Volume} = ${usbDeployOS Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'IFS'} | Get-Volume
     ${Is Volume holding Server25 defined} = $null -ne ${Server25 Volume}
   }
