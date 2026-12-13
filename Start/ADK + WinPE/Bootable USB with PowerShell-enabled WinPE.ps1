@@ -39,16 +39,14 @@ ${startnet.cmd File Contents} = $(
   "wpeinit.exe`n"
   "powercfg.exe /SetActive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c`n"
   "`n"
-  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; cd X:\Scriptoids; & .\00-Confirm-Correct-Hardware.ps1; & .\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1$([System.Char]39)$([System.Char]34)`n"
-  "`n"
-  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-Confirm-Correct-Hardware.ps1$([System.Char]39)$([System.Char]34)`n"
-  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1$([System.Char]39)$([System.Char]34)`n"
-  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v1-DiskPartClean.ps1$([System.Char]39)$([System.Char]34)`n"
-  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1$([System.Char]39)$([System.Char]34)`n"
-  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1$([System.Char]39)$([System.Char]34)`n"
-  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1$([System.Char]39)$([System.Char]34)`n"
-  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\20v1-MultiDrive-Prep.ps1$([System.Char]39)$([System.Char]34)`n"
-  "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v1-x2cCopyOps.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-Confirm-Correct-Hardware.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v1-DiskPartClean.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\20v1-MultiDrive-Prep.ps1$([System.Char]39)$([System.Char]34)`n"
+  "powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v1-x2cCopyOps.ps1$([System.Char]39)$([System.Char]34)`n"
   "`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v2-DiskPartClean.ps1$([System.Char]39)$([System.Char]34)`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v2-OsDisk.ps1$([System.Char]39)$([System.Char]34)`n"
@@ -56,8 +54,8 @@ ${startnet.cmd File Contents} = $(
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)iex $([System.Char]39)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v2-x2cCopyOps.ps1$([System.Char]39)$([System.Char]34)`n"
   "`n"
   "REM powershell.exe -WindowStyle $([System.Char]34)Maximized$([System.Char]34) -Command $([System.Char]34)Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; iex $([System.Char]39)& X:\Scriptoids\28-Firmware-Level-Settings.ps1$([System.Char]39)$([System.Char]34)`n"
-  "REM bcdedit.exe /set {default} device partition=D:`n"
-  "REM wpeutil.exe reboot`n"
+  "bcdedit.exe /set {default} device partition=D:`n"
+  "wpeutil.exe reboot`n"
   "REM powershell.exe`n"
   "`t`t"
   #endregion
@@ -67,16 +65,14 @@ ${startnet.cmd File Contents} = $(
     wpeinit.exe
     powercfg.exe /SetActive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
 
-    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; cd X:\Scriptoids; & .\00-Confirm-Correct-Hardware.ps1; & .\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1'"
-
-    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-Confirm-Correct-Hardware.ps1'"
-    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1'"
-    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v1-DiskPartClean.ps1'"
-    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1'"
-    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1'"
-    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1'"
-    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\20v1-MultiDrive-Prep.ps1'"
-    REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v1-x2cCopyOps.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\00-Confirm-Correct-Hardware.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\02-MachineScopeExecPol-FwCheck-PreDiskOps.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v1-DiskPartClean.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v1-OsDiskPart1-FourPartitions.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\16v1-DismLoad-ApplyImage.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\20v1-MultiDrive-Prep.ps1'"
+    powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v1-x2cCopyOps.ps1'"
 
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\04v2-DiskPartClean.ps1'"
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\08v2-OsDisk.ps1'"
@@ -84,8 +80,8 @@ ${startnet.cmd File Contents} = $(
     REM powershell.exe -WindowStyle "Maximized" -Command "iex 'Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; & X:\Scriptoids\24v2-x2cCopyOps.ps1'"
 
     REM powershell.exe -WindowStyle "Maximized" -Command "Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process; iex '& X:\Scriptoids\28-Firmware-Level-Settings.ps1'"
-    REM bcdedit.exe /set {default} device partition=D:
-    REM wpeutil.exe reboot
+    bcdedit.exe /set {default} device partition=D:
+    wpeutil.exe reboot
     REM powershell.exe
   } | Out-Null
   #########################################-BOUNDARY-#########################################
@@ -114,10 +110,23 @@ ${00-Confirm-Correct-Hardware Command Here-String Precursor} = $(
   "    pause`n"
   "    Write-Host -Object $([System.Char]34)`n  Reattempt on the correct device.`n  Disconnect the 3 USB drives and press the ENTER key to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "    pause`n"
-  "    Stop-Computer`n"
+  "    #~#Stop-Computer`n"
   "  } else {`n"
   "    `${DANGER-THIS IS THE WRONG MACHINE} = `$false`n"
   "    Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]34) -InputObject (`${DANGER-THIS IS THE WRONG MACHINE})`n"
+  "  }`n"
+  "  # Wait for the .clixml file to be written to the X: drive`n"
+  "  while (`$true) {`n"
+  "    `${Wait Duration Seconds} = 1`n"
+  "    Write-Host -Object $([System.Char]34)Waiting `${Wait Duration Seconds} seconds before attempting to detect $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)$([System.Char]34)`n"
+  "    Start-Sleep `${Wait Duration Seconds}`n"
+  "    `${Is Signal File Present} = `$false`n"
+  "    `${Is Signal File Present} = Test-Path -Path $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "    if (`${Is Signal File Present}) {`n"
+  "      Write-Host -Object $([System.Char]34)Signal file detected.$([System.Char]34)`n"
+  "      Start-Sleep `${Wait Duration Seconds}`n"
+  "      break`n"
+  "    }`n"
   "  }`n"
   "}`n"
   "`t`t"
@@ -139,10 +148,23 @@ ${00-Confirm-Correct-Hardware Command Here-String Precursor} = $(
         pause
         Write-Host -Object "`n  Reattempt on the correct device.`n  Disconnect the 3 USB drives and press the ENTER key to execute 'Stop-Computer'."
         pause
-        Stop-Computer
+        #~#Stop-Computer
       } else {
         ${DANGER-THIS IS THE WRONG MACHINE} = $false
         Export-CliXml -Path "X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml" -InputObject (${DANGER-THIS IS THE WRONG MACHINE})
+      }
+      # Wait for the .clixml file to be written to the X: drive
+      while ($true) {
+        ${Wait Duration Seconds} = 1
+        Write-Host -Object "Waiting ${Wait Duration Seconds} seconds before attempting to detect 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'"
+        Start-Sleep ${Wait Duration Seconds}
+        ${Is Signal File Present} = $false
+        ${Is Signal File Present} = Test-Path -Path 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+        if (${Is Signal File Present}) {
+          Write-Host -Object "Signal file detected."
+          Start-Sleep ${Wait Duration Seconds}
+          break
+        }
       }
     }
   } | Out-Null
@@ -165,27 +187,34 @@ ${02-MachineScopeExecPol-FwCheck-PreDiskOps Command Here-String Precursor} = $(
   "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
   "  # (2) .clixml exists but imports to a non-Boolean value`n"
   "  # (3) .clixml exists, but imports a boolean `$true`n"
-  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
-  "  `$IsPresent = Test-Path -Path `$path`n"
-  "  if (-not `$IsPresent) {`n"
-  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "  `${Signal File Path} = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `${Is Signal File Present} = Test-Path -Path `${Signal File Path}`n"
+  "  if (`${Is Signal File Present}) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `${Signal File Path}`n"
   "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
   "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
-  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but imports to Boolean TRUE.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "        pause`n"
-  "        Stop-Computer`n"
+  "        #~#Stop-Computer`n"
   "      } else {`n"
   "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
   "      }`n"
   "    } else {`n"
-  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but does not import a boolean object.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "      pause`n"
-  "      Stop-Computer`n"
+  "      #~#Stop-Computer`n"
   "    }`n"
   "  } else {`n"
-  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed absent.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "`n"
   "    pause`n"
-  "    Stop-Computer`n"
+  "    #~#Stop-Computer`n"
   "  }`n"
   "  # Rationale for inserting above compound conditional statement into code (as `n"
   "  # opposed to referencing via script) is to avoid writing validations for the `n"
@@ -215,27 +244,34 @@ ${02-MachineScopeExecPol-FwCheck-PreDiskOps Command Here-String Precursor} = $(
       # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
       # (2) .clixml exists but imports to a non-Boolean value
       # (3) .clixml exists, but imports a boolean $true
-      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
-      $IsPresent = Test-Path -Path $path
-      if (-not $IsPresent) {
-        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+      ${Signal File Path} = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      ${Is Signal File Present} = Test-Path -Path ${Signal File Path}
+      if (${Is Signal File Present}) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path ${Signal File Path}
         if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
           if (${DANGER-THIS IS THE WRONG MACHINE}) {
-            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            Write-Host -Object "File '${Signal File Path}' confirmed present but imports to Boolean TRUE."
+            Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+            Write-Host -Object "Press Enter to execute 'Stop-Computer'."
             pause
-            Stop-Computer
+            #~#Stop-Computer
           } else {
             Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
           }
         } else {
-          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          Write-Host -Object "File '${Signal File Path}' confirmed present but does not import a boolean object."
+          Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+          Write-Host -Object "Press Enter to execute 'Stop-Computer'."
           pause
-          Stop-Computer
+          #~#Stop-Computer
         }
       } else {
-        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        Write-Host -Object "File '${Signal File Path}' confirmed absent."
+        Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+        Write-Host -Object "Press Enter to execute 'Stop-Computer'."
+
         pause
-        Stop-Computer
+        #~#Stop-Computer
       }
       # Rationale for inserting above compound conditional statement into code (as 
       # opposed to referencing via script) is to avoid writing validations for the 
@@ -274,27 +310,34 @@ ${04v1-DiskPartClean Command Here-String Precursor} = $(
   "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
   "  # (2) .clixml exists but imports to a non-Boolean value`n"
   "  # (3) .clixml exists, but imports a boolean `$true`n"
-  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
-  "  `$IsPresent = Test-Path -Path `$path`n"
-  "  if (-not `$IsPresent) {`n"
-  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "  `${Signal File Path} = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `${Is Signal File Present} = Test-Path -Path `${Signal File Path}`n"
+  "  if (`${Is Signal File Present}) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `${Signal File Path}`n"
   "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
   "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
-  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but imports to Boolean TRUE.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "        pause`n"
-  "        Stop-Computer`n"
+  "        #~#Stop-Computer`n"
   "      } else {`n"
   "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
   "      }`n"
   "    } else {`n"
-  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but does not import a boolean object.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "      pause`n"
-  "      Stop-Computer`n"
+  "      #~#Stop-Computer`n"
   "    }`n"
   "  } else {`n"
-  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed absent.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "`n"
   "    pause`n"
-  "    Stop-Computer`n"
+  "    #~#Stop-Computer`n"
   "  }`n"
   "  # Rationale for inserting above compound conditional statement into code (as `n"
   "  # opposed to referencing via script) is to avoid writing validations for the `n"
@@ -339,27 +382,34 @@ ${04v1-DiskPartClean Command Here-String Precursor} = $(
       # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
       # (2) .clixml exists but imports to a non-Boolean value
       # (3) .clixml exists, but imports a boolean $true
-      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
-      $IsPresent = Test-Path -Path $path
-      if (-not $IsPresent) {
-        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+      ${Signal File Path} = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      ${Is Signal File Present} = Test-Path -Path ${Signal File Path}
+      if (${Is Signal File Present}) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path ${Signal File Path}
         if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
           if (${DANGER-THIS IS THE WRONG MACHINE}) {
-            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            Write-Host -Object "File '${Signal File Path}' confirmed present but imports to Boolean TRUE."
+            Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+            Write-Host -Object "Press Enter to execute 'Stop-Computer'."
             pause
-            Stop-Computer
+            #~#Stop-Computer
           } else {
             Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
           }
         } else {
-          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          Write-Host -Object "File '${Signal File Path}' confirmed present but does not import a boolean object."
+          Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+          Write-Host -Object "Press Enter to execute 'Stop-Computer'."
           pause
-          Stop-Computer
+          #~#Stop-Computer
         }
       } else {
-        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        Write-Host -Object "File '${Signal File Path}' confirmed absent."
+        Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+        Write-Host -Object "Press Enter to execute 'Stop-Computer'."
+
         pause
-        Stop-Computer
+        #~#Stop-Computer
       }
       # Rationale for inserting above compound conditional statement into code (as 
       # opposed to referencing via script) is to avoid writing validations for the 
@@ -413,27 +463,34 @@ ${08v1-OsDiskPart1-FourPartitions Command Here-String Precursor} = $(
   "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
   "  # (2) .clixml exists but imports to a non-Boolean value`n"
   "  # (3) .clixml exists, but imports a boolean `$true`n"
-  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
-  "  `$IsPresent = Test-Path -Path `$path`n"
-  "  if (-not `$IsPresent) {`n"
-  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "  `${Signal File Path} = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `${Is Signal File Present} = Test-Path -Path `${Signal File Path}`n"
+  "  if (`${Is Signal File Present}) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `${Signal File Path}`n"
   "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
   "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
-  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but imports to Boolean TRUE.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "        pause`n"
-  "        Stop-Computer`n"
+  "        #~#Stop-Computer`n"
   "      } else {`n"
   "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
   "      }`n"
   "    } else {`n"
-  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but does not import a boolean object.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "      pause`n"
-  "      Stop-Computer`n"
+  "      #~#Stop-Computer`n"
   "    }`n"
   "  } else {`n"
-  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed absent.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "`n"
   "    pause`n"
-  "    Stop-Computer`n"
+  "    #~#Stop-Computer`n"
   "  }`n"
   "  # Rationale for inserting above compound conditional statement into code (as `n"
   "  # opposed to referencing via script) is to avoid writing validations for the `n"
@@ -536,27 +593,34 @@ ${08v1-OsDiskPart1-FourPartitions Command Here-String Precursor} = $(
       # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
       # (2) .clixml exists but imports to a non-Boolean value
       # (3) .clixml exists, but imports a boolean $true
-      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
-      $IsPresent = Test-Path -Path $path
-      if (-not $IsPresent) {
-        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+      ${Signal File Path} = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      ${Is Signal File Present} = Test-Path -Path ${Signal File Path}
+      if (${Is Signal File Present}) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path ${Signal File Path}
         if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
           if (${DANGER-THIS IS THE WRONG MACHINE}) {
-            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            Write-Host -Object "File '${Signal File Path}' confirmed present but imports to Boolean TRUE."
+            Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+            Write-Host -Object "Press Enter to execute 'Stop-Computer'."
             pause
-            Stop-Computer
+            #~#Stop-Computer
           } else {
             Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
           }
         } else {
-          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          Write-Host -Object "File '${Signal File Path}' confirmed present but does not import a boolean object."
+          Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+          Write-Host -Object "Press Enter to execute 'Stop-Computer'."
           pause
-          Stop-Computer
+          #~#Stop-Computer
         }
       } else {
-        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        Write-Host -Object "File '${Signal File Path}' confirmed absent."
+        Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+        Write-Host -Object "Press Enter to execute 'Stop-Computer'."
+
         pause
-        Stop-Computer
+        #~#Stop-Computer
       }
       # Rationale for inserting above compound conditional statement into code (as 
       # opposed to referencing via script) is to avoid writing validations for the 
@@ -668,27 +732,34 @@ ${12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes Command Here-String Precurs
   "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
   "  # (2) .clixml exists but imports to a non-Boolean value`n"
   "  # (3) .clixml exists, but imports a boolean `$true`n"
-  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
-  "  `$IsPresent = Test-Path -Path `$path`n"
-  "  if (-not `$IsPresent) {`n"
-  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "  `${Signal File Path} = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `${Is Signal File Present} = Test-Path -Path `${Signal File Path}`n"
+  "  if (`${Is Signal File Present}) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `${Signal File Path}`n"
   "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
   "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
-  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but imports to Boolean TRUE.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "        pause`n"
-  "        Stop-Computer`n"
+  "        #~#Stop-Computer`n"
   "      } else {`n"
   "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
   "      }`n"
   "    } else {`n"
-  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but does not import a boolean object.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "      pause`n"
-  "      Stop-Computer`n"
+  "      #~#Stop-Computer`n"
   "    }`n"
   "  } else {`n"
-  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed absent.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "`n"
   "    pause`n"
-  "    Stop-Computer`n"
+  "    #~#Stop-Computer`n"
   "  }`n"
   "  # Rationale for inserting above compound conditional statement into code (as `n"
   "  # opposed to referencing via script) is to avoid writing validations for the `n"
@@ -743,27 +814,34 @@ ${12v1-OsDiskPart2-Recovery-Partition-GPT-Attributes Command Here-String Precurs
       # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
       # (2) .clixml exists but imports to a non-Boolean value
       # (3) .clixml exists, but imports a boolean $true
-      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
-      $IsPresent = Test-Path -Path $path
-      if (-not $IsPresent) {
-        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+      ${Signal File Path} = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      ${Is Signal File Present} = Test-Path -Path ${Signal File Path}
+      if (${Is Signal File Present}) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path ${Signal File Path}
         if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
           if (${DANGER-THIS IS THE WRONG MACHINE}) {
-            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            Write-Host -Object "File '${Signal File Path}' confirmed present but imports to Boolean TRUE."
+            Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+            Write-Host -Object "Press Enter to execute 'Stop-Computer'."
             pause
-            Stop-Computer
+            #~#Stop-Computer
           } else {
             Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
           }
         } else {
-          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          Write-Host -Object "File '${Signal File Path}' confirmed present but does not import a boolean object."
+          Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+          Write-Host -Object "Press Enter to execute 'Stop-Computer'."
           pause
-          Stop-Computer
+          #~#Stop-Computer
         }
       } else {
-        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        Write-Host -Object "File '${Signal File Path}' confirmed absent."
+        Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+        Write-Host -Object "Press Enter to execute 'Stop-Computer'."
+
         pause
-        Stop-Computer
+        #~#Stop-Computer
       }
       # Rationale for inserting above compound conditional statement into code (as 
       # opposed to referencing via script) is to avoid writing validations for the 
@@ -827,27 +905,34 @@ ${16v1-DismLoad-ApplyImage Command Here-String Precursor} = $(
   "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
   "  # (2) .clixml exists but imports to a non-Boolean value`n"
   "  # (3) .clixml exists, but imports a boolean `$true`n"
-  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
-  "  `$IsPresent = Test-Path -Path `$path`n"
-  "  if (-not `$IsPresent) {`n"
-  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "  `${Signal File Path} = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `${Is Signal File Present} = Test-Path -Path `${Signal File Path}`n"
+  "  if (`${Is Signal File Present}) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `${Signal File Path}`n"
   "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
   "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
-  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but imports to Boolean TRUE.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "        pause`n"
-  "        Stop-Computer`n"
+  "        #~#Stop-Computer`n"
   "      } else {`n"
   "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
   "      }`n"
   "    } else {`n"
-  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but does not import a boolean object.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "      pause`n"
-  "      Stop-Computer`n"
+  "      #~#Stop-Computer`n"
   "    }`n"
   "  } else {`n"
-  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed absent.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "`n"
   "    pause`n"
-  "    Stop-Computer`n"
+  "    #~#Stop-Computer`n"
   "  }`n"
   "  # Rationale for inserting above compound conditional statement into code (as `n"
   "  # opposed to referencing via script) is to avoid writing validations for the `n"
@@ -956,27 +1041,34 @@ ${16v1-DismLoad-ApplyImage Command Here-String Precursor} = $(
       # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
       # (2) .clixml exists but imports to a non-Boolean value
       # (3) .clixml exists, but imports a boolean $true
-      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
-      $IsPresent = Test-Path -Path $path
-      if (-not $IsPresent) {
-        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+      ${Signal File Path} = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      ${Is Signal File Present} = Test-Path -Path ${Signal File Path}
+      if (${Is Signal File Present}) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path ${Signal File Path}
         if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
           if (${DANGER-THIS IS THE WRONG MACHINE}) {
-            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            Write-Host -Object "File '${Signal File Path}' confirmed present but imports to Boolean TRUE."
+            Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+            Write-Host -Object "Press Enter to execute 'Stop-Computer'."
             pause
-            Stop-Computer
+            #~#Stop-Computer
           } else {
             Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
           }
         } else {
-          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          Write-Host -Object "File '${Signal File Path}' confirmed present but does not import a boolean object."
+          Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+          Write-Host -Object "Press Enter to execute 'Stop-Computer'."
           pause
-          Stop-Computer
+          #~#Stop-Computer
         }
       } else {
-        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        Write-Host -Object "File '${Signal File Path}' confirmed absent."
+        Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+        Write-Host -Object "Press Enter to execute 'Stop-Computer'."
+
         pause
-        Stop-Computer
+        #~#Stop-Computer
       }
       # Rationale for inserting above compound conditional statement into code (as 
       # opposed to referencing via script) is to avoid writing validations for the 
@@ -1094,27 +1186,34 @@ ${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
   "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
   "  # (2) .clixml exists but imports to a non-Boolean value`n"
   "  # (3) .clixml exists, but imports a boolean `$true`n"
-  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
-  "  `$IsPresent = Test-Path -Path `$path`n"
-  "  if (-not `$IsPresent) {`n"
-  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "  `${Signal File Path} = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `${Is Signal File Present} = Test-Path -Path `${Signal File Path}`n"
+  "  if (`${Is Signal File Present}) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `${Signal File Path}`n"
   "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
   "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
-  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but imports to Boolean TRUE.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "        pause`n"
-  "        Stop-Computer`n"
+  "        #~#Stop-Computer`n"
   "      } else {`n"
   "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
   "      }`n"
   "    } else {`n"
-  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but does not import a boolean object.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "      pause`n"
-  "      Stop-Computer`n"
+  "      #~#Stop-Computer`n"
   "    }`n"
   "  } else {`n"
-  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed absent.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "`n"
   "    pause`n"
-  "    Stop-Computer`n"
+  "    #~#Stop-Computer`n"
   "  }`n"
   "  # Rationale for inserting above compound conditional statement into code (as `n"
   "  # opposed to referencing via script) is to avoid writing validations for the `n"
@@ -1293,27 +1392,34 @@ ${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
       # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
       # (2) .clixml exists but imports to a non-Boolean value
       # (3) .clixml exists, but imports a boolean $true
-      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
-      $IsPresent = Test-Path -Path $path
-      if (-not $IsPresent) {
-        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+      ${Signal File Path} = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      ${Is Signal File Present} = Test-Path -Path ${Signal File Path}
+      if (${Is Signal File Present}) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path ${Signal File Path}
         if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
           if (${DANGER-THIS IS THE WRONG MACHINE}) {
-            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            Write-Host -Object "File '${Signal File Path}' confirmed present but imports to Boolean TRUE."
+            Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+            Write-Host -Object "Press Enter to execute 'Stop-Computer'."
             pause
-            Stop-Computer
+            #~#Stop-Computer
           } else {
             Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
           }
         } else {
-          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          Write-Host -Object "File '${Signal File Path}' confirmed present but does not import a boolean object."
+          Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+          Write-Host -Object "Press Enter to execute 'Stop-Computer'."
           pause
-          Stop-Computer
+          #~#Stop-Computer
         }
       } else {
-        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        Write-Host -Object "File '${Signal File Path}' confirmed absent."
+        Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+        Write-Host -Object "Press Enter to execute 'Stop-Computer'."
+
         pause
-        Stop-Computer
+        #~#Stop-Computer
       }
       # Rationale for inserting above compound conditional statement into code (as 
       # opposed to referencing via script) is to avoid writing validations for the 
@@ -1501,27 +1607,34 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
   "  # (2) .clixml exists but imports to a non-Boolean value`n"
   "  # (3) .clixml exists, but imports a boolean `$true`n"
-  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
-  "  `$IsPresent = Test-Path -Path `$path`n"
-  "  if (-not `$IsPresent) {`n"
-  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "  `${Signal File Path} = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `${Is Signal File Present} = Test-Path -Path `${Signal File Path}`n"
+  "  if (`${Is Signal File Present}) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `${Signal File Path}`n"
   "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
   "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
-  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but imports to Boolean TRUE.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "        pause`n"
-  "        Stop-Computer`n"
+  "        #~#Stop-Computer`n"
   "      } else {`n"
   "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
   "      }`n"
   "    } else {`n"
-  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but does not import a boolean object.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "      pause`n"
-  "      Stop-Computer`n"
+  "      #~#Stop-Computer`n"
   "    }`n"
   "  } else {`n"
-  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed absent.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "`n"
   "    pause`n"
-  "    Stop-Computer`n"
+  "    #~#Stop-Computer`n"
   "  }`n"
   "  # Rationale for inserting above compound conditional statement into code (as `n"
   "  # opposed to referencing via script) is to avoid writing validations for the `n"
@@ -1902,27 +2015,34 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
       # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
       # (2) .clixml exists but imports to a non-Boolean value
       # (3) .clixml exists, but imports a boolean $true
-      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
-      $IsPresent = Test-Path -Path $path
-      if (-not $IsPresent) {
-        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+      ${Signal File Path} = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      ${Is Signal File Present} = Test-Path -Path ${Signal File Path}
+      if (${Is Signal File Present}) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path ${Signal File Path}
         if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
           if (${DANGER-THIS IS THE WRONG MACHINE}) {
-            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            Write-Host -Object "File '${Signal File Path}' confirmed present but imports to Boolean TRUE."
+            Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+            Write-Host -Object "Press Enter to execute 'Stop-Computer'."
             pause
-            Stop-Computer
+            #~#Stop-Computer
           } else {
             Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
           }
         } else {
-          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          Write-Host -Object "File '${Signal File Path}' confirmed present but does not import a boolean object."
+          Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+          Write-Host -Object "Press Enter to execute 'Stop-Computer'."
           pause
-          Stop-Computer
+          #~#Stop-Computer
         }
       } else {
-        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        Write-Host -Object "File '${Signal File Path}' confirmed absent."
+        Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+        Write-Host -Object "Press Enter to execute 'Stop-Computer'."
+
         pause
-        Stop-Computer
+        #~#Stop-Computer
       }
       # Rationale for inserting above compound conditional statement into code (as 
       # opposed to referencing via script) is to avoid writing validations for the 
@@ -2406,27 +2526,34 @@ ${04v2-DiskPartClean Command Here-String Precursor} = $(
       # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
       # (2) .clixml exists but imports to a non-Boolean value
       # (3) .clixml exists, but imports a boolean $true
-      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
-      $IsPresent = Test-Path -Path $path
-      if (-not $IsPresent) {
-        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+      ${Signal File Path} = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      ${Is Signal File Present} = Test-Path -Path ${Signal File Path}
+      if (${Is Signal File Present}) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path ${Signal File Path}
         if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
           if (${DANGER-THIS IS THE WRONG MACHINE}) {
-            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            Write-Host -Object "File '${Signal File Path}' confirmed present but imports to Boolean TRUE."
+            Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+            Write-Host -Object "Press Enter to execute 'Stop-Computer'."
             pause
-            Stop-Computer
+            #~#Stop-Computer
           } else {
             Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
           }
         } else {
-          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          Write-Host -Object "File '${Signal File Path}' confirmed present but does not import a boolean object."
+          Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+          Write-Host -Object "Press Enter to execute 'Stop-Computer'."
           pause
-          Stop-Computer
+          #~#Stop-Computer
         }
       } else {
-        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        Write-Host -Object "File '${Signal File Path}' confirmed absent."
+        Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+        Write-Host -Object "Press Enter to execute 'Stop-Computer'."
+
         pause
-        Stop-Computer
+        #~#Stop-Computer
       }
       # Rationale for inserting above compound conditional statement into code (as 
       # opposed to referencing via script) is to avoid writing validations for the 
@@ -2616,27 +2743,34 @@ ${08v2-OsDisk Command Here-String Precursor} = $(
       # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
       # (2) .clixml exists but imports to a non-Boolean value
       # (3) .clixml exists, but imports a boolean $true
-      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
-      $IsPresent = Test-Path -Path $path
-      if (-not $IsPresent) {
-        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+      ${Signal File Path} = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      ${Is Signal File Present} = Test-Path -Path ${Signal File Path}
+      if (${Is Signal File Present}) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path ${Signal File Path}
         if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
           if (${DANGER-THIS IS THE WRONG MACHINE}) {
-            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            Write-Host -Object "File '${Signal File Path}' confirmed present but imports to Boolean TRUE."
+            Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+            Write-Host -Object "Press Enter to execute 'Stop-Computer'."
             pause
-            Stop-Computer
+            #~#Stop-Computer
           } else {
             Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
           }
         } else {
-          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          Write-Host -Object "File '${Signal File Path}' confirmed present but does not import a boolean object."
+          Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+          Write-Host -Object "Press Enter to execute 'Stop-Computer'."
           pause
-          Stop-Computer
+          #~#Stop-Computer
         }
       } else {
-        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        Write-Host -Object "File '${Signal File Path}' confirmed absent."
+        Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+        Write-Host -Object "Press Enter to execute 'Stop-Computer'."
+
         pause
-        Stop-Computer
+        #~#Stop-Computer
       }
       # Rationale for inserting above compound conditional statement into code (as 
       # opposed to referencing via script) is to avoid writing validations for the 
@@ -2824,27 +2958,34 @@ ${16v2-DismLoad-ApplyImage Command Here-String Precursor} = $(
       # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
       # (2) .clixml exists but imports to a non-Boolean value
       # (3) .clixml exists, but imports a boolean $true
-      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
-      $IsPresent = Test-Path -Path $path
-      if (-not $IsPresent) {
-        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+      ${Signal File Path} = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      ${Is Signal File Present} = Test-Path -Path ${Signal File Path}
+      if (${Is Signal File Present}) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path ${Signal File Path}
         if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
           if (${DANGER-THIS IS THE WRONG MACHINE}) {
-            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            Write-Host -Object "File '${Signal File Path}' confirmed present but imports to Boolean TRUE."
+            Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+            Write-Host -Object "Press Enter to execute 'Stop-Computer'."
             pause
-            Stop-Computer
+            #~#Stop-Computer
           } else {
             Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
           }
         } else {
-          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          Write-Host -Object "File '${Signal File Path}' confirmed present but does not import a boolean object."
+          Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+          Write-Host -Object "Press Enter to execute 'Stop-Computer'."
           pause
-          Stop-Computer
+          #~#Stop-Computer
         }
       } else {
-        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        Write-Host -Object "File '${Signal File Path}' confirmed absent."
+        Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+        Write-Host -Object "Press Enter to execute 'Stop-Computer'."
+
         pause
-        Stop-Computer
+        #~#Stop-Computer
       }
       # Rationale for inserting above compound conditional statement into code (as 
       # opposed to referencing via script) is to avoid writing validations for the 
@@ -3308,27 +3449,34 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
       # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
       # (2) .clixml exists but imports to a non-Boolean value
       # (3) .clixml exists, but imports a boolean $true
-      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
-      $IsPresent = Test-Path -Path $path
-      if (-not $IsPresent) {
-        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+      ${Signal File Path} = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      ${Is Signal File Present} = Test-Path -Path ${Signal File Path}
+      if (${Is Signal File Present}) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path ${Signal File Path}
         if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
           if (${DANGER-THIS IS THE WRONG MACHINE}) {
-            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            Write-Host -Object "File '${Signal File Path}' confirmed present but imports to Boolean TRUE."
+            Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+            Write-Host -Object "Press Enter to execute 'Stop-Computer'."
             pause
-            Stop-Computer
+            #~#Stop-Computer
           } else {
             Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
           }
         } else {
-          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          Write-Host -Object "File '${Signal File Path}' confirmed present but does not import a boolean object."
+          Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+          Write-Host -Object "Press Enter to execute 'Stop-Computer'."
           pause
-          Stop-Computer
+          #~#Stop-Computer
         }
       } else {
-        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        Write-Host -Object "File '${Signal File Path}' confirmed absent."
+        Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+        Write-Host -Object "Press Enter to execute 'Stop-Computer'."
+
         pause
-        Stop-Computer
+        #~#Stop-Computer
       }
       # Rationale for inserting above compound conditional statement into code (as 
       # opposed to referencing via script) is to avoid writing validations for the 
@@ -3707,27 +3855,34 @@ ${28-Firmware-Level-Settings Command Here-String Precursor} = $(
   "  # (1) File $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39) does not exist`n"
   "  # (2) .clixml exists but imports to a non-Boolean value`n"
   "  # (3) .clixml exists, but imports a boolean `$true`n"
-  "  `$path = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
-  "  `$IsPresent = Test-Path -Path `$path`n"
-  "  if (-not `$IsPresent) {`n"
-  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `$path`n"
+  "  `${Signal File Path} = $([System.Char]39)X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml$([System.Char]39)`n"
+  "  `${Is Signal File Present} = Test-Path -Path `${Signal File Path}`n"
+  "  if (`${Is Signal File Present}) {`n"
+  "    `${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path `${Signal File Path}`n"
   "    if (`${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {`n"
   "      if (`${DANGER-THIS IS THE WRONG MACHINE}) {`n"
-  "        Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but imports to ``$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but imports to Boolean TRUE.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "        Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "        pause`n"
-  "        Stop-Computer`n"
+  "        #~#Stop-Computer`n"
   "      } else {`n"
   "        Write-Host -Object $([System.Char]34)Correct hardware confirmed. Proceeding with script $([System.Char]39)`$(`$(Split-Path -Leaf `$PSCommandPath))$([System.Char]39)$([System.Char]34)`n"
   "      }`n"
   "    } else {`n"
-  "      Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed present but does not import a boolean object.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "      Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
   "      pause`n"
-  "      Stop-Computer`n"
+  "      #~#Stop-Computer`n"
   "    }`n"
   "  } else {`n"
-  "    Write-Host -Object $([System.Char]34)`n  File $([System.Char]39)`$path$([System.Char]39) confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)File $([System.Char]39)`${Signal File Path}$([System.Char]39) confirmed absent.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Remove all USB flash drives and reattempt on correct machine.$([System.Char]34)`n"
+  "    Write-Host -Object $([System.Char]34)Press Enter to execute $([System.Char]39)Stop-Computer$([System.Char]39).$([System.Char]34)`n"
+  "`n"
   "    pause`n"
-  "    Stop-Computer`n"
+  "    #~#Stop-Computer`n"
   "  }`n"
   "  # Rationale for inserting above compound conditional statement into code (as `n"
   "  # opposed to referencing via script) is to avoid writing validations for the `n"
@@ -3751,27 +3906,34 @@ ${28-Firmware-Level-Settings Command Here-String Precursor} = $(
       # (1) File 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml' does not exist
       # (2) .clixml exists but imports to a non-Boolean value
       # (3) .clixml exists, but imports a boolean $true
-      $path = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
-      $IsPresent = Test-Path -Path $path
-      if (-not $IsPresent) {
-        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path $path
+      ${Signal File Path} = 'X:\Scriptoids\DANGER-THIS IS THE WRONG MACHINE.clixml'
+      ${Is Signal File Present} = Test-Path -Path ${Signal File Path}
+      if (${Is Signal File Present}) {
+        ${DANGER-THIS IS THE WRONG MACHINE} = Import-CliXml -Path ${Signal File Path}
         if (${DANGER-THIS IS THE WRONG MACHINE} -is [System.Boolean]) {
           if (${DANGER-THIS IS THE WRONG MACHINE}) {
-            Write-Host -Object "`n  File '$path' confirmed present but imports to `$true.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+            Write-Host -Object "File '${Signal File Path}' confirmed present but imports to Boolean TRUE."
+            Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+            Write-Host -Object "Press Enter to execute 'Stop-Computer'."
             pause
-            Stop-Computer
+            #~#Stop-Computer
           } else {
             Write-Host -Object "Correct hardware confirmed. Proceeding with script '$($(Split-Path -Leaf $PSCommandPath))'"
           }
         } else {
-          Write-Host -Object "`n  File '$path' confirmed present but does not import a boolean object.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+          Write-Host -Object "File '${Signal File Path}' confirmed present but does not import a boolean object."
+          Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+          Write-Host -Object "Press Enter to execute 'Stop-Computer'."
           pause
-          Stop-Computer
+          #~#Stop-Computer
         }
       } else {
-        Write-Host -Object "`n  File '$path' confirmed absent.`n  Remove all USB flash drives and reattempt on correct machine.`n  Press Enter to execute 'Stop-Computer'."
+        Write-Host -Object "File '${Signal File Path}' confirmed absent."
+        Write-Host -Object "Remove all USB flash drives and reattempt on correct machine."
+        Write-Host -Object "Press Enter to execute 'Stop-Computer'."
+
         pause
-        Stop-Computer
+        #~#Stop-Computer
       }
       # Rationale for inserting above compound conditional statement into code (as 
       # opposed to referencing via script) is to avoid writing validations for the 
@@ -3876,7 +4038,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
   "  #endregion`n"
   "  #region | New volume for eventual Server25 |`n"
   "  # The remaining space can be NTFS. It will hold an extracted iso with setup.exe at the root. `n"
-  "  `${MBR Partition 2 on usbDeployOS Disk CIM Instance} = `${usbDeployOS Disk CIM Instance} | New-Partition -Size 17GB -AssignDriveLetter -MbrType $([System.Char]39)IFS$([System.Char]39) -Verbose:`$true`n"
+  "  `${MBR Partition 2 on usbDeployOS Disk CIM Instance} = `${usbDeployOS Disk CIM Instance} | New-Partition -Size 14GB -AssignDriveLetter -MbrType $([System.Char]39)IFS$([System.Char]39) -Verbose:`$true`n"
   "  `$NewFileSystemLabel = $([System.Char]39)Server25$([System.Char]39)`n"
   "  `${Server25 Volume on MBR Partition 2 on usbDeployOS Disk CIM Instance} = Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -DriveLetter `${MBR Partition 2 on usbDeployOS Disk CIM Instance}.DriveLetter -NewFileSystemLabel `$NewFileSystemLabel -Verbose:`$true`n"
   "  `${usbDeployOS Volume Drive Letter} = [System.String]`${Server25 Volume on MBR Partition 2 on usbDeployOS Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
@@ -4176,7 +4338,7 @@ ${Bootable USB with PowerShell-enabled WinPE Command Here-String Precursor} = $(
       #endregion
       #region | New volume for eventual Server25 |
       # The remaining space can be NTFS. It will hold an extracted iso with setup.exe at the root. 
-      ${MBR Partition 2 on usbDeployOS Disk CIM Instance} = ${usbDeployOS Disk CIM Instance} | New-Partition -Size 17GB -AssignDriveLetter -MbrType 'IFS' -Verbose:$true
+      ${MBR Partition 2 on usbDeployOS Disk CIM Instance} = ${usbDeployOS Disk CIM Instance} | New-Partition -Size 14GB -AssignDriveLetter -MbrType 'IFS' -Verbose:$true
       $NewFileSystemLabel = 'Server25'
       ${Server25 Volume on MBR Partition 2 on usbDeployOS Disk CIM Instance} = Format-Volume -FileSystem 'NTFS' -DriveLetter ${MBR Partition 2 on usbDeployOS Disk CIM Instance}.DriveLetter -NewFileSystemLabel $NewFileSystemLabel -Verbose:$true
       ${usbDeployOS Volume Drive Letter} = [System.String]${Server25 Volume on MBR Partition 2 on usbDeployOS Disk CIM Instance}.DriveLetter + ':'
