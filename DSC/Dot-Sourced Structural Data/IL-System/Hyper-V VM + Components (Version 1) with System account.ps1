@@ -42,7 +42,6 @@ if ($null -ne ${Virtual Hardware}) {
     if ($null -ne ${Hyper-V VM Signal}) { # If the Hyper-V VM has already been spun up (at time of MOF compilation) connect virtual SCSI controllers + associated VM Hard Disk Drives |
       #region | VM SCSI Controllers | The VMScsiController resource has been a problem for a long time (https://github.com/dsccommunity/HyperVDsc/issues/186) |
       ${VM SCSI Controller Index Set} = ${Virtual Hardware}.'Non-System Virtual Disks'.VMHardDiskDrive.ControllerNumber | Sort-Object | Get-Unique
-
       foreach (${VM SCSI Controller Index} in ${VM SCSI Controller Index Set}) {
         #region | SIGNAL | Variable 'VM SCSI Controller' referencing $null means the virtual iSCSI controller with that ControllerNumber is ABSENT |
         $_Var_Name = 'VM SCSI Controller'
@@ -50,8 +49,12 @@ if ($null -ne ${Virtual Hardware}) {
         Set-Variable -Name $_Var_Name -Value $(
           Get-VMScsiController -VMName (${Hyper-V Virtual Machine}.Name) -ControllerNumber (${VM SCSI Controller Index}) -ErrorAction 'SilentlyContinue'
         )
+        ${Is the Virtual SCSI Controller attached at Time of MOF Compilation?} = $null -ne ${VM SCSI Controller}
         #endregion
-        if (${VM SCSI Controller} -eq $null) {
+        if (
+          #${VM SCSI Controller} -eq $null
+          -not ${Is the Virtual SCSI Controller attached at Time of MOF Compilation?}
+        ) {
           <#
             start msedge.exe 'https://github.com/dsccommunity/HyperVDsc/wiki/VMScsiController'
             Get-DscResourceProperty.ps1 -ModuleName 'HyperVDsc' -ResourceName 'VMScsiController' | Set-Clipboard
@@ -63,7 +66,7 @@ if ($null -ne ${Virtual Hardware}) {
             RestartIfNeeded      False     False Boolean         {}
             Ensure               False     False String          {Present | Absent}
             PsDscRunAsCredentia1 False     False MSFT_Credential {}
-            #DependsOn            False     False StringArray     {}
+            DependsOn            False     False StringArray     {}
           #>
 
           VMScsiController "VMScsiController $(${VM SCSI Controller Index}) ${Cname of Net IP Interface for Managing the VM}" {
@@ -72,7 +75,7 @@ if ($null -ne ${Virtual Hardware}) {
             RestartIfNeeded             =       [System.Boolean]$true
             Ensure                      =       [System.String]'Present'
             #PsDscRunAsCredential       =       [PSCredential]${Hyper-V Virtual Machine}.PsDscRunAsCredential
-            #DependsOn                   =       ${Dependencys Copy Non-System Virtual Disk Files to Virtual Hard Disk Directory} # <--- Defined at 'Non-System .vhdx File-System Objects.ps1'
+            DependsOn                   =       ${Dependencys Copy Non-System Virtual Disk Files to Virtual Hard Disk Directory} # <--- Defined at 'Non-System .vhdx File-System Objects.ps1'
           }
         }
       }
@@ -80,6 +83,7 @@ if ($null -ne ${Virtual Hardware}) {
       #region | Non-System Disks | Connect Virtual Hard Disk (VHD) files of filetype .vhdx to virtual machine as VM Hard Disk Drives |
       ${Non-System Virtual Disks} =  ${Virtual Hardware}.'Non-System Virtual Disks'
       if ($null -ne ${Non-System Virtual Disks}) {
+        ${Dependencys Attach Non-System VM Hard Disk Drives to vSCSI Controllers} = [System.Collections.ArrayList]::New()
         foreach (${Non-System Virtual Disk} in ${Non-System Virtual Disks}) {
           #region | SIGNAL | Variable 'VM SCSI Controller' referencing a NON-NULL value is a signal that the virtual iSCSI controller is PRESENT and therefore VMHardDiskDrive objects are ready for attachment |
           $_Var_Name = 'VM SCSI Controller'
@@ -87,9 +91,13 @@ if ($null -ne ${Virtual Hardware}) {
           Set-Variable -Name $_Var_Name -Value $(
             Get-VMScsiController -VMName (${Hyper-V Virtual Machine}.Name) -ControllerNumber (${Non-System Virtual Disk}['VMHardDiskDrive'].ControllerNumber) -ErrorAction 'SilentlyContinue'
           )
+          ${Is the Virtual SCSI Controller attached at Time of MOF Compilation?} = $null -ne ${VM SCSI Controller}
           #endregion
 
-          if ($null -ne ${VM SCSI Controller}) {
+          if (
+            #$null -ne ${VM SCSI Controller}
+            ${Is the Virtual SCSI Controller attached at Time of MOF Compilation?}
+          ) {
             if (
               $null -ne ${Non-System Virtual Disk}['VMHardDiskDrive'].Path   -and `
               $null -ne ${Non-System Virtual Disk}['VMHardDiskDrive'].VMName
@@ -108,7 +116,7 @@ if ($null -ne ${Virtual Hardware}) {
 
                 Ensure               False     False String          {Present | Absent}
                 PsDscRunAsCredentia1 False     False MSFT_Credential {}
-                #DependsOn            False     False StringArray     {}
+                DependsOn            False     False StringArray     {}
               #>
 
               <# I might have to add another layer of conditional logic. |
@@ -126,7 +134,8 @@ if ($null -ne ${Virtual Hardware}) {
               #  Get-VMHardDiskDrive @getVMHardDiskDriveHT | Out-Null
               #} 
               #catch {
-                VMHardDiskDrive ${Non-System Virtual Disk}['VMHardDiskDrive'].Resource_Title {
+                ${Title of Resource} = ${Non-System Virtual Disk}['VMHardDiskDrive'].Resource_Title
+                VMHardDiskDrive ${Title of Resource} {
                   Path                      =      [System.String]${Non-System Virtual Disk}['VMHardDiskDrive'].Path
                   VMName                    =      [System.String]${Non-System Virtual Disk}['VMHardDiskDrive'].VMName
                   ControllerNumber          =      [System.UInt32]${Non-System Virtual Disk}['VMHardDiskDrive'].ControllerNumber
@@ -134,9 +143,9 @@ if ($null -ne ${Virtual Hardware}) {
                   ControllerType            =      [System.String]${Non-System Virtual Disk}['VMHardDiskDrive'].ControllerType
                   Ensure                    =      [System.String]${Non-System Virtual Disk}['VMHardDiskDrive'].Ensure
                   #PsDscRunAsCredential     =      [PSCredential]${Non-System Virtual Disk}['VMHardDiskDrive'].PsDscRunAsCredential
-                  #DependsOn                 =      ${Dependencys Copy Non-System Virtual Disk Files to Virtual Hard Disk Directory}
+                  DependsOn                 =      ${Dependencys Copy Non-System Virtual Disk Files to Virtual Hard Disk Directory} # <--- Defined at 'Non-System .vhdx File-System Objects.ps1'
                 }
-
+                ${Dependencys Attach Non-System VM Hard Disk Drives to vSCSI Controllers}.Add([System.String]"[VMHardDiskDrive]${Title of Resource}") | Out-Null
                 <#
                   ${Dependencys Attach Non-System VM Hard Disk Drives to vSCSI Controllers}.Add(
                     [System.String]"[VMHardDiskDrive]$(${Non-System Virtual Disk}['VMHardDiskDrive'].Resource_Title)"
@@ -175,7 +184,7 @@ if ($null -ne ${Virtual Hardware}) {
             RestartIfNeeded                              False     False Boolean         {}
 
             PsDscRunAsCredential                         False     False MSFT_Credential {}
-            #DependsOn                                    False     False StringArray     {}
+            DependsOn                                    False     False StringArray     {}
           #>
 
           VMProcessor ${vCPU in Virtual Machine}.Resource_Title {
@@ -206,13 +215,10 @@ if ($null -ne ${Virtual Hardware}) {
             RestartIfNeeded                                 = [System.Boolean]${vCPU in Virtual Machine}.RestartIfNeeded
             #PsDscRunAsCredential                           = [PSCredential]${vCPU in Virtual Machine}.PsDscRunAsCredential
             #DependsOn                                      = ${Dependency Delete Default NIC}
-            #DependsOn                                      = ${Dependencys Attach Non-System VM Hard Disk Drives to vSCSI Controllers}
-            #DependsOn                                       = ${Dependencys Copy Non-System Virtual Disk Files to Virtual Hard Disk Directory}
+            #DependsOn                                      = ${Dependencys Copy Non-System Virtual Disk Files to Virtual Hard Disk Directory}
+            DependsOn                                       = ${Dependencys Attach Non-System VM Hard Disk Drives to vSCSI Controllers}
           }
-
-          ${Dependency VMProcessor} = [System.String[]]@(
-            "[VMProcessor]$(${vCPU in Virtual Machine}.Resource_Title)"
-          )
+          ${Dependency VMProcessor} = [System.String[]]@("[VMProcessor]$(${vCPU in Virtual Machine}.Resource_Title)")
         }
       }
       #endregion
@@ -376,28 +382,44 @@ if ($null -ne ${Virtual Hardware}) {
               VlanId               False     False UInt32          {}
 
               PsDscRunAsCredentia1 False     False MSFT_Credential {}
-              #DependsOn            False     False StringArray     {}
+              DependsOn            False     False StringArray     {}
             #>
 
-            cVMNetworkAdapterVlan $cVMNetworkAdapterVlan.Resource_Title {
-              Id                         =      [System.String]$cVMNetworkAdapterVlan.Id
-              Name                       =      [System.String]$cVMNetworkAdapterVlan.Name
-              VMName                     =      [System.String]$cVMNetworkAdapterVlan.VMName
-              AdapterMode                =      [System.String]$cVMNetworkAdapterVlan.AdapterMode
-              #AllowedVlanIdList         =      [System.String]$cVMNetworkAdapterVlan.AllowedVlanIdList
-              #NativeVlanId              =      [System.UInt32]$cVMNetworkAdapterVlan.NativeVlanId
-              #PrimaryVlanId             =      [System.UInt32]$cVMNetworkAdapterVlan.PrimaryVlanId
-              #SecondaryVlanId           =      [System.UInt32]$cVMNetworkAdapterVlan.SecondaryVlanId
-              #SecondaryVlanIdList       =      [System.String]$cVMNetworkAdapterVlan.SecondaryVlanIdList
-              VlanId                     =      [System.UInt32]$cVMNetworkAdapterVlan.VlanId
-              #PsDscRunAsCredential      =      [PSCredential]$cVMNetworkAdapterVlan.PsDscRunAsCredential
-              DependsOn                  =      [System.String[]]@("[cVMNetworkAdapterSettings]$($cVMNetworkAdapterSettings.Resource_Title)")
-            }
+            <#
+              cVMNetworkAdapterVlan $cVMNetworkAdapterVlan.Resource_Title {
+                Id                         =      [System.String]$cVMNetworkAdapterVlan.Id
+                Name                       =      [System.String]$cVMNetworkAdapterVlan.Name
+                VMName                     =      [System.String]$cVMNetworkAdapterVlan.VMName
+                AdapterMode                =      [System.String]$cVMNetworkAdapterVlan.AdapterMode
+                #AllowedVlanIdList         =      [System.String]$cVMNetworkAdapterVlan.AllowedVlanIdList
+                #NativeVlanId              =      [System.UInt32]$cVMNetworkAdapterVlan.NativeVlanId
+                #PrimaryVlanId             =      [System.UInt32]$cVMNetworkAdapterVlan.PrimaryVlanId
+                #SecondaryVlanId           =      [System.UInt32]$cVMNetworkAdapterVlan.SecondaryVlanId
+                #SecondaryVlanIdList       =      [System.String]$cVMNetworkAdapterVlan.SecondaryVlanIdList
+                VlanId                     =      [System.UInt32]$cVMNetworkAdapterVlan.VlanId
+                #PsDscRunAsCredential      =      [PSCredential]$cVMNetworkAdapterVlan.PsDscRunAsCredential
+                DependsOn                  =      [System.String[]]@("[cVMNetworkAdapterSettings]$($cVMNetworkAdapterSettings.Resource_Title)")
+              }
+            #>
           }
         }
         #endregion
       }
       #endregion
+      #region | Ensure the default NIC that the VMHyperV DSC Resource provides is DELETED |
+      if ($null -ne ${Hyper-V Virtual Machine}) {
+        VMNetworkAdapter "Delete Default NIC ${Cname of Net IP Interface for Managing the VM}" {
+          Id         = "Delete Default NIC ${Cname of Net IP Interface for Managing the VM}"
+          Name       = 'Network Adapter'
+          SwitchName = ${Hyper-V Virtual Machine}.SwitchName
+          VMName     = ${Hyper-V Virtual Machine}.Name
+          Ensure     = 'Absent'
+          DependsOn  = ${Dependency VMProcessor}
+        }
+        ${Dependency Delete Default NIC} = [System.String[]]@("[VMNetworkAdapter]Delete Default NIC ${Cname of Net IP Interface for Managing the VM}")
+      }
+      #endregion
+
       #region | The Hyper-V VM |
       if ($null -ne ${Hyper-V Virtual Machine}) {
         if (
@@ -431,7 +453,7 @@ if ($null -ne ${Virtual Hardware}) {
             Ensure                      False     False String          {Present | Absent}
 
             PsDscRunAsCredentia1        False     False MSFT_Credential {}
-            #DependsOn                   False     False StringArray     {}
+            DependsOn                   False     False StringArray     {}
           #>
 
           VMHyperV ${Hyper-V Virtual Machine}.Resource_Title {
@@ -455,32 +477,12 @@ if ($null -ne ${Virtual Hardware}) {
             #PsDscRunAsCredential               =         [PSCredential]${Hyper-V Virtual Machine}.PsDscRunAsCredential
             #DependsOn                          =         ${Dependencys Attach Non-System VM Hard Disk Drives to vSCSI Controllers}
             #DependsOn                          =         ${Dependencys Copy Non-System Virtual Disk Files to Virtual Hard Disk Directory}
-            #DependsOn                           =         ${Dependency VMProcessor}
+            DependsOn                           =         ${Dependency Delete Default NIC}
           }
-
-          ${Dependency Hyper-V Virtual Machine} = [System.String[]]@(
-            "[VMHyperV]$(${Hyper-V Virtual Machine}.Resource_Title)"
-          )
+          ${Dependency Hyper-V Virtual Machine-State is ON} = [System.String[]]@("[VMHyperV]$(${Hyper-V Virtual Machine}.Resource_Title)")
         }
       }
       #endregion
-      #region | Ensure the default NIC that the VMHyperV DSC Resource provides is DELETED |
-      if ($null -ne ${Hyper-V Virtual Machine}) {
-        VMNetworkAdapter "Delete Default NIC ${Cname of Net IP Interface for Managing the VM}" {
-          Id         = "Delete Default NIC ${Cname of Net IP Interface for Managing the VM}"
-          Name       = 'Network Adapter'
-          SwitchName = ${Hyper-V Virtual Machine}.SwitchName
-          VMName     = ${Hyper-V Virtual Machine}.Name
-          Ensure     = 'Absent'
-          #DependsOn  = ${Dependency Hyper-V Virtual Machine}
-        }
-
-        ${Dependency Delete Default NIC} = [System.String[]]@(
-          "[VMNetworkAdapter]Delete Default NIC ${Cname of Net IP Interface for Managing the VM}"
-        )
-      }
-      #endregion
-
     } elseif (${Hyper-V VM Signal} -eq $null) { # Otherwise, if VM has *NOT* been spun up (at time of MOF compilation), then create the VM with State = OFF |
       #region | The Hyper-V VM |
       ${Hyper-V Virtual Machine} = ${Virtual Hardware}.'Hyper-V Virtual Machine'
@@ -521,12 +523,9 @@ if ($null -ne ${Virtual Hardware}) {
 
           Ensure                      =    [System.String]${Hyper-V Virtual Machine}.Ensure
           #PsDscRunAsCredential       =    [PSCredential]${Hyper-V Virtual Machine}.PsDscRunAsCredential
-          #DependsOn                   =    ${Dependencys Copy Non-System Virtual Disk Files to Virtual Hard Disk Directory}
+          DependsOn                   =    ${Dependencys Copy Non-System Virtual Disk Files to Virtual Hard Disk Directory} # <--- Defined at 'Non-System .vhdx File-System Objects.ps1'
         }
-
-        ${Dependency Hyper-V Virtual Machine} = [System.String[]]@(
-          "[VMHyperV]$(${Hyper-V Virtual Machine}.Resource_Title)"
-        )
+        ${Dependency Hyper-V Virtual Machine-State is OFF} = [System.String[]]@("[VMHyperV]$(${Hyper-V Virtual Machine}.Resource_Title)")
       }
       #endregion
       #region | Ensure the default NIC that the VMHyperV DSC Resource provides is DELETED |
@@ -537,21 +536,18 @@ if ($null -ne ${Virtual Hardware}) {
           SwitchName = ${Hyper-V Virtual Machine}.SwitchName
           VMName     = ${Hyper-V Virtual Machine}.Name
           Ensure     = 'Absent'
-          #DependsOn  = ${Dependency Hyper-V Virtual Machine}
+          DependsOn  = ${Dependency Hyper-V Virtual Machine-State is OFF}
         }
-
-        ${Dependency Delete Default NIC} = [System.String[]]@(
-          "[VMNetworkAdapter]Delete Default NIC ${Cname of Net IP Interface for Managing the VM}"
-        )
+        ${Dependency Delete Default NIC} = [System.String[]]@("[VMNetworkAdapter]Delete Default NIC ${Cname of Net IP Interface for Managing the VM}")
       }
       #endregion
-      #region | VMProcessor | HOW TO ENABLE vTPM?! |
+      #region | VMProcessor | How to enable vTPM? |
       ${vCPU in Virtual Machine} = ${Virtual Hardware}.'vCPU in Virtual Machine'
       if ($null -ne ${vCPU in Virtual Machine}) {
         VMProcessor ${vCPU in Virtual Machine}.Resource_Title {
           VMName                                            =        [System.String]${vCPU in Virtual Machine}.VMName # Specifies the name of the virtual machine on which the processor is to be configured. 
           CompatibilityForMigrationEnabled                  =        [System.Boolean]${vCPU in Virtual Machine}.CompatibilityForMigrationEnabled # Specifies whether the virtual processors features are to be limited for compatibility when migrating the virtual machine to another host.
-          CompatibilityForOlderOperatingSystemsEnabled      =        [System.Boolean]${vCPU in Virtual Machine}.CompatibilityForOlderOperatingSystemsEnabled # Specifies whether the virtual processorÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s features are to be limited for compatibility with older operating systems.
+          CompatibilityForOlderOperatingSystemsEnabled      =        [System.Boolean]${vCPU in Virtual Machine}.CompatibilityForOlderOperatingSystemsEnabled # Specifies whether the virtual processorÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢s features are to be limited for compatibility with older operating systems.
           EnableHostResourceProtection                      =        [System.Boolean]${vCPU in Virtual Machine}.EnableHostResourceProtection # Host Resource Protection (HRP) prevents VMs from using too many system resources by tracking excessive levels of activity. When monitoring detects an unusually high activity level in a VM, HRP throttles the amount of resources the VM consumes. 
           ExposeVirtualizationExtensions                    =        [System.Boolean]${vCPU in Virtual Machine}.ExposeVirtualizationExtensions # Specifies whether nested virtualization is enabled. Enable if the Hyper-V VM is to be a virtualized Hyper-V host. 
           HwThreadCountPerCore                              =        [System.UInt64]${vCPU in Virtual Machine}.HwThreadCountPerCore # Thread count per processor core.
@@ -563,12 +559,9 @@ if ($null -ne ${Virtual Hardware}) {
           ResourcePoolName                                  =        [System.String]${vCPU in Virtual Machine}.ResourcePoolName # Name of the processor resource pool to be used.
           RestartIfNeeded                                   =        [System.Boolean]${vCPU in Virtual Machine}.RestartIfNeeded # $True means shutdowns and restarts are allowed for the VM when needed for property changes.    
           #PsDscRunAsCredential                             =        [PSCredential]${vCPU in Virtual Machine}.PsDscRunAsCredential
-          #DependsOn                                         =        ${Dependency Delete Default NIC}
+          DependsOn                                         =        ${Dependency Delete Default NIC}
         }
-    
-        ${Dependency VMProcessor} = [System.String[]]@(
-          "[VMProcessor]$(${vCPU in Virtual Machine}.Resource_Title)"
-        )
+        ${Dependency VMProcessor} = [System.String[]]@("[VMProcessor]$(${vCPU in Virtual Machine}.Resource_Title)")
       }
       #endregion
       #region | VM SCSI Controllers | The VMScsiController resource has been a problem for a long time (https://github.com/dsccommunity/HyperVDsc/issues/186) |
@@ -595,36 +588,52 @@ if ($null -ne ${Virtual Hardware}) {
           }
         }
       #>
-
-      VMScsiController "VMScsiController 1 ${Cname of Net IP Interface for Managing the VM}" {
-        ControllerNumber            =       [System.UInt32]1
-        VMName                      =       [System.String]${Hyper-V Virtual Machine}.Name
-        RestartIfNeeded             =       $true
-        Ensure                      =       [System.String]'Present'
-        #PsDscRunAsCredential       =       [PSCredential]${vCPU in Virtual Machine}.PsDscRunAsCredential
-        #DependsOn                   =       ${Dependency VMProcessor}
+      ${Dependencys Attach 3 vSCSI Controllers} = [System.Collections.ArrayList]::New()
+      (1..3) | ForEach-Object -Process {
+        ${Resource-Title} = "VMScsiController $($_) ${Cname of Net IP Interface for Managing the VM}"
+        VMScsiController ${Resource-Title} {
+          ControllerNumber            =       [System.UInt32]$($_)
+          VMName                      =       [System.String]${Hyper-V Virtual Machine}.Name
+          RestartIfNeeded             =       $true
+          Ensure                      =       [System.String]'Present'
+          #PsDscRunAsCredential       =       [PSCredential]${vCPU in Virtual Machine}.PsDscRunAsCredential
+          DependsOn                   =       ${Dependency VMProcessor}
+        }
+        ${Dependencys Attach 3 vSCSI Controllers}.Add(
+          [System.String]"[VMScsiController]${Resource-Title}"
+        ) | Out-Null
       }
-      VMScsiController "VMScsiController 2 ${Cname of Net IP Interface for Managing the VM}" {
-        ControllerNumber            =       [System.UInt32]2
-        VMName                      =       [System.String]${Hyper-V Virtual Machine}.Name
-        RestartIfNeeded             =       $true
-        Ensure                      =       [System.String]'Present'
-        #PsDscRunAsCredential       =       [PSCredential]${vCPU in Virtual Machine}.PsDscRunAsCredential
-        #DependsOn                   =       ${Dependency VMProcessor}
-      }
-      VMScsiController "VMScsiController 3 ${Cname of Net IP Interface for Managing the VM}" {
-        ControllerNumber            =       [System.UInt32]3
-        VMName                      =       [System.String]${Hyper-V Virtual Machine}.Name
-        RestartIfNeeded             =       $true
-        Ensure                      =       [System.String]'Present'
-        #PsDscRunAsCredential       =       [PSCredential]${vCPU in Virtual Machine}.PsDscRunAsCredential
-        #DependsOn                   =       ${Dependency VMProcessor}
-      }
-
+      <#
+        VMScsiController "VMScsiController 1 ${Cname of Net IP Interface for Managing the VM}" {
+          ControllerNumber            =       [System.UInt32]1
+          VMName                      =       [System.String]${Hyper-V Virtual Machine}.Name
+          RestartIfNeeded             =       $true
+          Ensure                      =       [System.String]'Present'
+          #PsDscRunAsCredential       =       [PSCredential]${vCPU in Virtual Machine}.PsDscRunAsCredential
+          DependsOn                   =       ${Dependency VMProcessor}
+        }
+        VMScsiController "VMScsiController 2 ${Cname of Net IP Interface for Managing the VM}" {
+          ControllerNumber            =       [System.UInt32]2
+          VMName                      =       [System.String]${Hyper-V Virtual Machine}.Name
+          RestartIfNeeded             =       $true
+          Ensure                      =       [System.String]'Present'
+          #PsDscRunAsCredential       =       [PSCredential]${vCPU in Virtual Machine}.PsDscRunAsCredential
+          DependsOn                   =       ${Dependency VMProcessor}
+        }
+        VMScsiController "VMScsiController 3 ${Cname of Net IP Interface for Managing the VM}" {
+          ControllerNumber            =       [System.UInt32]3
+          VMName                      =       [System.String]${Hyper-V Virtual Machine}.Name
+          RestartIfNeeded             =       $true
+          Ensure                      =       [System.String]'Present'
+          #PsDscRunAsCredential       =       [PSCredential]${vCPU in Virtual Machine}.PsDscRunAsCredential
+          DependsOn                   =       ${Dependency VMProcessor}
+        }
+      #>
       #endregion
       #region | Non-System Disks | Virtual Hard Disk (VHD) files of filetype .vhdx |
       ${Non-System Virtual Disks} =  ${Virtual Hardware}.'Non-System Virtual Disks'
       if ($null -ne ${Non-System Virtual Disks}) {
+        ${Dependencys Attach Non-System VM Hard Disk Drives to vSCSI Controllers} = [System.Collections.ArrayList]::New()
         foreach (${Non-System Virtual Disk} in ${Non-System Virtual Disks}) {
           #region | SIGNAL | Variable 'VM SCSI Controller' referencing a NON-NULL value is a signal that the virtual iSCSI controller is PRESENT and therefore VMHardDiskDrive objects are ready for attachment |
           $_Var_Name = 'VM SCSI Controller'
@@ -671,7 +680,8 @@ if ($null -ne ${Virtual Hardware}) {
               #  Get-VMHardDiskDrive @getVMHardDiskDriveHT | Out-Null
               #} 
               #catch {
-                VMHardDiskDrive ${Non-System Virtual Disk}['VMHardDiskDrive'].Resource_Title {
+                ${Resource Title} = ${Non-System Virtual Disk}['VMHardDiskDrive'].Resource_Title
+                VMHardDiskDrive ${Resource Title} {
                   Path                      =      [System.String]${Non-System Virtual Disk}['VMHardDiskDrive'].Path
                   VMName                    =      [System.String]${Non-System Virtual Disk}['VMHardDiskDrive'].VMName
                   ControllerNumber          =      [System.UInt32]${Non-System Virtual Disk}['VMHardDiskDrive'].ControllerNumber
@@ -679,14 +689,11 @@ if ($null -ne ${Virtual Hardware}) {
                   ControllerType            =      [System.String]${Non-System Virtual Disk}['VMHardDiskDrive'].ControllerType
                   Ensure                    =      [System.String]${Non-System Virtual Disk}['VMHardDiskDrive'].Ensure
                   #PsDscRunAsCredential     =      [PSCredential]${Non-System Virtual Disk}['VMHardDiskDrive'].PsDscRunAsCredential
-                  #DependsOn                 =      ${Dependencys Copy Non-System Virtual Disk Files to Virtual Hard Disk Directory}
+                  DependsOn                 =      ${Dependencys Attach 3 vSCSI Controllers} # ${Dependencys Copy Non-System Virtual Disk Files to Virtual Hard Disk Directory}
                 }
-
-                <#
-                  ${Dependencys Attach Non-System VM Hard Disk Drives to vSCSI Controllers}.Add(
-                    [System.String]"[VMHardDiskDrive]$(${Non-System Virtual Disk}['VMHardDiskDrive'].Resource_Title)"
-                  ) | Out-Null
-                #>
+                ${Dependencys Attach Non-System VM Hard Disk Drives to vSCSI Controllers}.Add(
+                  [System.String]"[VMHardDiskDrive]${Resource Title}"
+                ) | Out-Null
               #}
             }
           }
@@ -744,12 +751,10 @@ if ($null -ne ${Virtual Hardware}) {
                   VlanId                   =    [System.String]$VMNetworkAdapter.VlanId
                   Ensure                   =    [System.String]$VMNetworkAdapter.Ensure
                   #PsDscRunAsCredential    =    [PSCredential]$VMNetworkAdapter.PsDscRunAsCredential
-                  #DependsOn                =    ${Dependency VMProcessor}
+                  DependsOn                =    ${Dependencys Attach Non-System VM Hard Disk Drives to vSCSI Controllers}
                 }
 
-                ${Dependency VMNetworkAdapter} = [System.String[]]@(
-                  "[VMNetworkAdapter]$($VMNetworkAdapter.Resource_Title)"
-                )
+                ${Dependency VMNetworkAdapter} = [System.String[]]@("[VMNetworkAdapter]$($VMNetworkAdapter.Resource_Title)")
               }
               'Disabled' {
                 VMNetworkAdapter $VMNetworkAdapter.Resource_Title {
@@ -767,7 +772,7 @@ if ($null -ne ${Virtual Hardware}) {
                   VlanId                   =    [System.String]$VMNetworkAdapter.VlanId
                   Ensure                   =    [System.String]$VMNetworkAdapter.Ensure
                   #PsDscRunAsCredential    =    [PSCredential]$VMNetworkAdapter.PsDscRunAsCredential
-                  #DependsOn                =    ${Dependency Delete Default NIC}
+                  DependsOn                =    ${Dependencys Attach Non-System VM Hard Disk Drives to vSCSI Controllers}
                 }
 
                 ${Dependency VMNetworkAdapter} = [System.String[]]@(
