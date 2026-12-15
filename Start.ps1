@@ -1512,8 +1512,7 @@ if ($FilesInFolder -eq $null) {
   pause
   Write-Host -Object "`n  Press Enter to proceed with the download of Visual Studio Code.`n  NOTE: Visual Studio Code will not be installed on this technician PC.`n" -ForegroundColor $(rFc)
   pause
-  Start-Process -FilePath 'msedge.exe' -ArgumentList @('https://code.visualstudio.com/sha/download?build=stable&os=win32-x64')
-  Start-Sleep 10
+  Start-Process -FilePath 'msedge.exe' -ArgumentList @('https://code.visualstudio.com/sha/download?build=stable&os=win32-x64') | Wait-Process -Timeout 30
   
   Get-ChildItem -Path "$env:SystemDrive\Users\${explorer.exe Owner}\Downloads" -Filter "VSCodeSetup-x64-*.exe" -Recurse `
   | Sort-Object -Property 'LastWriteTime' `
@@ -1539,8 +1538,7 @@ if ($FilesInFolder -eq $null) {
   pause
   Write-Host -Object "`n  Press Enter to proceed with the download of OneDriveSetup.exe`n  NOTE: OneDrive will not be installed on this technician PC.`n" -ForegroundColor $(rFc)
   pause
-  Start-Process -FilePath 'msedge.exe' -ArgumentList @('https://go.microsoft.com/fwlink/p/?LinkID=2182910&clcid=0x409&culture=en-us&country=us')
-  Start-Sleep 10
+  Start-Process -FilePath 'msedge.exe' -ArgumentList @('https://go.microsoft.com/fwlink/p/?LinkID=2182910&clcid=0x409&culture=en-us&country=us') | Wait-Process -Timeout 30
   
   Get-ChildItem -Path "$env:SystemDrive\Users\${explorer.exe Owner}\Downloads" -Filter "OneDriveSetup*.exe" -Recurse `
   | Sort-Object -Property 'LastWriteTime' `
