@@ -1090,9 +1090,9 @@ if ($null -ne "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso
     # Bare-metal deployments implement Windows Server Datacenter with Desktop Experience
     # I usually don't use Server Core version of Windows Server Datacenter edition. 
     ${Windows Server Image Index Set} = [System.UInt32[]]@(
-      [System.UInt32][WindowsServerImageIndex]::StandardServerCore
-      [System.UInt32][WindowsServerImageIndex]::StandardDesktopExperience
-      [System.UInt32][WindowsServerImageIndex]::DatacenterServerCore
+      #[System.UInt32][WindowsServerImageIndex]::StandardServerCore
+      #[System.UInt32][WindowsServerImageIndex]::StandardDesktopExperience
+      #[System.UInt32][WindowsServerImageIndex]::DatacenterServerCore
       [System.UInt32][WindowsServerImageIndex]::DatacenterDesktopExperience
     )
     #endregion
@@ -1131,7 +1131,7 @@ if ($null -ne "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso
         pause
         Start-Job -Name ${Windows Updates on Offline Server 2025 Images-Part 03 Job Name} -ArgumentList $ArgumentListJob -ScriptBlock {
           $ArgumentListProcess = $args[0]
-          Start-Process -FilePath powershell.exe -ArgumentList $ArgumentListProcess -Verb 'RunAs' -WindowStyle 'Hidden' -Wait
+          Start-Process -FilePath powershell.exe -ArgumentList $ArgumentListProcess -Verb 'RunAs' -WindowStyle 'Minimized' -Wait
         } | Out-Null
       }
     }
