@@ -1502,6 +1502,8 @@ if ($DetectionSet -gt 0) {
 $path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\installs\Visual Studio Code\##"
 $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 
+# IDEA: A loop that monitors for a change in the web browser-downloaded file and exits when the file size does not change after 5 seconds.
+
 $FilesInFolder = Get-ChildItem -Path "$folder" -Filter "VSCodeSetup-x64-*.exe" -Recurse
 if ($FilesInFolder -eq $null) {
   Write-Host -Object "`nNo system installation file for Visual Studio Code detected in this directory:" -ForegroundColor $(rFc)
