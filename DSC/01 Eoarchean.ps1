@@ -39,6 +39,7 @@ ipmo "$env:DSC_CFG_ROOT\$ProjectTitle\A0\HereStringConversionModule.psm1"
 
 $Host.PrivateData.DebugForegroundColor = $(rFc)
 $Host.PrivateData.VerboseForegroundColor = $(rFc)
+# (Get-ChildItem -Path Variable:/).Count # 203
 #endregion
 #region | Set Dot-Sourced DSC Resource Instance File as Read/Write and Delete |
 $Paths = $(
@@ -584,6 +585,7 @@ Remove-Variable -Name 'Here-String Precursor','Here-String'
 
 
 #endregion
+
 
 #region | Configuration |
 Configuration $InstanceName {
@@ -7099,6 +7101,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
 #endregion
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
 
+
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
 #region | Bootstrap_MOFs | Define MetaConfig.mof + Pending.mof for VMs |
 #region | Set Dot-Sourced DSC Resource Instance File as Read/Write and Delete |
@@ -7202,28 +7205,13 @@ Configuration $InstanceName { # Pending_Configuration
     . "${.s}\IL-System\Directory Tree inside DSC_CFG_ROOT with System account.ps1"
     . "${.s}\IL-System\WinRM Part 1-WS-Man Client Config, WinRM Windows Service, WS-Man Service Settings with System account.ps1"
     . "${.s}\IL-System\Time Zone via DSC + System Time via GPO with System account.ps1"
-  }
-  Node $AllNodes.Where({ # All Windows Server VMs |
-    $_.Life          -eq       $true             -and `
-    $_.SuperEmpire   -eq       'Microsoft'       -and `
-    $_.Empire        -eq       'VM'              -and `
-    $_.SubEmpire     -eq       'Windows Server'
-  }).NodeName {
     . "${.s}\Network Refined v2-ALL Network Adapters with System account.ps1"
-  }
-  Node $AllNodes.Where({ # All Windows Server VMs |
-    $_.Life          -eq       $true             -and `
-    $_.SuperEmpire   -eq       'Microsoft'       -and `
-    $_.Empire        -eq       'VM'              -and `
-    $_.SubEmpire     -eq       'Windows Server'
-  }).NodeName {
     . "${.s}\IL-System\Firewall-Allow Inbound HTTPS-secured WinRM with System account.ps1"
     . "${.s}\IL-System\UAC (User Account Control) on instances of Desktop Experience with System account.ps1"
     . "${.s}\IL-System\Power Plan on instances of Desktop Experience with System account.ps1"
     . "${.s}\IL-System\IE Enhanced Security Configuration on instances of Desktop Experience with System account.ps1"
     #. "${.s}\IL-System\Second-Hop PowerShell Remoting_CredSSP Client-TEMPORARY WORKAROUND UNTIL I FIGURE OUT CERT-BASED AUTH using New-SelfSignedCertificate.ps1"
   }
-
   Node $AllNodes.Where({ # pkiZero | CAPolicy.inf for Root CA | Must establish before installing Windows Features for ADCS |
     $_.Life          -eq       $false             -and `
     $_.SuperEmpire   -eq       'Microsoft'       -and `
@@ -7395,3 +7383,23 @@ Get-ChildItem -Path "$Statics\CNs\* ComputerName.txt" | ForEach-Object -Process 
 
 
 $ts = ${time_end Enact} - ${Begin ConfigurationData Confirmation}; Write-Host -Object "    $($InstanceName): $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# (Get-ChildItem -Path Variable:/).Count # 230
+Get-Variable -Name 'Define ConfigurationData Variable Here-String Precursor' | Remove-Variable
+Get-Variable -Name 'Define ConfigurationData Variable Here-String' | Remove-Variable
+Get-Variable -Name 'Define ConfigurationData Variable' | Remove-Variable
+Get-Variable -Name 'ConfigurationData' | Remove-Variable
+# (Get-ChildItem -Path Variable:/).Count # 226
