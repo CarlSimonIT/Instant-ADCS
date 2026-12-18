@@ -480,24 +480,24 @@ $XmlWriter.WriteStartDocument()
           #endregion
 
           #region | Eoarchean |
-          $XmlWriter.WriteStartElement('SynchronousCommand')
-            $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-            $XmlWriter.WriteElementString('Description',"Round #1 of '.\01 Eoarchean.ps1'")
-            $XmlWriter.WriteElementString('RequiresUserInput',"false")
-            $XmlWriter.WriteElementString('CommandLine',$(
-              -join @(
-                "powershell.exe "
-                "-NoProfile "
-                "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                "-Command "
-                $([System.Char]34)
-                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
-                $([System.Char]34)
-              )
-            ))
-          $XmlWriter.WriteEndElement()
-
           <#
+            $XmlWriter.WriteStartElement('SynchronousCommand')
+              $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
+              $XmlWriter.WriteElementString('Description',"Round #1 of '.\01 Eoarchean.ps1'")
+              $XmlWriter.WriteElementString('RequiresUserInput',"false")
+              $XmlWriter.WriteElementString('CommandLine',$(
+                -join @(
+                  "powershell.exe "
+                  "-NoProfile "
+                  "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
+                  "-Command "
+                  $([System.Char]34)
+                  "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                  $([System.Char]34)
+                )
+              ))
+            $XmlWriter.WriteEndElement()
+
             $XmlWriter.WriteStartElement('SynchronousCommand')
               $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
               $XmlWriter.WriteElementString('Description',"Round #2 of '.\01 Eoarchean.ps1'")
@@ -1674,8 +1674,8 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  [System.Single] `$Increment = 100 / `$SpecializeScriptBlocks.Count`n"
       "`t`t`t  foreach (`$script in `$SpecializeScriptBlocks) {`n"
       "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in Specialize.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$Complete`n"
-      "`t`t`t    $([System.Char]34)*** Will now execute command «{0}»$([System.Char]34) -f `$(`n"
-      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1……$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]34)*** Will now execute command Â«{0}Â»$([System.Char]34) -f `$(`n"
+      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1â€¦â€¦$([System.Char]39)`n"
       "`t`t`t    )`n"
       "`t`t`t    `$start = [System.DateTime]::Now`n"
       "`t`t`t    & `$script`n"
@@ -1722,8 +1722,8 @@ $XmlWriter.WriteStartDocument()
           [System.Single] $Increment = 100 / $SpecializeScriptBlocks.Count
           foreach ($script in $SpecializeScriptBlocks) {
             Write-Progress -Activity 'Running scriptblocks in Specialize.ps1. Do not close this window.' -PercentComplete $Complete
-            "*** Will now execute command «{0}»" -f $(
-              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1……'
+            "*** Will now execute command Â«{0}Â»" -f $(
+              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1â€¦â€¦'
             )
             $start = [System.DateTime]::Now
             & $script
@@ -3531,8 +3531,8 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  [System.Single] `$Increment = 100 / `$DefaultUserScriptBlocks.Count`n"
       "`t`t`t  foreach (`$script in `$DefaultUserScriptBlocks) {`n"
       "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in DefaultUser.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$Complete`n"
-      "`t`t`t    $([System.Char]34)*** Will now execute command «{0}»$([System.Char]34) -f `$(`n"
-      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1……$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]34)*** Will now execute command Â«{0}Â»$([System.Char]34) -f `$(`n"
+      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1â€¦â€¦$([System.Char]39)`n"
       "`t`t`t    )`n"
       "`t`t`t    `$start = [System.DateTime]::Now`n"
       "`t`t`t    & `$script`n"
@@ -3567,8 +3567,8 @@ $XmlWriter.WriteStartDocument()
           [System.Single] $Increment = 100 / $DefaultUserScriptBlocks.Count
           foreach ($script in $DefaultUserScriptBlocks) {
             Write-Progress -Activity 'Running scriptblocks in DefaultUser.ps1. Do not close this window.' -PercentComplete $Complete
-            "*** Will now execute command «{0}»" -f $(
-              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1……'
+            "*** Will now execute command Â«{0}Â»" -f $(
+              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1â€¦â€¦'
             )
             $start = [System.DateTime]::Now
             & $script
@@ -4310,8 +4310,8 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  [System.Single] `$Increment = 100 / `$UserOnceScriptBlocks.Count`n"
       "`t`t`t  foreach (`$script in `$UserOnceScriptBlocks) {`n"
       "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in UserOnce.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$complete`n"
-      "`t`t`t    $([System.Char]34)*** Will now execute command «{0}»$([System.Char]34) -f `$(`n"
-      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1……$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]34)*** Will now execute command Â«{0}Â»$([System.Char]34) -f `$(`n"
+      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1â€¦â€¦$([System.Char]39)`n"
       "`t`t`t    )`n"
       "`t`t`t    `$start = [System.DateTime]::Now`n"
       "`t`t`t    & `$script`n"
@@ -4343,8 +4343,8 @@ $XmlWriter.WriteStartDocument()
           [System.Single] $Increment = 100 / $UserOnceScriptBlocks.Count
           foreach ($script in $UserOnceScriptBlocks) {
             Write-Progress -Activity 'Running scriptblocks in UserOnce.ps1. Do not close this window.' -PercentComplete $complete
-            "*** Will now execute command «{0}»" -f $(
-              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1……'
+            "*** Will now execute command Â«{0}Â»" -f $(
+              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1â€¦â€¦'
             )
             $start = [System.DateTime]::Now
             & $script
@@ -5070,8 +5070,8 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  [System.Single] `$Increment = 100 / `$FirstLogonScriptBlocks.Count`n"
       "`t`t`t  foreach (`$script in `$FirstLogonScriptBlocks) {`n"
       "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in FirstLogon.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$Complete`n"
-      "`t`t`t    $([System.Char]34)*** Will now execute command «{0}»$([System.Char]34) -f `$(`n"
-      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1……$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]34)*** Will now execute command Â«{0}Â»$([System.Char]34) -f `$(`n"
+      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1â€¦â€¦$([System.Char]39)`n"
       "`t`t`t    )`n"
       "`t`t`t    `$start = [System.DateTime]::Now`n"
       "`t`t`t    & `$script`n"
@@ -5101,8 +5101,8 @@ $XmlWriter.WriteStartDocument()
           [System.Single] $Increment = 100 / $FirstLogonScriptBlocks.Count
           foreach ($script in $FirstLogonScriptBlocks) {
             Write-Progress -Activity 'Running scriptblocks in FirstLogon.ps1. Do not close this window.' -PercentComplete $Complete
-            "*** Will now execute command «{0}»" -f $(
-              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1……'
+            "*** Will now execute command Â«{0}Â»" -f $(
+              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1â€¦â€¦'
             )
             $start = [System.DateTime]::Now
             & $script
