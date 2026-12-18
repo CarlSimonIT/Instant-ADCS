@@ -230,4 +230,3 @@ Launch Windows PowerShell in a non-elevated security context.
   Get-Job | Format-Table -AutoSize  
   ```
 </details>
-
