@@ -596,6 +596,14 @@ param (
       Import-CliXml -Path $CliXmlPath
     }
   ),
+
+  [Parameter(
+    Mandatory = $false
+  )]
+  [System.String]
+  ${Global CNG CHA} = $(
+    [System.Security.Cryptography.HashAlgorithmName]::SHA256 | Select-Object -ExpandProperty 'Name'
+  ),
   #endregion
 
   #region | Location for output content inside '.\output' directory of project root |
@@ -764,7 +772,8 @@ ${PKI Misc} = ${PKI Misc Precursor} `
   -replace '%_Root CA Validity Period Units_%', ${Root CA Validity Period Units} `
   -replace '%_Root CA Renewal Period_%',        ${Root CA Renewal Period}        `
   -replace '%_Root CA Renewal Period Units_%',  ${Root CA Renewal Period Units}  `
-  -replace '%_SubjectDN-Country-2 Char_%',      ${SubjectDN-Country-2 Char}
+  -replace '%_SubjectDN-Country-2 Char_%',      ${SubjectDN-Country-2 Char}      `
+  -replace '%_Global CNG CHA_%',                ${Global CNG CHA}
 Set-Content -Path "$PSScriptRoot\..\..\${New Windows PowerShell Base Folder PARTIAL Path}\PKI Misc.ps1" -Value (${PKI Misc})
 #endregion
 
