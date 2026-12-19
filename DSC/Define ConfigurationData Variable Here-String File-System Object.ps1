@@ -7415,10 +7415,7 @@
         $NodeName = $(
           if (([QuickMgmtCnameConversion]::CN($NodeMgmtCname)).Length -eq 0) {
             ('WIN-' + ([System.IO.Path]::GetRandomFileName()) -replace '\.','' -join '').ToUpper()
-          } 
-          else {
-            [QuickMgmtCnameConversion]::CN($NodeMgmtCname)
-          }
+          } else {[QuickMgmtCnameConversion]::CN($NodeMgmtCname)}
         )
         $label = $LabelGamma
         ${Windows Server Image Index} = [System.Int32][WindowsServerImageIndex]::StandardDesktopExperience
@@ -51370,10 +51367,7 @@
         $NodeName = $(
           if (([QuickMgmtCnameConversion]::CN($NodeMgmtCname)).Length -eq 0) {
             ('WIN-' + ([System.IO.Path]::GetRandomFileName()) -replace '\.','' -join '').ToUpper()
-          } 
-          else {
-            [QuickMgmtCnameConversion]::CN($NodeMgmtCname)
-          }
+          } else {[QuickMgmtCnameConversion]::CN($NodeMgmtCname)}
         )
 
         $label = $LabelGamma
@@ -66318,46 +66312,46 @@
         Write-Host -Object "\____/ `$NodeMgmtCname = '$NodeMgmtCname'-FINISH" -NoNewLine; ${Onion4 FINISH} = [System.DateTime]::Now; ${Onion4 Timespan} = ${Onion4 FINISH} - ${Onion4 START}; Write-Host -Object "  $(${Onion4 Timespan}.TotalSeconds.ToString('n3'))s"
       )
 
-      <#
-        $( # Offline Standalone Root CA Server |
-          #region |  |
-          $NodeMgmtCname = ${Root CA Server Mgmt Cname}
-          Write-Host -Object "\____/ `$NodeMgmtCname = '$NodeMgmtCname'-START"; ${Onion4 START} = [System.DateTime]::Now
-          $NodeName = $(
-            if (([QuickMgmtCnameConversion]::CN($NodeMgmtCname)).Length -eq 0) {
-              ('WIN-' + ([System.IO.Path]::GetRandomFileName()) -replace '\.','' -join '').ToUpper()
-            } 
-            else {
-              [QuickMgmtCnameConversion]::CN($NodeMgmtCname)
-            }
-          )
 
-          ${Windows Server Image Index} = [System.Int32][WindowsServerImageIndex]::StandardDesktopExperience
-          ${CertificateID of Cert for Protecting Passwords in MOF File} = Get-ChildItem -Path ${env:Pre-PKI CertFSOs} -ErrorAction 'SilentlyContinue' `
-          | Where-Object -FilterScript {
-            $_.Name -eq "Encrypt Passwords in MOF for LCM on $NodeMgmtCname.txt"
-          } | Get-Content
-          #endregion
-          @{
-            #region | Structural Data Taxonomic Ranks |
-            Life          = $true
-            SuperEmpire   = 'Microsoft'
-            Empire        = 'VM'
-            SubEmpire     = 'Windows Server'
-            SuperDominion = 'No Computer object for this machine should exist in Active Directory'
-            Dominion      = 'PKI'
-            Kingdom       = 'CA Host'
-            Phyllum       = 'Standalone'
-            Class         = 'Root'
-            Order         = ''
-            SuperFamily   = ''
-            Family        = ''
-            Tribe         = ''
-            Genus         = ''
-            Species       = ''
-            #endregion
-          }
+      $( # Offline Standalone Root CA Server |
+        #region |  |
+        $NodeMgmtCname = ${Root CA Server Mgmt Cname}
+        Write-Host -Object "\____/ `$NodeMgmtCname = '$NodeMgmtCname'-START"; ${Onion4 START} = [System.DateTime]::Now
+        $NodeName = $(
+          if (([QuickMgmtCnameConversion]::CN($NodeMgmtCname)).Length -eq 0) {
+            ('WIN-' + ([System.IO.Path]::GetRandomFileName()) -replace '\.','' -join '').ToUpper()
+          } else {[QuickMgmtCnameConversion]::CN($NodeMgmtCname)}
         )
+
+        ${Windows Server Image Index} = [System.Int32][WindowsServerImageIndex]::StandardDesktopExperience
+        ${CertificateID of Cert for Protecting Passwords in MOF File} = Get-ChildItem -Path ${env:Pre-PKI CertFSOs} -ErrorAction 'SilentlyContinue' `
+        | Where-Object -FilterScript {
+          $_.Name -eq "Encrypt Passwords in MOF for LCM on $NodeMgmtCname.txt"
+        } | Get-Content
+        #endregion
+        @{
+          #region | Structural Data Taxonomic Ranks |
+          Life          = $true
+          SuperEmpire   = 'Microsoft'
+          Empire        = 'VM'
+          SubEmpire     = 'Windows Server'
+          SuperDominion = 'No Computer object for this machine should exist in Active Directory'
+          Dominion      = 'PKI'
+          Kingdom       = 'CA Host'
+          Phyllum       = 'Standalone'
+          Class         = 'Root'
+          Order         = ''
+          SuperFamily   = ''
+          Family        = ''
+          Tribe         = ''
+          Genus         = ''
+          Species       = ''
+          #endregion
+        }
+      )
+
+
+      <#
       #>
 
 
@@ -66368,10 +66362,7 @@
         $NodeName = $(
           if (([QuickMgmtCnameConversion]::CN($NodeMgmtCname)).Length -eq 0) {
             ('WIN-' + ([System.IO.Path]::GetRandomFileName()) -replace '\.','' -join '').ToUpper()
-          } 
-          else {
-            [QuickMgmtCnameConversion]::CN($NodeMgmtCname)
-          }
+          } else {[QuickMgmtCnameConversion]::CN($NodeMgmtCname)}
         )
         $label = $LabelGamma
         ${Windows Server Image Index} = [System.Int32][WindowsServerImageIndex]::StandardServerCore
