@@ -480,41 +480,41 @@ $XmlWriter.WriteStartDocument()
           #endregion
 
           #region | Eoarchean |
+          $XmlWriter.WriteStartElement('SynchronousCommand')
+            $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
+            $XmlWriter.WriteElementString('Description',"Round #1 of '.\01 Eoarchean.ps1'")
+            $XmlWriter.WriteElementString('RequiresUserInput',"false")
+            $XmlWriter.WriteElementString('CommandLine',$(
+              -join @(
+                "powershell.exe "
+                "-NoProfile "
+                "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
+                "-Command "
+                $([System.Char]34)
+                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                $([System.Char]34)
+              )
+            ))
+          $XmlWriter.WriteEndElement()
+
+          $XmlWriter.WriteStartElement('SynchronousCommand')
+            $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
+            $XmlWriter.WriteElementString('Description',"Round #2 of '.\01 Eoarchean.ps1'")
+            $XmlWriter.WriteElementString('RequiresUserInput',"false")
+            $XmlWriter.WriteElementString('CommandLine',$(
+              -join @(
+                "powershell.exe "
+                "-NoProfile "
+                "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
+                "-Command "
+                $([System.Char]34)
+                "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
+                $([System.Char]34)
+              )
+            ))
+          $XmlWriter.WriteEndElement()
+
           <#
-            $XmlWriter.WriteStartElement('SynchronousCommand')
-              $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-              $XmlWriter.WriteElementString('Description',"Round #1 of '.\01 Eoarchean.ps1'")
-              $XmlWriter.WriteElementString('RequiresUserInput',"false")
-              $XmlWriter.WriteElementString('CommandLine',$(
-                -join @(
-                  "powershell.exe "
-                  "-NoProfile "
-                  "-WindowStyle $([System.Char]34)Normal$([System.Char]34) "
-                  "-Command "
-                  $([System.Char]34)
-                  "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
-                  $([System.Char]34)
-                )
-              ))
-            $XmlWriter.WriteEndElement()
-
-            $XmlWriter.WriteStartElement('SynchronousCommand')
-              $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
-              $XmlWriter.WriteElementString('Description',"Round #2 of '.\01 Eoarchean.ps1'")
-              $XmlWriter.WriteElementString('RequiresUserInput',"false")
-              $XmlWriter.WriteElementString('CommandLine',$(
-                -join @(
-                  "powershell.exe "
-                  "-NoProfile "
-                  "-WindowStyle $([System.Char]34)Maximized$([System.Char]34) "
-                  "-Command "
-                  $([System.Char]34)
-                  "Set-Location -Path `$env:DSC_CFG_ROOT\$ProjectTitle; Get-Content -Raw -Path $([System.Char]39).\01 Eoarchean.ps1$([System.Char]39) | Invoke-Expression"
-                  $([System.Char]34)
-                )
-              ))
-            $XmlWriter.WriteEndElement()
-
             $XmlWriter.WriteStartElement('SynchronousCommand')
               $XmlWriter.WriteElementString('Order',"%_Order_Index_%")
               $XmlWriter.WriteElementString('Description',"Round #3 of '.\01 Eoarchean.ps1'")
@@ -1105,21 +1105,35 @@ $XmlWriter.WriteStartDocument()
     #endregion
     #region | "Register Scheduled Task to Unlock Start Layout.ps1" Here-String and XML Element |
     ${File Register Scheduled Task to Unlock Start Layout.ps1 Here-String} = $(
+      #region |  |
+
+      #region |  |
       "`n"
-      "`t`t`t`$InputHT = @{`n"
-      "`t`t`t  TaskName = $([System.Char]39)UnlockStartLayout$([System.Char]39)`n"
-      "`t`t`t  Xml      = `$(Get-Content -LiteralPath $([System.Char]39)C:\Windows\Setup\Scripts\UnlockStartLayout.xml$([System.Char]39) -Raw)`n"
-      "`t`t`t  Verbose  = `$true`n"
+      "`t`t`t`$LiteralPath = $([System.Char]39)C:\Windows\Setup\Scripts\UnlockStartLayout.xml$([System.Char]39)`n"
+      "`t`t`t`${Is Xml File Present} = Test-Path -Path `$LiteralPath`n"
+      "`t`t`tif (`${Is Xml File Present}) {`n"
+      "`t`t`t  `$InputHT = @{`n"
+      "`t`t`t    TaskName = $([System.Char]39)UnlockStartLayout$([System.Char]39)`n"
+      "`t`t`t    Xml      = `$(Get-Content -LiteralPath `$LiteralPath -Raw)`n"
+      "`t`t`t    Verbose  = `$true`n"
+      "`t`t`t  }`n"
+      "`t`t`t  Register-ScheduledTask @InputHT`n"
       "`t`t`t}`n"
-      "`t`t`tRegister-ScheduledTask @InputHT`n"
       "`t`t"
+      #endregion
+
+      #endregion
       { # Created with ConvertTo-HereStringCompatible |
-        $InputHT = @{
-          TaskName = 'UnlockStartLayout'
-          Xml      = $(Get-Content -LiteralPath 'C:\Windows\Setup\Scripts\UnlockStartLayout.xml' -Raw)
-          Verbose  = $true
+        $LiteralPath = 'C:\Windows\Setup\Scripts\UnlockStartLayout.xml'
+        ${Is Xml File Present} = Test-Path -Path $LiteralPath
+        if (${Is Xml File Present}) {
+          $InputHT = @{
+            TaskName = 'UnlockStartLayout'
+            Xml      = $(Get-Content -LiteralPath $LiteralPath -Raw)
+            Verbose  = $true
+          }
+          Register-ScheduledTask @InputHT
         }
-        Register-ScheduledTask @InputHT
       } | Out-Null
     ) -join ''
       $XmlWriter.WriteStartElement('File')
@@ -1436,7 +1450,7 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  `${Is Registry Key Present} = Test-Path -LiteralPath `$LiteralPath`n"
       "`t`t`t  if (`${Is Registry Key Present}) {`n"
       "`t`t`t    `$HT = @{`n"
-      "`t`t`t      LiteralPath = $([System.Char]39)Registry::HKLM\Software\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\DevHomeUpdate$([System.Char]39)`n"
+      "`t`t`t      LiteralPath = `$LiteralPath`n"
       "`t`t`t      ErrorAction = $([System.Char]39)SilentlyContinue$([System.Char]39)`n"
       "`t`t`t      Verbose     = `$true`n"
       "`t`t`t      Force       = `$true`n"
@@ -1454,7 +1468,7 @@ $XmlWriter.WriteStartDocument()
           ${Is Registry Key Present} = Test-Path -LiteralPath $LiteralPath
           if (${Is Registry Key Present}) {
             $HT = @{
-              LiteralPath = 'Registry::HKLM\Software\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\DevHomeUpdate'
+              LiteralPath = $LiteralPath
               ErrorAction = 'SilentlyContinue'
               Verbose     = $true
               Force       = $true
