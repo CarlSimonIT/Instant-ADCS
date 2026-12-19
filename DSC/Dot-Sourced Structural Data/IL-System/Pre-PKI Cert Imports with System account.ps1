@@ -46,17 +46,6 @@ if ($null -ne ${Import Pre-PKI Global Code Signer}) {
   }
 }
 
-
-<#
-  $NodeMgmtCname = ${DHCP Server 00 Mgmt Cname}
-  $N0de = $ConfigurationData.AllNodes.Where({
-    $_.NodeMgmtCname -eq $NodeMgmtCname
-  })
-  ${Import Pre-PKI Server Authentication CER Files} = $N0de.'Import Pre-PKI Server Authentication CER Files'
-#>
-
-
-
 ${Import Pre-PKI Server Authentication CER Files} = $Node.'Import Pre-PKI Server Authentication CER Files'
 if ($null -ne ${Import Pre-PKI Server Authentication CER Files}) {
   ${Dependencys Import Pre-PKI Server Authentication CER Files} = [System.Collections.ArrayList]::New()
@@ -85,8 +74,14 @@ if ($null -ne ${Import Pre-PKI Server Authentication CER Files}) {
   }
 }
 
-<#
 
+
+<#
+  $NodeMgmtCname = ${DHCP Server 00 Mgmt Cname}
+  $N0de = $ConfigurationData.AllNodes.Where({
+    $_.NodeMgmtCname -eq $NodeMgmtCname
+  })
+  ${Import Pre-PKI Client Authentication CER Files} = $N0de.'Import Pre-PKI Client Authentication CER Files'
 #>
 
 ${Import Pre-PKI Client Authentication CER Files} = $Node.'Import Pre-PKI Client Authentication CER Files'
