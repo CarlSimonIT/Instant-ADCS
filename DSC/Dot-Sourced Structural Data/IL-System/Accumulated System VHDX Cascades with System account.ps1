@@ -194,7 +194,9 @@ if ($null -ne ${System VHDX Cascades}) {
                     })
                     DSC_FileDirectory { # .zip Files of Windows PowerShell Modules (Non-DSC Resources) |
                       DestinationPath = [System.String]$(
-                        $env:DSC_CFG_ROOT.Replace(([System.IO.DirectoryInfo]$env:DSC_CFG_ROOT).Root.Name,'.\')
+                        #${Precursor Path 1} = $env:DSC_CFG_ROOT.Replace(([System.IO.DirectoryInfo]$env:DSC_CFG_ROOT).Root.Name,'.\')
+                        #"${Precursor Path 1}\Installs"
+                        $env:DSC_CFG_ROOT.Replace(([System.IO.DirectoryInfo]$env:DSC_CFG_ROOT).Root.Name,'.\Installs')
                       )
                       SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Installs\Modules"
                       Type            = [System.String]'Directory'
