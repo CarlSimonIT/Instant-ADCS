@@ -2397,7 +2397,7 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
         }
       }
       #endregion
-
+      #######
       #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local DSC volume. |
       $path = "${DSC Volume Letter}\$__DirectoryForDscConfigs"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
