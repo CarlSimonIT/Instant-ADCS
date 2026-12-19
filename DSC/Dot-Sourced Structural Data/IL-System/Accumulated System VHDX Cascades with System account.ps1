@@ -674,7 +674,7 @@ if ($null -ne ${System VHDX Cascades}) {
                             #region | Pre-PKI .txt, .cer, and .pfx files for MOF Password Protection on this this particular config target node |
                             ${Copy Pre-PKI Document Encryption cert for MOF Password Protection PFX File into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
                               $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
-                            }).'PFX File of Document Encryption cert for MOF Password Protection'
+                            }).'PFX File of pre-PKI Document Encryption cert for MOF Password Protection'
 
                             DSC_FileDirectory {
                               DestinationPath = [System.String]$(
@@ -713,7 +713,7 @@ if ($null -ne ${System VHDX Cascades}) {
                             #region | Pre-PKI .txt, .cer, and .pfx files for Event Log Privacy on this this particular config target node |
                             ${Copy Pre-PKI Document Encryption cert for Event Log Privacy PFX File into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
                               $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
-                            }).'PFX File of Document Encryption cert for Event Log Privacy'
+                            }).'PFX File of pre-PKI Document Encryption cert for Event Log Privacy'
 
                             DSC_FileDirectory {
                               DestinationPath = [System.String]$(
@@ -753,7 +753,7 @@ if ($null -ne ${System VHDX Cascades}) {
                             #region | Server Authentication .txt for all machines |
                             ${Copy Operations on PFX File Set of pre-PKI Server Authentication certs into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
                               $null -ne $PSItem.NodeMgmtCname
-                            }).'PFX File of Server Authentication cert for Mutual Authentication'
+                            }).'PFX File of pre-PKI Server Authentication cert for Mutual Authentication'
 
                             if ($null -ne ${Copy Operations on PFX File Set of pre-PKI Server Authentication certs into Mounted .VHDX}) {
                               foreach (${Copy Operation on PFX File of pre-PKI Server Authentication cert Into Mounted VHDX} in ${Copy Operations on PFX File Set of pre-PKI Server Authentication certs into Mounted .VHDX}) {
@@ -794,7 +794,7 @@ if ($null -ne ${System VHDX Cascades}) {
                             #region | Server Authentication .pfx for $ConfigTargetCname |
                             ${Copy Operation on PFX File of pre-PKI Server Authentication cert into Mounted .VHDX} = $ConfigurationData.AllNodes.Where({
                               $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
-                            }).'PFX File of Server Authentication cert for Mutual Authentication'
+                            }).'PFX File of pre-PKI Server Authentication cert for Mutual Authentication'
 
                             DSC_FileDirectory {
                               DestinationPath = [System.String]$(
@@ -810,14 +810,14 @@ if ($null -ne ${System VHDX Cascades}) {
                             #endregion
 
                             #region | Client Authentication .txt for all machines |
-                            ${PFX Files of Client Authentication certs} = $ConfigurationData.AllNodes.Where({
+                            ${PFX Files of pre-PKI Client Authentication certs} = $ConfigurationData.AllNodes.Where({
                               $null -ne $PSItem.NodeMgmtCname
-                            }).'PFX File Collection of Client Authentication certs'
+                            }).'PFX File Collection of pre-PKI Client Authentication certs'
 
-                            foreach (${PFX File of Client Authentication cert} in ${PFX Files of Client Authentication certs}) {
+                            foreach (${PFX File of pre-PKI Client Authentication cert} in ${PFX Files of pre-PKI Client Authentication certs}) {
                               DSC_FileDirectory {
                                 DestinationPath = [System.String]$(
-                                  $file = [System.IO.FileInfo](${PFX File of Client Authentication cert}.Path -replace '\.pfx$','.txt')
+                                  $file = [System.IO.FileInfo](${PFX File of pre-PKI Client Authentication cert}.Path -replace '\.pfx$','.txt')
                                   $path = $file.FullName
                                   $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
                                 )              
@@ -830,14 +830,14 @@ if ($null -ne ${System VHDX Cascades}) {
                             #endregion
 
                             #region | Client Authentication .cer files for $ConfigTargetCname |
-                            ${PFX File Collection of Client Authentication certs} = $ConfigurationData.AllNodes.Where({
+                            ${PFX File Collection of pre-PKI Client Authentication certs} = $ConfigurationData.AllNodes.Where({
                               $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
-                            }).'PFX File Collection of Client Authentication certs'
+                            }).'PFX File Collection of pre-PKI Client Authentication certs'
 
-                            foreach (${PFX File of Client Authentication cert} in ${PFX File Collection of Client Authentication certs}) {
+                            foreach (${PFX File of pre-PKI Client Authentication cert} in ${PFX File Collection of pre-PKI Client Authentication certs}) {
                               DSC_FileDirectory {
                                 DestinationPath = [System.String]$(
-                                  $file = [System.IO.FileInfo](${PFX File of Client Authentication cert}.Path -replace '\.pfx$','.cer')
+                                  $file = [System.IO.FileInfo](${PFX File of pre-PKI Client Authentication cert}.Path -replace '\.pfx$','.cer')
                                   $path = $file.FullName
                                   $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
                                 )
@@ -850,14 +850,14 @@ if ($null -ne ${System VHDX Cascades}) {
                             #endregion
 
                             #region | Client Authentication .pfx for all machines except $ConfigTargetCname |
-                            ${PFX File Collection of Client Authentication certs} = $ConfigurationData.AllNodes.Where({
+                            ${PFX File Collection of pre-PKI Client Authentication certs} = $ConfigurationData.AllNodes.Where({
                               $_.NodeMgmtCname -ne ${CNAME of Mgmt Interface on Node Config Target}
-                            }).'PFX File Collection of Client Authentication certs'
+                            }).'PFX File Collection of pre-PKI Client Authentication certs'
 
-                            foreach (${PFX File of Client Authentication cert} in ${PFX File Collection of Client Authentication certs}) {
+                            foreach (${PFX File of pre-PKI Client Authentication cert} in ${PFX File Collection of pre-PKI Client Authentication certs}) {
                               DSC_FileDirectory {
                                 DestinationPath = [System.String]$(
-                                  $file = [System.IO.FileInfo]${PFX File of Client Authentication cert}.Path
+                                  $file = [System.IO.FileInfo]${PFX File of pre-PKI Client Authentication cert}.Path
                                   $path = $file.FullName
                                   $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
                                 )
