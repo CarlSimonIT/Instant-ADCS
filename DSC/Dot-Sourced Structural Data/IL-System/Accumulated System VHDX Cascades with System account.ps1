@@ -810,14 +810,15 @@ if ($null -ne ${System VHDX Cascades}) {
                             #endregion
 
                             #region | Client Authentication .txt for all machines |
-                            ${PFX Files of pre-PKI Client Authentication certs} = $ConfigurationData.AllNodes.Where({
-                              $null -ne $PSItem.NodeMgmtCname
-                            }).'PFX File Collection of pre-PKI Client Authentication certs'
 
-                            foreach (${PFX File of pre-PKI Client Authentication cert} in ${PFX Files of pre-PKI Client Authentication certs}) {
+                            ${PFX File Collection of pre-PKI Client Authentication certs for Mutual Authentication} = $ConfigurationData.AllNodes.Where({
+                              $null -ne $PSItem.NodeMgmtCname
+                            }).'PFX File Collection of pre-PKI Client Authentication certs for Mutual Authentication' # <---- Yes, this is correct! We absolutely want the key that begins with 'PFX'!
+
+                            foreach (${PFX File of pre-PKI Client Authentication cert for Mutual Authentication} in ${PFX File Collection of pre-PKI Client Authentication certs for Mutual Authentication}) {
                               DSC_FileDirectory {
                                 DestinationPath = [System.String]$(
-                                  $file = [System.IO.FileInfo](${PFX File of pre-PKI Client Authentication cert}.Path -replace '\.pfx$','.txt')
+                                  $file = [System.IO.FileInfo](${PFX File of pre-PKI Client Authentication cert for Mutual Authentication}.Path -replace '\.pfx$','.txt')
                                   $path = $file.FullName
                                   $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
                                 )              
@@ -830,14 +831,14 @@ if ($null -ne ${System VHDX Cascades}) {
                             #endregion
 
                             #region | Client Authentication .cer files for $ConfigTargetCname |
-                            ${PFX File Collection of pre-PKI Client Authentication certs} = $ConfigurationData.AllNodes.Where({
+                            ${PFX File Collection of pre-PKI Client Authentication certs for Mutual Authentication} = $ConfigurationData.AllNodes.Where({
                               $_.NodeMgmtCname -eq ${CNAME of Mgmt Interface on Node Config Target}
-                            }).'PFX File Collection of pre-PKI Client Authentication certs'
+                            }).'PFX File Collection of pre-PKI Client Authentication certs for Mutual Authentication' # <---- Yes, this is correct! We absolutely want the key that begins with 'PFX'!
 
-                            foreach (${PFX File of pre-PKI Client Authentication cert} in ${PFX File Collection of pre-PKI Client Authentication certs}) {
+                            foreach (${PFX File of pre-PKI Client Authentication cert for Mutual Authentication} in ${PFX File Collection of pre-PKI Client Authentication certs for Mutual Authentication}) {
                               DSC_FileDirectory {
                                 DestinationPath = [System.String]$(
-                                  $file = [System.IO.FileInfo](${PFX File of pre-PKI Client Authentication cert}.Path -replace '\.pfx$','.cer')
+                                  $file = [System.IO.FileInfo](${PFX File of pre-PKI Client Authentication cert for Mutual Authentication}.Path -replace '\.pfx$','.cer')
                                   $path = $file.FullName
                                   $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
                                 )
@@ -850,14 +851,14 @@ if ($null -ne ${System VHDX Cascades}) {
                             #endregion
 
                             #region | Client Authentication .pfx for all machines except $ConfigTargetCname |
-                            ${PFX File Collection of pre-PKI Client Authentication certs} = $ConfigurationData.AllNodes.Where({
+                            ${PFX File Collection of pre-PKI Client Authentication certs for Mutual Authentication} = $ConfigurationData.AllNodes.Where({
                               $_.NodeMgmtCname -ne ${CNAME of Mgmt Interface on Node Config Target}
-                            }).'PFX File Collection of pre-PKI Client Authentication certs'
+                            }).'PFX File Collection of pre-PKI Client Authentication certs for Mutual Authentication'
 
-                            foreach (${PFX File of pre-PKI Client Authentication cert} in ${PFX File Collection of pre-PKI Client Authentication certs}) {
+                            foreach (${PFX File of pre-PKI Client Authentication cert for Mutual Authentication} in ${PFX File Collection of pre-PKI Client Authentication certs for Mutual Authentication}) {
                               DSC_FileDirectory {
                                 DestinationPath = [System.String]$(
-                                  $file = [System.IO.FileInfo]${PFX File of pre-PKI Client Authentication cert}.Path
+                                  $file = [System.IO.FileInfo]${PFX File of pre-PKI Client Authentication cert for Mutual Authentication}.Path
                                   $path = $file.FullName
                                   $path.Replace(([System.IO.DirectoryInfo]$file.Directory).Root.Name,'.\')
                                 )
