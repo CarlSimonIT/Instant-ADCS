@@ -1092,7 +1092,7 @@ if ($null -ne "${Offline WU-Original Server 2025 Folder}\Windows Server 2025.iso
     ${Windows Server Image Index Set} = [System.UInt32[]]@(
       [System.UInt32][WindowsServerImageIndex]::StandardServerCore
       [System.UInt32][WindowsServerImageIndex]::StandardDesktopExperience
-      #[System.UInt32][WindowsServerImageIndex]::DatacenterServerCore
+      [System.UInt32][WindowsServerImageIndex]::DatacenterServerCore
       [System.UInt32][WindowsServerImageIndex]::DatacenterDesktopExperience
     )
     #endregion
@@ -1523,7 +1523,7 @@ if ($FilesInFolder -eq $null) {
 }
 $FilesInFolder = Get-ChildItem -Path "$folder" -Filter "VSCodeSetup-x64-*.exe" -Recurse
 if ($null -ne $FilesInFolder) {
-  ${VSCode Installer on Fixed Disk} = Get-ChildItem -Path "$folder" -Filter "VSCodeSetup-x64-*.exe" -Recurse | Sort-Object LastWriteTime | Select-Object -Last 1
+  ${VSCode Installer on Fixed Disk} = Get-ChildItem -Path "$folder" -Filter "VSCodeSetup-x64-*.exe" -Recurse | Sort-Object -Property 'LastWriteTime' | Select-Object -Last 1
 }
 #endregion
 #region | Download OneDriveSetup.exe |
@@ -1930,7 +1930,7 @@ if ($null -ne $usbImagesApps) {
   $path = "$usbImagesApps\$ProjectTitle\cfg\installs\Visual Studio Code\##"; 
   $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 
-  ${VSCode Installer on External Media} = Get-ChildItem -Path "$folder" -Filter "VSCodeSetup-x64-*.exe" -Recurse | Sort-Object LastWriteTime | Select-Object -Last 1
+  ${VSCode Installer on External Media} = Get-ChildItem -Path "$folder" -Filter "VSCodeSetup-x64-*.exe" -Recurse | Sort-Object -Property 'LastWriteTime' | Select-Object -Last 1
   if ($null -ne ${VSCode Installer on External Media}) {
     ${Is there mismatch between installer on external media vs fixed disk?} = ${VSCode Installer on Fixed Disk}.BaseName -ne ${VSCode Installer on External Media}.BaseName
     if (${Is there mismatch between installer on external media vs fixed disk?}) {
@@ -1938,7 +1938,10 @@ if ($null -ne $usbImagesApps) {
       Copy-Item -Path ${VSCode Installer on Fixed Disk}.FullName -Destination "$folder"
     }
   } else {
-    Copy-Item -Path ${VSCode Installer on Fixed Disk}.FullName -Destination "$folder"
+    $path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\installs\Visual Studio Code\##"
+    $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+    ${VSCode Installer on Fixed Disk} = Get-ChildItem -Path "$folder" -Filter "VSCodeSetup-x64-*.exe" -Recurse | Sort-Object -Property 'LastWriteTime' | Select-Object -Last 1
+    if ($null -ne ${VSCode Installer on Fixed Disk}) {Copy-Item -Path ${VSCode Installer on Fixed Disk}.FullName -Destination "$folder"}
   }
   #endregion
   #region | OneDrive |
