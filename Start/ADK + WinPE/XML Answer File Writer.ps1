@@ -623,6 +623,7 @@ $XmlWriter.WriteStartDocument()
 
         #region | OOBE |
         $XmlWriter.WriteStartElement('OOBE')
+          #$XmlWriter.WriteElementString('ProtectYourPC','1')
           $XmlWriter.WriteElementString('HideEULAPage','true')
           $XmlWriter.WriteElementString('HideWirelessSetupInOOBE','false')
           $XmlWriter.WriteElementString('HideOnlineAccountScreens','false')
@@ -1426,23 +1427,41 @@ $XmlWriter.WriteStartDocument()
     #endregion
     #region | "UScheduler_Oobe DevHomeUpdate-REMOVE.ps1" Here-String and XML Element |
     ${File UScheduler_Oobe DevHomeUpdate-REMOVE.ps1 Here-String} = $(
+      #region |  |
+
+      #region |  |
       "`n"
-      "`t`t`t`$HT = @{`n"
-      "`t`t`t  LiteralPath = $([System.Char]39)Registry::HKLM\Software\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\DevHomeUpdate$([System.Char]39)`n"
-      "`t`t`t  ErrorAction = $([System.Char]39)SilentlyContinue$([System.Char]39)`n"
-      "`t`t`t  Verbose     = `$true`n"
-      "`t`t`t  Force       = `$true`n"
+      "`t`t`t& {`n"
+      "`t`t`t  `$LiteralPath = $([System.Char]39)Registry::HKLM\Software\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\DevHomeUpdate$([System.Char]39)`n"
+      "`t`t`t  `${Is Registry Key Present} = Test-Path -LiteralPath `$LiteralPath`n"
+      "`t`t`t  if (`${Is Registry Key Present}) {`n"
+      "`t`t`t    `$HT = @{`n"
+      "`t`t`t      LiteralPath = $([System.Char]39)Registry::HKLM\Software\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\DevHomeUpdate$([System.Char]39)`n"
+      "`t`t`t      ErrorAction = $([System.Char]39)SilentlyContinue$([System.Char]39)`n"
+      "`t`t`t      Verbose     = `$true`n"
+      "`t`t`t      Force       = `$true`n"
+      "`t`t`t    }`n"
+      "`t`t`t    Remove-Item @HT`n"
+      "`t`t`t  }`n"
       "`t`t`t}`n"
-      "`t`t`tRemove-Item @HT`n"
       "`t`t"
+      #endregion
+
+      #endregion
       { # Created with ConvertTo-HereStringCompatible |
-        $HT = @{
-          LiteralPath = 'Registry::HKLM\Software\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\DevHomeUpdate'
-          ErrorAction = 'SilentlyContinue'
-          Verbose     = $true
-          Force       = $true
+        & {
+          $LiteralPath = 'Registry::HKLM\Software\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\DevHomeUpdate'
+          ${Is Registry Key Present} = Test-Path -LiteralPath $LiteralPath
+          if (${Is Registry Key Present}) {
+            $HT = @{
+              LiteralPath = 'Registry::HKLM\Software\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\DevHomeUpdate'
+              ErrorAction = 'SilentlyContinue'
+              Verbose     = $true
+              Force       = $true
+            }
+            Remove-Item @HT
+          }
         }
-        Remove-Item @HT
       } | Out-Null
     ) -join ''
       $XmlWriter.WriteStartElement('File')
@@ -1452,23 +1471,41 @@ $XmlWriter.WriteStartDocument()
     #endregion
     #region | "UScheduler_Oobe OutlookUpdate-REMOVE.ps1" Here-String and XML Element |
     ${File UScheduler_Oobe OutlookUpdate-REMOVE.ps1 Here-String} = $(
+      #region |  |
+
+      #region |  |
       "`n"
-      "`t`t`t`$HT = @{`n"
-      "`t`t`t  LiteralPath = $([System.Char]39)Registry::HKLM\Software\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\OutlookUpdate$([System.Char]39)`n"
-      "`t`t`t  ErrorAction = $([System.Char]39)SilentlyContinue$([System.Char]39)`n"
-      "`t`t`t  Verbose     = `$true`n"
-      "`t`t`t  Force       = `$true`n"
+      "`t`t`t& {`n"
+      "`t`t`t  `$LiteralPath = $([System.Char]39)Registry::HKLM\Software\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\OutlookUpdate$([System.Char]39)`n"
+      "`t`t`t  `${Is Registry Key Present} = Test-Path -LiteralPath `$LiteralPath`n"
+      "`t`t`t  if (`${Is Registry Key Present}) {`n"
+      "`t`t`t    `$HT = @{`n"
+      "`t`t`t      LiteralPath = `$LiteralPath`n"
+      "`t`t`t      ErrorAction = $([System.Char]39)SilentlyContinue$([System.Char]39)`n"
+      "`t`t`t      Verbose     = `$true`n"
+      "`t`t`t      Force       = `$true`n"
+      "`t`t`t    }`n"
+      "`t`t`t    Remove-Item @HT`n"
+      "`t`t`t  }`n"
       "`t`t`t}`n"
-      "`t`t`tRemove-Item @HT`n"
       "`t`t"
+      #endregion
+
+      #endregion
       { # Created with ConvertTo-HereStringCompatible |
-        $HT = @{
-          LiteralPath = 'Registry::HKLM\Software\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\OutlookUpdate'
-          ErrorAction = 'SilentlyContinue'
-          Verbose     = $true
-          Force       = $true
+        & {
+          $LiteralPath = 'Registry::HKLM\Software\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\OutlookUpdate'
+          ${Is Registry Key Present} = Test-Path -LiteralPath $LiteralPath
+          if (${Is Registry Key Present}) {
+            $HT = @{
+              LiteralPath = $LiteralPath
+              ErrorAction = 'SilentlyContinue'
+              Verbose     = $true
+              Force       = $true
+            }
+            Remove-Item @HT
+          }
         }
-        Remove-Item @HT
       } | Out-Null
     ) -join ''
       $XmlWriter.WriteStartElement('File')
@@ -1606,9 +1643,10 @@ $XmlWriter.WriteStartDocument()
         $XmlWriter.WriteString(${File Lock Screen-Do Not Require Ctrl+Alt+Del.ps1 Here-String})
       $XmlWriter.WriteEndElement()
     #endregion
-
     #region | "Windows Command Processor Default Location.ps1" Here-String and XML Element |
     ${File Windows Command Processor Default Location.ps1 Here-String} = $(
+      #region |  |
+      #endregion
       "`n"
       "`t`t`ttry {`n"
       "`t`t`t  Get-ItemProperty -Path $([System.Char]34)HKLM:\Software\Microsoft\Command Processor$([System.Char]34) -Name $([System.Char]39)AutoRun$([System.Char]39) -ErrorAction $([System.Char]39)Stop$([System.Char]39)`n"
@@ -1630,6 +1668,450 @@ $XmlWriter.WriteStartDocument()
       $XmlWriter.WriteEndElement()
     #endregion
 
+    #region | "Package Removal-Collection 0.ps1" Here-String and XML Element |
+    ${File Package Removal-Collection 0.ps1 Here-String} = $(
+      #region |  |
+
+      #region |  |
+      "`n"
+      "`t`t`t& {`n"
+      "`t`t`t  `$selectors = @(`n"
+      "`t`t`t    $([System.Char]39)Microsoft.Microsoft3DViewer$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.BingSearch$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Microsoft.WindowsCalculator$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Microsoft.WindowsCamera$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Clipchamp.Clipchamp$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.WindowsAlarms$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.Copilot$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.549981C3F5F10$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.Windows.DevHome$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)MicrosoftCorporationII.MicrosoftFamily$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.WindowsFeedbackHub$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.Edge.GameAssist$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.GetHelp$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.Getstarted$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)microsoft.windowscommunicationsapps$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.WindowsMaps$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.MixedReality.Portal$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.BingNews$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Microsoft.WindowsNotepad$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.MicrosoftOfficeHub$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.Office.OneNote$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.OutlookForWindows$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Microsoft.Paint$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Microsoft.MSPaint$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.People$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Microsoft.Windows.Photos$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Microsoft.PowerAutomateDesktop$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)MicrosoftCorporationII.QuickAssist$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.SkypeApp$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Microsoft.ScreenSketch$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.MicrosoftSolitaireCollection$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.MicrosoftStickyNotes$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Microsoft.WindowsStore$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Microsoft.StorePurchaseApp$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)MicrosoftTeams$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)MSTeams$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.Todos$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.WindowsSoundRecorder$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.Wallet$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.BingWeather$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Microsoft.WindowsTerminal$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.Xbox.TCUI$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.XboxApp$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.XboxGameOverlay$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.XboxGamingOverlay$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.XboxIdentityProvider$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.XboxSpeechToTextOverlay$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.GamingApp$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.YourPhone$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.ZuneMusic$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.ZuneVideo$([System.Char]39)`n"
+      "`t`t`t  )`n"
+      "`t`t`t  `$getCommand = {Get-AppxProvisionedPackage -Online}`n"
+      "`t`t`t  `$filterCommand = {`$_.DisplayName -eq `$selector}`n"
+      "`t`t`t  `$removeCommand = {`n"
+      "`t`t`t    [CmdletBinding()]`n"
+      "`t`t`t    param(`n"
+      "`t`t`t      [Parameter( Mandatory, ValueFromPipeline )]`n"
+      "`t`t`t      `$InputObject`n"
+      "`t`t`t    )`n"
+      "`t`t`t    process {`$InputObject | Remove-AppxProvisionedPackage -AllUsers -Online -ErrorAction $([System.Char]39)Continue$([System.Char]39)}`n"
+      "`t`t`t  }`n"
+      "`t`t`t  `$type = $([System.Char]39)Package$([System.Char]39)`n"
+      "`t`t`t  `$installed = & `$getCommand`n"
+      "`t`t`t  foreach( `$selector in `$selectors ) {`n"
+      "`t`t`t    `$result = [ordered] @{Selector = `$selector}`n"
+      "`t`t`t    if( `$found = `$installed | Where-Object -FilterScript `$filterCommand ) {`n"
+      "`t`t`t      `$result.Output = `$found | & `$removeCommand`n"
+      "`t`t`t      if( `$? ) {`n"
+      "`t`t`t        `$result.Message = $([System.Char]34)`${type} removed.$([System.Char]34)`n"
+      "`t`t`t      } else {`n"
+      "`t`t`t        `$result.Message = $([System.Char]34)`${type} not removed.$([System.Char]34)`n"
+      "`t`t`t        `$result.Error = `$Error[0]`n"
+      "`t`t`t      }`n"
+      "`t`t`t    } else {`n"
+      "`t`t`t      `$result.Message = $([System.Char]34)`${type} not installed.$([System.Char]34)`n"
+      "`t`t`t    }`n"
+      "`t`t`t    `$result | ConvertTo-Json -Depth 3 -Compress`n"
+      "`t`t`t  }`n"
+      "`t`t`t}`n"
+      "`t`t"
+      #endregion
+
+      #endregion
+      { # Created with ConvertTo-HereStringCompatible |
+        & {
+          $selectors = @(
+            #region | Keep |
+            #'Microsoft.WindowsCalculator'
+            #'Microsoft.WindowsCamera'
+            #'Microsoft.WindowsNotepad'
+            #'Microsoft.Paint'
+            #'Microsoft.Windows.Photos'
+            #'Microsoft.PowerAutomateDesktop'
+            #'Microsoft.ScreenSketch'
+            #'Microsoft.WindowsStore'
+            #'Microsoft.StorePurchaseApp'
+            #'Microsoft.WindowsTerminal'
+            #endregion
+            #region | Remove |
+            'Microsoft.Microsoft3DViewer'
+            'Microsoft.BingSearch'
+            'Clipchamp.Clipchamp'
+            'Microsoft.WindowsAlarms'
+            'Microsoft.Copilot'
+            'Microsoft.549981C3F5F10'
+            'Microsoft.Windows.DevHome'
+            'MicrosoftCorporationII.MicrosoftFamily'
+            'Microsoft.WindowsFeedbackHub'
+            'Microsoft.Edge.GameAssist'
+            'Microsoft.GetHelp'
+            'Microsoft.Getstarted'
+            'microsoft.windowscommunicationsapps'
+            'Microsoft.WindowsMaps'
+            'Microsoft.MixedReality.Portal'
+            'Microsoft.BingNews'
+            'Microsoft.MicrosoftOfficeHub'
+            'Microsoft.Office.OneNote'
+            'Microsoft.OutlookForWindows'
+            'Microsoft.MSPaint' # I think this is Paint3D
+            'Microsoft.People'
+            'MicrosoftCorporationII.QuickAssist'
+            'Microsoft.SkypeApp'
+            'Microsoft.MicrosoftSolitaireCollection'
+            'Microsoft.MicrosoftStickyNotes'
+            'MicrosoftTeams'
+            'MSTeams'
+            'Microsoft.Todos'
+            'Microsoft.WindowsSoundRecorder'
+            'Microsoft.Wallet'
+            'Microsoft.BingWeather'
+            'Microsoft.Xbox.TCUI'
+            'Microsoft.XboxApp'
+            'Microsoft.XboxGameOverlay'
+            'Microsoft.XboxGamingOverlay'
+            'Microsoft.XboxIdentityProvider'
+            'Microsoft.XboxSpeechToTextOverlay'
+            'Microsoft.GamingApp'
+            'Microsoft.YourPhone'
+            'Microsoft.ZuneMusic'
+            'Microsoft.ZuneVideo'
+            #endregion
+          )
+          $getCommand = {Get-AppxProvisionedPackage -Online}
+          $filterCommand = {$_.DisplayName -eq $selector}
+          $removeCommand = {
+            [CmdletBinding()]
+            param(
+              [Parameter( Mandatory, ValueFromPipeline )]
+              $InputObject
+            )
+            process {$InputObject | Remove-AppxProvisionedPackage -AllUsers -Online -ErrorAction 'Continue'}
+          }
+          $type = 'Package'
+          $installed = & $getCommand
+          foreach( $selector in $selectors ) {
+            $result = [ordered] @{Selector = $selector}
+            if( $found = $installed | Where-Object -FilterScript $filterCommand ) {
+              $result.Output = $found | & $removeCommand
+              if( $? ) {
+                $result.Message = "${type} removed."
+              } else {
+                $result.Message = "${type} not removed."
+                $result.Error = $Error[0]
+              }
+            } else {
+              $result.Message = "${type} not installed."
+            }
+            $result | ConvertTo-Json -Depth 3 -Compress
+          }
+        }
+      } | Out-Null
+    ) -join ''
+      $XmlWriter.WriteStartElement('File')
+        $XmlWriter.WriteAttributeString('path','C:\Windows\Setup\Scripts\Package Removal-Collection 0.ps1')
+        $XmlWriter.WriteString(${File Package Removal-Collection 0.ps1 Here-String})
+      $XmlWriter.WriteEndElement()
+    #endregion
+
+    #region | "Capability Removal-Collection 0.ps1" Here-String and XML Element |
+    ${File Capability Removal-Collection 0.ps1 Here-String} = $(
+      #region |  |
+
+      #region |  |
+      "`n"
+      "`t`t`t& {`n"
+      "`t`t`t  `$selectors = @(`n"
+      "`t`t`t    #region | Keep |`n"
+      "`t`t`t    #$([System.Char]39)OpenSSH.Client$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Microsoft.Windows.MSPaint$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Microsoft.Windows.SnippingTool$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Hello.Face.18967$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Hello.Face.Migration.18967$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Hello.Face.20134$([System.Char]39)`n"
+      "`t`t`t    #endregion`n"
+      "`t`t`t    #region | Remove |`n"
+      "`t`t`t    #endregion`n"
+      "`t`t`t    $([System.Char]39)Language.Handwriting$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Browser.InternetExplorer$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)MathRecognizer$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)OneCoreUAP.OneSync$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.Windows.PowerShell.ISE$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)App.Support.QuickAssist$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Language.Speech$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Language.TextToSpeech$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)App.StepsRecorder$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Media.WindowsMediaPlayer$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft.Windows.WordPad$([System.Char]39)`n"
+      "`t`t`t  )`n"
+      "`t`t`t  `$getCommand = {`n"
+      "`t`t`t    Get-WindowsCapability -Online | Where-Object -Property $([System.Char]39)State$([System.Char]39) -NotIn -Value @(`n"
+      "`t`t`t      $([System.Char]39)NotPresent$([System.Char]39)`n"
+      "`t`t`t      $([System.Char]39)Removed$([System.Char]39)`n"
+      "`t`t`t    )`n"
+      "`t`t`t  }`n"
+      "`t`t`t  `$filterCommand = {`n"
+      "`t`t`t    (`$_.Name -split $([System.Char]39)~$([System.Char]39))[0] -eq `$selector`n"
+      "`t`t`t  }`n"
+      "`t`t`t  `$removeCommand = {`n"
+      "`t`t`t    [CmdletBinding()]`n"
+      "`t`t`t    param(`n"
+      "`t`t`t      [Parameter( Mandatory, ValueFromPipeline )]`n"
+      "`t`t`t      `$InputObject`n"
+      "`t`t`t    )`n"
+      "`t`t`t    process {`n"
+      "`t`t`t      `$InputObject | Remove-WindowsCapability -Online -ErrorAction $([System.Char]39)Continue$([System.Char]39)`n"
+      "`t`t`t    }`n"
+      "`t`t`t  };`n"
+      "`t`t`t  `$type = $([System.Char]39)Capability$([System.Char]39)`n"
+      "`t`t`t  `$installed = & `$getCommand`n"
+      "`t`t`t  foreach( `$selector in `$selectors ) {`n"
+      "`t`t`t    `$result = [ordered] @{`n"
+      "`t`t`t      Selector = `$selector`n"
+      "`t`t`t    }`n"
+      "`t`t`t    if( `$found = `$installed | Where-Object -FilterScript `$filterCommand ) {`n"
+      "`t`t`t      `$result.Output = `$found | & `$removeCommand`n"
+      "`t`t`t      if( `$? ) {`n"
+      "`t`t`t        `$result.Message = $([System.Char]34)`${type} removed.$([System.Char]34)`n"
+      "`t`t`t      } else {`n"
+      "`t`t`t        `$result.Message = $([System.Char]34)`${type} not removed.$([System.Char]34)`n"
+      "`t`t`t        `$result.Error = `$Error[0]`n"
+      "`t`t`t      }`n"
+      "`t`t`t    } else {`n"
+      "`t`t`t      `$result.Message = $([System.Char]34)`${type} not installed.$([System.Char]34)`n"
+      "`t`t`t    }`n"
+      "`t`t`t    `$result | ConvertTo-Json -Depth 3 -Compress`n"
+      "`t`t`t  }`n"
+      "`t`t`t}`n"
+      "`t`t"
+      #endregion
+
+      #endregion
+      { # Created with ConvertTo-HereStringCompatible |
+        & {
+          $selectors = @(
+            #region | Keep |
+            #'OpenSSH.Client'
+            #'Microsoft.Windows.MSPaint'
+            #'Microsoft.Windows.SnippingTool'
+            #'Hello.Face.18967'
+            #'Hello.Face.Migration.18967'
+            #'Hello.Face.20134'
+            #endregion
+            #region | Remove |
+            #endregion
+            'Language.Handwriting'
+            'Browser.InternetExplorer'
+            'MathRecognizer'
+            'OneCoreUAP.OneSync'
+            'Microsoft.Windows.PowerShell.ISE'
+            'App.Support.QuickAssist'
+            'Language.Speech'
+            'Language.TextToSpeech'
+            'App.StepsRecorder'
+            'Media.WindowsMediaPlayer'
+            'Microsoft.Windows.WordPad'
+          )
+          $getCommand = {
+            Get-WindowsCapability -Online | Where-Object -Property 'State' -NotIn -Value @(
+              'NotPresent'
+              'Removed'
+            )
+          }
+          $filterCommand = {
+            ($_.Name -split '~')[0] -eq $selector
+          }
+          $removeCommand = {
+            [CmdletBinding()]
+            param(
+              [Parameter( Mandatory, ValueFromPipeline )]
+              $InputObject
+            )
+            process {
+              $InputObject | Remove-WindowsCapability -Online -ErrorAction 'Continue'
+            }
+          };
+          $type = 'Capability'
+          $installed = & $getCommand
+          foreach( $selector in $selectors ) {
+            $result = [ordered] @{
+              Selector = $selector
+            }
+            if( $found = $installed | Where-Object -FilterScript $filterCommand ) {
+              $result.Output = $found | & $removeCommand
+              if( $? ) {
+                $result.Message = "${type} removed."
+              } else {
+                $result.Message = "${type} not removed."
+                $result.Error = $Error[0]
+              }
+            } else {
+              $result.Message = "${type} not installed."
+            }
+            $result | ConvertTo-Json -Depth 3 -Compress
+          }
+        }
+      } | Out-Null
+    ) -join ''
+      $XmlWriter.WriteStartElement('File')
+        $XmlWriter.WriteAttributeString('path','C:\Windows\Setup\Scripts\Capability Removal-Collection 0.ps1')
+        $XmlWriter.WriteString(${File Capability Removal-Collection 0.ps1 Here-String})
+      $XmlWriter.WriteEndElement()
+    #endregion
+
+    #region | "Feature Removal-Collection 0.ps1" Here-String and XML Element |
+    ${File Feature Removal-Collection 0.ps1 Here-String} = $(
+      #region |  |
+
+      #region |  |
+      "`n"
+      "`t`t`t& {`n"
+      "`t`t`t  `$selectors = @(`n"
+      "`t`t`t    $([System.Char]39)MediaPlayback$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)MicrosoftWindowsPowerShellV2Root$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Microsoft-RemoteDesktopConnection$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]39)Recall$([System.Char]39)`n"
+      "`t`t`t    #$([System.Char]39)Microsoft-SnippingTool$([System.Char]39)`n"
+      "`t`t`t  )`n"
+      "`t`t`t  `$getCommand = {`n"
+      "`t`t`t    Get-WindowsOptionalFeature -Online | Where-Object -Property $([System.Char]39)State$([System.Char]39) -NotIn -Value @(`n"
+      "`t`t`t      $([System.Char]39)Disabled$([System.Char]39)`n"
+      "`t`t`t      $([System.Char]39)DisabledWithPayloadRemoved$([System.Char]39)`n"
+      "`t`t`t    );`n"
+      "`t`t`t  };`n"
+      "`t`t`t  `$filterCommand = {`n"
+      "`t`t`t    `$_.FeatureName -eq `$selector`n"
+      "`t`t`t  };`n"
+      "`t`t`t  `$removeCommand = {`n"
+      "`t`t`t    [CmdletBinding()]`n"
+      "`t`t`t    param(`n"
+      "`t`t`t      [Parameter( Mandatory, ValueFromPipeline )]`n"
+      "`t`t`t      `$InputObject`n"
+      "`t`t`t    );`n"
+      "`t`t`t    process {`n"
+      "`t`t`t      `$InputObject | Disable-WindowsOptionalFeature -Online -Remove -NoRestart -ErrorAction $([System.Char]39)Continue$([System.Char]39)`n"
+      "`t`t`t    }`n"
+      "`t`t`t  }`n"
+      "`t`t`t  `$type = $([System.Char]39)Feature$([System.Char]39)`n"
+      "`t`t`t  `$installed = & `$getCommand`n"
+      "`t`t`t  foreach( `$selector in `$selectors ) {`n"
+      "`t`t`t    `$result = [ordered] @{`n"
+      "`t`t`t      Selector = `$selector`n"
+      "`t`t`t    }`n"
+      "`t`t`t    if( `$found = `$installed | Where-Object -FilterScript `$filterCommand ) {`n"
+      "`t`t`t      `$result.Output = `$found | & `$removeCommand`n"
+      "`t`t`t      if( `$? ) {`n"
+      "`t`t`t        `$result.Message = $([System.Char]34)`${type} removed.$([System.Char]34)`n"
+      "`t`t`t      } else {`n"
+      "`t`t`t        `$result.Message = $([System.Char]34)`${type} not removed.$([System.Char]34)`n"
+      "`t`t`t        `$result.Error = `$Error[0]`n"
+      "`t`t`t      }`n"
+      "`t`t`t    } else {`n"
+      "`t`t`t      `$result.Message = $([System.Char]34)`${type} not installed.$([System.Char]34)`n"
+      "`t`t`t    }`n"
+      "`t`t`t    `$result | ConvertTo-Json -Depth 3 -Compress`n"
+      "`t`t`t  }`n"
+      "`t`t`t}`n"
+      "`t`t"
+      #endregion
+
+      #endregion
+      { # Created with ConvertTo-HereStringCompatible |
+        & {
+          $selectors = @(
+            'MediaPlayback'
+            'MicrosoftWindowsPowerShellV2Root'
+            'Microsoft-RemoteDesktopConnection'
+            'Recall'
+            #'Microsoft-SnippingTool'
+          )
+          $getCommand = {
+            Get-WindowsOptionalFeature -Online | Where-Object -Property 'State' -NotIn -Value @(
+              'Disabled'
+              'DisabledWithPayloadRemoved'
+            );
+          };
+          $filterCommand = {
+            $_.FeatureName -eq $selector
+          };
+          $removeCommand = {
+            [CmdletBinding()]
+            param(
+              [Parameter( Mandatory, ValueFromPipeline )]
+              $InputObject
+            );
+            process {
+              $InputObject | Disable-WindowsOptionalFeature -Online -Remove -NoRestart -ErrorAction 'Continue'
+            }
+          }
+          $type = 'Feature'
+          $installed = & $getCommand
+          foreach( $selector in $selectors ) {
+            $result = [ordered] @{
+              Selector = $selector
+            }
+            if( $found = $installed | Where-Object -FilterScript $filterCommand ) {
+              $result.Output = $found | & $removeCommand
+              if( $? ) {
+                $result.Message = "${type} removed."
+              } else {
+                $result.Message = "${type} not removed."
+                $result.Error = $Error[0]
+              }
+            } else {
+              $result.Message = "${type} not installed."
+            }
+            $result | ConvertTo-Json -Depth 3 -Compress
+          }
+        }
+      } | Out-Null
+    ) -join ''
+      $XmlWriter.WriteStartElement('File')
+        $XmlWriter.WriteAttributeString('path','C:\Windows\Setup\Scripts\Feature Removal-Collection 0.ps1')
+        $XmlWriter.WriteString(${File Feature Removal-Collection 0.ps1 Here-String})
+      $XmlWriter.WriteEndElement()
+    #endregion
 
 
 
@@ -1674,8 +2156,8 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  [System.Single] `$Increment = 100 / `$SpecializeScriptBlocks.Count`n"
       "`t`t`t  foreach (`$script in `$SpecializeScriptBlocks) {`n"
       "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in Specialize.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$Complete`n"
-      "`t`t`t    $([System.Char]34)*** Will now execute command Â«{0}Â»$([System.Char]34) -f `$(`n"
-      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1â€¦â€¦$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]34)*** Will now execute command -{0}-$([System.Char]34) -f `$(`n"
+      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1-$([System.Char]39)`n"
       "`t`t`t    )`n"
       "`t`t`t    `$start = [System.DateTime]::Now`n"
       "`t`t`t    & `$script`n"
@@ -1722,8 +2204,8 @@ $XmlWriter.WriteStartDocument()
           [System.Single] $Increment = 100 / $SpecializeScriptBlocks.Count
           foreach ($script in $SpecializeScriptBlocks) {
             Write-Progress -Activity 'Running scriptblocks in Specialize.ps1. Do not close this window.' -PercentComplete $Complete
-            "*** Will now execute command Â«{0}Â»" -f $(
-              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1â€¦â€¦'
+            "*** Will now execute command -{0}-" -f $(
+              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1-'
             )
             $start = [System.DateTime]::Now
             & $script
@@ -3531,8 +4013,8 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  [System.Single] `$Increment = 100 / `$DefaultUserScriptBlocks.Count`n"
       "`t`t`t  foreach (`$script in `$DefaultUserScriptBlocks) {`n"
       "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in DefaultUser.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$Complete`n"
-      "`t`t`t    $([System.Char]34)*** Will now execute command Â«{0}Â»$([System.Char]34) -f `$(`n"
-      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1â€¦â€¦$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]34)*** Will now execute command -{0}-$([System.Char]34) -f `$(`n"
+      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1-$([System.Char]39)`n"
       "`t`t`t    )`n"
       "`t`t`t    `$start = [System.DateTime]::Now`n"
       "`t`t`t    & `$script`n"
@@ -3567,8 +4049,8 @@ $XmlWriter.WriteStartDocument()
           [System.Single] $Increment = 100 / $DefaultUserScriptBlocks.Count
           foreach ($script in $DefaultUserScriptBlocks) {
             Write-Progress -Activity 'Running scriptblocks in DefaultUser.ps1. Do not close this window.' -PercentComplete $Complete
-            "*** Will now execute command Â«{0}Â»" -f $(
-              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1â€¦â€¦'
+            "*** Will now execute command -{0}-" -f $(
+              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1-'
             )
             $start = [System.DateTime]::Now
             & $script
@@ -4310,8 +4792,8 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  [System.Single] `$Increment = 100 / `$UserOnceScriptBlocks.Count`n"
       "`t`t`t  foreach (`$script in `$UserOnceScriptBlocks) {`n"
       "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in UserOnce.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$complete`n"
-      "`t`t`t    $([System.Char]34)*** Will now execute command Â«{0}Â»$([System.Char]34) -f `$(`n"
-      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1â€¦â€¦$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]34)*** Will now execute command -{0}-$([System.Char]34) -f `$(`n"
+      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1-$([System.Char]39)`n"
       "`t`t`t    )`n"
       "`t`t`t    `$start = [System.DateTime]::Now`n"
       "`t`t`t    & `$script`n"
@@ -4343,8 +4825,8 @@ $XmlWriter.WriteStartDocument()
           [System.Single] $Increment = 100 / $UserOnceScriptBlocks.Count
           foreach ($script in $UserOnceScriptBlocks) {
             Write-Progress -Activity 'Running scriptblocks in UserOnce.ps1. Do not close this window.' -PercentComplete $complete
-            "*** Will now execute command Â«{0}Â»" -f $(
-              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1â€¦â€¦'
+            "*** Will now execute command -{0}-" -f $(
+              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1-'
             )
             $start = [System.DateTime]::Now
             & $script
@@ -5070,8 +5552,8 @@ $XmlWriter.WriteStartDocument()
       "`t`t`t  [System.Single] `$Increment = 100 / `$FirstLogonScriptBlocks.Count`n"
       "`t`t`t  foreach (`$script in `$FirstLogonScriptBlocks) {`n"
       "`t`t`t    Write-Progress -Activity $([System.Char]39)Running scriptblocks in FirstLogon.ps1. Do not close this window.$([System.Char]39) -PercentComplete `$Complete`n"
-      "`t`t`t    $([System.Char]34)*** Will now execute command Â«{0}Â»$([System.Char]34) -f `$(`n"
-      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1â€¦â€¦$([System.Char]39)`n"
+      "`t`t`t    $([System.Char]34)*** Will now execute command -{0}-$([System.Char]34) -f `$(`n"
+      "`t`t`t      `$script.ToString().Trim() -replace $([System.Char]39)\s+$([System.Char]39), $([System.Char]39) $([System.Char]39) -replace $([System.Char]39)^(.{99})(.+)`$$([System.Char]39), $([System.Char]39)`$1-$([System.Char]39)`n"
       "`t`t`t    )`n"
       "`t`t`t    `$start = [System.DateTime]::Now`n"
       "`t`t`t    & `$script`n"
@@ -5101,8 +5583,8 @@ $XmlWriter.WriteStartDocument()
           [System.Single] $Increment = 100 / $FirstLogonScriptBlocks.Count
           foreach ($script in $FirstLogonScriptBlocks) {
             Write-Progress -Activity 'Running scriptblocks in FirstLogon.ps1. Do not close this window.' -PercentComplete $Complete
-            "*** Will now execute command Â«{0}Â»" -f $(
-              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1â€¦â€¦'
+            "*** Will now execute command -{0}-" -f $(
+              $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1-'
             )
             $start = [System.DateTime]::Now
             & $script
