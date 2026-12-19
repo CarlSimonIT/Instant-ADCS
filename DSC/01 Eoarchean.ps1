@@ -660,8 +660,8 @@ Configuration $InstanceName {
     . "${.s}\Hypervisor Config without Live Migration on UnClustered Hyper-V Host.ps1"
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
-    #${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
@@ -808,8 +808,8 @@ Configuration $InstanceName {
     . "${.s}\Hypervisor Config without Live Migration on UnClustered Hyper-V Host.ps1"
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
-    #${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
@@ -956,8 +956,8 @@ Configuration $InstanceName {
     . "${.s}\Hypervisor Config without Live Migration on UnClustered Hyper-V Host.ps1"
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
-    #${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
@@ -2115,7 +2115,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`tSet-ItemProperty @params -Name $([System.Char]39)PauseUpdatesExpiryTime$([System.Char]39) -Value `$End`n"
         "`t`t"
         #endregion
-        { # ConvertTo-HereStringCompatible |
+        { # ConvertTo-HereStringCompatible -ExternalSpacesQuantity 8 |
           $Formatter = {
             $Args[0].ToString( "yyyy'-'MM'-'dd'T'HH':'mm':'ssK" )
           }
@@ -2227,7 +2227,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`tRegister-ScheduledTask -TaskName $([System.Char]39)PauseWindowsUpdate$([System.Char]39) -Xml `$( Get-Content -LiteralPath $([System.Char]39)C:\Windows\Setup\Scripts\PauseWindowsUpdate.xml$([System.Char]39) -Raw );`n"
         "`t`t"
         #endregion
-        { # ConvertTo-HereStringCompatible |
+        { # ConvertTo-HereStringCompatible -ExternalSpacesQuantity 8 |
           Register-ScheduledTask -TaskName 'PauseWindowsUpdate' -Xml $( Get-Content -LiteralPath 'C:\Windows\Setup\Scripts\PauseWindowsUpdate.xml' -Raw );
         } | Out-Null
       ) -join ''
@@ -2289,80 +2289,88 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
       #region | "Environment Variables-System Scope.ps1" Here-String and XML Element |
       ${File Environment Variables-System Scope.ps1 Here-String} = $(
         #region |  |
+
+        #region |  |
         "`n"
-        "`t`t`t`${DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-        "`t`t`t`${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-        "`t`t`t`${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34))`n"
-        "`t`t`t`${DSC Volume Letter} = [System.String]`${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
+        "`t`t`t& {`n"
+        "`t`t`t  `${DSC Alpha Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+        "`t`t`t  `${DSC Alpha Partition DSC Alpha Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+        "`t`t`t  `${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34))`n"
+        "`t`t`t  `${DSC Alpha Volume Letter} = [System.String]`${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
         "`t`t`t`n"
-        "`t`t`t`${HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Disk CIM Instance.clixml$([System.Char]34)`n"
-        "`t`t`t`${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34)`n"
-        "`t`t`t`${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34))`n"
-        "`t`t`t`${HvH Volume Letter} = [System.String]`${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
+        "`t`t`t  #`${HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Disk CIM Instance.clixml$([System.Char]34)`n"
+        "`t`t`t  #`${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34)`n"
+        "`t`t`t  #`${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34))`n"
+        "`t`t`t  #`${HvH Volume Letter} = [System.String]`${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
         "`t`t`t`n"
-        "`t`t`t#`${04f1in3 path} = $([System.Char]34)`$env:SystemDrive\$__DirectoryForDscConfigs\Instant-ADCS$([System.Char]34)`n"
-        "`t`t`t`${HKLM Sess Mgr Env} = $([System.Char]39)HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment$([System.Char]39)`n"
-        "`t`t`t`$HT = @{`n"
-        "`t`t`t  $([System.Char]39)DSC_CFG_ROOT$([System.Char]39)        =    $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs$([System.Char]34)`n"
-        "`t`t`t  #$([System.Char]39)04f1in3$([System.Char]39)             =    `${04f1in3 path}`n"
-        "`t`t`t  $([System.Char]39)SystemModules$([System.Char]39)       =    $([System.Char]34)`$env:WinDir\System32\WindowsPowerShell\v1.0\Modules$([System.Char]34)`n"
-        "`t`t`t  $([System.Char]39)SysMods$([System.Char]39)             =    $([System.Char]34)`$env:WinDir\System32\WindowsPowerShell\v1.0\Modules$([System.Char]34)`n"
-        "`t`t`t  $([System.Char]39)SMs$([System.Char]39)                 =    $([System.Char]34)`$env:WinDir\System32\WindowsPowerShell\v1.0\Modules$([System.Char]34)`n"
-        "`t`t`t  $([System.Char]39)ProgramModules$([System.Char]39)      =    $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34)`n"
-        "`t`t`t  $([System.Char]39)ProgMods$([System.Char]39)            =    $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34)`n"
-        "`t`t`t  $([System.Char]39)PMs$([System.Char]39)                 =    $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34)`n"
-        "`t`t`t  $([System.Char]39)MOFs$([System.Char]39)                =    $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\Managed Object Format Files$([System.Char]34)`n"
-        "`t`t`t  $([System.Char]39)Statics$([System.Char]39)             =    $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\Statics$([System.Char]34)`n"
-        "`t`t`t  $([System.Char]39)ResMod$([System.Char]39)              =    $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\DSC Resource Modules$([System.Char]34)`n"
-        "`t`t`t  $([System.Char]39)Pre-PKI CertFSOs$([System.Char]39)    =    $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\Pre-PKI Certificate File-System Objects$([System.Char]34)`n"
-        "`t`t`t  $([System.Char]39)VHD Folder Path$([System.Char]39)     =    $([System.Char]34)`${HvH Volume Letter}\ProgramData\Microsoft\Windows\Virtual Hard Disks$([System.Char]34)`n"
-        "`t`t`t  $([System.Char]39)VM Folder Path$([System.Char]39)      =    $([System.Char]34)`${HvH Volume Letter}\ProgramData\Microsoft\Windows\Hyper-V$([System.Char]34)`n"
-        "`t`t`t}`n"
-        "`t`t`t`$DictionaryEntrySet = `$HT.GetEnumerator() | Write-Output`n"
-        "`t`t`tforeach (`$DictionaryEntry in `$DictionaryEntrySet) {`n"
-        "`t`t`t  try {`n"
-        "`t`t`t    Get-ItemProperty -Path `${HKLM Sess Mgr Env} -Name `$DictionaryEntry.Name -ErrorAction $([System.Char]39)Stop$([System.Char]39) | Out-Null`n"
-        "`t`t`t  } catch {`n"
-        "`t`t`t    New-ItemProperty -Path `${HKLM Sess Mgr Env} -Name `$DictionaryEntry.Name -Value `$DictionaryEntry.Value | Out-Null`n"
+        "`t`t`t  #`${04f1in3 path} = $([System.Char]34)`$env:SystemDrive\$__DirectoryForDscConfigs\Instant-ADCS$([System.Char]34)`n"
+        "`t`t`t  `${HKLM Sess Mgr Env} = $([System.Char]39)HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment$([System.Char]39)`n"
+        "`t`t`t  `$HT = @{`n"
+        "`t`t`t    $([System.Char]39)DSC_CFG_ROOT$([System.Char]39)        =    $([System.Char]34)`${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs$([System.Char]34)`n"
+        "`t`t`t    #$([System.Char]39)04f1in3$([System.Char]39)             =    `${04f1in3 path}`n"
+        "`t`t`t    $([System.Char]39)SystemModules$([System.Char]39)       =    $([System.Char]34)`$env:WinDir\System32\WindowsPowerShell\v1.0\Modules$([System.Char]34)`n"
+        "`t`t`t    $([System.Char]39)SysMods$([System.Char]39)             =    $([System.Char]34)`$env:WinDir\System32\WindowsPowerShell\v1.0\Modules$([System.Char]34)`n"
+        "`t`t`t    $([System.Char]39)SMs$([System.Char]39)                 =    $([System.Char]34)`$env:WinDir\System32\WindowsPowerShell\v1.0\Modules$([System.Char]34)`n"
+        "`t`t`t    $([System.Char]39)ProgramModules$([System.Char]39)      =    $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34)`n"
+        "`t`t`t    $([System.Char]39)ProgMods$([System.Char]39)            =    $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34)`n"
+        "`t`t`t    $([System.Char]39)PMs$([System.Char]39)                 =    $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34)`n"
+        "`t`t`t    $([System.Char]39)MOFs$([System.Char]39)                =    $([System.Char]34)`${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\Managed Object Format Files$([System.Char]34)`n"
+        "`t`t`t    $([System.Char]39)Statics$([System.Char]39)             =    $([System.Char]34)`${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\Statics$([System.Char]34)`n"
+        "`t`t`t    $([System.Char]39)ResMod$([System.Char]39)              =    $([System.Char]34)`${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\DSC Resource Modules$([System.Char]34)`n"
+        "`t`t`t    $([System.Char]39)Pre-PKI CertFSOs$([System.Char]39)    =    $([System.Char]34)`${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\Pre-PKI Certificate File-System Objects$([System.Char]34)`n"
+        "`t`t`t    $([System.Char]39)VHD Folder Path$([System.Char]39)     =    $([System.Char]34)`${HvH Volume Letter}\ProgramData\Microsoft\Windows\Virtual Hard Disks$([System.Char]34)`n"
+        "`t`t`t    $([System.Char]39)VM Folder Path$([System.Char]39)      =    $([System.Char]34)`${HvH Volume Letter}\ProgramData\Microsoft\Windows\Hyper-V$([System.Char]34)`n"
+        "`t`t`t  }`n"
+        "`t`t`t  `$DictionaryEntrySet = `$HT.GetEnumerator() | Write-Output`n"
+        "`t`t`t  foreach (`$DictionaryEntry in `$DictionaryEntrySet) {`n"
+        "`t`t`t    try {`n"
+        "`t`t`t      Get-ItemProperty -Path `${HKLM Sess Mgr Env} -Name `$DictionaryEntry.Name -ErrorAction $([System.Char]39)Stop$([System.Char]39) | Out-Null`n"
+        "`t`t`t    } catch {`n"
+        "`t`t`t      New-ItemProperty -Path `${HKLM Sess Mgr Env} -Name `$DictionaryEntry.Name -Value `$DictionaryEntry.Value | Out-Null`n"
+        "`t`t`t    }`n"
         "`t`t`t  }`n"
         "`t`t`t}`n"
         "`t`t"
         #endregion
-        { # ConvertTo-HereStringCompatible |
-          ${DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Disk CIM Instance.clixml"
-          ${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml"
-          ${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml")
-          ${DSC Volume Letter} = [System.String]${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + ':'
 
-          ${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Disk CIM Instance.clixml"
-          ${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml"
-          ${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml")
-          ${HvH Volume Letter} = [System.String]${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + ':'
+        #endregion
+        { # ConvertTo-HereStringCompatible -ExternalSpacesQuantity 8 |
+          & {
+            ${DSC Alpha Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Alpha Disk CIM Instance.clixml"
+            ${DSC Alpha Partition DSC Alpha Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml"
+            ${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml")
+            ${DSC Alpha Volume Letter} = [System.String]${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance}.DriveLetter + ':'
 
-          #${04f1in3 path} = "$env:SystemDrive\$__DirectoryForDscConfigs\Instant-ADCS"
-          ${HKLM Sess Mgr Env} = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment'
-          $HT = @{
-            'DSC_CFG_ROOT'        =    "${DSC Volume Letter}\$__DirectoryForDscConfigs"
-            #'04f1in3'             =    ${04f1in3 path}
-            'SystemModules'       =    "$env:WinDir\System32\WindowsPowerShell\v1.0\Modules"
-            'SysMods'             =    "$env:WinDir\System32\WindowsPowerShell\v1.0\Modules"
-            'SMs'                 =    "$env:WinDir\System32\WindowsPowerShell\v1.0\Modules"
-            'ProgramModules'      =    "$env:ProgramFiles\WindowsPowerShell\Modules"
-            'ProgMods'            =    "$env:ProgramFiles\WindowsPowerShell\Modules"
-            'PMs'                 =    "$env:ProgramFiles\WindowsPowerShell\Modules"
-            'MOFs'                =    "${DSC Volume Letter}\$__DirectoryForDscConfigs\Managed Object Format Files"
-            'Statics'             =    "${DSC Volume Letter}\$__DirectoryForDscConfigs\Statics"
-            'ResMod'              =    "${DSC Volume Letter}\$__DirectoryForDscConfigs\DSC Resource Modules"
-            'Pre-PKI CertFSOs'    =    "${DSC Volume Letter}\$__DirectoryForDscConfigs\Pre-PKI Certificate File-System Objects"
-            'VHD Folder Path'     =    "${HvH Volume Letter}\ProgramData\Microsoft\Windows\Virtual Hard Disks"
-            'VM Folder Path'      =    "${HvH Volume Letter}\ProgramData\Microsoft\Windows\Hyper-V"
-          }
-          $DictionaryEntrySet = $HT.GetEnumerator() | Write-Output
-          foreach ($DictionaryEntry in $DictionaryEntrySet) {
-            try {
-              Get-ItemProperty -Path ${HKLM Sess Mgr Env} -Name $DictionaryEntry.Name -ErrorAction 'Stop' | Out-Null
-            } catch {
-              New-ItemProperty -Path ${HKLM Sess Mgr Env} -Name $DictionaryEntry.Name -Value $DictionaryEntry.Value | Out-Null
+            #${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Disk CIM Instance.clixml"
+            #${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml"
+            #${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml")
+            #${HvH Volume Letter} = [System.String]${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + ':'
+
+            #${04f1in3 path} = "$env:SystemDrive\$__DirectoryForDscConfigs\Instant-ADCS"
+            ${HKLM Sess Mgr Env} = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment'
+            $HT = @{
+              'DSC_CFG_ROOT'        =    "${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs"
+              #'04f1in3'             =    ${04f1in3 path}
+              'SystemModules'       =    "$env:WinDir\System32\WindowsPowerShell\v1.0\Modules"
+              'SysMods'             =    "$env:WinDir\System32\WindowsPowerShell\v1.0\Modules"
+              'SMs'                 =    "$env:WinDir\System32\WindowsPowerShell\v1.0\Modules"
+              'ProgramModules'      =    "$env:ProgramFiles\WindowsPowerShell\Modules"
+              'ProgMods'            =    "$env:ProgramFiles\WindowsPowerShell\Modules"
+              'PMs'                 =    "$env:ProgramFiles\WindowsPowerShell\Modules"
+              'MOFs'                =    "${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\Managed Object Format Files"
+              'Statics'             =    "${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\Statics"
+              'ResMod'              =    "${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\DSC Resource Modules"
+              'Pre-PKI CertFSOs'    =    "${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\Pre-PKI Certificate File-System Objects"
+              'VHD Folder Path'     =    "${HvH Volume Letter}\ProgramData\Microsoft\Windows\Virtual Hard Disks"
+              'VM Folder Path'      =    "${HvH Volume Letter}\ProgramData\Microsoft\Windows\Hyper-V"
+            }
+            $DictionaryEntrySet = $HT.GetEnumerator() | Write-Output
+            foreach ($DictionaryEntry in $DictionaryEntrySet) {
+              try {
+                Get-ItemProperty -Path ${HKLM Sess Mgr Env} -Name $DictionaryEntry.Name -ErrorAction 'Stop' | Out-Null
+              } catch {
+                New-ItemProperty -Path ${HKLM Sess Mgr Env} -Name $DictionaryEntry.Name -Value $DictionaryEntry.Value | Out-Null
+              }
             }
           }
         } | Out-Null
@@ -2404,10 +2412,10 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
       ${File Module Extraction-Installation.ps1 Here-String} = $(
         #region |  |
         "`n"
-        "`t`t`t`${DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-        "`t`t`t`${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-        "`t`t`t`${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34))`n"
-        "`t`t`t`${DSC Volume Letter} = [System.String]`${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
+        "`t`t`t`${DSC Alpha Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+        "`t`t`t`${DSC Alpha Partition DSC Alpha Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+        "`t`t`t`${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34))`n"
+        "`t`t`t`${DSC Alpha Volume Letter} = [System.String]`${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
         "`t`t`t`n"
         "`t`t`t`${HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Disk CIM Instance.clixml$([System.Char]34)`n"
         "`t`t`t`${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34)`n"
@@ -2415,28 +2423,28 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`t`${HvH Volume Letter} = [System.String]`${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
         "`t`t`t`n"
         "`t`t`t# Extract all Windows PowerShell non-DSC Resource modules`n"
-        "`t`t`tGet-ChildItem -Path $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\Installs\Modules\5.1$([System.Char]34) -Filter $([System.Char]34)*.zip$([System.Char]34) -PipelineVariable $([System.Char]39)file$([System.Char]39) -Recurse | ForEach-Object -Process {Expand-Archive -Path `$file.FullName -DestinationPath $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34) -Verbose -Force}`n"
+        "`t`t`tGet-ChildItem -Path $([System.Char]34)`${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\Installs\Modules\5.1$([System.Char]34) -Filter $([System.Char]34)*.zip$([System.Char]34) -PipelineVariable $([System.Char]39)file$([System.Char]39) -Recurse | ForEach-Object -Process {Expand-Archive -Path `$file.FullName -DestinationPath $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34) -Verbose -Force}`n"
         "`t`t`t# Extract all DSC Resource modules`n"
-        "`t`t`tGet-ChildItem -Path $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\DSC Resource Modules$([System.Char]34) -Filter $([System.Char]34)*.zip$([System.Char]34) -PipelineVariable $([System.Char]39)file$([System.Char]39) -Recurse | ForEach-Object -Process {Expand-Archive -Path `$file.FullName -DestinationPath $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34) -Verbose -Force}`n"
+        "`t`t`tGet-ChildItem -Path $([System.Char]34)`${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\DSC Resource Modules$([System.Char]34) -Filter $([System.Char]34)*.zip$([System.Char]34) -PipelineVariable $([System.Char]39)file$([System.Char]39) -Recurse | ForEach-Object -Process {Expand-Archive -Path `$file.FullName -DestinationPath $([System.Char]34)`$env:ProgramFiles\WindowsPowerShell\Modules$([System.Char]34) -Verbose -Force}`n"
         "`t`t"
         #endregion
-        { # ConvertTo-HereStringCompatible |
-          ${DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Disk CIM Instance.clixml"
-          ${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml"
-          ${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml")
-          ${DSC Volume Letter} = [System.String]${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + ':'
+        { # ConvertTo-HereStringCompatible -ExternalSpacesQuantity 8 |
+          ${DSC Alpha Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Alpha Disk CIM Instance.clixml"
+          ${DSC Alpha Partition DSC Alpha Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml"
+          ${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml")
+          ${DSC Alpha Volume Letter} = [System.String]${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance}.DriveLetter + ':'
 
-          ${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Disk CIM Instance.clixml"
-          ${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml"
-          ${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml")
-          ${HvH Volume Letter} = [System.String]${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + ':'
+          #${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Disk CIM Instance.clixml"
+          #${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml"
+          #${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml")
+          #${HvH Volume Letter} = [System.String]${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + ':'
 
           # Extract all Windows PowerShell non-DSC Resource modules
-          Get-ChildItem -Path "${DSC Volume Letter}\$__DirectoryForDscConfigs\Installs\Modules\5.1" -Filter "*.zip" -PipelineVariable 'file' -Recurse | ForEach-Object -Process {
+          Get-ChildItem -Path "${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\Installs\Modules\5.1" -Filter "*.zip" -PipelineVariable 'file' -Recurse | ForEach-Object -Process {
             Expand-Archive -Path $file.FullName -DestinationPath "$env:ProgramFiles\WindowsPowerShell\Modules" -Verbose -Force
           }
           # Extract all DSC Resource modules
-          Get-ChildItem -Path "${DSC Volume Letter}\$__DirectoryForDscConfigs\DSC Resource Modules" -Filter "*.zip" -PipelineVariable 'file' -Recurse | ForEach-Object -Process {
+          Get-ChildItem -Path "${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\DSC Resource Modules" -Filter "*.zip" -PipelineVariable 'file' -Recurse | ForEach-Object -Process {
             Expand-Archive -Path $file.FullName -DestinationPath "$env:ProgramFiles\WindowsPowerShell\Modules" -Verbose -Force
           }
         } | Out-Null
@@ -2652,7 +2660,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`t}`n"
         "`t`t"
         #endregion
-        { # ConvertTo-HereStringCompatible |
+        { # ConvertTo-HereStringCompatible -ExternalSpacesQuantity 8 |
           $VisualEffects = @(
             'ControlAnimations'
             'AnimateMinMax'
@@ -3100,7 +3108,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t"
 
         #endregion
-        { # ConvertTo-HereStringCompatible |
+        { # ConvertTo-HereStringCompatible -ExternalSpacesQuantity 8 |
           $SpecializeScriptBlocks = $(
             #{& 'C:\Windows\Setup\Scripts\Windows Update-PAUSE.ps1'}
             {& 'C:\Windows\Setup\Scripts\No non-GPO audit policy settings.ps1'}
@@ -5093,7 +5101,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`t}`n"
         "`t`t"
         #endregion
-        { # ConvertTo-HereStringCompatible |
+        { # ConvertTo-HereStringCompatible -ExternalSpacesQuantity 8 |
           # Get-Item -Path "HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\TrayNotify"
           # Set-ItemProperty -Path "Registry::HKU\DefaultUser\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\TrayNotify" -Name 'SystemTrayChevronVisibility' -Value '1'
           # reg.exe add "HKU\DefaultUser\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\TrayNotify" /v "SystemTrayChevronVisibility" /d 1 /t REG_DWORD /f
@@ -5153,7 +5161,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`t}`n"
         "`t`t"
         #endregion
-        { # ConvertTo-HereStringCompatible |
+        { # ConvertTo-HereStringCompatible -ExternalSpacesQuantity 8 |
           # reg.exe add "HKU\DefaultUser\Software\Microsoft\Windows\DWM" /v ColorPrevalence /t REG_DWORD /d 0 /f
           $path = "Registry::HKEY_USERS\DefaultUser\Software\Microsoft\Windows"
           $name = 'DWM'
@@ -5215,7 +5223,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`t}`n"
         "`t`t"
         #endregion
-        { # ConvertTo-HereStringCompatible |
+        { # ConvertTo-HereStringCompatible -ExternalSpacesQuantity 8 |
           #   reg.exe add "HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\RunOnce" /v "UnattendedSetup" /t REG_SZ /d "powershell.exe -WindowStyle \""Normal\"" -ExecutionPolicy \""Unrestricted\"" -File \""C:\Windows\Setup\Scripts\UserOnce.ps1\""" /f
           $path = "Registry::HKEY_USERS\DefaultUser\Software\Microsoft\Windows\CurrentVersion"
           $name = 'RunOnce'
@@ -5305,7 +5313,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`tWrite-Host $([System.Char]34)Script execution complete. A reboot or user logoff/logon is required for the changes to take effect.$([System.Char]34)`n"
         "`t`t"
         #endregion
-        { # ConvertTo-HereStringCompatible |
+        { # ConvertTo-HereStringCompatible -ExternalSpacesQuantity 8 |
           # by Tracy Le
           # Reference: start msedge.exe 'https://learn.microsoft.com/en-us/answers/questions/5577484/powershell-script-to-set-the-scale-of-all-the-conn'
           ##
@@ -5907,7 +5915,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`tSet-ItemProperty -Path $([System.Char]34)`$path\`$name$([System.Char]34) -Name `$name -Value $([System.Char]39)2$([System.Char]39) -Type $([System.Char]39)DWord$([System.Char]39) -Verbose -Force`n"
         "`t`t"
         #endregion
-        { # ConvertTo-HereStringCompatible |
+        { # ConvertTo-HereStringCompatible -ExternalSpacesQuantity 8 |
           #  Set-ItemProperty -LiteralPath 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects' -Name 'VisualFXSetting' -Type 'DWord' -Value '2' -Force -Verbose
           $path = 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer'
           $name = 'VisualEffects'
@@ -5950,7 +5958,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`tSet-ItemProperty @InputHT`n"
         "`t`t"
         #endregion
-        { # ConvertTo-HereStringCompatible |
+        { # ConvertTo-HereStringCompatible -ExternalSpacesQuantity 8 |
           #  Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Start' -Name 'VisiblePlaces' -Value $([System.Convert]::FromBase64String('')) -Type 'Binary' -Verbose
           $path = 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Start'
           $name = 'VisiblePlaces'
@@ -6299,7 +6307,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`t} *>&1 | Out-String -Width 1KB -Stream >> $([System.Char]34)`$env:UserProfile\UserOnce.log$([System.Char]34)`n"
         "`t`t"
         #endregion
-        { # ConvertTo-HereStringCompatible |
+        { # ConvertTo-HereStringCompatible -ExternalSpacesQuantity 8 |
           $UserOnceScriptBlocks = $(
             {& 'C:\Windows\Setup\Scripts\RunMRU Run Box Cache.ps1'}
             {& 'C:\Windows\Setup\Scripts\Chat-Hide.ps1'}
@@ -6524,10 +6532,10 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
       ${File Visual Studio Code Install.ps1 Here-String} = $(
         #region |  |
         "`n"
-        "`t`t`t`${DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-        "`t`t`t`${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-        "`t`t`t`${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34))`n"
-        "`t`t`t`${DSC Volume Letter} = [System.String]`${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
+        "`t`t`t`${DSC Alpha Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+        "`t`t`t`${DSC Alpha Partition DSC Alpha Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+        "`t`t`t`${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34))`n"
+        "`t`t`t`${DSC Alpha Volume Letter} = [System.String]`${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
         "`t`t`t`n"
         "`t`t`t`${HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Disk CIM Instance.clixml$([System.Char]34)`n"
         "`t`t`t`${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34)`n"
@@ -6537,27 +6545,27 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`t# Install Visual Studio Code`n"
         "`t`t`tWrite-Host -Object $([System.Char]34)Script to run when the first user logs on after Windows has been installed.$([System.Char]34)`n"
         "`t`t`tWrite-Host -Object $([System.Char]34)First user to log on is typically an administrator. Script would run with elevated privileges.$([System.Char]34)`n"
-        "`t`t`t`$VSCodeExe = Get-ChildItem -Path $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\Installs\Visual Studio Code\##$([System.Char]34) -Filter $([System.Char]34)VSCodeSetup-x64-*.exe$([System.Char]34) -Recurse $([System.Char]96)`n"
+        "`t`t`t`$VSCodeExe = Get-ChildItem -Path $([System.Char]34)`${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\Installs\Visual Studio Code\##$([System.Char]34) -Filter $([System.Char]34)VSCodeSetup-x64-*.exe$([System.Char]34) -Recurse $([System.Char]96)`n"
         "`t`t`t| Sort-Object -Property $([System.Char]39)LastWriteTime$([System.Char]39) $([System.Char]96)`n"
         "`t`t`t| Select-Object -Last 1`n"
         "`t`t`tStart-Process -FilePath `$VSCodeExe.FullName -ArgumentList @($([System.Char]34)/VERYSILENT$([System.Char]34),$([System.Char]34)/MERGETASKS=!runcode$([System.Char]34))`n"
         "`t`t"
         #endregion
         {
-          ${DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Disk CIM Instance.clixml"
-          ${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml"
-          ${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml")
-          ${DSC Volume Letter} = [System.String]${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + ':'
+          ${DSC Alpha Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Alpha Disk CIM Instance.clixml"
+          ${DSC Alpha Partition DSC Alpha Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml"
+          ${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml")
+          ${DSC Alpha Volume Letter} = [System.String]${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance}.DriveLetter + ':'
 
-          ${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Disk CIM Instance.clixml"
-          ${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml"
-          ${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml")
-          ${HvH Volume Letter} = [System.String]${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + ':'
+          #${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Disk CIM Instance.clixml"
+          #${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml"
+          #${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml")
+          #${HvH Volume Letter} = [System.String]${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + ':'
 
           # Install Visual Studio Code
           Write-Host -Object "Script to run when the first user logs on after Windows has been installed."
           Write-Host -Object "First user to log on is typically an administrator. Script would run with elevated privileges."
-          $VSCodeExe = Get-ChildItem -Path "${DSC Volume Letter}\$__DirectoryForDscConfigs\Installs\Visual Studio Code\##" -Filter "VSCodeSetup-x64-*.exe" -Recurse `
+          $VSCodeExe = Get-ChildItem -Path "${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\Installs\Visual Studio Code\##" -Filter "VSCodeSetup-x64-*.exe" -Recurse `
           | Sort-Object -Property 'LastWriteTime' `
           | Select-Object -Last 1
           Start-Process -FilePath $VSCodeExe.FullName -ArgumentList @("/VERYSILENT","/MERGETASKS=!runcode")
@@ -6659,10 +6667,10 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
       ${File OneDrive Install.ps1 Here-String} = $(
         #region |  |
         "`n"
-        "`t`t`t`${DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-        "`t`t`t`${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-        "`t`t`t`${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34))`n"
-        "`t`t`t`${DSC Volume Letter} = [System.String]`${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
+        "`t`t`t`${DSC Alpha Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+        "`t`t`t`${DSC Alpha Partition DSC Alpha Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+        "`t`t`t`${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34))`n"
+        "`t`t`t`${DSC Alpha Volume Letter} = [System.String]`${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
         "`t`t`t`n"
         "`t`t`t`${HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Disk CIM Instance.clixml$([System.Char]34)`n"
         "`t`t`t`${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34)`n"
@@ -6672,24 +6680,24 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
         "`t`t`t# Install OneDrive`n"
         "`t`t`tWrite-Host -Object $([System.Char]34)Script to run when the first user logs on after Windows has been installed.$([System.Char]34)`n"
         "`t`t`tWrite-Host -Object $([System.Char]34)First user to log on is typically an administrator. Script would run with elevated privileges.$([System.Char]34)`n"
-        "`t`t`tStart-Process -FilePath $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\Installs\OneDrive\##\OneDriveSetup.exe$([System.Char]34) -ArgumentList @($([System.Char]34)/silent$([System.Char]34),$([System.Char]34)/allusers$([System.Char]34))`n"
+        "`t`t`tStart-Process -FilePath $([System.Char]34)`${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\Installs\OneDrive\##\OneDriveSetup.exe$([System.Char]34) -ArgumentList @($([System.Char]34)/silent$([System.Char]34),$([System.Char]34)/allusers$([System.Char]34))`n"
         "`t`t"
         #endregion
         {
-          ${DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Disk CIM Instance.clixml"
-          ${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml"
-          ${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml")
-          ${DSC Volume Letter} = [System.String]${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + ':'
+          ${DSC Alpha Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Alpha Disk CIM Instance.clixml"
+          ${DSC Alpha Partition DSC Alpha Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml"
+          ${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml")
+          ${DSC Alpha Volume Letter} = [System.String]${DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance}.DriveLetter + ':'
 
-          ${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Disk CIM Instance.clixml"
-          ${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml"
-          ${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml")
-          ${HvH Volume Letter} = [System.String]${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + ':'
+          #${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Disk CIM Instance.clixml"
+          #${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml"
+          #${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml")
+          #${HvH Volume Letter} = [System.String]${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + ':'
 
           # Install OneDrive
           Write-Host -Object "Script to run when the first user logs on after Windows has been installed."
           Write-Host -Object "First user to log on is typically an administrator. Script would run with elevated privileges."
-          Start-Process -FilePath "${DSC Volume Letter}\$__DirectoryForDscConfigs\Installs\OneDrive\##\OneDriveSetup.exe" -ArgumentList @("/silent","/allusers")
+          Start-Process -FilePath "${DSC Alpha Volume Letter}\$__DirectoryForDscConfigs\Installs\OneDrive\##\OneDriveSetup.exe" -ArgumentList @("/silent","/allusers")
         } | Out-Null
       ) -join ''
 
@@ -7050,7 +7058,13 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             "`t`t`t    Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Initialize-Disk -PartitionStyle $([System.Char]39)GPT$([System.Char]39) -Verbose`n"
             "`t`t`t    Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Set-Disk -IsReadOnly `$false -Verbose`n"
             "`t`t`t    `${Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | New-Partition -UseMaximumSize -AssignDriveLetter -Verbose`n"
-            "`t`t`t    `${Volume Virtual Disk CIM Instance} = `${Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -NewFileSystemLabel `${Abstract Structure of Storage Spaces Virtual Disk}.$([System.Char]39)Volume Label$([System.Char]39) -Verbose`n"
+            "`t`t`t    `${New File System Label} = `${Abstract Structure of Storage Spaces Virtual Disk}.$([System.Char]39)Volume Label$([System.Char]39)`n"
+            "`t`t`t    `${Volume Virtual Disk CIM Instance} = `${Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -NewFileSystemLabel `${New File System Label} -Verbose`n"
+            "`t`t`t`n"
+            "`t`t`t    `${Disk CIM Instance} = Get-Disk -VirtualDisk `${Virtual Disk CIM Instance}`n"
+            "`t`t`t    Export-CliXml -Path $([System.Char]34)`$env:WinDir\..\`${New File System Label} Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${Disk CIM Instance})`n"
+            "`t`t`t    `${Partition Disk CIM Instance} = Get-Partition -DiskNumber `${Disk CIM Instance}.DiskNumber | Where-Object -FilterScript {`$_.Type -eq $([System.Char]39)Basic$([System.Char]39)}`n"
+            "`t`t`t    Export-CliXml -Path $([System.Char]34)`$env:WinDir\..\`${New File System Label} Partition `${New File System Label} Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${Partition Disk CIM Instance})`n"
             "`t`t`t  }`n"
             "`t`t`t`n"
             "`t`t`t  `${DSC Alpha Volume Drive Letter} = [System.String](Get-Volume -FileSystemLabel $([System.Char]39)DSC Alpha$([System.Char]39) | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)) + $([System.Char]39):$([System.Char]39)`n"
@@ -7095,7 +7109,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             #endregion
 
             #endregion
-            { # ConvertTo-HereStringCompatible -esq 12 |
+            { # ConvertTo-HereStringCompatible -ExternalSpacesQuantity 12 |
               & {
                 #. "$PSHOME\Class Definitions\Storage Spaces-Pooled Storage and Virtual Physical Disks.ps1"
                 #${OS-level non-system disks} = Import-CliXml -Path 'C:\Windows\Setup\Scripts\CliXmls\OS-level non-system disks.clixml'
@@ -7138,7 +7152,13 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
                   Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Initialize-Disk -PartitionStyle 'GPT' -Verbose
                   Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Set-Disk -IsReadOnly $false -Verbose
                   ${Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | New-Partition -UseMaximumSize -AssignDriveLetter -Verbose
-                  ${Volume Virtual Disk CIM Instance} = ${Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem 'NTFS' -NewFileSystemLabel ${Abstract Structure of Storage Spaces Virtual Disk}.'Volume Label' -Verbose
+                  ${New File System Label} = ${Abstract Structure of Storage Spaces Virtual Disk}.'Volume Label'
+                  ${Volume Virtual Disk CIM Instance} = ${Partition Virtual Disk CIM Instance} | Format-Volume -FileSystem 'NTFS' -NewFileSystemLabel ${New File System Label} -Verbose
+
+                  ${Disk CIM Instance} = Get-Disk -VirtualDisk ${Virtual Disk CIM Instance}
+                  Export-CliXml -Path "$env:WinDir\..\${New File System Label} Disk CIM Instance.clixml" -InputObject (${Disk CIM Instance})
+                  ${Partition Disk CIM Instance} = Get-Partition -DiskNumber ${Disk CIM Instance}.DiskNumber | Where-Object -FilterScript {$_.Type -eq 'Basic'}
+                  Export-CliXml -Path "$env:WinDir\..\${New File System Label} Partition ${New File System Label} Disk CIM Instance.clixml" -InputObject (${Partition Disk CIM Instance})
                 }
 
                 ${DSC Alpha Volume Drive Letter} = [System.String](Get-Volume -FileSystemLabel 'DSC Alpha' | Select-Object -ExpandProperty 'DriveLetter') + ':'
@@ -7669,8 +7689,8 @@ Configuration $InstanceName {
     . "${.s}\Hypervisor Config without Live Migration on UnClustered Hyper-V Host.ps1"
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
-    #${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
@@ -7817,8 +7837,8 @@ Configuration $InstanceName {
     . "${.s}\Hypervisor Config without Live Migration on UnClustered Hyper-V Host.ps1"
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
-    #${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
@@ -7965,8 +7985,8 @@ Configuration $InstanceName {
     . "${.s}\Hypervisor Config without Live Migration on UnClustered Hyper-V Host.ps1"
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
-    #${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
