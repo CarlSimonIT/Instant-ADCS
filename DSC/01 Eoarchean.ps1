@@ -670,7 +670,7 @@ Configuration $InstanceName {
     #region | Hypervisor Config | Hyper-V VMs |
     ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    ${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
     #${Cname of Net IP Interface for Managing the VM} = ${Policy CA1 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -692,7 +692,10 @@ Configuration $InstanceName {
     $_.Dominion      -eq 'Hyper-V'            -and `
     $_.Kingdom       -eq 'Non-HA'             -and `
     $_.Species       -eq 'Primordial Hyper-V Host'
-  }).NodeName {}
+  }).NodeName {
+    #region |  |
+    #endregion
+  }
 }
 #endregion
 #region | Compile-Sign-Publish-Enact |
@@ -735,7 +738,7 @@ Publish-DscConfiguration -CN $env:ComputerName -Path $lcmHT['OutputPath'] -Force
 $Host.PrivateData.DebugForegroundColor = $(rFc)
 $Host.PrivateData.VerboseForegroundColor = $(rFc)
 ${time_begin Enact} = [System.DateTime]::Now
-Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$false
+Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$true
 ${time_end Enact} = [System.DateTime]::Now
 $ts = ${time_end Enact} - ${time_begin Enact}; Write-Host -Object "  Enact $($InstanceName): $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
@@ -818,7 +821,7 @@ Configuration $InstanceName {
     #region | Hypervisor Config | Hyper-V VMs |
     ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    ${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
     #${Cname of Net IP Interface for Managing the VM} = ${Policy CA1 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -840,7 +843,10 @@ Configuration $InstanceName {
     $_.Dominion      -eq 'Hyper-V'            -and `
     $_.Kingdom       -eq 'Non-HA'             -and `
     $_.Species       -eq 'Primordial Hyper-V Host'
-  }).NodeName {}
+  }).NodeName {
+    #region |  |
+    #endregion
+  }
 }
 #endregion
 #region | Compile-Sign-Publish-Enact |
@@ -883,7 +889,7 @@ Publish-DscConfiguration -CN $env:ComputerName -Path $lcmHT['OutputPath'] -Force
 $Host.PrivateData.DebugForegroundColor = $(rFc)
 $Host.PrivateData.VerboseForegroundColor = $(rFc)
 ${time_begin Enact} = [System.DateTime]::Now
-Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$false
+Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$true
 ${time_end Enact} = [System.DateTime]::Now
 $ts = ${time_end Enact} - ${time_begin Enact}; Write-Host -Object "  Enact $($InstanceName): $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
@@ -966,7 +972,7 @@ Configuration $InstanceName {
     #region | Hypervisor Config | Hyper-V VMs |
     ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    ${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
     #${Cname of Net IP Interface for Managing the VM} = ${Policy CA1 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -988,7 +994,10 @@ Configuration $InstanceName {
     $_.Dominion      -eq 'Hyper-V'            -and `
     $_.Kingdom       -eq 'Non-HA'             -and `
     $_.Species       -eq 'Primordial Hyper-V Host'
-  }).NodeName {}
+  }).NodeName {
+    #region |  |
+    #endregion
+  }
 }
 #endregion
 #region | Compile-Sign-Publish-Enact |
@@ -1031,7 +1040,7 @@ Publish-DscConfiguration -CN $env:ComputerName -Path $lcmHT['OutputPath'] -Force
 $Host.PrivateData.DebugForegroundColor = $(rFc)
 $Host.PrivateData.VerboseForegroundColor = $(rFc)
 ${time_begin Enact} = [System.DateTime]::Now
-Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$false
+Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$true
 ${time_end Enact} = [System.DateTime]::Now
 $ts = ${time_end Enact} - ${time_begin Enact}; Write-Host -Object "  Enact $($InstanceName): $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
@@ -7539,7 +7548,7 @@ Configuration $InstanceName { # Pending_Configuration
     $_.Kingdom       -eq       'New AD Forest'
   }).NodeName {
     #. "${.s}\Side-channel Internet Access Step 1 with System account.ps1"
-    . "${.s}\IL-System\DNS Server Settings-Zones-Records with System account.ps1"
+    # Develop during 02 Paleoarchean #. "${.s}\IL-System\DNS Mammoth with System account.ps1"
     # DNS Server-level Settings
     #. "${.s}\DNS Server-level Settings with System account.ps1"
     # File-backed DNS Zone that eventually becomes the AD-integrated DNS zone of our Active Directory root domain
@@ -7561,9 +7570,9 @@ Configuration $InstanceName { # Pending_Configuration
     $_.Dominion      -eq       'DHCP'            -and `
     $_.Species       -eq       'Unclustered DHCP Server'
   }).NodeName {
-    . "${.s}\IL-System\DHCP-Local Groups.ps1" # Port2Class
-    . "${.s}\IL-System\DHCP Scopes-Options-Excluded Ranges-Reservations with System account.ps1"
-    . "${.s}\IL-System\DHCP Service Binding to Net IP Interface with System account.ps1"
+    # Develop during 02 Paleoarchean #. "${.s}\IL-System\DHCP-Local Groups.ps1" # Port2Class
+    # Develop during 02 Paleoarchean #. "${.s}\IL-System\DHCP Scopes-Options-Excluded Ranges-Reservations with System account.ps1"
+    # Develop during 02 Paleoarchean #. "${.s}\IL-System\DHCP Service Binding to Net IP Interface with System account.ps1"
   }
   #endregion
   #region | Windows 11 Clients |
@@ -7651,7 +7660,6 @@ Get-ChildItem -Path "$Statics\CNs\* ComputerName.txt" | ForEach-Object -Process 
 #endregion
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
 
-
 #region | Configuration |
 Configuration $InstanceName {
   #region | Import DSC Resources into the Configuration Document |
@@ -7727,7 +7735,7 @@ Configuration $InstanceName {
     #region | Hypervisor Config | Hyper-V VMs |
     ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    ${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
     #${Cname of Net IP Interface for Managing the VM} = ${Policy CA1 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -7749,7 +7757,10 @@ Configuration $InstanceName {
     $_.Dominion      -eq 'Hyper-V'            -and `
     $_.Kingdom       -eq 'Non-HA'             -and `
     $_.Species       -eq 'Primordial Hyper-V Host'
-  }).NodeName {}
+  }).NodeName {
+    #region |  |
+    #endregion
+  }
 }
 #endregion
 #region | Compile-Sign-Publish-Enact |
@@ -7792,7 +7803,7 @@ Publish-DscConfiguration -CN $env:ComputerName -Path $lcmHT['OutputPath'] -Force
 $Host.PrivateData.DebugForegroundColor = $(rFc)
 $Host.PrivateData.VerboseForegroundColor = $(rFc)
 ${time_begin Enact} = [System.DateTime]::Now
-Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$false
+Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$true
 ${time_end Enact} = [System.DateTime]::Now
 $ts = ${time_end Enact} - ${time_begin Enact}; Write-Host -Object "  Enact $($InstanceName): $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
@@ -7875,7 +7886,7 @@ Configuration $InstanceName {
     #region | Hypervisor Config | Hyper-V VMs |
     ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    ${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
     #${Cname of Net IP Interface for Managing the VM} = ${Policy CA1 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -7897,7 +7908,10 @@ Configuration $InstanceName {
     $_.Dominion      -eq 'Hyper-V'            -and `
     $_.Kingdom       -eq 'Non-HA'             -and `
     $_.Species       -eq 'Primordial Hyper-V Host'
-  }).NodeName {}
+  }).NodeName {
+    #region |  |
+    #endregion
+  }
 }
 #endregion
 #region | Compile-Sign-Publish-Enact |
@@ -7940,7 +7954,7 @@ Publish-DscConfiguration -CN $env:ComputerName -Path $lcmHT['OutputPath'] -Force
 $Host.PrivateData.DebugForegroundColor = $(rFc)
 $Host.PrivateData.VerboseForegroundColor = $(rFc)
 ${time_begin Enact} = [System.DateTime]::Now
-Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$false
+Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$true
 ${time_end Enact} = [System.DateTime]::Now
 $ts = ${time_end Enact} - ${time_begin Enact}; Write-Host -Object "  Enact $($InstanceName): $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
@@ -8023,7 +8037,7 @@ Configuration $InstanceName {
     #region | Hypervisor Config | Hyper-V VMs |
     ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    ${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
     #${Cname of Net IP Interface for Managing the VM} = ${Policy CA1 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -8045,7 +8059,10 @@ Configuration $InstanceName {
     $_.Dominion      -eq 'Hyper-V'            -and `
     $_.Kingdom       -eq 'Non-HA'             -and `
     $_.Species       -eq 'Primordial Hyper-V Host'
-  }).NodeName {}
+  }).NodeName {
+    #region |  |
+    #endregion
+  }
 }
 #endregion
 #region | Compile-Sign-Publish-Enact |
@@ -8088,7 +8105,7 @@ Publish-DscConfiguration -CN $env:ComputerName -Path $lcmHT['OutputPath'] -Force
 $Host.PrivateData.DebugForegroundColor = $(rFc)
 $Host.PrivateData.VerboseForegroundColor = $(rFc)
 ${time_begin Enact} = [System.DateTime]::Now
-Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$false
+Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$true
 ${time_end Enact} = [System.DateTime]::Now
 $ts = ${time_end Enact} - ${time_begin Enact}; Write-Host -Object "  Enact $($InstanceName): $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
