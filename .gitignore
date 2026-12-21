@@ -1,6 +1,5 @@
 # Text Editor #
 ###################
-*.code-workspace
 .vscode\*
 .\output*
 .\Ideas-Aspirations-Notes-Reference.ps1
