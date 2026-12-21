@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"markdown.extension.italic.indicator": "_",
+    "markdown.extension.preview.autoShowPreviewToSide": false,
+    "powershell.codeFolding.showLastLine": true,
+    "editor.fontSize": 12,
+    "editor.foldingHighlight": false
+	}
+}
