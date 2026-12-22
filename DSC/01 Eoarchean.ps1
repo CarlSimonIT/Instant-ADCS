@@ -669,9 +669,9 @@ Configuration $InstanceName {
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
     ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
     #${Cname of Net IP Interface for Managing the VM} = ${Policy CA1 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${Leaf CA1 Server Cname};   . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -820,9 +820,9 @@ Configuration $InstanceName {
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
     ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
     #${Cname of Net IP Interface for Managing the VM} = ${Policy CA1 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${Leaf CA1 Server Cname};   . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -971,9 +971,9 @@ Configuration $InstanceName {
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
     ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
     #${Cname of Net IP Interface for Managing the VM} = ${Policy CA1 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${Leaf CA1 Server Cname};   . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -6968,6 +6968,36 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
           $XmlWriter.WriteString(${File SetWallpaper-FirstLogon.ps1 Here-String})
         $XmlWriter.WriteEndElement()
       #endregion
+      #region | "New Directory for MOF Files.ps1" Here-String and XML Element |
+      ${File New Directory for MOF Files.ps1 Here-String} = $(
+        #region |  |
+
+        #region |  |
+        "`n"
+        "`t`t`t& {`n"
+        "`t`t`t  `$path = `$env:MOFs; `n"
+        "`t`t`t  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+        "`t`t`t}`n"
+        "`t`t"
+        #endregion
+
+        #endregion
+        { # ConvertTo-HereStringCompatible -ExternalSpacesQuantity 8 |
+          & {
+            $path = $env:MOFs; 
+            $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+          }
+        } | Out-Null
+      ) -join ''
+
+        $XmlWriter.WriteStartElement('File')
+          $XmlWriter.WriteAttributeString('path','C:\Windows\Setup\Scripts\New Directory for MOF Files.ps1')
+          $XmlWriter.WriteString(${File New Directory for MOF Files.ps1 Here-String})
+        $XmlWriter.WriteEndElement()
+      #endregion
+
+
+
       ${File FirstLogon.ps1 Here-String} = $(
         #region |  |
         "`n"
@@ -6985,6 +7015,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
           "`t`t`t  {& $([System.Char]39)C:\Windows\Setup\Scripts\SetWallpaper-FirstLogon.ps1$([System.Char]39)}`n"
           "`t`t`t  {& $([System.Char]39)C:\Windows\Setup\Scripts\HideTaskBar-FirstLogon.ps1$([System.Char]39)}`n"
         }
+        "`t`t`t  {& $([System.Char]39)C:\Windows\Setup\Scripts\New Directory for MOF Files.ps1$([System.Char]39)}`n"
         "`t`t`t)`n"
 
 
@@ -7019,6 +7050,7 @@ foreach (${Node Configuration Hashtable} in ${Node Configuration Hashtables}) {
             {& 'C:\Windows\Setup\Scripts\SetColorTheme.ps1'}
             {& 'C:\Windows\Setup\Scripts\SetWallpaper-FirstLogon.ps1'}
             {& 'C:\Windows\Setup\Scripts\HideTaskBar-FirstLogon.ps1'}
+            {& 'C:\Windows\Setup\Scripts\New Directory for MOF Files.ps1'}
           )
 
           & {
@@ -7660,6 +7692,7 @@ Get-ChildItem -Path "$Statics\CNs\* ComputerName.txt" | ForEach-Object -Process 
 #endregion
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
 
+
 #region | Configuration |
 Configuration $InstanceName {
   #region | Import DSC Resources into the Configuration Document |
@@ -7734,9 +7767,9 @@ Configuration $InstanceName {
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
     ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
     #${Cname of Net IP Interface for Managing the VM} = ${Policy CA1 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${Leaf CA1 Server Cname};   . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -7885,9 +7918,9 @@ Configuration $InstanceName {
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
     ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
     #${Cname of Net IP Interface for Managing the VM} = ${Policy CA1 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${Leaf CA1 Server Cname};   . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -8036,9 +8069,9 @@ Configuration $InstanceName {
     #endregion
     #region | Hypervisor Config | Hyper-V VMs |
     ${Cname of Net IP Interface for Managing the VM} = ${AD Forest Creator Mgmt Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
-    #${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${DHCP Server 00 Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${Root CA Server Mgmt Cname};    . "${.s}\Hyper-V VM + Components (Version 1).ps1"
+    ${Cname of Net IP Interface for Managing the VM} = ${DSC WebServer Mgmt Cname};     . "${.s}\Hyper-V VM + Components (Version 1).ps1"
     
     #${Cname of Net IP Interface for Managing the VM} = ${Policy CA1 Server Cname}; . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
     #${Cname of Net IP Interface for Managing the VM} = ${Leaf CA1 Server Cname};   . "${.s}\Hyper-V VM + Components (Version 1).ps1" # . "${.s}\Bind Storage Controllers to New OFF Hyper-V VM.ps1"
@@ -8112,32 +8145,12 @@ ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
 $ts = ${time_end Compile-Sign-Publish-Enact} - ${time_begin Compile-Sign-Publish-Enact}; Write-Host -Object "`tCompile-Sign-Publish-Enact $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 #endregion
 #endregion
-
 
 
 
 $ts = ${time_end Enact} - ${Begin ConfigurationData Confirmation}; Write-Host -Object "    $($InstanceName): $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-# (Get-ChildItem -Path Variable:/).Count # 230
 Get-Variable -Name 'Define ConfigurationData Variable Here-String Precursor' | Remove-Variable
 Get-Variable -Name 'Define ConfigurationData Variable Here-String' | Remove-Variable
 Get-Variable -Name 'Define ConfigurationData Variable' | Remove-Variable
 Get-Variable -Name 'ConfigurationData' | Remove-Variable
-# (Get-ChildItem -Path Variable:/).Count # 226
-
-
-
-# x_01_Eoarchean: 26m8s
