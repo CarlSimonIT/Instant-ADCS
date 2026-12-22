@@ -1177,6 +1177,7 @@ Set-Content -Path ${16v1-DismLoad-ApplyImage Script Path} -Value (${16v1-DismLoa
 #endregion
 #region | Write "${env:.CommonItems}\WinPE\20v1-MultiDrive-Prep.ps1" to the file system of the technician PC |
 ${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
+  #region |  |
 
   #region |  |
   "`n"
@@ -1316,18 +1317,18 @@ ${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
   "  #region | switch keyword |`n"
   "  switch (`${non-USB disks}.Count) {`n"
   "    1 {`n"
-  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Disk CIM Instance}) # <--- YES, THIS IS CORRECT!`n"
-  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Partition OS Disk CIM Instance})`n"
-  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Volume DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Volume OS Partition OS Disk CIM Instance})`n"
+  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Disk CIM Instance}) # <--- YES, THIS IS CORRECT!`n"
+  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Partition OS Disk CIM Instance})`n"
+  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Volume OS Partition OS Disk CIM Instance})`n"
   "`n"
   "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\HvH Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Disk CIM Instance}) # <--- YES, THIS IS CORRECT!`n"
   "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Partition OS Disk CIM Instance})`n"
   "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\HvH Volume HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Volume OS Partition OS Disk CIM Instance})`n"
   "    }`n"
   "    2 {`n"
-  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Disk CIM Instance})`n"
-  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Partition OS Disk CIM Instance})`n"
-  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Volume DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Volume OS Partition OS Disk CIM Instance})`n"
+  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Disk CIM Instance})`n"
+  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Partition OS Disk CIM Instance})`n"
+  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${OS Volume OS Partition OS Disk CIM Instance})`n"
   "`n"
   "      `${HvH Disk SerialNumber} = `${non-USB disks}[-1].SerialNumber`n"
   "      `${HvH Disk UniqueId}     = `${non-USB disks}[-1].UniqueId`n"
@@ -1353,12 +1354,12 @@ ${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
   "        `$_.UniqueId     -eq `${DSC Disk UniqueId}     -and $([System.Char]96)`n"
   "        `$_.FriendlyName -eq `${DSC Disk FriendlyName}`n"
   "      }`n"
-  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${DSC Disk CIM Instance})`n"
+  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${DSC Disk CIM Instance})`n"
   "      Set-Disk -UniqueId `${DSC Disk CIM Instance}.UniqueId -PartitionStyle $([System.Char]39)GPT$([System.Char]39)`n"
   "      `${DSC Partition DSC Disk CIM Instance} = `${DSC Disk CIM Instance} | New-Partition -GptType $([System.Char]39){ebd0a0a2-b9e5-4433-87c0-68b6b72699c7}$([System.Char]39) -UseMaximumSize -AssignDriveLetter`n"
-  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${DSC Partition DSC Disk CIM Instance})`n"
-  "      `${DSC Volume DSC Partition DSC Disk CIM Instance} = `${DSC Partition DSC Disk CIM Instance} | Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -NewFileSystemLabel $([System.Char]39)DSC$([System.Char]39)`n"
-  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Volume DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${DSC Volume DSC Partition DSC Disk CIM Instance})`n"
+  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${DSC Partition DSC Disk CIM Instance})`n"
+  "      `${DSC Volume DSC Partition DSC Disk CIM Instance} = `${DSC Partition DSC Disk CIM Instance} | Format-Volume -FileSystem $([System.Char]39)NTFS$([System.Char]39) -NewFileSystemLabel $([System.Char]39)DSC Alpha$([System.Char]39)`n"
+  "      Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${DSC Volume DSC Partition DSC Disk CIM Instance})`n"
   "`n"
   "      `${HvH Disk SerialNumber} = `${non-USB disks}[-1].SerialNumber`n"
   "      `${HvH Disk UniqueId}     = `${non-USB disks}[-1].UniqueId`n"
@@ -1384,6 +1385,7 @@ ${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
   "`t`t"
   #endregion
 
+  #endregion
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
@@ -1522,18 +1524,18 @@ ${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
       #region | switch keyword |
       switch (${non-USB disks}.Count) {
         1 {
-          Export-CliXml -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -InputObject (${OS Disk CIM Instance}) # <--- YES, THIS IS CORRECT!
-          Export-CliXml -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -InputObject (${OS Partition OS Disk CIM Instance})
-          Export-CliXml -Path "X:\Scriptoids\DSC Volume DSC Partition DSC Disk CIM Instance.clixml" -InputObject (${OS Volume OS Partition OS Disk CIM Instance})
+          Export-CliXml -Path "X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml" -InputObject (${OS Disk CIM Instance}) # <--- YES, THIS IS CORRECT!
+          Export-CliXml -Path "X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml" -InputObject (${OS Partition OS Disk CIM Instance})
+          Export-CliXml -Path "X:\Scriptoids\DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml" -InputObject (${OS Volume OS Partition OS Disk CIM Instance})
 
           Export-CliXml -Path "X:\Scriptoids\HvH Disk CIM Instance.clixml" -InputObject (${OS Disk CIM Instance}) # <--- YES, THIS IS CORRECT!
           Export-CliXml -Path "X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml" -InputObject (${OS Partition OS Disk CIM Instance})
           Export-CliXml -Path "X:\Scriptoids\HvH Volume HvH Partition HvH Disk CIM Instance.clixml" -InputObject (${OS Volume OS Partition OS Disk CIM Instance})
         }
         2 {
-          Export-CliXml -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -InputObject (${OS Disk CIM Instance})
-          Export-CliXml -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -InputObject (${OS Partition OS Disk CIM Instance})
-          Export-CliXml -Path "X:\Scriptoids\DSC Volume DSC Partition DSC Disk CIM Instance.clixml" -InputObject (${OS Volume OS Partition OS Disk CIM Instance})
+          Export-CliXml -Path "X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml" -InputObject (${OS Disk CIM Instance})
+          Export-CliXml -Path "X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml" -InputObject (${OS Partition OS Disk CIM Instance})
+          Export-CliXml -Path "X:\Scriptoids\DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml" -InputObject (${OS Volume OS Partition OS Disk CIM Instance})
 
           ${HvH Disk SerialNumber} = ${non-USB disks}[-1].SerialNumber
           ${HvH Disk UniqueId}     = ${non-USB disks}[-1].UniqueId
@@ -1559,12 +1561,12 @@ ${20v1-MultiDrive-Prep Command Here-String Precursor} = $(
             $_.UniqueId     -eq ${DSC Disk UniqueId}     -and `
             $_.FriendlyName -eq ${DSC Disk FriendlyName}
           }
-          Export-CliXml -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -InputObject (${DSC Disk CIM Instance})
+          Export-CliXml -Path "X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml" -InputObject (${DSC Disk CIM Instance})
           Set-Disk -UniqueId ${DSC Disk CIM Instance}.UniqueId -PartitionStyle 'GPT'
           ${DSC Partition DSC Disk CIM Instance} = ${DSC Disk CIM Instance} | New-Partition -GptType '{ebd0a0a2-b9e5-4433-87c0-68b6b72699c7}' -UseMaximumSize -AssignDriveLetter
-          Export-CliXml -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -InputObject (${DSC Partition DSC Disk CIM Instance})
-          ${DSC Volume DSC Partition DSC Disk CIM Instance} = ${DSC Partition DSC Disk CIM Instance} | Format-Volume -FileSystem 'NTFS' -NewFileSystemLabel 'DSC'
-          Export-CliXml -Path "X:\Scriptoids\DSC Volume DSC Partition DSC Disk CIM Instance.clixml" -InputObject (${DSC Volume DSC Partition DSC Disk CIM Instance})
+          Export-CliXml -Path "X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml" -InputObject (${DSC Partition DSC Disk CIM Instance})
+          ${DSC Volume DSC Partition DSC Disk CIM Instance} = ${DSC Partition DSC Disk CIM Instance} | Format-Volume -FileSystem 'NTFS' -NewFileSystemLabel 'DSC Alpha'
+          Export-CliXml -Path "X:\Scriptoids\DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml" -InputObject (${DSC Volume DSC Partition DSC Disk CIM Instance})
 
           ${HvH Disk SerialNumber} = ${non-USB disks}[-1].SerialNumber
           ${HvH Disk UniqueId}     = ${non-USB disks}[-1].UniqueId
@@ -1598,6 +1600,7 @@ Set-Content -Path ${20v1-MultiDrive-Prep Script Path} -Value (${20v1-MultiDrive-
 #endregion
 #region | Write "${env:.CommonItems}\WinPE\24v1-x2cCopyOps.ps1" to the file system of the technician PC |
 ${24v1-x2cCopyOps Command Here-String Precursor} = $(
+  #region |  |
 
   #region |  |
   "`n"
@@ -1709,9 +1712,9 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "  #`${FAT32 Volume on EFI System Partition OS Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\FAT32 Volume on EFI System Partition OS Disk CIM Instance.clixml$([System.Char]34)`n"
   "  #`${EFI System Partition Volume Letter} = [System.String]`${FAT32 Volume on EFI System Partition OS Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
   "`n"
-  "  `${DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-  "  `${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-  "  `${DSC Volume DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Volume DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34)`n"
+  "  `${DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+  "  `${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+  "  `${DSC Volume DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
   "  `${DSC Volume Letter} = [System.String]`${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
   "`n"
   "  `${HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\HvH Disk CIM Instance.clixml$([System.Char]34)`n"
@@ -1955,8 +1958,8 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "  Get-ChildItem -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\clixmls$([System.Char]34) -Filter $([System.Char]34)*.clixml$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
   "`n"
-  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
-  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
   "  #endregion`n"
@@ -1989,24 +1992,30 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "    }`n"
   "  }`n"
   "  #endregion`n"
-  "`n"
+  "  #######`n"
   "  #region | Copy the All Users All Hosts profile.ps1 file (and all components) from external storage to local DSC volume. |`n"
   "  `$path = $([System.Char]34)`${DSC Volume Letter}\`$__DirectoryForDscConfigs$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "  Copy-Item -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\Base$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Recurse -Verbose`n"
   "  #endregion`n"
   "  #endregion`n"
-  "  #region | Copy into root of local OS volume the .clixml files that help resolve `$env:DSC_CFG_ROOT and `${env:VM Folder Path} & `${env:VHD Folder Path} |`n"
-  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${LocalOS Volume Letter}\$([System.Char]34) -Verbose:`$true`n"
-  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${LocalOS Volume Letter}\$([System.Char]34) -Verbose:`$true`n"
+  "  #region | Copy into hidden directory of local OS volume the .clixml files that help resolve `$env:DSC_CFG_ROOT and `${env:VM Folder Path} & `${env:VHD Folder Path} |`n"
+  "  `$path = $([System.Char]34)`${LocalOS Volume Letter}\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
+  "  `$folder.Attributes = `$folder.Attributes -bor [System.IO.FileAttributes]::Hidden`n"
   "`n"
-  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${LocalOS Volume Letter}\$([System.Char]34) -Verbose:`$true`n"
-  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${LocalOS Volume Letter}\$([System.Char]34) -Verbose:`$true`n"
+  "  # \DSC Alpha Disk CIM Instance.clixml`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
+  "`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
   "  #endregion`n"
   "}`n"
   "`t`t"
   #endregion
 
+  #endregion
   #########################################-BOUNDARY-#########################################
   { # Create with ConvertTo-HereStringPrecursor |
     & {
@@ -2117,9 +2126,9 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
       #${FAT32 Volume on EFI System Partition OS Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\FAT32 Volume on EFI System Partition OS Disk CIM Instance.clixml"
       #${EFI System Partition Volume Letter} = [System.String]${FAT32 Volume on EFI System Partition OS Disk CIM Instance}.DriveLetter + ':'
 
-      ${DSC Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml"
-      ${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml"
-      ${DSC Volume DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\DSC Volume DSC Partition DSC Disk CIM Instance.clixml"
+      ${DSC Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml"
+      ${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml"
+      ${DSC Volume DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\DSC Alpha Volume DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml"
       ${DSC Volume Letter} = [System.String]${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + ':'
 
       ${HvH Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\HvH Disk CIM Instance.clixml"
@@ -2363,8 +2372,8 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
       Get-ChildItem -Path "$usbDscInstructions\$ProjectTitle\clixmls" -Filter "*.clixml" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
 
-      Copy-Item -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
-      Copy-Item -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
+      Copy-Item -Path "X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
+      Copy-Item -Path "X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
       Copy-Item -Path "X:\Scriptoids\HvH Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
       Copy-Item -Path "X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
       #endregion
@@ -2404,12 +2413,17 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
       Copy-Item -Path "$usbDscInstructions\$ProjectTitle\Base" -Destination "$folder" -Recurse -Verbose
       #endregion
       #endregion
-      #region | Copy into root of local OS volume the .clixml files that help resolve $env:DSC_CFG_ROOT and ${env:VM Folder Path} & ${env:VHD Folder Path} |
-      Copy-Item -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -Destination "${LocalOS Volume Letter}\" -Verbose:$true
-      Copy-Item -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -Destination "${LocalOS Volume Letter}\" -Verbose:$true
+      #region | Copy into hidden directory of local OS volume the .clixml files that help resolve $env:DSC_CFG_ROOT and ${env:VM Folder Path} & ${env:VHD Folder Path} |
+      $path = "${LocalOS Volume Letter}\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
+      $folder.Attributes = $folder.Attributes -bor [System.IO.FileAttributes]::Hidden
 
-      Copy-Item -Path "X:\Scriptoids\HvH Disk CIM Instance.clixml" -Destination "${LocalOS Volume Letter}\" -Verbose:$true
-      Copy-Item -Path "X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml" -Destination "${LocalOS Volume Letter}\" -Verbose:$true
+      # \DSC Alpha Disk CIM Instance.clixml
+      Copy-Item -Path "X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
+      Copy-Item -Path "X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
+
+      Copy-Item -Path "X:\Scriptoids\HvH Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
+      Copy-Item -Path "X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
       #endregion
     }
   } | Out-Null
@@ -3155,9 +3169,9 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
   "`n"
   "  `${Virtual Disk Friendly Name} = $([System.Char]39)Neon$([System.Char]39)`n"
   "  `${Virtual Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)X:\Scriptoids\`${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml$([System.Char]34)`n"
-  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${Virtual Disk CIM Instance})`n"
+  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${Virtual Disk CIM Instance})`n"
   "  `${DSC Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk `${Virtual Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {`$_.Type -eq $([System.Char]39)Basic$([System.Char]39)}`n"
-  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${DSC Partition Virtual Disk CIM Instance})`n"
+  "  Export-CliXml -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -InputObject (`${DSC Partition Virtual Disk CIM Instance})`n"
   "  `${Volume Letter DSC Partition Virtual Disk CIM Instance} = [System.String](`${DSC Partition Virtual Disk CIM Instance} | Get-Volume | Select-Object -ExpandProperty $([System.Char]39)DriveLetter$([System.Char]39)) + $([System.Char]39):$([System.Char]39)`n"
   "`n"
   "  `${Virtual Disk Friendly Name} = $([System.Char]39)Argon$([System.Char]39)`n"
@@ -3391,8 +3405,8 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "  Get-ChildItem -Path $([System.Char]34)`$usbDscInstructions\`$ProjectTitle\clixmls$([System.Char]34) -Filter $([System.Char]34)*.clixml$([System.Char]34) -File | ForEach-Object -Process {Copy-Item -Path `$_.FullName -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true}`n"
   "`n"
-  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
-  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
   "  #endregion`n"
@@ -3431,8 +3445,8 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
   "  #endregion`n"
   "  #endregion`n"
   "  #region | Copy into root of local OS volume the .clixml files that help resolve `$env:DSC_CFG_ROOT and `${env:VM Folder Path} & `${env:VHD Folder Path} |`n"
-  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\$([System.Char]34) -Verbose:`$true`n"
-  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\$([System.Char]34) -Verbose:`$true`n"
+  "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\$([System.Char]34) -Verbose:`$true`n"
   "`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\$([System.Char]34) -Verbose:`$true`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\$([System.Char]34) -Verbose:`$true`n"
@@ -3551,9 +3565,9 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
 
       ${Virtual Disk Friendly Name} = 'Neon'
       ${Virtual Disk CIM Instance} = Import-CliXml -Path "X:\Scriptoids\${Virtual Disk Friendly Name} Virtual Disk CIM Instance.clixml"
-      Export-CliXml -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -InputObject (${Virtual Disk CIM Instance})
+      Export-CliXml -Path "X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml" -InputObject (${Virtual Disk CIM Instance})
       ${DSC Partition Virtual Disk CIM Instance} = Get-Disk -VirtualDisk ${Virtual Disk CIM Instance} | Get-Partition | Where-Object -FilterScript {$_.Type -eq 'Basic'}
-      Export-CliXml -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -InputObject (${DSC Partition Virtual Disk CIM Instance})
+      Export-CliXml -Path "X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml" -InputObject (${DSC Partition Virtual Disk CIM Instance})
       ${Volume Letter DSC Partition Virtual Disk CIM Instance} = [System.String](${DSC Partition Virtual Disk CIM Instance} | Get-Volume | Select-Object -ExpandProperty 'DriveLetter') + ':'
 
       ${Virtual Disk Friendly Name} = 'Argon'
@@ -3787,8 +3801,8 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
       Get-ChildItem -Path "$usbDscInstructions\$ProjectTitle\clixmls" -Filter "*.clixml" -File | ForEach-Object -Process {Copy-Item -Path $_.FullName -Destination "$folder" -Verbose:$true}
 
-      Copy-Item -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
-      Copy-Item -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
+      Copy-Item -Path "X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
+      Copy-Item -Path "X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
       Copy-Item -Path "X:\Scriptoids\HvH Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
       Copy-Item -Path "X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
       #endregion
@@ -3827,8 +3841,8 @@ ${24v2-x2cCopyOps Command Here-String Precursor} = $(
       #endregion
       #endregion
       #region | Copy into root of local OS volume the .clixml files that help resolve $env:DSC_CFG_ROOT and ${env:VM Folder Path} & ${env:VHD Folder Path} |
-      Copy-Item -Path "X:\Scriptoids\DSC Disk CIM Instance.clixml" -Destination "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\" -Verbose:$true
-      Copy-Item -Path "X:\Scriptoids\DSC Partition DSC Disk CIM Instance.clixml" -Destination "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\" -Verbose:$true
+      Copy-Item -Path "X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml" -Destination "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\" -Verbose:$true
+      Copy-Item -Path "X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml" -Destination "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\" -Verbose:$true
 
       Copy-Item -Path "X:\Scriptoids\HvH Disk CIM Instance.clixml" -Destination "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\" -Verbose:$true
       Copy-Item -Path "X:\Scriptoids\HvH Partition HvH Disk CIM Instance.clixml" -Destination "${Volume Letter PrimaryOS Partition Virtual Disk CIM Instance}\" -Verbose:$true
