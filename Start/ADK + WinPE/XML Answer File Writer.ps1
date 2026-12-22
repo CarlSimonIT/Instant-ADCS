@@ -899,14 +899,14 @@ $XmlWriter.WriteStartDocument()
     ${File Environment Variables-System Scope.ps1 Here-String} = $(
       #region |  |
       "`n"
-      "`t`t`t`${DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34))`n"
+      "`t`t`t`${DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34))`n"
       "`t`t`t`${DSC Volume Letter} = [System.String]`${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
       "`t`t`t`n"
-      "`t`t`t`${HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34))`n"
+      "`t`t`t`${HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34))`n"
       "`t`t`t`${HvH Volume Letter} = [System.String]`${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
       "`t`t`t`n"
       "`t`t`t`${Variables CliXml File} = Get-ChildItem -Path $([System.Char]34)`${DSC Volume Letter}\$__DirectoryForDscConfigs\CliXmls\Variables *.clixml$([System.Char]34) | Sort-Object -Property $([System.Char]39)BaseName$([System.Char]39) | Select-Object -Last 1`n"
@@ -942,14 +942,14 @@ $XmlWriter.WriteStartDocument()
       "`t`t"
       #endregion
       { # Created with ConvertTo-HereStringCompatible |
-        ${DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Disk CIM Instance.clixml"
-        ${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml"
-        ${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml")
+        ${DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Disk CIM Instance.clixml"
+        ${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml"
+        ${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml")
         ${DSC Volume Letter} = [System.String]${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + ':'
 
-        ${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Disk CIM Instance.clixml"
-        ${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml"
-        ${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml")
+        ${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Disk CIM Instance.clixml"
+        ${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml"
+        ${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml")
         ${HvH Volume Letter} = [System.String]${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + ':'
 
         ${Variables CliXml File} = Get-ChildItem -Path "${DSC Volume Letter}\$__DirectoryForDscConfigs\CliXmls\Variables *.clixml" | Sort-Object -Property 'BaseName' | Select-Object -Last 1
@@ -1019,14 +1019,14 @@ $XmlWriter.WriteStartDocument()
     ${File Module Extraction-Installation.ps1 Here-String} = $(
       #region |  |
       "`n"
-      "`t`t`t`${DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34))`n"
+      "`t`t`t`${DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34))`n"
       "`t`t`t`${DSC Volume Letter} = [System.String]`${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
       "`t`t`t`n"
-      "`t`t`t`${HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34))`n"
+      "`t`t`t`${HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34))`n"
       "`t`t`t`${HvH Volume Letter} = [System.String]`${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
       "`t`t`t`n"
       "`t`t`t# Extract all Windows PowerShell non-DSC Resource modules`n"
@@ -1036,14 +1036,14 @@ $XmlWriter.WriteStartDocument()
       "`t`t"
       #endregion
       {
-        ${DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Disk CIM Instance.clixml"
-        ${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml"
-        ${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml")
+        ${DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Disk CIM Instance.clixml"
+        ${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml"
+        ${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml")
         ${DSC Volume Letter} = [System.String]${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + ':'
 
-        ${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Disk CIM Instance.clixml"
-        ${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml"
-        ${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml")
+        ${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Disk CIM Instance.clixml"
+        ${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml"
+        ${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml")
         ${HvH Volume Letter} = [System.String]${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + ':'
 
         # Extract all Windows PowerShell non-DSC Resource modules
@@ -5093,14 +5093,14 @@ $XmlWriter.WriteStartDocument()
     ${File Visual Studio Code Install.ps1 Here-String} = $(
       #region |  |
       "`n"
-      "`t`t`t`${DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34))`n"
+      "`t`t`t`${DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34))`n"
       "`t`t`t`${DSC Volume Letter} = [System.String]`${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
       "`t`t`t`n"
-      "`t`t`t`${HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34))`n"
+      "`t`t`t`${HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34))`n"
       "`t`t`t`${HvH Volume Letter} = [System.String]`${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
       "`t`t`t`n"
       "`t`t`t# Install Visual Studio Code`n"
@@ -5113,14 +5113,14 @@ $XmlWriter.WriteStartDocument()
       "`t`t"
       #endregion
       {
-        ${DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Disk CIM Instance.clixml"
-        ${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml"
-        ${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml")
+        ${DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Disk CIM Instance.clixml"
+        ${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml"
+        ${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml")
         ${DSC Volume Letter} = [System.String]${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + ':'
 
-        ${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Disk CIM Instance.clixml"
-        ${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml"
-        ${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml")
+        ${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Disk CIM Instance.clixml"
+        ${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml"
+        ${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml")
         ${HvH Volume Letter} = [System.String]${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + ':'
 
         # Install Visual Studio Code
@@ -5226,14 +5226,14 @@ $XmlWriter.WriteStartDocument()
     ${File OneDrive Install.ps1 Here-String} = $(
       #region |  |
       "`n"
-      "`t`t`t`${DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml$([System.Char]34))`n"
+      "`t`t`t`${DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34))`n"
       "`t`t`t`${DSC Volume Letter} = [System.String]`${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
       "`t`t`t`n"
-      "`t`t`t`${HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34)`n"
-      "`t`t`t`${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34))`n"
+      "`t`t`t`${HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34)`n"
+      "`t`t`t`${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path $([System.Char]34)`$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml$([System.Char]34))`n"
       "`t`t`t`${HvH Volume Letter} = [System.String]`${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + $([System.Char]39):$([System.Char]39)`n"
       "`t`t`t`n"
       "`t`t`t# Install OneDrive`n"
@@ -5243,14 +5243,14 @@ $XmlWriter.WriteStartDocument()
       "`t`t"
       #endregion
       {
-        ${DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Disk CIM Instance.clixml"
-        ${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml"
-        ${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\DSC Partition DSC Disk CIM Instance.clixml")
+        ${DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Disk CIM Instance.clixml"
+        ${DSC Partition DSC Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml"
+        ${DSC Volume DSC Partition DSC Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml")
         ${DSC Volume Letter} = [System.String]${DSC Volume DSC Partition DSC Disk CIM Instance}.DriveLetter + ':'
 
-        ${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Disk CIM Instance.clixml"
-        ${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml"
-        ${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\HvH Partition HvH Disk CIM Instance.clixml")
+        ${HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Disk CIM Instance.clixml"
+        ${HvH Partition HvH Disk CIM Instance} = Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml"
+        ${HvH Volume HvH Partition HvH Disk CIM Instance} = Get-Volume -Partition (Import-CliXml -Path "$env:SystemDrive\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls\HvH Partition HvH Disk CIM Instance.clixml")
         ${HvH Volume Letter} = [System.String]${HvH Volume HvH Partition HvH Disk CIM Instance}.DriveLetter + ':'
 
         # Install OneDrive
