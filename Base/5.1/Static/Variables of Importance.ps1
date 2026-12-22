@@ -1,8 +1,8 @@
 #region | Variables of Importance |
-$MOFs               = "$env:DSC_CFG_ROOT\Managed Object Format Files"
-$Statics            = "$env:DSC_CFG_ROOT\Statics"
-$ResMod             = "$env:DSC_CFG_ROOT\DSC Resource Modules"
-${Pre-PKI CertFSOs} = "$env:DSC_CFG_ROOT\Pre-PKI Certificate File-System Objects"
+#$MOFs               = "$env:DSC_CFG_ROOT\Managed Object Format Files"
+#$Statics            = "$env:DSC_CFG_ROOT\Statics"
+#$ResMod             = "$env:DSC_CFG_ROOT\DSC Resource Modules"
+#${Pre-PKI CertFSOs} = "$env:DSC_CFG_ROOT\Pre-PKI Certificate File-System Objects"
 
 # Maximum envelope size (?) for WS-Management traffic. 
 ${WSMan MaxEnvelopeSizeKb} = (8192 * 40)
