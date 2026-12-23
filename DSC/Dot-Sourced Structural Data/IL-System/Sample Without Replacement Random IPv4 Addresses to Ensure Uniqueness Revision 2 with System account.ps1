@@ -43,7 +43,7 @@ ${Regex Pattern for IP Address File BaseName} = '^[a-z0-9-]+ [0-9a-z]$'
 
           ${All IPv4 Addresses Confirmed Unique} = $false
 
-          $files = Get-ChildItem -Path "$Statics\MaxIP\IPv4\$VLAN_Title $VLAN_ID_Base10_Padded" -Recurse -File -PipelineVariable 'IPAddressFile' | Where-Object -FilterScript {
+          $files = Get-ChildItem -Path "$env:Statics\MaxIP\IPv4\$VLAN_Title $VLAN_ID_Base10_Padded" -Recurse -File -PipelineVariable 'IPAddressFile' | Where-Object -FilterScript {
             $IPAddressFile.BaseName -match ${Regex Pattern for IP Address File BaseName}
           }
 
@@ -114,7 +114,7 @@ $Node.'Randomly Assign Unique IPv4 Addresses to Net IP Interfaces' `
         Contents                  =     [System.String]$(
           ${All IPv4 Addresses Confirmed Unique} = $false
 
-          $files = Get-ChildItem -Path "$Statics\MaxIP\IPv4\$VLAN_Title $VLAN_ID_Base10_Padded" -Recurse -File -PipelineVariable 'IPAddressFile' | Where-Object -FilterScript {
+          $files = Get-ChildItem -Path "$env:Statics\MaxIP\IPv4\$VLAN_Title $VLAN_ID_Base10_Padded" -Recurse -File -PipelineVariable 'IPAddressFile' | Where-Object -FilterScript {
             $IPAddressFile.BaseName -match ${Regex Pattern for IP Address File BaseName}
           }
 
