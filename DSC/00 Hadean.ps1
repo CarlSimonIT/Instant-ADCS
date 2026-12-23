@@ -25,7 +25,7 @@ $InstanceName = 'x_' + $InstanceIndex + '_' + $InstanceChrono + '__' + $($Instan
 $InstanceFolderName = $InstanceIndex + ' ' + $InstanceChrono # + ' ' + $InstanceDesc
 $LCM_InstanceName = 'LCM_' + $InstanceIndex + '_' + $InstanceChrono + '__' + $($InstanceDesc -replace '[^\w\.-]','_')
 
-$path = "$MOFs\$InstanceFolderName"; 
+$path = "$env:MOFs\$InstanceFolderName"; 
 $OutputFolder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
 
 [System.Management.Automation.DscLocalConfigurationManagerAttribute()] Configuration $LCM_InstanceName {
@@ -184,10 +184,10 @@ Configuration $InstanceName {
     #endregion
 
     #region | One-time Generation of New Random %ComputerNames% |
-    ${Is file with new random %ComputerNames% present at time of MOF compilation} = Test-Path -Path "$Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt"
+    ${Is file with new random %ComputerNames% present at time of MOF compilation} = Test-Path -Path "$env:Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt"
     if (-not ${Is file with new random %ComputerNames% present at time of MOF compilation}) {
       File "New Random ComputerName with Computer resource for primordial Unclustered Hyper-V Host" {
-        DestinationPath = "$Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt"
+        DestinationPath = "$env:Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt"
         Attributes      = @('ReadOnly')
         Contents        = $(('WIN-' + ([System.IO.Path]::GetRandomFileName()) -replace '\.','' -join '').ToUpper())
         Force           = $true
@@ -201,7 +201,7 @@ Configuration $InstanceName {
     #region | Rename Computer and Reboot |
     if (${Is file with new random %ComputerNames% present at time of MOF compilation}) {
       Computer "New Random ComputerName with Computer resource for primordial Unclustered Hyper-V Host" {
-        Name                  = $(Get-Content -Path "$Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt")
+        Name                  = $(Get-Content -Path "$env:Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt")
         Description           = $([QuickMgmtCnameConversion]::ComputerDescriptionBeforeDomainJoin(${DSC Authoring Station Mgmt Cname}))
         WorkGroupName         = 'NETW0RK'
         DependsOn             = [System.String[]]@(
@@ -225,7 +225,7 @@ Configuration $InstanceName {
 
     #region | Essential Directory Structure |
     File $InstanceFolderName {
-      DestinationPath = "$MOFs\$InstanceFolderName"
+      DestinationPath = "$env:MOFs\$InstanceFolderName"
       Force           = $true
       Type            = 'Directory'
       Ensure          = 'Present'
@@ -251,7 +251,7 @@ Configuration $InstanceName {
 
     #region | Establish MaxIPs Directory | Write MACs of detected non-USB NICs to .txt file |
     File "Physical Non-Removable PCIe Adapter MACs Directory" {
-      DestinationPath = "$Statics\MAC Address Space\Physical Non-Removable PCIe Adapter MACs"
+      DestinationPath = "$env:Statics\MAC Address Space\Physical Non-Removable PCIe Adapter MACs"
       #Attributes      = @('Hidden')
       Force           = $true
       Type            = 'Directory'
@@ -262,7 +262,7 @@ Configuration $InstanceName {
       "[File]Physical Non-Removable PCIe Adapter MACs Directory"
     )
     File "MaxIP Directory" {
-      DestinationPath = "$Statics\MaxIP\VLANs"
+      DestinationPath = "$env:Statics\MaxIP\VLANs"
       #Attributes      = @('Hidden')
       Force           = $true
       Type            = 'Directory'
@@ -272,7 +272,7 @@ Configuration $InstanceName {
     ${Dependency MaxIP Directory} = [System.String[]]@(
       "[File]MaxIP Directory"
     )
-    ${Is Physical Non-Removable PCIe Adapter MACs child Directory present at time of MOF compilation?} = Test-Path -Path "$Statics\MAC Address Space\Physical Non-Removable PCIe Adapter MACs"
+    ${Is Physical Non-Removable PCIe Adapter MACs child Directory present at time of MOF compilation?} = Test-Path -Path "$env:Statics\MAC Address Space\Physical Non-Removable PCIe Adapter MACs"
     if (-not ${Is Physical Non-Removable PCIe Adapter MACs child Directory present at time of MOF compilation?}) {
       Get-CimInstance -ClassName 'Win32_NetworkAdapter' `
       | Where-Object -FilterScript {
@@ -284,7 +284,7 @@ Configuration $InstanceName {
         $MacAddrNoHyperLowerCase = ($MacAddress -replace '-','').ToLower()
         ${Guid Value} = [System.Guid]::NewGuid().Guid
         File "Write MAC Address to ${Guid Value}.txt File" {
-          DestinationPath = "$Statics\MAC Address Space\Physical Non-Removable PCIe Adapter MACs\${Guid Value}.txt"
+          DestinationPath = "$env:Statics\MAC Address Space\Physical Non-Removable PCIe Adapter MACs\${Guid Value}.txt"
           #Attributes      = @('Hidden','ReadOnly')
           Attributes      = @('ReadOnly')
           Contents        = $MacAddrNoHyperLowerCase
@@ -296,14 +296,14 @@ Configuration $InstanceName {
       }
     }
     if (${Is Physical Non-Removable PCIe Adapter MACs child Directory present at time of MOF compilation?}) {
-      $files = Get-ChildItem -Path "$Statics\MAC Address Space\Physical Non-Removable PCIe Adapter MACs" -Filter "*.txt" -File | Sort-Object -Property 'BaseName'
+      $files = Get-ChildItem -Path "$env:Statics\MAC Address Space\Physical Non-Removable PCIe Adapter MACs" -Filter "*.txt" -File | Sort-Object -Property 'BaseName'
       if ($null -ne $files) {
         File "$($files[0].BaseName)" {
-          DestinationPath = "$Statics\MAC Address Space\${DSC Authoring Station Mgmt Cname} Virtualized Workloads 0.txt"
+          DestinationPath = "$env:Statics\MAC Address Space\${DSC Authoring Station Mgmt Cname} Virtualized Workloads 0.txt"
           SourcePath = $files[0].FullName
         }
         File "$($files[1].BaseName)" {
-          DestinationPath = "$Statics\MAC Address Space\${DSC Authoring Station Mgmt Cname} iSCSI Storage 0.txt"
+          DestinationPath = "$env:Statics\MAC Address Space\${DSC Authoring Station Mgmt Cname} iSCSI Storage 0.txt"
           SourcePath = $files[1].FullName
         }
       }
@@ -322,7 +322,7 @@ Configuration $InstanceName {
         $MacAddrNoHyperLowerCase = ($MacAddress -replace '-','').ToLower()
 
         File "Write MAC Address to txt File" {
-          DestinationPath = "$Statics\MAC Address Space\${DSC Authoring Station Mgmt Cname} Administrative Control 0.txt"
+          DestinationPath = "$env:Statics\MAC Address Space\${DSC Authoring Station Mgmt Cname} Administrative Control 0.txt"
           Attributes      = @('ReadOnly')
           Contents        = $MacAddrNoHyperLowerCase
           Force           = $false
@@ -337,7 +337,7 @@ Configuration $InstanceName {
     ${Is CertFSOs Directory present at time of MOF compilation} = Test-Path -Path ${env:Pre-PKI CertFSOs}
     if (${Is CertFSOs Directory present at time of MOF compilation}) {
       if (${Is file with new random %ComputerNames% present at time of MOF compilation}) {
-        ${New Random ComputerName} = Get-Content -Path "$Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt"
+        ${New Random ComputerName} = Get-Content -Path "$env:Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt"
         ${Current ComputerName confirmed to match New Random ComputerName} = ${New Random ComputerName} -eq $env:ComputerName
         if (${Current ComputerName confirmed to match New Random ComputerName}) {
           PrePKIGlobalCertificateSignerSequence0 'Pre-PKI Global Certificate Signer' {
@@ -422,8 +422,8 @@ Configuration $InstanceName {
                     DependsOn    = ${Dependency PrePKIGlobalCertificateSignerSequence0}
                   }
 
-                  #${vSwitch UUID .txt File FullName} = "$Statics\vHW\sw\External vSwitch SET-enabled External vSwitch on ${DSC Authoring Station Mgmt Cname}.txt"
-                  ${vSwitch UUID .txt File FullName} = "$Statics\vHW\sw\Internal vSwitch MonoVLAN vSwitch on ${DSC Authoring Station Mgmt Cname}.txt"
+                  #${vSwitch UUID .txt File FullName} = "$env:Statics\vHW\sw\External vSwitch SET-enabled External vSwitch on ${DSC Authoring Station Mgmt Cname}.txt"
+                  ${vSwitch UUID .txt File FullName} = "$env:Statics\vHW\sw\Internal vSwitch MonoVLAN vSwitch on ${DSC Authoring Station Mgmt Cname}.txt"
                   ${Is vSwitch UUID Already Defined} = Test-Path -Path ${vSwitch UUID .txt File FullName}
                   if (-not ${Is vSwitch UUID Already Defined}) {
                     File "Internal vSwitch MonoVLAN vSwitch on ${DSC Authoring Station Mgmt Cname}" {
@@ -443,7 +443,7 @@ Configuration $InstanceName {
                   
                   <#
                     xComputer 'New Random ComputerName with xComputer resource for primordial Unclustered Hyper-V Host' {
-                      Name                        =       [System.String]$(Get-Content -Path "$Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt")
+                      Name                        =       [System.String]$(Get-Content -Path "$env:Statics\CNs\${DSC Authoring Station Mgmt Cname} ComputerName.txt")
                       Description                 =       [System.String]$([QuickMgmtCnameConversion]::ComputerDescriptionBeforeDomainJoin(${DSC Authoring Station Mgmt Cname}))
                       WorkGroupName               =       [System.String]'NETW0RK'
                       DependsOn                   =       ${Dependency Installation-HyperV}
