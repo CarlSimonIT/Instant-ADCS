@@ -9,8 +9,8 @@ if ($null -ne ${VLAN .txt Files}) {
         Attributes                  =         [System.String[]]${VLAN .txt File}.Attributes
         Contents                    =         [System.String]$(
           ${All VLAN IDs Confirmed Unique} = $false
-          $files = Get-ChildItem -Path "$Statics\MaxIP\VLANs" -Filter "*.txt" -File
-          if ($null -ne $files) { # Scriptblock bound to 'if' keyword executes if "$Statics\MaxIP\VLANs" has >0 VLAN Title txt files |
+          $files = Get-ChildItem -Path "$env:Statics\MaxIP\VLANs" -Filter "*.txt" -File
+          if ($null -ne $files) { # Scriptblock bound to 'if' keyword executes if "$env:Statics\MaxIP\VLANs" has >0 VLAN Title txt files |
             ${VLAN ID Bits in Base2 Set} = $files | ForEach-Object -Process {
               Get-Content -Path $_.FullName
             }
@@ -27,7 +27,7 @@ if ($null -ne ${VLAN .txt Files}) {
             until (${All VLAN IDs Confirmed Unique})
             ${Random VLAN ID Bits in Base2}
           } 
-          else { # Scriptblock bound to 'else' keyword executes if "$Statics\MaxIP\VLANs" has no VLAN Title txt files |
+          else { # Scriptblock bound to 'else' keyword executes if "$env:Statics\MaxIP\VLANs" has no VLAN Title txt files |
             ${Random VLAN ID Bits in Base2} = (
               1..12 | ForEach-Object -Process {
                 [System.String](Get-Random -Maximum 2)
