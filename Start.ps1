@@ -1373,7 +1373,7 @@ if (-not $IsPresent) {
 #endregion
 #region | PowerShell 7.6 |
 $Minor = 6
-$Patch = 10
+$Patch = 11
 
 $path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\installs\PowerShell 7\7.$Minor"
 $WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.msi"
@@ -1414,7 +1414,7 @@ if (-not $IsPresent) {
 #     start msedge.exe 'https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/hashes.sha256'
 
 $Minor = 7
-$Patch = 0
+$Patch = 1
 'https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/PowerShell-7.7.0-win-x64.zip'
 $path = "$PSScriptRoot\..\.CommonItems\usbImagesApps\$ProjectTitle\cfg\installs\PowerShell 7\7.$Minor"
 $WebPath = "https://github.com/PowerShell/PowerShell/releases/download/v7.$Minor.$Patch/PowerShell-7.$Minor.$Patch-win-x64.zip"
