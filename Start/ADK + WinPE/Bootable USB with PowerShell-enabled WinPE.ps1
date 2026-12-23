@@ -2000,10 +2000,12 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
   "  #endregion`n"
   "  #endregion`n"
   "  #region | Copy into hidden directory of local OS volume the .clixml files that help resolve `$env:DSC_CFG_ROOT and `${env:VM Folder Path} & `${env:VHD Folder Path} |`n"
-  "  `$path = $([System.Char]34)`${LocalOS Volume Letter}\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls$([System.Char]34); `n"
+  "  `$path = $([System.Char]34)`${LocalOS Volume Letter}\Hidden Directory Collection-DO NOT DELETE$([System.Char]34); `n"
   "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "  `$folder.Attributes = `$folder.Attributes -bor [System.IO.FileAttributes]::Hidden`n"
   "`n"
+  "  `$path = $([System.Char]34)`${LocalOS Volume Letter}\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls$([System.Char]34); `n"
+  "  `$folder = try {Get-Item -Path `$path -ErrorAction $([System.Char]39)Stop$([System.Char]39)} catch {New-Item -Path `$path -ItemType $([System.Char]39)Directory$([System.Char]39) -Force}`n"
   "  # \DSC Alpha Disk CIM Instance.clixml`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
   "  Copy-Item -Path $([System.Char]34)X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml$([System.Char]34) -Destination $([System.Char]34)`$folder$([System.Char]34) -Verbose:`$true`n"
@@ -2414,10 +2416,12 @@ ${24v1-x2cCopyOps Command Here-String Precursor} = $(
       #endregion
       #endregion
       #region | Copy into hidden directory of local OS volume the .clixml files that help resolve $env:DSC_CFG_ROOT and ${env:VM Folder Path} & ${env:VHD Folder Path} |
-      $path = "${LocalOS Volume Letter}\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls"; 
+      $path = "${LocalOS Volume Letter}\Hidden Directory Collection-DO NOT DELETE"; 
       $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
       $folder.Attributes = $folder.Attributes -bor [System.IO.FileAttributes]::Hidden
 
+      $path = "${LocalOS Volume Letter}\Hidden Directory Collection-DO NOT DELETE\Disk CliXmls"; 
+      $folder = try {Get-Item -Path $path -ErrorAction 'Stop'} catch {New-Item -Path $path -ItemType 'Directory' -Force}
       # \DSC Alpha Disk CIM Instance.clixml
       Copy-Item -Path "X:\Scriptoids\DSC Alpha Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
       Copy-Item -Path "X:\Scriptoids\DSC Alpha Partition DSC Alpha Disk CIM Instance.clixml" -Destination "$folder" -Verbose:$true
