@@ -25,8 +25,43 @@ ${Virtual Hardware} = $Node.'All VM-related Environment Data for All VMs' | Wher
   $cVMNetworkAdapterVlan.VMName
   $cVMNetworkAdapterVlan.VlanID
   $cVMNetworkAdapterVlan.Ensure
+#>
+
+
+
+<#
+  $NodeMgmtCname = ${DSC Authoring Station Mgmt Cname}
+  $N0de = $ConfigurationData.AllNodes.Where({$_.NodeMgmtCname -eq $NodeMgmtCname})
+  ${All VM-related Environment Data for All VMs} = $N0de.'All VM-related Environment Data for All VMs'
+  ${All Environment Data for this Individual VM} = ${All VM-related Environment Data for All VMs}[3]
+  #${All Environment Data for this Individual VM}.'Hyper-V Virtual Machine'
+  ${All Environment Data for this Individual VM}.'Hyper-V Virtual Network Adapter Definitions'
+
+
+
+  $NodeMgmtCname = ${DHCP Server 00 Mgmt Cname}
+  $N0de = $ConfigurationData.AllNodes.Where({$_.NodeMgmtCname -eq $NodeMgmtCname})
+  $N0de.'Hyper-V Virtual Network Adapter Definitions'
+  $N0de.'Hyper-V Virtual Network Adapter Definitions'.cVMNetworkAdapterSettings
 
 #>
+
+<#
+  $NodeMgmtCname = ${DSC Authoring Station Mgmt Cname}
+  $N0de = $ConfigurationData.AllNodes.Where({$_.NodeMgmtCname -eq $NodeMgmtCname})
+  $N0de.'Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC'
+  ${Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC} = $N0de.'Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC'
+  ${Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC}.Name
+  ${Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC}.Type
+
+  ${vSwitch UUID .txt File BaseName} = ${Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC}.Resource_Title -replace '\\','_'
+  ${vSwitch UUID .txt File FullName} = "$env:Statics\vHW\sw\${vSwitch UUID .txt File BaseName}.txt"
+  ${Is vSwitch UUID Already Defined} = Test-Path -Path ${vSwitch UUID .txt File FullName}
+
+#>
+
+
+
 if ($null -ne ${Virtual Hardware}) {
   ${Path of VM System Disk} = ${Virtual Hardware}.'System Disk'.DestinationPath
   ${Is System Disk Present In Hyper-V VHDs Directory at Time of MOF Compilation} = Test-Path -Path ${Path of VM System Disk}
@@ -547,7 +582,7 @@ if ($null -ne ${Virtual Hardware}) {
         VMProcessor ${vCPU in Virtual Machine}.Resource_Title {
           VMName                                            =        [System.String]${vCPU in Virtual Machine}.VMName # Specifies the name of the virtual machine on which the processor is to be configured. 
           CompatibilityForMigrationEnabled                  =        [System.Boolean]${vCPU in Virtual Machine}.CompatibilityForMigrationEnabled # Specifies whether the virtual processors features are to be limited for compatibility when migrating the virtual machine to another host.
-          CompatibilityForOlderOperatingSystemsEnabled      =        [System.Boolean]${vCPU in Virtual Machine}.CompatibilityForOlderOperatingSystemsEnabled # Specifies whether the virtual processorÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢s features are to be limited for compatibility with older operating systems.
+          CompatibilityForOlderOperatingSystemsEnabled      =        [System.Boolean]${vCPU in Virtual Machine}.CompatibilityForOlderOperatingSystemsEnabled # Specifies whether the virtual processorÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢s features are to be limited for compatibility with older operating systems.
           EnableHostResourceProtection                      =        [System.Boolean]${vCPU in Virtual Machine}.EnableHostResourceProtection # Host Resource Protection (HRP) prevents VMs from using too many system resources by tracking excessive levels of activity. When monitoring detects an unusually high activity level in a VM, HRP throttles the amount of resources the VM consumes. 
           ExposeVirtualizationExtensions                    =        [System.Boolean]${vCPU in Virtual Machine}.ExposeVirtualizationExtensions # Specifies whether nested virtualization is enabled. Enable if the Hyper-V VM is to be a virtualized Hyper-V host. 
           HwThreadCountPerCore                              =        [System.UInt64]${vCPU in Virtual Machine}.HwThreadCountPerCore # Thread count per processor core.
