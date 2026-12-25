@@ -93,14 +93,15 @@ class VhdxFileFromIsoImage {
     Write-Verbose -Message "Call to Set()"
     if ($this.Ensure -eq [Ensure]::Present) 
     {
-      Import-Module -Name 'Storage' -Cmdlet 'Mount-DiskImage'    -RequiredVersion '2.0.0.0'
-      Import-Module -Name 'Hyper-V' -Cmdlet 'New-VHD'            -RequiredVersion '2.0.0.0'
-      Import-Module -Name 'Storage' -Cmdlet 'Get-DiskImage'      -RequiredVersion '2.0.0.0'
-      Import-Module -Name 'Storage' -Cmdlet 'Get-Disk'           -RequiredVersion '2.0.0.0'
-      Import-Module -Name 'Storage' -Cmdlet 'Initialize-Disk'    -RequiredVersion '2.0.0.0'
-      Import-Module -Name 'Storage' -Cmdlet 'New-Partition'      -RequiredVersion '2.0.0.0'
-      Import-Module -Name 'Storage' -Cmdlet 'Format-Volume'      -RequiredVersion '2.0.0.0'
-      Import-Module -Name 'Storage' -Cmdlet 'Dismount-DiskImage' -RequiredVersion '2.0.0.0'
+      $PSModuleInfo = Import-Module -Name 'Storage' -Cmdlet 'Mount-DiskImage'    -RequiredVersion '2.0.0.0' -Force -PassThru
+      $PSModuleInfo = Import-Module -Name 'Storage' -Cmdlet 'Get-DiskImage'      -RequiredVersion '2.0.0.0' -Force -PassThru
+      $PSModuleInfo = Import-Module -Name 'Storage' -Cmdlet 'Get-Volume'         -RequiredVersion '2.0.0.0' -Force -PassThru
+      $PSModuleInfo = Import-Module -Name 'Hyper-V' -Cmdlet 'New-VHD'            -RequiredVersion '2.0.0.0' -Force -PassThru
+      $PSModuleInfo = Import-Module -Name 'Storage' -Cmdlet 'Get-Disk'           -RequiredVersion '2.0.0.0' -Force -PassThru
+      $PSModuleInfo = Import-Module -Name 'Storage' -Cmdlet 'Initialize-Disk'    -RequiredVersion '2.0.0.0' -Force -PassThru
+      $PSModuleInfo = Import-Module -Name 'Storage' -Cmdlet 'New-Partition'      -RequiredVersion '2.0.0.0' -Force -PassThru
+      $PSModuleInfo = Import-Module -Name 'Storage' -Cmdlet 'Format-Volume'      -RequiredVersion '2.0.0.0' -Force -PassThru
+      $PSModuleInfo = Import-Module -Name 'Storage' -Cmdlet 'Dismount-DiskImage' -RequiredVersion '2.0.0.0' -Force -PassThru
 
       Write-Verbose -Message "Mounting the DiskImage at path '$($this.IsoFilePath)'"
       $MountedImageLetter = (Mount-DiskImage -ImagePath $this.IsoFilePath | Get-DiskImage | Get-Volume | Select-Object -ExpandProperty 'DriveLetter') + ':'
