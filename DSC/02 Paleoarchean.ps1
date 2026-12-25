@@ -47,6 +47,9 @@ ${Classical Root CA Name} = ${Root CA Name}
 # Imported to enable classes provided by PSPKI module
 Import-Module -Name 'PSPKI' -Cmdlet 'New-SelfSignedCertificateEx' -RequiredVersion '4.4.1'
 
+${Latest Variables File} = Get-ChildItem -Path "$env:DSC_CFG_ROOT\CliXmls\Variables *.clixml" | Sort-Object -Property 'LastWriteTime' -Descending | Select-Object -First 1
+${Latest Variables} = Import-CliXml -Path ${Latest Variables File}.FullName
+
 ipmo "$env:DSC_CFG_ROOT\$ProjectTitle\A0\ScriptToolingModule.psm1"
 #endregion
 #region | Set Dot-Sourced DSC Resource Instance File as Read/Write and Delete |
@@ -65,7 +68,7 @@ $Configuration_Document_Instance_Name = $InstanceName + '.' + ${DSC ReRun ID}
 $LCM_InstanceName = 'LCM_' + $InstanceIndex + '_' + $InstanceChrono
 $LCM_Configuration_Document_Instance_Name = "LCM_" + $Configuration_Document_Instance_Name
 
-$path = "$MOFs\$InstanceFolderName"; 
+$path = "$env:MOFs\$InstanceFolderName"; 
 try {$OutputFolder = Get-Item -Path $path -ErrorAction 'Stop'} catch {$OutputFolder = New-Item -Path $path -ItemType 'Directory' -Force}
 #endregion
 #region | $ConfigurationData |
@@ -79,7 +82,8 @@ ${Define ConfigurationData Variable Here-String} = ${Define ConfigurationData Va
 ${Define ConfigurationData Variable} = [ScriptBlock]::Create(${Define ConfigurationData Variable Here-String})
 $rfc = $(rFc); $Cycle0Start = [System.DateTime]::Now; $ConfigurationData = & ${Define ConfigurationData Variable}; $Cycle0End = [System.DateTime]::Now; Write-Host -Object "c0 $(($Cycle0End - $Cycle0Start).TotalSeconds.ToString('n3'))s $rfc" -ForegroundColor $rfc # -BackgroundColor $(rBc)
 $rfc = $(rFc); $Cycle1Start = [System.DateTime]::Now; $ConfigurationData = & ${Define ConfigurationData Variable}; $Cycle1End = [System.DateTime]::Now; Write-Host -Object "c1 $(($Cycle1End - $Cycle1Start).TotalSeconds.ToString('n3'))s $rfc" -ForegroundColor $rfc # -BackgroundColor $(rBc)
-$rfc = $(rFc); $Cycle2Start = [System.DateTime]::Now; $ConfigurationData = & ${Define ConfigurationData Variable}; $Cycle2End = [System.DateTime]::Now; Write-Host -Object "c2 $(($Cycle2End - $Cycle2Start).TotalSeconds.ToString('n3'))s $rfc" -ForegroundColor $rfc # -BackgroundColor $(rBc)
+# What specifically is requiring a 3rd run? The 'Hyper-V Virtual Network Adapter Definitions'!
+#$rfc = $(rFc); $Cycle2Start = [System.DateTime]::Now; $ConfigurationData = & ${Define ConfigurationData Variable}; $Cycle2End = [System.DateTime]::Now; Write-Host -Object "c2 $(($Cycle2End - $Cycle2Start).TotalSeconds.ToString('n3'))s $rfc" -ForegroundColor $rfc # -BackgroundColor $(rBc)
 ${Finish ConfigurationData Prep} = [System.DateTime]::Now
 $ts = ${Finish ConfigurationData Prep} - ${Begin ConfigurationData Prep}
 Write-Host -Object "  Time to define `$ConfigurationData ---> $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc)
@@ -751,7 +755,6 @@ ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
 $ts = ${time_end Compile-Sign-Publish-Enact} - ${time_begin Compile-Sign-Publish-Enact}; Write-Host -Object "`tCompile-Sign-Publish-Enact $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 #endregion
 #endregion
-
 
 
 
