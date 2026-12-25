@@ -126,7 +126,7 @@ if ($null -ne ${System VHDX Cascades}) {
 
                     #region | Files NOT specific to any CNAME and NOT specific to any MetaConfig.mof/Pending.mof |
                     #region | $env:Statics |
-                    # Populate the $Statics directory |
+                    # Populate the $env:Statics directory |
                     (Get-ChildItem -Path $env:Statics).Where({
                       $_.PSIsContainer -eq $true
                     }).ForEach({ # Containers |
@@ -159,7 +159,7 @@ if ($null -ne ${System VHDX Cascades}) {
                     })
 
                     <#
-                      DSC_FileDirectory { # Populate the $Statics directory |
+                      DSC_FileDirectory { # Populate the $env:Statics directory |
                         DestinationPath = [System.String]$(
                           $ContainerPath = Resolve-Path -Path "$env:Statics\.." | Select-Object -ExpandProperty 'Path'
                           $ContainerPath.Replace(([System.IO.DirectoryInfo]$ContainerPath).Root.Name,'.\')
@@ -196,7 +196,7 @@ if ($null -ne ${System VHDX Cascades}) {
                       DestinationPath = [System.String]$(
                         #${Precursor Path 1} = $env:DSC_CFG_ROOT.Replace(([System.IO.DirectoryInfo]$env:DSC_CFG_ROOT).Root.Name,'.\')
                         #"${Precursor Path 1}\Installs"
-                        $env:DSC_CFG_ROOT.Replace(([System.IO.DirectoryInfo]$env:DSC_CFG_ROOT).Root.Name,'.\Installs')
+                        Join-Path -Path ($env:DSC_CFG_ROOT.Replace(([System.IO.DirectoryInfo]$env:DSC_CFG_ROOT).Root.Name,'.\')) -ChildPath ('Installs')
                       )
                       SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Installs\Modules"
                       Type            = [System.String]'Directory'
@@ -418,16 +418,7 @@ if ($null -ne ${System VHDX Cascades}) {
                             }
                             #endregion
                             #region | Windows PowerShell AUAH profile.ps1 file |
-                            <#
-                              DSC_FileDirectory { # Use the same Windows PowerShell profile file that's currently present on the Hyper-V host |
-                                DestinationPath = [System.String]".\Windows\System32\WindowsPowerShell\v1.0\profile.ps1"
-                                SourcePath      = [System.String]"$env:WinDir\System32\WindowsPowerShell\v1.0\profile.ps1"
-                                Type            = [System.String]'File'
-                                #~#Force           = [System.Boolean]$true
-                                Ensure          = [System.String]'Present'
-                              }
-                            #>
-                            Get-ChildItem -Path "$env:DSC_CFG_ROOT\Base\5.1" -File | ForEach-Object -Process {
+                            Get-ChildItem -Path "$env:DSC_CFG_ROOT\Base\5.1" -File | Where-Object -FilterScript {$_.Name -ne 'profile.ps1'} | ForEach-Object -Process {
                               DSC_FileDirectory {
                                 DestinationPath = [System.String]$(
                                   #$ProfileComponentFileFullName = $_.FullName
@@ -441,7 +432,6 @@ if ($null -ne ${System VHDX Cascades}) {
                                 Ensure          = [System.String]'Present'
                               }
                             }
-
                             Get-ChildItem -Path "$env:DSC_CFG_ROOT\Base\5.1" -Directory | ForEach-Object -Process {
                               DSC_FileDirectory {
                                 DestinationPath = [System.String]$(
@@ -456,6 +446,13 @@ if ($null -ne ${System VHDX Cascades}) {
                                 Recurse         = [System.Boolean]$true
                                 Ensure          = [System.String]'Present'
                               }
+                            }
+                            DSC_FileDirectory {
+                              DestinationPath = [System.String]'.\Windows\System32\WindowsPowerShell\v1.0\profile Not Activated.ps1'
+                              SourcePath      = [System.String]"$env:DSC_CFG_ROOT\Base\5.1\profile.ps1"
+                              Type            = [System.String]'File'
+                              Force           = [System.Boolean]$true
+                              Ensure          = [System.String]'Present'
                             }
                             #endregion
                             #region | unattend.xml file |
@@ -503,54 +500,6 @@ if ($null -ne ${System VHDX Cascades}) {
                               Recurse         = [System.Boolean]$true
                               Ensure          = [System.String]'Present'
                             }
-
-                            <#
-                              DSC_FileDirectory {
-                                DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
-                                SourcePath      = [System.String]"$env:ProgramModules\AdHocDsc"
-                                Type            = [System.String]'Directory'
-                                #~#Force           = [System.Boolean]$true
-                                Recurse         = [System.Boolean]$true
-                                Ensure          = [System.String]'Present'
-                              }
-
-                              # Copy FSOs that comprise the custom authored DSC resource modules |
-                              DSC_FileDirectory {
-                                DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
-                                SourcePath      = [System.String]"$env:ProgramModules\AdHocCertsDsc"
-                                Type            = [System.String]'Directory'
-                                #~#Force           = [System.Boolean]$true
-                                Recurse         = [System.Boolean]$true
-                                Ensure          = [System.String]'Present'
-                              }
-
-                              DSC_FileDirectory {
-                                DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
-                                SourcePath      = [System.String]"$env:ProgramModules\AdHocNetsDsc"
-                                Type            = [System.String]'Directory'
-                                #~#Force           = [System.Boolean]$true
-                                Recurse         = [System.Boolean]$true
-                                Ensure          = [System.String]'Present'
-                              }
-
-                              DSC_FileDirectory {
-                                DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
-                                SourcePath      = [System.String]"$env:ProgramModules\AdHocPkiDsc"
-                                Type            = [System.String]'Directory'
-                                #~#Force           = [System.Boolean]$true
-                                Recurse         = [System.Boolean]$true
-                                Ensure          = [System.String]'Present'
-                              }
-
-                              DSC_FileDirectory {
-                                DestinationPath = [System.String]".\Program Files\WindowsPowerShell\Modules"
-                                SourcePath      = [System.String]"$env:ProgramModules\AdHocUtilsDsc"
-                                Type            = [System.String]'Directory'
-                                #~#Force           = [System.Boolean]$true
-                                Recurse         = [System.Boolean]$true
-                                Ensure          = [System.String]'Present'
-                              }
-                            #>
                             #endregion
                             #region | Populate ResMod with Authored DSC Resource Modules |
                             (Get-ChildItem -Path "$env:DSC_CFG_ROOT\DSC Resource Modules").Where({ # Populate the zipped authored resource modules into the ResMod |
