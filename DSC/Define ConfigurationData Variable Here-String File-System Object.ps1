@@ -5949,7 +5949,7 @@
                   AllowManagementOS           =     $AllowManagementOS
                   BandwidthReservationMode    =     'Absolute'
                   EnableEmbeddedTeaming       =     $false
-                  Id                          =     $Id
+                  Id                          =     ${Virtual Switch Universally Unique ID}
                   LoadBalancingAlgorithm      =     'Dynamic'
                   Ensure                      =     'Present'
                   PsDscRunAsCredential        =     $PsDscRunAsCredential
