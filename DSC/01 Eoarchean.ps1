@@ -761,7 +761,7 @@ Publish-DscConfiguration -CN $env:ComputerName -Path $lcmHT['OutputPath'] -Force
 $Host.PrivateData.DebugForegroundColor = $(rFc)
 $Host.PrivateData.VerboseForegroundColor = $(rFc)
 ${time_begin Enact} = [System.DateTime]::Now
-Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$false # 8m29s with verbose ACTIVE
+Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$true
 ${time_end Enact} = [System.DateTime]::Now
 $ts = ${time_end Enact} - ${time_begin Enact}; Write-Host -Object "  Enact $InstanceName $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc)
 ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
@@ -915,7 +915,7 @@ Publish-DscConfiguration -CN $env:ComputerName -Path $lcmHT['OutputPath'] -Force
 $Host.PrivateData.DebugForegroundColor = $(rFc)
 $Host.PrivateData.VerboseForegroundColor = $(rFc)
 ${time_begin Enact} = [System.DateTime]::Now
-Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$false # 8m29s with verbose ACTIVE
+Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$true
 ${time_end Enact} = [System.DateTime]::Now
 $ts = ${time_end Enact} - ${time_begin Enact}; Write-Host -Object "  Enact $InstanceName $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc)
 ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
@@ -1069,13 +1069,15 @@ Publish-DscConfiguration -CN $env:ComputerName -Path $lcmHT['OutputPath'] -Force
 $Host.PrivateData.DebugForegroundColor = $(rFc)
 $Host.PrivateData.VerboseForegroundColor = $(rFc)
 ${time_begin Enact} = [System.DateTime]::Now
-Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$false # 8m29s with verbose ACTIVE
+Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$true
 ${time_end Enact} = [System.DateTime]::Now
 $ts = ${time_end Enact} - ${time_begin Enact}; Write-Host -Object "  Enact $InstanceName $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc)
 ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
 $ts = ${time_end Compile-Sign-Publish-Enact} - ${time_begin Compile-Sign-Publish-Enact}; Write-Host -Object "`tCompile-Sign-Publish-Enact $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 #endregion
 #endregion
+
+
 
 
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
@@ -8872,6 +8874,7 @@ Get-ChildItem -Path "$env:Statics\CNs\* ComputerName.txt" | ForEach-Object -Proc
 #-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#-~$~-#
 
 
+
 #region | Configuration |
 Configuration $InstanceName {
   #region | Import DSC Resources into the Configuration Document |
@@ -9017,7 +9020,7 @@ Publish-DscConfiguration -CN $env:ComputerName -Path $lcmHT['OutputPath'] -Force
 $Host.PrivateData.DebugForegroundColor = $(rFc)
 $Host.PrivateData.VerboseForegroundColor = $(rFc)
 ${time_begin Enact} = [System.DateTime]::Now
-Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$false # 8m29s with verbose ACTIVE
+Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$true
 ${time_end Enact} = [System.DateTime]::Now
 $ts = ${time_end Enact} - ${time_begin Enact}; Write-Host -Object "  Enact $InstanceName $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc)
 ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
@@ -9171,7 +9174,7 @@ Publish-DscConfiguration -CN $env:ComputerName -Path $lcmHT['OutputPath'] -Force
 $Host.PrivateData.DebugForegroundColor = $(rFc)
 $Host.PrivateData.VerboseForegroundColor = $(rFc)
 ${time_begin Enact} = [System.DateTime]::Now
-Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$false # 8m29s with verbose ACTIVE
+Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$true
 ${time_end Enact} = [System.DateTime]::Now
 $ts = ${time_end Enact} - ${time_begin Enact}; Write-Host -Object "  Enact $InstanceName $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc)
 ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
@@ -9325,14 +9328,13 @@ Publish-DscConfiguration -CN $env:ComputerName -Path $lcmHT['OutputPath'] -Force
 $Host.PrivateData.DebugForegroundColor = $(rFc)
 $Host.PrivateData.VerboseForegroundColor = $(rFc)
 ${time_begin Enact} = [System.DateTime]::Now
-Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$false # 8m29s with verbose ACTIVE
+Start-DscConfiguration -UseExisting -Force -Wait:$true -Verbose:$true
 ${time_end Enact} = [System.DateTime]::Now
 $ts = ${time_end Enact} - ${time_begin Enact}; Write-Host -Object "  Enact $InstanceName $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc)
 ${time_end Compile-Sign-Publish-Enact} = [System.DateTime]::Now
 $ts = ${time_end Compile-Sign-Publish-Enact} - ${time_begin Compile-Sign-Publish-Enact}; Write-Host -Object "`tCompile-Sign-Publish-Enact $($ts.Minutes)m$($ts.Seconds)s" -ForegroundColor $(rFc) # -BackgroundColor $(rBc)
 #endregion
 #endregion
-
 
 
 
