@@ -868,7 +868,7 @@ $(${Authored DSC Resource Name} = 'PrePKIClientAuthenticationCertificateSequence
     $DscResourcesToExport += @(${Authored DSC Resource Name})
   )
 #>
-$(${Authored DSC Resource Name} = 'VhdxFileFromIsoImage'; $IndividualDscResourceVersion = '2026.11.15.1826';
+$(${Authored DSC Resource Name} = 'VhdxFileFromIsoImage'; $IndividualDscResourceVersion = '2026.12.25.1627';
   $Path = "$PSScriptRoot\${Authored DSC Resource Name} Here-String Unrefined Precursor.ps1"
   ${Authored Here-String Unrefined Precursor} = Get-Content -Path $Path -Raw
   #region | Adjusted Get/Test/Set explanation here-strings applied to Unrefined Precursor result in Precursor |
