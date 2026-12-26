@@ -14,7 +14,7 @@ if ($null -ne ${Virtual Switch Clade 00---Abstraction-based NetAdapter from Moth
     $null -ne ${Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC}.Type
   ) {
     ${vSwitch UUID .txt File BaseName} = ${Virtual Switch Clade 00---Abstraction-based NetAdapter from Motherboard-connected Intel NIC}.Resource_Title -replace '\\','_'
-    ${vSwitch UUID .txt File FullName} = "$Statics\vHW\sw\${vSwitch UUID .txt File BaseName}.txt"
+    ${vSwitch UUID .txt File FullName} = "$env:Statics\vHW\sw\${vSwitch UUID .txt File BaseName}.txt"
     ${Is vSwitch UUID Already Defined} = Test-Path -Path ${vSwitch UUID .txt File FullName}
 
     if (${Is vSwitch UUID Already Defined}) {
@@ -27,7 +27,7 @@ if ($null -ne ${Virtual Switch Clade 00---Abstraction-based NetAdapter from Moth
         Name                      True      True String          {}
         Type                      True      True String          {External | Internal | Private}
 
-        # For Internal or Private switch type, NetAdapterName should not be specified
+        # For Internal or Private switch type, NetAdapterName should NOT be specified
         NetAdapterName           False     False StringArray     {}
 
         AllowManagementOS        False     False Boolean         {}
@@ -69,7 +69,7 @@ if ($null -ne ${Virtual Switch Clade 00---VMs connect out of RealTek NIC 1}) {
     $null -ne ${Virtual Switch Clade 00---VMs connect out of RealTek NIC 1}.Type
   ) {
     ${vSwitch UUID .txt File BaseName} = ${Virtual Switch Clade 00---VMs connect out of RealTek NIC 1}.Resource_Title -replace '\\','_'
-    ${vSwitch UUID .txt File FullName} = "$Statics\vHW\sw\${vSwitch UUID .txt File BaseName}.txt"
+    ${vSwitch UUID .txt File FullName} = "$env:Statics\vHW\sw\${vSwitch UUID .txt File BaseName}.txt"
     ${Is vSwitch UUID Already Defined} = Test-Path -Path ${vSwitch UUID .txt File FullName}
 
     if (${Is vSwitch UUID Already Defined}) {
@@ -122,7 +122,7 @@ if ($null -ne ${Virtual Switch Clade 00---VMs connect out of RealTek NIC 2}) {
     $null -ne ${Virtual Switch Clade 00---VMs connect out of RealTek NIC 2}.Type
   ) {
     ${vSwitch UUID .txt File BaseName} = ${Virtual Switch Clade 00---VMs connect out of RealTek NIC 2}.Resource_Title -replace '\\','_'
-    ${vSwitch UUID .txt File FullName} = "$Statics\vHW\sw\${vSwitch UUID .txt File BaseName}.txt"
+    ${vSwitch UUID .txt File FullName} = "$env:Statics\vHW\sw\${vSwitch UUID .txt File BaseName}.txt"
     ${Is vSwitch UUID Already Defined} = Test-Path -Path ${vSwitch UUID .txt File FullName}
 
     if (${Is vSwitch UUID Already Defined}) {
