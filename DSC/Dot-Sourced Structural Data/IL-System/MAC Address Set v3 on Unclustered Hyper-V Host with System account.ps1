@@ -17,7 +17,7 @@
   '92454.jpg'.PadLeft(12,'0')
 #>
 
-${MAC Address Space File} = [System.IO.FileInfo]"$Statics\MAC Address Space\$($Node.NodeMgmtCname).txt"
+${MAC Address Space File} = [System.IO.FileInfo]"$env:Statics\MAC Address Space\$($Node.NodeMgmtCname).txt"
 ${MAC Address Space File Path} = ${MAC Address Space File}.FullName
 ${Is MAC Address Space Defined} = Test-Path -Path ${MAC Address Space File Path}
 
@@ -49,7 +49,7 @@ if (${Is MAC Address Space Defined}) {
           Attributes                  =         [System.String[]]${MAC Address v3}.Attributes
           Contents                    =         [System.String]$(
             ${All MAC Addresses Confirmed Unique} = $false
-            $files = Get-ChildItem -Path "$Statics\MAC Address Space" -Filter "*MAC Address.txt" -File
+            $files = Get-ChildItem -Path "$env:Statics\MAC Address Space" -Filter "*MAC Address.txt" -File
             if ($null -ne $files) {
               ${MAC Address Set} = $files | ForEach-Object -Process {
                 Get-Content -Path $_.FullName
