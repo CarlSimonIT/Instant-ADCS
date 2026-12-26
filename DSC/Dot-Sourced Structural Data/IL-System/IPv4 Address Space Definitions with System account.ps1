@@ -20,7 +20,7 @@ ${All Defined VLAN Titles} = $Node.'All Defined VLAN Titles'
 
 ${Is the task of defining all Exclusion-Inclusion Outlines not yet complete?} = $false
 foreach (${Defined VLAN Title} in ${All Defined VLAN Titles}) {
-  $VlanFilePath = "$Statics\MaxIP\VLANs\${Defined VLAN Title}.txt"
+  $VlanFilePath = "$env:Statics\MaxIP\VLANs\${Defined VLAN Title}.txt"
   $IsVlanFilePresent = Test-Path -Path $VlanFilePath
   if ($IsVlanFilePresent) {
     ${Defined VLAN ID-Binary} = Get-Content -Path $VlanFilePath
@@ -31,7 +31,7 @@ foreach (${Defined VLAN Title} in ${All Defined VLAN Titles}) {
   ${Defined VLAN ID-Base10} = [System.Convert]::ToInt32(${Defined VLAN ID-Binary},2)
   ${Defined VLAN ID-Base10 Padded} = ${Defined VLAN ID-Base10}.ToString('0000')
   
-  $IsExcIncOutlineForVlanDefined = Test-Path -Path "$Statics\MaxIP\IPv4\${Defined VLAN Title} ${Defined VLAN ID-Base10 Padded}\ExcIncOutline.clixml"
+  $IsExcIncOutlineForVlanDefined = Test-Path -Path "$env:Statics\MaxIP\IPv4\${Defined VLAN Title} ${Defined VLAN ID-Base10 Padded}\ExcIncOutline.clixml"
   if (-not $IsExcIncOutlineForVlanDefined) {
     ${Is the task of defining all Exclusion-Inclusion Outlines not yet complete?} = $true
     break
