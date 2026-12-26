@@ -444,4 +444,3 @@ function ConvertTo-PrecursorTextForUnattendDotXmlExtension {
   # Copy modified text to Windows Clipboard
   $LinesNew | Set-Clipboard
 }
-
